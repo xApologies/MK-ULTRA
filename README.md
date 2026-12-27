@@ -8,8 +8,8 @@ Organized MK-ULTRA mathematical physics research, foundational papers, source co
 - [Equations](framework/aera/index/equations.tsv) · [variables](framework/aera/index/notation/name_index.csv) · [figures](framework/aera/index/figures.tsv) · [proofs and challenges](framework/aera/proofs/README.md) · [text GR/QMO](framework/aera/native/README.md)
 - [Mathematical sources](framework/aera/sources/README.md) · [Science 01 and supporting research](framework/aera/research/README.md)
 
-- [aera research through ER52](framework/gravity-and-er-foam/AERA_r19_ER52_20261227/README.md) · [PrimeObs derivation](framework/gravity-and-er-foam/AERA_r19_ER52_20261227/ER52.md) · [research checkpoint](framework/gravity-and-er-foam/AERA_r19_ER52_20261227/CHECKPOINT.md) · [56 reports](framework/gravity-and-er-foam/AERA_r19_ER52_20261227/INDEX.tsv) · [ER33 baseline](framework/gravity-and-er-foam/AERA_r19_ER33_20261227/README.md)
-- [Current mathematical definitions](api/gr-qmo/registry/CURRENT_DEFINITION_INDEX.json) · [GR/QMO and ER33 provenance](provenance/publication/current_delta.json) · [ER52 provenance](provenance/publication/er52.json)
+- [aera research through ER53](framework/gravity-and-er-foam/AERA_r19_ER53_20261227/README.md) · [Signed contact currents](framework/gravity-and-er-foam/AERA_r19_ER53_20261227/ER53.md) · [research checkpoint](framework/gravity-and-er-foam/AERA_r19_ER53_20261227/CHECKPOINT.md) · [57 reports](framework/gravity-and-er-foam/AERA_r19_ER53_20261227/INDEX.tsv) · [ER33 baseline](framework/gravity-and-er-foam/AERA_r19_ER33_20261227/README.md) · [ER52](framework/gravity-and-er-foam/AERA_r19_ER52_20261227/README.md)
+- [Current mathematical definitions](api/gr-qmo/registry/CURRENT_DEFINITION_INDEX.json) · [GR/QMO and ER33 provenance](provenance/publication/current_delta.json) · [ER52 provenance](provenance/publication/er52.json) · [ER53 and Atlas recovery](provenance/publication/er53.json)
 - [MK Ultra — Unified Theory of Gravity / the 987-page foundational paper](MK%20Ultra.pdf)
 - [MK Ultra Companion — historical companion paper](MK%20Ultra%20Companion%20.pdf)
 - [Current GR/QMO API and package entry](api/gr-qmo/00_START_HERE.md)
@@ -21,7 +21,7 @@ The Companion is retained as an already published historical research paper. Its
 
 The maintained GR/QMO revision `aera-native-corridor-geometry-r01` has 2,397 objects, 74,191 active typed connections, 12,355 source occurrences and 14 checkpoints. The native registry retains the conditions on its 28 integration edges. The original COMPLETE package and its digest remain recorded in the [provenance index](provenance/publication_index.json).
 
-The two ER research snapshots cover 56 reports and 372 pages alongside frozen r19. ER52 determines the closed output on its matched sector. The choice before closure remains conditional, and recovery of the original exchange requires a separate test. In ER33, one reading suffices under the stated cover, access and witness conditions. The physical site counts at the two endpoints remain undetermined. The [r19 manuscript](framework/aera/reader/README.md) is available with its original review labels. Independent review is pending.
+The three ER research snapshots cover 57 reports and 383 pages alongside frozen r19. ER53 reconstructs net currents from observations on a restricted historical branch. It leaves prediction of the next exchange and recovery of the original witness separate. ER52 determines the closed output on its matched sector. The choice before closure remains conditional, and recovery of the original exchange requires a separate test. In ER33, one reading suffices under the stated cover, access and witness conditions. The physical site counts at the two endpoints remain undetermined. The [r19 manuscript](framework/aera/reader/README.md) is available with its original review labels. Independent review is pending.
 
 ## Framework collections
 
@@ -41,7 +41,7 @@ The two ER research snapshots cover 56 reports and 372 pages alongside frozen r1
 - [Resolution Operator](framework/resolution-operator/README.md)
 - [Vera research provenance](framework/vera-provenance/README.md)
 
-Collections retain their source identities, mathematical content and internal directory structure. Historical versions are not silently reconciled into new mathematics. Selected Clover-Live companions are included; the unselected bulk workspace is not published. The report’s exact earlier v2.5 notebook remains unavailable. The [later Atlas of Becoming v2.5.1](framework/aera/sources/foundations/ATLAS_OF_BECOMING_LIVE_MODEL_v2.5.1.md) retains its own provenance.
+Collections retain their source identities, mathematical content and internal directory structure. Historical versions are not silently reconciled into new mathematics. Selected Clover-Live companions are included; the unselected bulk workspace is not published. The [v2.5.0 notebook](framework/aera/sources/foundations/ATLAS_OF_BECOMING_LIVE_MODEL_v2.5.0.md) has a [verified restoration procedure](framework/aera/sources/foundations/atlas_history/README.md) matching §E.1 of the foundational report. The [later Atlas of Becoming v2.5.1](framework/aera/sources/foundations/ATLAS_OF_BECOMING_LIVE_MODEL_v2.5.1.md) retains its own provenance.
 
 ## Clone and large files
 

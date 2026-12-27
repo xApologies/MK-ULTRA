@@ -1,12 +1,12 @@
 # aera — A Transduction Framework
 
-[Read the paper](reader/aera_r19_Private_Review.pdf) · [Chapters and equations](index/chapters.md) · [Mathematical evidence](proofs/README.md) · [Native GR/QMO](native/README.md) · [Research](research/README.md) · [ER52](../gravity-and-er-foam/AERA_r19_ER52_20261227/CHECKPOINT.md)
+[Read the paper](reader/aera_r19_Private_Review.pdf) · [Chapters and equations](index/chapters.md) · [Mathematical evidence](proofs/README.md) · [Native GR/QMO](native/README.md) · [Research](research/README.md) · [ER53](../gravity-and-er-foam/AERA_r19_ER53_20261227/CHECKPOINT.md)
 
-**Start with the frozen r19 text for what the theory paper says.** Use the maintained GR/QMO for current mathematical objects and typed relationships. Science 01 and the cumulative research through ER52 extend the investigation alongside that edition. Their proposals have not been incorporated into r19. Genesis authorized public access to these materials, including files with historical private review labels. Independent review is pending.
+**Start with the frozen r19 text for what the theory paper says.** Use the maintained GR/QMO for current mathematical objects and typed relationships. Science 01 and the cumulative research through ER53 extend the investigation alongside that edition. Their proposals have not been incorporated into r19. Earlier public releases retain historical review labels. Independent review is pending.
 
 ## Start a new chat
 
-> Use the GitHub repository xApologies/MK-ULTRA on main. Read framework/aera/CURRENT.json and framework/aera/README.md. Check the current chapter, definitions, assumptions and related evidence for my question. For ER research, start at framework/gravity-and-er-foam/AERA_r19_ER52_20261227/CHECKPOINT.md and use the cumulative INDEX.tsv in that folder. Cite the source path and equation or page. Distinguish the r19 manuscript, current GR/QMO and later research. If a file is unavailable, say which one.
+> Use the GitHub repository xApologies/MK-ULTRA on main. Read framework/aera/CURRENT.json and framework/aera/README.md. Check the current chapter, definitions, assumptions and related evidence for my question. For ER research, start at framework/gravity-and-er-foam/AERA_r19_ER53_20261227/CHECKPOINT.md and use the cumulative INDEX.tsv in that folder. Cite the source path and equation or page. Distinguish the r19 manuscript, current GR/QMO and later research. If a file is unavailable, say which one.
 
 This is a shared research reference. A new thread still needs the question and any decisions made since the latest repository update. Record the commit when comparing answers across threads. Earlier recovery prompts or historical source instructions are evidence of their own work.
 
@@ -21,10 +21,11 @@ This is a shared research reference. A new thread still needs the question and a
 | Gravity and graviton | [Graviton](r19/edition/chapters/0001-Graviton.md), [gravity](r19/edition/chapters/0002-Gravity.md), [quantum gravity](r19/edition/chapters/0003-Quantum.md) and [six scoped checks](proofs/r18/work/grav18/README.md) |
 | Hypotheses and counterexamples | [Proof records](proofs/README.md), [r19 continuity](proofs/r19/retained/retained.md) and [prerequisite links](proofs/r19/retained/edges.csv) |
 | Current native object | [Handle lookup](native/handles.tsv) points to text records for all 2,397 objects. [Edge lookup](native/README.md) covers all 74,191 active connections, including their conditions. Use [the API](../../api/gr-qmo/00_START_HERE.md) to run queries. |
-| Underlying mathematics | [Source map](sources/README.md), [symbol contracts](sources/contracts/index.csv), [numerical arrays](sources/numerical/inventory.json), [later Atlas notebook](sources/foundations/ATLAS_OF_BECOMING_LIVE_MODEL_v2.5.1.md) |
+| Underlying mathematics | [Source map](sources/README.md), [symbol contracts](sources/contracts/index.csv), [numerical arrays](sources/numerical/inventory.json), [Atlas v2.5.0](sources/foundations/ATLAS_OF_BECOMING_LIVE_MODEL_v2.5.0.md), [later Atlas notebook](sources/foundations/ATLAS_OF_BECOMING_LIVE_MODEL_v2.5.1.md) |
 | Nature and Time-Space | [Corridors](r19/edition/chapters/N-Nature.md), [pipeline sources](research/nature/README.md), [structured time](research/time-space/STRUCTURED_TIME_CHIRALITY_NOTE.md) |
 | Follow-up research | [Science 01](research/science01/run/final/paper.md), [research sources and calculation replay](research/README.md), [ER33 derivation](../gravity-and-er-foam/AERA_r19_ER33_20261227/ER33.md) and [ER34–52 register](../gravity-and-er-foam/AERA_r19_ER52_20261227/ER34-52.md) |
-| PrimeObs and recovery of a transfer | [ER52 derivation](../gravity-and-er-foam/AERA_r19_ER52_20261227/ER52.md), [r19 source spans](../gravity-and-er-foam/AERA_r19_ER52_20261227/sources/ER52_sources.tsv), [56 reports](../gravity-and-er-foam/AERA_r19_ER52_20261227/INDEX.tsv) and [page guide](../gravity-and-er-foam/AERA_r19_ER52_20261227/sources/pages.tsv) |
+| PrimeObs and recovery of a transfer | [ER52 derivation](../gravity-and-er-foam/AERA_r19_ER52_20261227/ER52.md), [r19 source spans](../gravity-and-er-foam/AERA_r19_ER52_20261227/sources/ER52_sources.tsv) |
+| Signed transfers | [ER53 derivation](../gravity-and-er-foam/AERA_r19_ER53_20261227/ER53.md), [57 reports](../gravity-and-er-foam/AERA_r19_ER53_20261227/INDEX.tsv) and [383 pages](../gravity-and-er-foam/AERA_r19_ER53_20261227/sources/pages.tsv) |
 
 ## What the files establish
 

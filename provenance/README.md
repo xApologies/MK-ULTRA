@@ -8,9 +8,13 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
-## Research through ER52
+## Research through ER53
 
-The [ER52 update](publication/er52.json) records the 54 added files and binds both snapshot manifests. The [cumulative index](../framework/gravity-and-er-foam/AERA_r19_ER52_20261227/INDEX.tsv) covers 56 reports. The [latest checkpoint](../framework/gravity-and-er-foam/AERA_r19_ER52_20261227/CHECKPOINT.md) retains the distinction between reconstructing the closed output and recovering the transfer witness. The two research snapshots leave r19 and the maintained GR/QMO unchanged.
+The [ER53 recovery record](publication/er53.json) identifies the added research, the earlier Atlas notebook and the historical ER seed calculation. Its [cumulative index](../framework/gravity-and-er-foam/AERA_r19_ER53_20261227/INDEX.tsv) covers 57 reports and 383 pages. The [Atlas restoration](../framework/aera/sources/foundations/atlas_history/README.md) verifies the exact v2.5.0 source in §E.1. Both previous research snapshots retain their original bytes.
+
+## Previous update through ER52
+
+The [ER52 update](publication/er52.json) records the 54 added files and binds both snapshot manifests. The [cumulative index](../framework/gravity-and-er-foam/AERA_r19_ER52_20261227/INDEX.tsv) covers 56 reports. The [ER52 checkpoint](../framework/gravity-and-er-foam/AERA_r19_ER52_20261227/CHECKPOINT.md) retains the distinction between reconstructing the closed output and recovering the transfer witness. The two research snapshots leave r19 and the maintained GR/QMO unchanged.
 
 ## Earlier GR/QMO and ER33 update
 
