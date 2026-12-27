@@ -1,0 +1,3246 @@
+{
+ "C16/section-31-31": {
+  "unit": "C16/section-31-31",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1867",
+  "input_hash": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+  "current": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+  "graph": "08e3b32a0e0692089d3c946d87f86c529951d052345c1494b42f08f7c195faa2",
+  "conclusion": "Concatenation of records is distinct from executable transport.",
+  "stress_test": "Endpoint pairs are insufficient. A record of individually permitted labels need not be executable as a whole. Reversing nonloop edges generally destroys endpoint matching. They need not determine intermediate states. A nonempty loop has the same endpoints and need not be the empty history. A system limiting histories to one event can admit both edges but forbid a two-event run.",
+  "archive": {
+   "analysis": "r16/d1211a8bc8c9fa5bc1526db60834232abbb17ee13af37c012e369ab3564af413.json",
+   "challenge": "r16/792f2d57f93cbc7280cef1319e2ed55873a70daafbc1ccdf9c83dce9421cee72.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [
+   "C12/section-27-184",
+   "C16/section-31-32",
+   "C16/section-31-33",
+   "C16/section-31-34",
+   "C16/section-31-35",
+   "C16/section-31-36",
+   "C16/section-31-48",
+   "C16/section-31-49",
+   "C16/section-31-50",
+   "C16/section-31-56",
+   "C16/section-31-78"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-31~1": {
+    "body": "31.31 History path",
+    "page": "1867",
+    "body_sha256": "60d75668bcd8416bffa8110305e524b95777e3237dabf88c4f21b40d8bb7d83b",
+    "originals": [
+     "C16/section-31-31~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "History is an ordered path.",
+    "challenge": "Endpoint pairs are insufficient.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-31~2": {
+    "body": "Let 〔C16#147 \\mathrm{HistSteps}〕 be the admitted directed state transitions. As in §30.2, record a finite History as a path",
+    "page": "1867",
+    "body_sha256": "2bddfa7a20045f3d17d7e9e867206892617931a4799f2b42be5060507fa3fd50",
+    "originals": [
+     "C16/section-31-31~2"
+    ],
+    "formulas": "C16#147",
+    "figures": "",
+    "applied": [],
+    "analysis": "HistSteps supplies admitted transition labels for records.",
+    "challenge": "A record of individually permitted labels need not be executable as a whole.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-31~3": {
+    "body": "〔C16#22 h=e_{n}\\cdots e_{2}e_{1}:x_{0}\\to x_{n}. \\tag{31.23}〕",
+    "page": "1867",
+    "body_sha256": "eab28c3fbb3734d90c1068130e8fc87db50648cf0bd00c254f6720cc17635211",
+    "originals": [
+     "C16/section-31-31~3"
+    ],
+    "formulas": "C16#22",
+    "figures": "",
+    "applied": [],
+    "analysis": "In (31.23), e₁ starts at x₀ and the last step eₙ ends at xₙ. Composition reads right to left.",
+    "challenge": "Reversing nonloop edges generally destroys endpoint matching.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-31~4": {
+    "body": "Here h records the ordered events of one finite history. The following functions give its source and target by taking its first and last states.",
+    "page": "1867",
+    "body_sha256": "84049779297ceeac0ff37a14f8cf8d50cc26b384566053094e21e90ccf7f421c",
+    "originals": [
+     "C16/section-31-31~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Source and target extract endpoints from the ordered word.",
+    "challenge": "They need not determine intermediate states.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-31~5": {
+    "body": "〔C16#23 \\begin{gathered} \\mathrm{src}(h)=x_{0},\\\\[0.3em] \\mathrm{tgt}(h)=x_{n}. \\end{gathered} \\tag{31.24}〕",
+    "page": "1867",
+    "body_sha256": "00848ec36c4164463dedd8e0fa097539aa9c2fff70bf7b985305b3819f66fc88",
+    "originals": [
+     "C16/section-31-31~5"
+    ],
+    "formulas": "C16#23",
+    "figures": "",
+    "applied": [],
+    "analysis": "The empty word at x has both endpoints x under (31.24).",
+    "challenge": "A nonempty loop has the same endpoints and need not be the empty history.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-31~6": {
+    "body": "History records concatenate at matching endpoints. Each state has the empty record 〔C16#171 1_x〕 . For execution or transport, the entire path must also pass the admission test of the chosen model. Under partial composition check each intermediate step of the selected bracketing.",
+    "page": "1867",
+    "body_sha256": "23ded07d4a1838680b2d1649246c9bafc7e26dc11c300a72fa5a39d8ef6eaadb",
+    "originals": [
+     "C16/section-31-31~6"
+    ],
+    "formulas": "C16#171",
+    "figures": "",
+    "applied": [],
+    "analysis": "Concatenate at a common state. An operative partial product must additionally exist at each intermediate stage.",
+    "challenge": "A system limiting histories to one event can admit both edges but forbid a two-event run.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-21": {
+  "unit": "C16/section-31-21",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1863",
+  "input_hash": "f48e53780f9fd9a67ba5740c84a999491a4a37d21df0ad5e872c610e2bd07b63",
+  "current": "f48e53780f9fd9a67ba5740c84a999491a4a37d21df0ad5e872c610e2bd07b63",
+  "graph": "35ea014493f778f487748bb5ad07020eee49cc8ec405d5b1d42f53988c697db2",
+  "conclusion": "Terminology heading for Chirality Fabric.",
+  "stress_test": "The heading supplies no field equation.",
+  "archive": {
+   "analysis": "headings/C16_section-31-21.source.json",
+   "challenge": "headings/C16_section-31-21.reader.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-21~1": {
+    "body": "31.21 Chirality Fabric",
+    "page": "1863",
+    "body_sha256": "a70d30094565cf379b8807573c056d5c643f92e1d742e9218bb89d93b6476c31",
+    "originals": [
+     "C16/section-31-21~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Terminology heading for Chirality Fabric.",
+    "challenge": "The heading supplies no field equation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-30": {
+  "unit": "C16/section-31-30",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1867",
+  "input_hash": "d17f0fe501ee364b1bb67048378982c877e0777a5a68b569f798496d5dec4a5e",
+  "current": "d17f0fe501ee364b1bb67048378982c877e0777a5a68b569f798496d5dec4a5e",
+  "graph": "06a2120feb68de9ef0fa81f06cf8ea0fba8ba4606cf1e1333d745afb351e0158",
+  "conclusion": "Local path-algebra division in the connection chapter.",
+  "stress_test": "The title alone gives no product law.",
+  "archive": {
+   "analysis": "headings/C16_section-31-30.source.json",
+   "challenge": "headings/C16_section-31-30.reader.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-30~1": {
+    "body": "31.30 History Path Algebra",
+    "page": "1867",
+    "body_sha256": "5f1b2f8e524921d39be4f2943b023adf139982f601f5c3c4c70bcdae6baeb5d5",
+    "originals": [
+     "C16/section-31-30~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Local path-algebra division in the connection chapter.",
+    "challenge": "The title alone gives no product law.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-37": {
+  "unit": "C16/section-31-37",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1871",
+  "input_hash": "6b396cc31b0a7733953429887179c879034144a00f716463b62ae132ab6c279e",
+  "current": "6b396cc31b0a7733953429887179c879034144a00f716463b62ae132ab6c279e",
+  "graph": "15154561bcf2697efd0e1e55cbd16f30b523fe6009988538c40ecf0e23080e8d",
+  "conclusion": "Opens the definition block for the transduction connection.",
+  "stress_test": "Existence of a connection needs local data elsewhere.",
+  "archive": {
+   "analysis": "headings/C16_section-31-37.source.json",
+   "challenge": "headings/C16_section-31-37.reader.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-37~1": {
+    "body": "31.37 Transduction Connection",
+    "page": "1871",
+    "body_sha256": "b71e7c283c83e97d61b529a7f80f30ec65f1b0e4302af1d52c98fa176c608de7",
+    "originals": [
+     "C16/section-31-37~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Opens the definition block for the transduction connection.",
+    "challenge": "Existence of a connection needs local data elsewhere.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-45": {
+  "unit": "C16/section-31-45",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1874",
+  "input_hash": "02da50a680f97f962ffb3ae4febb483ce3eab0bda89bd0eb6204ef05ac5a2711",
+  "current": "02da50a680f97f962ffb3ae4febb483ce3eab0bda89bd0eb6204ef05ac5a2711",
+  "graph": "08a2c1effec6784d0655b48cde58a1d3030522c266baef779f4baf4bedfff33f",
+  "conclusion": "Names parallel transport as subject.",
+  "stress_test": "No curve, lift or initial value is selected.",
+  "archive": {
+   "analysis": "headings/C16_section-31-45.source.json",
+   "challenge": "headings/C16_section-31-45.reader.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-45~1": {
+    "body": "31.45 Parallel Transport",
+    "page": "1874",
+    "body_sha256": "462be5a2532d59a86bef7002b6c3cdd72e3a0efeac8838acbcb7fd84b05d98ca",
+    "originals": [
+     "C16/section-31-45~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Names parallel transport as subject.",
+    "challenge": "No curve, lift or initial value is selected.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-51": {
+  "unit": "C16/section-31-51",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1877",
+  "input_hash": "a7473f97e4bc829cefacd6ef435a04a90daab47117d17b3d17750143161b7cf1",
+  "current": "a7473f97e4bc829cefacd6ef435a04a90daab47117d17b3d17750143161b7cf1",
+  "graph": "57e281fcfc5c02162a01862cf99653f02a9596d6082f63e3db8779b4b89e45c3",
+  "conclusion": "Indexes the holonomy discussion.",
+  "stress_test": "No holonomy element is asserted trivial.",
+  "archive": {
+   "analysis": "headings/C16_section-31-51.source.json",
+   "challenge": "headings/C16_section-31-51.reader.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-51~1": {
+    "body": "31.51 Holonomy",
+    "page": "1877",
+    "body_sha256": "bd5bde7a68cb2d7f59e9d507740622725616bfc8e1ab360a8506be0216ca8b2e",
+    "originals": [
+     "C16/section-31-51~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Indexes the holonomy discussion.",
+    "challenge": "No holonomy element is asserted trivial.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-50": {
+  "unit": "C16/section-31-50",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1876 1877",
+  "input_hash": "657c0313663821ef5598bf1fed85b36c51adcee460f979c239f4b4cb01ebc4d2",
+  "current": "657c0313663821ef5598bf1fed85b36c51adcee460f979c239f4b4cb01ebc4d2",
+  "graph": "bb25f2f4815eee801210cdd86b7826661b041c9040f90ca7c7101f7f8d603f0b",
+  "conclusion": "Triviality is relative to the comparison. Uses the fiber and typed transport context, not a global existence theorem.",
+  "stress_test": "Comparing untyped output names would be meaningless. The equivalence cannot be inferred from a drawing. Distinct representatives may still share a class. A constant observation merges all states. A legal directed move alone need not be symmetric. Observation equality need not imply identical provenance. Coincidence on one chart may hide disagreement on another. It cannot give a nontrivial quotient action if it fixes every quotient class. Changing the base context is a different operation and cannot be inferred from the pictured fiber arrows.",
+  "archive": {
+   "analysis": "r16/bea734455d6790634d5e70d54d1ef6d640f1e58f822f3957bb7fd58c68ec2155.json",
+   "challenge": "r16/1424b94fe00ac8f640ea47be84b6c84427f1ab214523e233ff2ce20e270c3ea4.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-12",
+   "C16/section-31-31"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-12": {
+    "original": "e0f9b9564c9fd9350374457c7ec7979f4cb3cad23f5ec253f7d42427b2ddc33d",
+    "current": "e0f9b9564c9fd9350374457c7ec7979f4cb3cad23f5ec253f7d42427b2ddc33d",
+    "signature": "88855af95dd86579d64f8947abfbd8b194be7682b1ec2db2acf3a2cf4c54825e",
+    "application": "stable statement"
+   },
+   "C16/section-31-31": {
+    "original": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "current": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "signature": "08e3b32a0e0692089d3c946d87f86c529951d052345c1494b42f08f7c195faa2",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-47"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-50~1": {
+    "body": "31.50 Transport equivalence",
+    "page": "1876",
+    "body_sha256": "8f4a3186b64ae20beff7fe0f28ba5beeb0ce2cf75137e526fa52d0ca972e40f2",
+    "originals": [
+     "C16/section-31-50~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Results are compared on a stated carrier.",
+    "challenge": "Comparing untyped output names would be meaningless.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-50~2": {
+    "body": "When two transport results are compared, the comparison must specify the equivalence in force:",
+    "page": "1876",
+    "body_sha256": "9630925fa5b9c46c2318e98c8461a9c8c13dfb7e76bd4e68a202cc877c57d0ff",
+    "originals": [
+     "C16/section-31-50~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Choose the comparison relation before deciding agreement.",
+    "challenge": "The equivalence cannot be inferred from a drawing.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-50~3": {
+    "body": "exact equality",
+    "page": "1876",
+    "body_sha256": "945288747e528be03a90ba24c0674dfb59a1520d6f22432c33d76a0ff7753f0b",
+    "originals": [
+     "C16/section-31-50~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Literal equality compares the outputs themselves.",
+    "challenge": "Distinct representatives may still share a class.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-50~4": {
+    "body": "Resolution equivalence",
+    "page": "1876",
+    "body_sha256": "efd71c8892fb1e2845b163f2919872b1c70bc7969f3efecd7fc63e382c155d3a",
+    "originals": [
+     "C16/section-31-50~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Resolution compares admitted readouts.",
+    "challenge": "A constant observation merges all states.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-50~5": {
+    "body": "admissible equivalence",
+    "page": "1876",
+    "body_sha256": "c4d3b4825bce83bff1743c749a1e9465ac30bbf69d0deee7170ac7156f1af4f5",
+    "originals": [
+     "C16/section-31-50~5"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Admissible equivalence uses the specified admissibility contract.",
+    "challenge": "A legal directed move alone need not be symmetric.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-50~6": {
+    "body": "Identity equivalence",
+    "page": "1876",
+    "body_sha256": "b67078058d38e096e6d6e55c8e57ea60b5a1faf7f68ffc5656c37463c5d5691f",
+    "originals": [
+     "C16/section-31-50~6"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Identity equivalence can retain witness distinctions.",
+    "challenge": "Observation equality need not imply identical provenance.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-50~7": {
+    "body": "Global equivalence.",
+    "page": "1876",
+    "body_sha256": "d75cabab24f61343d41c29c0d20358dc5729675a5a2ad81ceb42f6b498a7a42a",
+    "originals": [
+     "C16/section-31-50~7"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Global equivalence needs a compatible global comparison.",
+    "challenge": "Coincidence on one chart may hide disagreement on another.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-50~8": {
+    "body": "A loop may be trivial under one equivalence and nontrivial under another.",
+    "page": "1876",
+    "body_sha256": "f3b2e257d089ee6bbd9664fec24cade546d1e409b2694441d25f3975c11120aa",
+    "originals": [
+     "C16/section-31-50~8"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A swap loop on two states is nontrivial under equality and trivial under the all-in-one quotient.",
+    "challenge": "It cannot give a nontrivial quotient action if it fixes every quotient class.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-50~9": {
+    "body": "Figure 31.18. Parallel Transport. Fiberwise transport is shown along a fixed dependency/base context. A transduction that changes that context is a separate typed operation; neither is interchangeable by name alone. Companion subjects incorporated here: Path transport. Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry. Source-scoped. §31.45",
+    "page": "1877",
+    "body_sha256": "33d22b78037c7a76029b76a84682dbcda2e0edba6ca782f707fed25859af0014",
+    "originals": [
+     "C16/section-31-50~9"
+    ],
+    "formulas": "",
+    "figures": "AERA-V31-0027",
+    "applied": [],
+    "analysis": "Figure 31.18 shows transport in the specified context. Its §31.45 reference identifies the parallel-transport topic.",
+    "challenge": "Changing the base context is a different operation and cannot be inferred from the pictured fiber arrows.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-22": {
+  "unit": "C16/section-31-22",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1863",
+  "input_hash": "914397f5e1111bcad4d943095c98f34c45a6e3eeb344cdb35e2da6be23c225e3",
+  "current": "914397f5e1111bcad4d943095c98f34c45a6e3eeb344cdb35e2da6be23c225e3",
+  "graph": "fae22458778d24fad31e9e5711f17278184dfb196edc46add0e634c232c195f8",
+  "conclusion": "The interpretation is an explicit native convention. The distinction based on arrangement is realizable with equal counts. The chirality readout into ChirCarrier explains why a binary presentation may discard the arrangement.",
+  "stress_test": "An equal-count seed pair is sufficient to show why population alone loses the native distinction. The chirality readout into ChirCarrier explains why a binary presentation may discard the arrangement.",
+  "archive": {
+   "analysis": "r16/952244d736ac4269c4b3990e267244fd8bad0779593dfe063b28e0e0c7f30c9e.json",
+   "challenge": "r16/7bf5c95f2444a65eb9821aef9dc879fb5e7955ccaac0bf77be385bc1fa4dd6dc.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-13"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-13": {
+    "original": "6770b3e594a9ff2884263d49eccc646f77dced9581045aec18232737eb0a9347",
+    "current": "6770b3e594a9ff2884263d49eccc646f77dced9581045aec18232737eb0a9347",
+    "signature": "16a269b3fdfab711f2948ca7fd4f92c9cf3f50a29eba15d3062909ca01b4ac02",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-23",
+   "C16/section-31-24",
+   "C16/section-31-27",
+   "C16/section-31-28",
+   "C16/section-31-29"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-22~1": {
+    "body": "31.22 Chirality is organizational grammar",
+    "page": "1863",
+    "body_sha256": "49c9683a8e5bf0127fa241c0a158e8a1abeee45729b695d4de4af2ea83416ce1",
+    "originals": [
+     "C16/section-31-22~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading frames chirality as an organizing rule.",
+    "challenge": "The grammar term is a native convention rather than a general parity theorem.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-22~2": {
+    "body": "Recovered project canon treats chirality as deeper than handedness. Handedness is one readable expression of chirality. The stronger reading is:",
+    "page": "1863",
+    "body_sha256": "d9b0807c1bfc257a162550da957cd3ea1e61c75a4739fe44753339d193f34612",
+    "originals": [
+     "C16/section-31-22~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "FORMAL/02_CHIRALITY_FABRIC §1 uses handedness as a readable representation of organizational admissibility.",
+    "challenge": "A projective two-sign readout may be many-to-one and cannot establish a two-element source carrier.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-22~3": {
+    "body": "〔C16#17 \\mathrm{Chirality} =\\text{organizational / admissibility grammar.} \\tag{31.18}〕",
+    "page": "1863",
+    "body_sha256": "c477c93a7da745ede8f758236c6ac6511d47f46e4d7e650c024bbd55e7372aa2",
+    "originals": [
+     "C16/section-31-22~3"
+    ],
+    "formulas": "C16#17",
+    "figures": "",
+    "applied": [],
+    "analysis": "In (31.18) the equality specifies the meaning of the term. It does not equate a number with a group element.",
+    "challenge": "Reinterpreting the equation as a group law would require operations absent from the display.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-22~4": {
+    "body": "At the primitive seed level, existence/non-existence states are arranged so that arrangement , not population count alone, carries the distinction.",
+    "page": "1863",
+    "body_sha256": "807be56a9dc91bbb1951d65a64af021a23018870407fbfc27f5748e422fe4d6a",
+    "originals": [
+     "C16/section-31-22~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Occupying TL and BR versus TR and BL leaves two occupied quadrants in either case. The supports differ, as in the Helicon/Chirality Companion lines 146–162.",
+    "challenge": "Permuting quadrant labels can exchange the occupied sets. The example requires the fixed orientation labels, not invariance under arbitrary relabeling.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-38": {
+  "unit": "C16/section-31-38",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1871",
+  "input_hash": "53216842aaa02ec380f0e5626f057e3b147c8ba6588af4ebf3bf122bb00100c7",
+  "current": "53216842aaa02ec380f0e5626f057e3b147c8ba6588af4ebf3bf122bb00100c7",
+  "graph": "b46460abfe2399d56fb2604e06f9f5cca76d30c548ba8b636733e2a5cbc4eedc",
+  "conclusion": "The extra rule is genuine data in the multivalued case. Admissibility in §31.14 specifies possible targets.",
+  "stress_test": "Choices concern lifted data, not layout. Admissibility in §31.14 specifies possible targets.",
+  "archive": {
+   "analysis": "r16/ae70d178e3dbd4c815432d20924b71a83f5299275877550fd8d56c81b92ec674.json",
+   "challenge": "r16/1068e1befa2829f126465c0a52118082ed142392d8e6855a8798038106726b6e.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-14"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-14": {
+    "original": "20d83f78c62e61e333d0d49f938b3397fa263fb386ef5e65465a5507a38d76ef",
+    "current": "20d83f78c62e61e333d0d49f938b3397fa263fb386ef5e65465a5507a38d76ef",
+    "signature": "bb1503691321c2e8aa2c8464b86ab2ebe9bb77f3273e59fb102049fc931f83a4",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-43"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-38~1": {
+    "body": "31.38 Why a connection is required",
+    "page": "1871",
+    "body_sha256": "6c3982abe264f440279dddaeee9a350b48f493749352b6d352ee0e31568b6684",
+    "originals": [
+     "C16/section-31-38~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The question is how to select a lift.",
+    "challenge": "A relation can still be studied without a selector.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-38~2": {
+    "body": "A dependency arrow says where a state may continue. When more than one admissible lift exists, an additional rule is required to specify which lifted continuation is realized or compared.",
+    "page": "1871",
+    "body_sha256": "8f4069c7c312cbb41c4633912f32ffd84e816654af1a18c5bd5c208f5eb3ca7b",
+    "originals": [
+     "C16/section-31-38~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "If the admissible fiber for a given input contains two elements, each gives a possible output consistent with the base arrow. Specifying which is taken needs more information. Alternative paths through V or W specify base steps, whereas two possible targets already over just U→V show underdetermination of the local transport.",
+    "challenge": "An empty fiber cannot be repaired by choice. In a singleton fiber there is no tie to break. If f has two targets and both pass the budget, moving the incoming arrows at Z cannot break the tie.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-38~3": {
+    "body": "The Transduction Connection is that rule.",
+    "page": "1871",
+    "body_sha256": "ead24290f64f623ee21651fda035b12b875eca1cce03abc3fc879fee068621fb",
+    "originals": [
+     "C16/section-31-38~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Connection denotes the extra rule for the selected transport.",
+    "challenge": "A single target state can have two parallel marked arrows. Endpoint choice alone may still be insufficient.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-39": {
+  "unit": "C16/section-31-39",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1871",
+  "input_hash": "417c32893baad454b8ab1b9a116ec785216148dc45c63c86cb27330f32067d0e",
+  "current": "417c32893baad454b8ab1b9a116ec785216148dc45c63c86cb27330f32067d0e",
+  "graph": "874501dc0bd52a5afd5e3c4cba8f3955199590fb06a7958b7de313e888aa8642",
+  "conclusion": "Reading the revised routes preserves the order of restriction. Restrict §31.14 to the actual starting state before a budget can act.",
+  "stress_test": "No ordering of target states is induced. Restrict §31.14 to the actual starting state before a budget can act.",
+  "archive": {
+   "analysis": "r16/98fa20bd2775acca390c5e51aba9a819b7b14ff819d7f20240c715e633950699.json",
+   "challenge": "r16/6fe4e08c742465e22a92d92a611d240818bbbdcff7fa94a3322763ea5d9fd6ea.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-14"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-14": {
+    "original": "20d83f78c62e61e333d0d49f938b3397fa263fb386ef5e65465a5507a38d76ef",
+    "current": "20d83f78c62e61e333d0d49f938b3397fa263fb386ef5e65465a5507a38d76ef",
+    "signature": "bb1503691321c2e8aa2c8464b86ab2ebe9bb77f3273e59fb102049fc931f83a4",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-40",
+   "C16/section-31-41",
+   "C16/section-31-42",
+   "C16/section-31-43",
+   "C16/section-31-44",
+   "C16/section-31-87"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-39~1": {
+    "body": "31.39 Candidate lift family",
+    "page": "1871",
+    "body_sha256": "f44fcc093e2381e08cf9467cab6cd1df9705d15480834ce09fdfdd1f67ed4e42",
+    "originals": [
+     "C16/section-31-39~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Candidate means possible, not chosen.",
+    "challenge": "It does not imply a selector.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-39~2": {
+    "body": "For 〔C16#118 f:U\\to V〕 and 〔C16#120 x\\in F(U)〕 :",
+    "page": "1871",
+    "body_sha256": "419863ede6f8b18aa2e6e4969b42e44f545efb80a433d476ff923120e820dd4f",
+    "originals": [
+     "C16/section-31-39~2"
+    ],
+    "formulas": "C16#118 C16#120",
+    "figures": "",
+    "applied": [],
+    "analysis": "The state x must lie over the source object of f.",
+    "challenge": "With an ill-typed x the count of alternatives is not a meaningful zero.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-39~3": {
+    "body": "〔C16#27 \\mathrm{LiftSet}_{f}(x)=\\{y \\in \\mathrm{StateAssign}(V)|\\mathrm{LiftAdm}_{f}(x,y)\\}. \\tag{31.28}〕",
+    "page": "1871",
+    "body_sha256": "b056dd98bbcbaad7038aa61c46f55313d424709d72b77b1cf2f8a1964452e2f3",
+    "originals": [
+     "C16/section-31-39~3"
+    ],
+    "formulas": "C16#27",
+    "figures": "",
+    "applied": [],
+    "analysis": "Fixing the first coordinate of LiftAdm gives exactly the listed subset of F(V) in (31.28). Moving the direct arrowhead in §31.14 only separates base routes. Holding f fixed leaves its relation unchanged.",
+    "challenge": "An empty relation gives an empty fiber even for nonempty F(V). A lower edge could permit one target where the upper allows none. Taking a union first would silently forget which f was given.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-39~4": {
+    "body": "Under Bandwidth:",
+    "page": "1871",
+    "body_sha256": "cf22fa8a4625cffa5604cfc99a4e67e6d7fe9ace965c4db7910c2831bf678ea4",
+    "originals": [
+     "C16/section-31-39~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Bandwidth acts on already formal candidates.",
+    "challenge": "It does not create new formal lifts.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-39~5": {
+    "body": "〔C16#28 \\mathrm{LiftBand}_{f}^{B}(x) \\subseteq \\mathrm{LiftSet}_{f}(x). \\tag{31.29}〕",
+    "page": "1871",
+    "body_sha256": "c454b3bb93859b2ffba16e7938bf0170801add1eb76378e90a6c29543910ccbd",
+    "originals": [
+     "C16/section-31-39~5"
+    ],
+    "formulas": "C16#28",
+    "figures": "",
+    "applied": [],
+    "analysis": "The subset sign in (31.29) permits both full retention and elimination.",
+    "challenge": "From two candidates a filter can retain zero, one or two. No uniqueness follows.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-23": {
+  "unit": "C16/section-31-23",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1864",
+  "input_hash": "8595144b7011369464b3b361f2ddf767ea11278cf8193752650dcd6bac7972de",
+  "current": "8595144b7011369464b3b361f2ddf767ea11278cf8193752650dcd6bac7972de",
+  "graph": "946257708058ad8a985da7969be5197a0d8540b9ba18d1e073b188286a6c2bd2",
+  "conclusion": "Both strings reproduce the source and are distinct despite identical population counts. The seed comparison uses fixed slot order and the occupancy interpretation in the previous section.",
+  "stress_test": "Bit checks verify the exact order, including the initial zero. The seed comparison uses fixed slot order and the occupancy interpretation in the previous section.",
+  "archive": {
+   "analysis": "r16/c05657299ea4f703400f3152c6574b77c14953d353db114a601d985424c39e50.json",
+   "challenge": "r16/1447f5d1c85e00ffd7be722daaf17079c5ed75326672f9890915b2115468ec14.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-22"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-22": {
+    "original": "914397f5e1111bcad4d943095c98f34c45a6e3eeb344cdb35e2da6be23c225e3",
+    "current": "914397f5e1111bcad4d943095c98f34c45a6e3eeb344cdb35e2da6be23c225e3",
+    "signature": "fae22458778d24fad31e9e5711f17278184dfb196edc46add0e634c232c195f8",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-24"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-23~1": {
+    "body": "31.23 Seed pair",
+    "page": "1864",
+    "body_sha256": "8f1ac1624659427da4245e14f3f578bed32e2ddd4ba2b5252f8c3a7177e170cc",
+    "originals": [
+     "C16/section-31-23~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading identifies a pair of ordered seed records.",
+    "challenge": "Two seed labels alone would not establish their occupancy.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-23~2": {
+    "body": "Canonical right/left byte states recovered in the project are:",
+    "page": "1864",
+    "body_sha256": "363a53eb517d646f6b1000615be122aafe83bfb91ec1732fcb314a2cdbd8a5bc",
+    "originals": [
+     "C16/section-31-23~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "FORMAL/02_CHIRALITY_FABRIC.md §2, SHA-256 0f0010a6f36e65ef5810950858dd2bbe8513012f87a7c722d9c03436421ee187, explicitly assigns RIGHT before LEFT.",
+    "challenge": "Switching RIGHT and LEFT would preserve the population count. The source order fixes which is which.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-23~3": {
+    "body": "〔C16#18 \\begin{gathered} \\mathrm{RIGHT} = 01101001\\\\[0.3em] \\mathrm{LEFT} = 10010110. \\end{gathered} \\tag{31.19}〕",
+    "page": "1864",
+    "body_sha256": "c53e291ed33f7f0e9f83e1e9b9faa29ed900b144ed1a3a6aba47a7389d91fc91",
+    "originals": [
+     "C16/section-31-23~3"
+    ],
+    "formulas": "C16#18",
+    "figures": "",
+    "applied": [],
+    "analysis": "For (31.19) RIGHT occupies slots 2,3,5,8 and LEFT 1,4,6,7. They are complements at all eight positions with population four each.",
+    "challenge": "Position 1 is zero in the first word and one in the second. Losing the leading zero as in integer formatting would break the slot alignment.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-23~4": {
+    "body": "They are interpreted as oriented occupancy structures rather than ordinary binary integers.",
+    "page": "1864",
+    "body_sha256": "5a32dfd3261e222a3abf323c72240bdc0bc3bf707d9a292a3134f8434d76a424",
+    "originals": [
+     "C16/section-31-23~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Keeping slot order makes them orientation-sensitive occupancy records. No addition or comparison of integer magnitudes is used.",
+    "challenge": "A numerical ranking would depend on the digit significance convention. No such convention is used to order the orientations.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-29": {
+  "unit": "C16/section-31-29",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1866 1867",
+  "input_hash": "d1c0e64c0db600686a39400bd86cffcbee9180abd4d8728fdffbe843907f01a3",
+  "current": "d1c0e64c0db600686a39400bd86cffcbee9180abd4d8728fdffbe843907f01a3",
+  "graph": "7674f463938c8adfa979e3c7822230cfc83360eda424c41b28ed0f99dbcc8ac8",
+  "conclusion": "Possible representation factors remain optional. Chart gluing requires a compatible transition rule. The local carrier and its broad admissibility meaning precede any representation by orientation factors.",
+  "stress_test": "Local representative labels do not force a group structure or a global chart. The local carrier and its broad admissibility meaning precede any representation by orientation factors.",
+  "archive": {
+   "analysis": "r16/047e1fa7172b7cc1733e29baed9e9621a4a8d6d3f4a4348f8962a7ae0c66e250.json",
+   "challenge": "r16/b4ed0a35096ebfe5acc19cb874ee138548083240c365f5c470d0f1a4cb300e64.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-13",
+   "C16/section-31-22"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-13": {
+    "original": "6770b3e594a9ff2884263d49eccc646f77dced9581045aec18232737eb0a9347",
+    "current": "6770b3e594a9ff2884263d49eccc646f77dced9581045aec18232737eb0a9347",
+    "signature": "16a269b3fdfab711f2948ca7fd4f92c9cf3f50a29eba15d3062909ca01b4ac02",
+    "application": "stable statement"
+   },
+   "C16/section-31-22": {
+    "original": "914397f5e1111bcad4d943095c98f34c45a6e3eeb344cdb35e2da6be23c225e3",
+    "current": "914397f5e1111bcad4d943095c98f34c45a6e3eeb344cdb35e2da6be23c225e3",
+    "signature": "fae22458778d24fad31e9e5711f17278184dfb196edc46add0e634c232c195f8",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-29~1": {
+    "body": "31.29 Orientation representation layer",
+    "page": "1866",
+    "body_sha256": "b9846d278735aed46fb09674f5b41ce7e2ecac6594b97d88677058fd0692625f",
+    "originals": [
+     "C16/section-31-29~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading shifts from the source data to a representational layer.",
+    "challenge": "The representation layer is conditional on an actual action.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-29~2": {
+    "body": "A downstream orientation group representation may contain phase, spinorial, and chirality factors. This is a representation of chirality/orientation structure , not the definition of chirality itself.",
+    "page": "1866",
+    "body_sha256": "17d0ff5120975f577c7ec58f794cee51ccdfed9529cfe94909f743d913bb1efa",
+    "originals": [
+     "C16/section-31-29~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "FORMAL/02 §8 lists phase, spinorial and chirality factors conditionally. A model with a product group and chosen actions could exhibit them, while the original carrier only needs its declared local structure.",
+    "challenge": "A chirality carrier with no stated multiplication can still satisfy the earlier typing. The optional factorization cannot be demanded there.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-29~3": {
+    "body": "Figure 31.10. Chirality Fabric. Two circular chart carriers and their oriented arcs illustrate local orientation and chart-to-chart comparison. They are schematic chart data, not a three-dimensional pair of helices or a calibrated physical embedding. Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Colors and handedness indicate roles only; they do not identify a physical six-basin field profile. Source-scoped. §31.21",
+    "page": "1867",
+    "body_sha256": "2f8ec08b3a6bb304252a031c0e8e0e8c9cca8c886ddf32edcf20accca5e92297",
+    "originals": [
+     "C16/section-31-29~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V31-0011",
+    "applied": [],
+    "analysis": "In Fig. 31.10 the two charts and intermediate dashed arrow show local presentations. A compatible transition must relate the oriented data on the overlap for a global interpretation.",
+    "challenge": "Opposite signs in two charts can be conventional relabelings or an obstruction, depending on the transition. The drawing supplies no cocycle calculation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-42": {
+  "unit": "C16/section-31-42",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1873",
+  "input_hash": "3577ffb6e2e5df61de21908137c4c03d6e07575c14b4dd105c4d7de755be9e4e",
+  "current": "3577ffb6e2e5df61de21908137c4c03d6e07575c14b4dd105c4d7de755be9e4e",
+  "graph": "7962aa7c1783b16243cf55d7800cbe4d174374e70ef8fcfb7a9e21b577b26102",
+  "conclusion": "Multiplicity describes a branch count, not a curvature calculation. Classify resolved fibers of (31.28) only after checking the question is typed.",
+  "stress_test": "They do not state an existence theorem. It gives no precedence rule for simultaneous diagnostics. An unevaluated admission test cannot justify NO_LIFT. The explicit unresolved label matters. A single nonloop edge can have two targets and no curvature test at all.",
+  "archive": {
+   "analysis": "r16/0a8d49e0818cf7357fc67134ac246e83fa0b40b9d622df14f9bd713833f2fdda.json",
+   "challenge": "r16/4a1f6d4f4bec6f5d3249310dfd75871398a9eff5cb5eee0449a02feb94a172d9.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-39"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-39": {
+    "original": "417c32893baad454b8ab1b9a116ec785216148dc45c63c86cb27330f32067d0e",
+    "current": "417c32893baad454b8ab1b9a116ec785216148dc45c63c86cb27330f32067d0e",
+    "signature": "874501dc0bd52a5afd5e3c4cba8f3955199590fb06a7958b7de313e888aa8642",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-43",
+   "C16/section-31-46"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-42~1": {
+    "body": "31.42 Nonexistence and multiplicity",
+    "page": "1873",
+    "body_sha256": "e830cd355ee075cb611d0f91de67987c5e9a43c4c5a55e54dde5ddfb171c6a90",
+    "originals": [
+     "C16/section-31-42~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The alternatives classify an outcome.",
+    "challenge": "They do not state an existence theorem.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-42~2": {
+    "body": "Define disposition:",
+    "page": "1873",
+    "body_sha256": "d59b5814058589a7ede8d96f2645458f2fb0d2104220aa9d188cff4c6473a379",
+    "originals": [
+     "C16/section-31-42~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The text introduces names for dispositions.",
+    "challenge": "It gives no precedence rule for simultaneous diagnostics.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-42~3": {
+    "body": "〔C16#31 \\begin{gathered} \\mathrm{NO}_{\\mathrm{LIFT}}\\\\[0.3em] \\mathrm{UNIQUE}_{\\mathrm{LIFT}}\\\\[0.3em] \\mathrm{MULTIPLE}_{\\mathrm{LIFTS}}\\\\[0.3em] \\mathrm{TYPE}_{\\mathrm{MISMATCH}}\\\\[0.3em] \\mathrm{ADMISSIBILITY}_{\\mathrm{FAILURE}}\\\\[0.3em] \\mathrm{COMPOSITION}_{\\mathrm{FAILURE}}\\\\[0.3em] \\mathrm{UNRESOLVED}. \\end{gathered} \\tag{31.32}〕",
+    "page": "1873",
+    "body_sha256": "ff75241a574180433477ebba30ed493dbd2be5eb364bf75062607e3b79493c59",
+    "originals": [
+     "C16/section-31-42~3"
+    ],
+    "formulas": "C16#31",
+    "figures": "",
+    "applied": [],
+    "analysis": "For a resolved candidate set the first three labels distinguish cardinalities zero, one and larger. A type or composition failure is a different diagnostic.",
+    "challenge": "An unevaluated admission test cannot justify NO_LIFT. The explicit unresolved label matters.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-42~4": {
+    "body": "MULTIPLE_LIFTS means branching survives; it is not automatically curvature.",
+    "page": "1873",
+    "body_sha256": "c882e67af7481e203db34cdabf36d8c8f1ea97f60d4235f5d6cf2e6e13e563a9",
+    "originals": [
+     "C16/section-31-42~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Two choices along one arrow yield branching without any loop comparison.",
+    "challenge": "A single nonloop edge can have two targets and no curvature test at all.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-27": {
+  "unit": "C16/section-31-27",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1865",
+  "input_hash": "69c48a0389f33bd9cb7a79cac87c1e1ec8952015e048b3ca09598947fd8c762a",
+  "current": "69c48a0389f33bd9cb7a79cac87c1e1ec8952015e048b3ca09598947fd8c762a",
+  "graph": "1aab5b16d104fe68fe90b1350fb720ee280966352105c432276b2a7cc6edf484",
+  "conclusion": "The three stages are a proposed ordering of restrictions. No unconditional geometric evolution follows. The local chirality interpretation and the explicitly conditional mode-dependent choice in (32.507)–(32.509) explain the arrows.",
+  "stress_test": "A compatible-mode set can be empty or multivalued. The chain stays conditional in both cases. The local chirality interpretation and the explicitly conditional mode-dependent choice in (32.507)–(32.509) explain the arrows.",
+  "archive": {
+   "analysis": "r16/ae993e0cac6224d0771f07eeb17afb6b589972f83e0f075566975485628e4a62.json",
+   "challenge": "r16/293e5dcc390d51ac322434c019c01894b738bec4f895d425e8985a5c283d00d6.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-22",
+   "C17/section-32-399"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-22": {
+    "original": "914397f5e1111bcad4d943095c98f34c45a6e3eeb344cdb35e2da6be23c225e3",
+    "current": "914397f5e1111bcad4d943095c98f34c45a6e3eeb344cdb35e2da6be23c225e3",
+    "signature": "fae22458778d24fad31e9e5711f17278184dfb196edc46add0e634c232c195f8",
+    "application": "stable statement"
+   },
+   "C17/section-32-399": {
+    "original": "25a9f06fd671598ed1460c52327680027970f4ef241615e122fbb55a04845db2",
+    "current": "25a9f06fd671598ed1460c52327680027970f4ef241615e122fbb55a04845db2",
+    "signature": "b9dc88c4bbee069bdfe6f9d9bac892aaa9b598d9b14b905800a8b7c4c225cf61",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-135"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-27~1": {
+    "body": "31.27 Chirality and local modes",
+    "page": "1865",
+    "body_sha256": "2297c107aa645eac00e5525fdd313d6ec9de34e41fd46de4df7f83fa46bc0851",
+    "originals": [
+     "C16/section-31-27~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The section relates local organization to the admissible spectrum.",
+    "challenge": "The heading does not assert a measured frequency or wavelength.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-27~2": {
+    "body": "Recovered chirality/helicon work supports the candidate chain:",
+    "page": "1865",
+    "body_sha256": "690a5250722f539d99f6468dda41b2b6f94aa8a86a2024cfab59594096e39f4f",
+    "originals": [
+     "C16/section-31-27~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The Helicon/Chirality Companion lines 241–245 explicitly lists the local dependency.",
+    "challenge": "A list of roles in the companion cannot choose a particular spectral operator.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-27~3": {
+    "body": "〔C16#21 \\begin{gathered} \\mathrm{local}\\ \\mathrm{chirality}\\ \\mathrm{structure}\\\\[0.3em] \\to \\mathrm{allowed}\\ \\mathrm{spectral}\\ \\mathrm{mode}\\\\[0.3em] \\to \\mathrm{admissible}\\ \\mathrm{geometric}\\ \\mathrm{update}. \\end{gathered} \\tag{31.22}〕",
+    "page": "1865",
+    "body_sha256": "7b47905ce9f2c5aa3865daf98380066bce9c51fd648f541df6d60a5a895346b3",
+    "originals": [
+     "C16/section-31-27~3"
+    ],
+    "formulas": "C16#21",
+    "figures": "",
+    "applied": [],
+    "analysis": "In (31.22), allowed modes depend on local structure and updates must be admitted with those modes. This can be realized as successive membership tests without requiring a single-valued update map.",
+    "challenge": "If a compatible mode accompanies two admissible updates, the chain permits both unless further data select one.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-27~4": {
+    "body": "This does not mean chirality randomly flips according to a clock. Readable time is downstream ordering of admissible geometric expression.",
+    "page": "1865",
+    "body_sha256": "8419b6b55689f54bd2a032b8a70c2ea660e52e70f156b7eab4877e32f5eab86c",
+    "originals": [
+     "C16/section-31-27~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Ordering admissible expression events supplies a readable order even if no primitive clock parametrizes the local test.",
+    "challenge": "Ordered events do not define unique durations. No primitive Poisson clock or random flip law is inferred.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-24": {
+  "unit": "C16/section-31-24",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1864",
+  "input_hash": "acfe37945f46eec7bf4e1f550cdf5f8f38ad79986cc7f539c6df89037b01c1a4",
+  "current": "acfe37945f46eec7bf4e1f550cdf5f8f38ad79986cc7f539c6df89037b01c1a4",
+  "graph": "3f408faa9d7c8b4f00de69208188f72b79305d986dcdab7f92996d8f0229b814",
+  "conclusion": "The admissibility equivalence is well typed. A boolean predicate cannot itself construct a unique output cell. The cell model comes from the oriented occupancy data. The additional attachment test is provided by the companion.",
+  "stress_test": "The revised admissibility test avoids the free-output logical error. The cell model comes from the oriented occupancy data. The additional attachment test is provided by the companion.",
+  "archive": {
+   "analysis": "r16/c4f3171e8fc64e4970c8792de607229e4c672f3659e440f891f60d85b068483e.json",
+   "challenge": "r16/55f73219fbcb4d3fafe14b1ddfeba332f7a6c03ae3c0075c389167e2954f787c.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-22",
+   "C16/section-31-23"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-22": {
+    "original": "914397f5e1111bcad4d943095c98f34c45a6e3eeb344cdb35e2da6be23c225e3",
+    "current": "914397f5e1111bcad4d943095c98f34c45a6e3eeb344cdb35e2da6be23c225e3",
+    "signature": "fae22458778d24fad31e9e5711f17278184dfb196edc46add0e634c232c195f8",
+    "application": "stable statement"
+   },
+   "C16/section-31-23": {
+    "original": "8595144b7011369464b3b361f2ddf767ea11278cf8193752650dcd6bac7972de",
+    "current": "8595144b7011369464b3b361f2ddf767ea11278cf8193752650dcd6bac7972de",
+    "signature": "946257708058ad8a985da7969be5197a0d8540b9ba18d1e073b188286a6c2bd2",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-25"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-24~1": {
+    "body": "31.24 Chirality cell composition",
+    "page": "1864",
+    "body_sha256": "dc44150f543e68deb3c043b46a99f7d76753055aa917d5ad5741e9b033c9a0e0",
+    "originals": [
+     "C16/section-31-24~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Composition here means a constrained attachment test.",
+    "challenge": "Composition in the heading does not guarantee closure as an algebraic binary operation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-24~2": {
+    "body": "Let 〔C16#125 C_a,C_b〕 be chirality cells and 〔C16#151 \\rho〕 a relative orientation embedding. The recovered companion gives an admissibility test for their composition.",
+    "page": "1864",
+    "body_sha256": "11895e966c4a8c0bd100863067f27d54f3922aa2a4a0c3c9d243c6e9d0d7c25d",
+    "originals": [
+     "C16/section-31-24~2"
+    ],
+    "formulas": "C16#125 C16#151",
+    "figures": "",
+    "applied": [],
+    "analysis": "The ordered inputs are two cells and their relative embedding. The Helicon/Chirality Companion lines 214–226 gives the test A(C_a,C_b,ρ).",
+    "challenge": "Reversing the relative embedding can alter which sites align. The source does not supply commutativity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-24~3": {
+    "body": "〔C16#19 \\begin{gathered} C_{a}\\mathbin{\\cdot_{\\rho}}C_{b}\\ \\text{is admissible}\\Longleftrightarrow\\\\[0.3em] A(C_{a},C_{b},\\rho )=1. \\end{gathered} \\tag{31.20}〕",
+    "page": "1864",
+    "body_sha256": "8288a794940ddcaf5c7bc4b4da1c6afff9b98e868d419f3ddc7019a885f1cea1",
+    "originals": [
+     "C16/section-31-24~3"
+    ],
+    "formulas": "C16#19",
+    "figures": "",
+    "applied": [],
+    "analysis": "The left side of (31.20) is now the proposition that attachment is allowed. Its two truth values correspond to passing and failing the predicate, avoiding the older free output symbol C_c.",
+    "challenge": "If A is zero but a drawing suggests contact, the attachment is inadmissible. If A is one, the test accepts the pair without binding an arbitrary free C_c.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-24~4": {
+    "body": "The test decides whether the attachment is allowed. Determining a unique output cell requires a separate single-valued composition rule.",
+    "page": "1864",
+    "body_sha256": "7f737aebb82b043b51d2e38eee2388dcea94cf2d993690f37651cc7b9e96e6e5",
+    "originals": [
+     "C16/section-31-24~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "To determine a specific output requires a mapping or a proved uniqueness property of the admissible output relation on that triple.",
+    "challenge": "A relation admitting c and d at the same allowed input realizes the same truth predicate as a singleton-valued relation. The predicate cannot distinguish them.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-24~5": {
+    "body": "The rule emphasizes that orientation generates adjacency only when admissibility permits the attachment.",
+    "page": "1864",
+    "body_sha256": "44095e72d0a39439b962873909e1553b8dc0b53dcd4dc8dbd1812ba35ab491c4",
+    "originals": [
+     "C16/section-31-24~5"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "An orientation can align open sites. Whether that alignment is permitted still depends on the predicate.",
+    "challenge": "Embedding alignment without the predicate would permit disallowed joins. The final condition is necessary.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-40": {
+  "unit": "C16/section-31-40",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1872",
+  "input_hash": "89f3acfb7ae8ab2cefcf42bc9a4b30ed0821b6b05450d641f9a0a13f30be4589",
+  "current": "89f3acfb7ae8ab2cefcf42bc9a4b30ed0821b6b05450d641f9a0a13f30be4589",
+  "graph": "c9533e3903a7b4cca595d325af5c3eff2900090d8fddb780854660d5e9a90b62",
+  "conclusion": "The task is to select a continuation from an admitted family. The selected arrow begins at (U,x) and has its own target state y over V. A separate canonical image need not be selected. The following notation is a recovered selector form. The arguments in (31.30) include f and x together with resolution, bandwidth, history, environment and chirality controls. The intended selected value is an admitted horizontal lift. Equation (31.31) types that arrow between the decorated endpoints. Its underlying dependency must be f. To identify GuardPick with HorizPick as a choice rule one needs agreement on the relevant domain with the same controls and selection policy. ",
+  "stress_test": "Page 1855 distinguishes a starting state from the actual endpoint. Two allowed targets over V may satisfy all constraints. Specifying the base arrow alone does not distinguish them. The source status identifies the expression without proving existence of its values. Altering the history can change admissibility even with the same initial state and base arrow. Membership of a target state in the allowed family does not determine a horizontal arrow to it. Parallel arrows with identical endpoints may act differently on a witness. Endpoint equality cannot certify equality of the selected arrows. On a two-point admissible family one rule can select the first and the other the last. Identical signatures and occasional agreement do not prove identity of the selectors. ",
+  "archive": {
+   "analysis": "glossdeps/C16_section-31-40.source.json",
+   "challenge": "glossdeps/C16_section-31-40.reader.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-15",
+   "C16/section-31-3",
+   "C16/section-31-39"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-15": {
+    "original": "b3cac30683815188e754f52b5f5352629b8df84e36fe5c18b9a2a31df48b421b",
+    "current": "b3cac30683815188e754f52b5f5352629b8df84e36fe5c18b9a2a31df48b421b",
+    "signature": "23b6deed2941ed0fd9997d73a040f78bc1c27506c59b90fa2906c76f6990081b",
+    "application": "stable statement"
+   },
+   "C16/section-31-3": {
+    "original": "5886a8b0898f6d647f12becec0dca88bc5f4b0b0954d18adba6aaf426df574f2",
+    "current": "5886a8b0898f6d647f12becec0dca88bc5f4b0b0954d18adba6aaf426df574f2",
+    "signature": "75bb9e9c815a323628f32fc47c822a039bb50162b0dce3bd7accdabc926eacb2",
+    "application": "stable statement"
+   },
+   "C16/section-31-39": {
+    "original": "417c32893baad454b8ab1b9a116ec785216148dc45c63c86cb27330f32067d0e",
+    "current": "417c32893baad454b8ab1b9a116ec785216148dc45c63c86cb27330f32067d0e",
+    "signature": "874501dc0bd52a5afd5e3c4cba8f3955199590fb06a7958b7de313e888aa8642",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-17",
+   "C16/section-31-41",
+   "C16/section-31-44",
+   "C16/section-31-46",
+   "C16/section-31-59",
+   "C16/section-31-67"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-40~1": {
+    "body": "31.40 Connection selection",
+    "page": "1872",
+    "body_sha256": "a7a38556bca96de791e6b6462734bdcc0a60beadd106265d22b6326346f29601",
+    "originals": [
+     "C16/section-31-40~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The task is to select a continuation from an admitted family.",
+    "challenge": "Page 1855 distinguishes a starting state from the actual endpoint.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-40~2": {
+    "body": "The ordered pair 〔C16#160 (U,x)〕 supplies the starting object and state. The endpoint 〔C16#161 (V,y)〕 records the actual choice, so 〔C16#162 y〕 need not be the canonical image of 〔C16#163 x〕 .",
+    "page": "1872",
+    "body_sha256": "84d2fdf26b025f8216c6efd6c06094e76b07f5688628b4e09c758e3f326e45da",
+    "originals": [
+     "C16/section-31-40~2"
+    ],
+    "formulas": "C16#160 C16#161 C16#162 C16#163",
+    "figures": "",
+    "applied": [],
+    "analysis": "The selected arrow begins at (U,x) and has its own target state y over V. A separate canonical image need not be selected.",
+    "challenge": "Two allowed targets over V may satisfy all constraints. Specifying the base arrow alone does not distinguish them.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-40~3": {
+    "body": "Recovered live-model form:",
+    "page": "1872",
+    "body_sha256": "1529e3f33a3b7c40395740e8b8fb0246d0b0b6a902809a2b9c8bf8e47ca4d268",
+    "originals": [
+     "C16/section-31-40~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The following notation is a recovered selector form.",
+    "challenge": "The source status identifies the expression without proving existence of its values.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-40~4": {
+    "body": "〔C16#29 \\mathrm{GuardPick}(f,x | R,B,\\mathrm{LiftHist},E,\\chi ) \\tag{31.30}〕",
+    "page": "1872",
+    "body_sha256": "90c23a0b22c4ee8a1676c46c2bb62596909cbae5aab4aac8f19bd4053c989970",
+    "originals": [
+     "C16/section-31-40~4"
+    ],
+    "formulas": "C16#29",
+    "figures": "",
+    "applied": [],
+    "analysis": "The arguments in (31.30) include f and x together with resolution, bandwidth, history, environment and chirality controls.",
+    "challenge": "Altering the history can change admissibility even with the same initial state and base arrow.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-40~5": {
+    "body": "selects an admissible horizontal lift",
+    "page": "1872",
+    "body_sha256": "a34c1e8a03734c1849aa953fa0c12033e85e9cd4c304d7399d0a174ac732be77",
+    "originals": [
+     "C16/section-31-40~5"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The intended selected value is an admitted horizontal lift.",
+    "challenge": "Membership of a target state in the allowed family does not determine a horizontal arrow to it.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-40~6": {
+    "body": "〔C16#30 \\mathrm{LiftArrow} _{f,x}:(U,x)\\to (V,y). \\tag{31.31}〕",
+    "page": "1872",
+    "body_sha256": "d55d088fd420f08d19df38424847827ae56c6b8472fe4b1f1b5ef7ec8789c0db",
+    "originals": [
+     "C16/section-31-40~6"
+    ],
+    "formulas": "C16#30",
+    "figures": "",
+    "applied": [],
+    "analysis": "Equation (31.31) types that arrow between the decorated endpoints. Its underlying dependency must be f.",
+    "challenge": "Parallel arrows with identical endpoints may act differently on a witness. Endpoint equality cannot certify equality of the selected arrows.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-40~7": {
+    "body": "The selector uses only the declared inputs. HorizPick in (31.3) and GuardPick here describe the same choice only if the admissible domain, control data and selection rule agree. Matching input lists alone do not imply that the chosen lifts coincide.",
+    "page": "1872",
+    "body_sha256": "7e3a0064e86e20619623d83ec15862166bd8e800b0c009220ddc294f538e31a2",
+    "originals": [
+     "C16/section-31-40~7"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "To identify GuardPick with HorizPick as a choice rule one needs agreement on the relevant domain with the same controls and selection policy.",
+    "challenge": "On a two-point admissible family one rule can select the first and the other the last. Identical signatures and occasional agreement do not prove identity of the selectors.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-43": {
+  "unit": "C16/section-31-43",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1873",
+  "input_hash": "09f1dcc07a039965bff2004a7915152ee2a15764338f9cb1778a68a5ed61ef50",
+  "current": "09f1dcc07a039965bff2004a7915152ee2a15764338f9cb1778a68a5ed61ef50",
+  "graph": "6f438204dfe3733b7e4eb3b1eee9183e6146b85234aa92f45e75cb6cbf7978e6",
+  "conclusion": "One cannot infer a distinguished connection from the base data. Control restrictions are applied to the actual lift family.",
+  "stress_test": "It is not a universal nonexistence result. A singleton after filtering can remove this local ambiguity. Even then composition compatibility must be checked if a coherent connection is asserted.",
+  "archive": {
+   "analysis": "r16/a7bc029a249df8d2bc2f44756cc52f4884c38f440eccc35ebda2dd709b24729b.json",
+   "challenge": "r16/63cb7cd0ad9ab20485c62667a6d87132f3e1c0a6d6985e58314f57a73a6b070d.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-38",
+   "C16/section-31-39",
+   "C16/section-31-42"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-38": {
+    "original": "53216842aaa02ec380f0e5626f057e3b147c8ba6588af4ebf3bf122bb00100c7",
+    "current": "53216842aaa02ec380f0e5626f057e3b147c8ba6588af4ebf3bf122bb00100c7",
+    "signature": "b46460abfe2399d56fb2604e06f9f5cca76d30c548ba8b636733e2a5cbc4eedc",
+    "application": "stable statement"
+   },
+   "C16/section-31-39": {
+    "original": "417c32893baad454b8ab1b9a116ec785216148dc45c63c86cb27330f32067d0e",
+    "current": "417c32893baad454b8ab1b9a116ec785216148dc45c63c86cb27330f32067d0e",
+    "signature": "874501dc0bd52a5afd5e3c4cba8f3955199590fb06a7958b7de313e888aa8642",
+    "application": "stable statement"
+   },
+   "C16/section-31-42": {
+    "original": "3577ffb6e2e5df61de21908137c4c03d6e07575c14b4dd105c4d7de755be9e4e",
+    "current": "3577ffb6e2e5df61de21908137c4c03d6e07575c14b4dd105c4d7de755be9e4e",
+    "signature": "7962aa7c1783b16243cf55d7800cbe4d174374e70ef8fcfb7a9e21b577b26102",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-43~1": {
+    "body": "31.43 Connection is extra structure",
+    "page": "1873",
+    "body_sha256": "301bfedea8e529d71d0dad6c847e47095c5de4d4f0468a93263162b8f8b241a9",
+    "originals": [
+     "C16/section-31-43~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading concerns additional structure.",
+    "challenge": "It is not a universal nonexistence result.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-43~2": {
+    "body": "The source explicitly warns that a connection is additional structure unless native rules make the lift selection canonical. This book preserves that warning. A convenient formula is never a license to fabricate a connection instance.",
+    "page": "1873",
+    "body_sha256": "6e22989f12b6de4c4ae91cc2409286af8bb459235aa13ccbed55bb1c047e1b8f",
+    "originals": [
+     "C16/section-31-43~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Exchanging two symmetric admissible lifts preserves the uncontrolled relation but exchanges both possible selections. Thus no distinguished lift follows in general.",
+    "challenge": "A singleton after filtering can remove this local ambiguity. Even then composition compatibility must be checked if a coherent connection is asserted.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-32": {
+  "unit": "C16/section-31-32",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1867 1868",
+  "input_hash": "ee41a871ef9f37b9a7bc91a28adfac620ca7d73d919c42b69403835f592d9a3a",
+  "current": "ee41a871ef9f37b9a7bc91a28adfac620ca7d73d919c42b69403835f592d9a3a",
+  "graph": "1f6b55152f41f5ebc2a015f8507e4ecb014898ccbe879ca01a99852da21bcfcb",
+  "conclusion": "A directed history can close as a cycle without being invertible as a word. A groupoid would need further structure. The free record convention provides lengths and concatenation. The referenced admissible category and retracing discussion distinguish executable histories from record words.",
+  "stress_test": "The three-edge cycle distinguishes a return path from an inverse or a quotient by retracing. The free record convention provides lengths and concatenation. The referenced admissible category and retracing discussion distinguish executable histories from record words.",
+  "archive": {
+   "analysis": "r16/aa8559bc7e8ec845799e5b35e0f0e4bc2b39bc24ac7a4aac32de9e6b2d9ae7d8.json",
+   "challenge": "r16/db64b60875c27da3dd06ec652b6d9f547f6a44dee89c0776a740143b07ad42f6.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-31",
+   "C17/section-32-25",
+   "C17/section-32-86"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-31": {
+    "original": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "current": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "signature": "08e3b32a0e0692089d3c946d87f86c529951d052345c1494b42f08f7c195faa2",
+    "application": "stable statement"
+   },
+   "C17/section-32-25": {
+    "original": "6927fefdc271695df69f4a85f74be5ebb788bfcb01acafde9fdc6add0dcc3126",
+    "current": "6927fefdc271695df69f4a85f74be5ebb788bfcb01acafde9fdc6add0dcc3126",
+    "signature": "2d276c5002edfb795411e32a941ab05450e91ecbc4a0faf9df9185adab1e47b8",
+    "application": "stable statement"
+   },
+   "C17/section-32-86": {
+    "original": "6265ccff6136642ee56a9f1398141281903b3ab2c954aa6dc08603c522c4b03c",
+    "current": "6265ccff6136642ee56a9f1398141281903b3ab2c954aa6dc08603c522c4b03c",
+    "signature": "061f77d226f221fc234b59601a42285887ff98e3b61c31a80cf38cdbe5ffd665",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-32~1": {
+    "body": "31.32 No automatic inverse",
+    "page": "1867",
+    "body_sha256": "79c27b2d66c87e08445dce40539c265e2db80970fc850288da02cdcbc32d5248",
+    "originals": [
+     "C16/section-31-32~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading concerns invertibility of arrows rather than symmetry of a diagram.",
+    "challenge": "A drawn edge with a reverse edge does not by itself reduce their product.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-32~2": {
+    "body": "The free category of records has no general inverse law. For executable Histories, a category additionally requires units and closure under every matched concatenation, as in §§32.25 and 32.86. Neither assumption supplies a groupoid without inverses.",
+    "page": "1867",
+    "body_sha256": "e349a12b8231e3b9b045a7dfef9da3bd46e132f01a0642ce7fba65ead0493ced",
+    "originals": [
+     "C16/section-31-32~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "For finite words, length is additive under concatenation. A positive length plus a nonnegative length cannot be zero, so a nonempty free word has no inverse there. Restricting to executable records needs units, closure and inherited associative composition before yielding a category.",
+    "challenge": "Even when both edges are executable individually their concatenation can fail a history-dependent admission test. If freely concatenable, a return word of length two still differs from the empty identity record.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-32~3": {
+    "body": "This distinction matters for holonomy: a closed loop may be formed from an admissible cycle without requiring each microscopic step to possess a formal inverse.",
+    "page": "1868",
+    "body_sha256": "411b45bf4de776aec7f0e1dc1eaabf039de74251b275808572c43a1df24d034a",
+    "originals": [
+     "C16/section-31-32~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "An admitted three-edge directed cycle a→b→c→a has coincident base endpoints but requires no reverse arrow for any step. A comparison with the starting state is available when its lifts and comparator are defined.",
+    "challenge": "The path b→c→a returns after a→b but their three-step concatenation is not the identity word. This still permits loop transport.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-25": {
+  "unit": "C16/section-31-25",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1864",
+  "input_hash": "1b4b2113a722abbd932cd41537ef8310726df2e7025d4b14d9b1148abdf3ccb7",
+  "current": "1b4b2113a722abbd932cd41537ef8310726df2e7025d4b14d9b1148abdf3ccb7",
+  "graph": "48a9f6feebf9a64a7af69cfd22b176af6d975585e018945d5ecce76360b634d4",
+  "conclusion": "The five entries now identify the distinct roles of state fibers, chirality carriers and admissibility. Gluing and any global existence condition remain additional data. The dependency domain, assigned fibers and local chirality carriers type the first entries. The cell test exemplifies the local admissibility component.",
+  "stress_test": "The corrected tuple separates two carrier types. It cannot by itself guarantee compatible global data. The dependency domain, assigned fibers and local chirality carriers type the first entries. The cell test exemplifies the local admissibility component.",
+  "archive": {
+   "analysis": "r16/993fd27242bde3afab8c2c6af0bffa9476e95b7608bc158eac79404927565cb2.json",
+   "challenge": "r16/7b7dac06da19c02b47c085b6cdd782a7603af47eea283301ff43ff80e1384c64.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-11",
+   "C16/section-31-12",
+   "C16/section-31-13",
+   "C16/section-31-24"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-11": {
+    "original": "10f72a5040c44475126e9f38f42e494aea305a3ddaa26c05b0d206f146ff5286",
+    "current": "10f72a5040c44475126e9f38f42e494aea305a3ddaa26c05b0d206f146ff5286",
+    "signature": "1511ac03e3092754ee517317c226fa294711407c6d89c4ec25d7ffc5ca03b811",
+    "application": "stable statement"
+   },
+   "C16/section-31-12": {
+    "original": "e0f9b9564c9fd9350374457c7ec7979f4cb3cad23f5ec253f7d42427b2ddc33d",
+    "current": "e0f9b9564c9fd9350374457c7ec7979f4cb3cad23f5ec253f7d42427b2ddc33d",
+    "signature": "88855af95dd86579d64f8947abfbd8b194be7682b1ec2db2acf3a2cf4c54825e",
+    "application": "stable statement"
+   },
+   "C16/section-31-13": {
+    "original": "6770b3e594a9ff2884263d49eccc646f77dced9581045aec18232737eb0a9347",
+    "current": "6770b3e594a9ff2884263d49eccc646f77dced9581045aec18232737eb0a9347",
+    "signature": "16a269b3fdfab711f2948ca7fd4f92c9cf3f50a29eba15d3062909ca01b4ac02",
+    "application": "stable statement"
+   },
+   "C16/section-31-24": {
+    "original": "acfe37945f46eec7bf4e1f550cdf5f8f38ad79986cc7f539c6df89037b01c1a4",
+    "current": "acfe37945f46eec7bf4e1f550cdf5f8f38ad79986cc7f539c6df89037b01c1a4",
+    "signature": "3f408faa9d7c8b4f00de69208188f72b79305d986dcdab7f92996d8f0229b814",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-26",
+   "C16/section-31-35"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-25~1": {
+    "body": "31.25 Fabric",
+    "page": "1864",
+    "body_sha256": "8cc478c3c2c4caf2d04b8f2b45d8f2cf19bb0529f524bf2a78aee7cd490086c4",
+    "originals": [
+     "C16/section-31-25~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading generalizes local cell information into an organization across domains.",
+    "challenge": "A single admitted cell does not supply global fabric gluing.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-25~2": {
+    "body": "A Chirality Fabric is the distributed chirality/admissibility organization represented through local admissibility data plus transition/gluing structure.",
+    "page": "1864",
+    "body_sha256": "f764345d60c695ac8cf87b450657808f1bef337ecbd8f3d7664f454a43e784c2",
+    "originals": [
+     "C16/section-31-25~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Local data describe where and how attachments are admissible. The transition and gluing rules further prescribe how local descriptions relate on shared domains.",
+    "challenge": "Take three overlapping charts with one transition swapping labels and the other two copying them. Each pair has a map, yet composition around the triple contradicts a trivial gluing requirement.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-25~3": {
+    "body": "ChirFabric collects the domain, state fibers, chirality carriers, admissibility conditions and gluing data describing a local Fabric. FabAdmit records the admissibility conditions.",
+    "page": "1864",
+    "body_sha256": "1b24be4d165811b80b40af3b18215f9a881140af9c9b3106a8a37fda8812d777",
+    "originals": [
+     "C16/section-31-25~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The revised sentence pairs F with the state fibers, ChirCarrier with local chirality spaces, and FabAdmit with the collection of admissibility conditions.",
+    "challenge": "If state fibers have three elements and the chirality carrier two, identifying the two assignments would already be ill typed for a many-to-one readout. They are now distinct.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-25~4": {
+    "body": "Book notation:",
+    "page": "1864",
+    "body_sha256": "0364601d5e6475974481af9075dc541bde4dab5adc14b56394615af9b8f05d86",
+    "originals": [
+     "C16/section-31-25~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The notation is introduced as book-specific shorthand rather than a correspondence theorem.",
+    "challenge": "The new label cannot retroactively declare extra source fields.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-25~5": {
+    "body": "〔C16#20 \\mathrm{ChirFabric} = (D,F,\\mathrm{ChirCarrier},\\mathrm{FabAdmit},\\mathrm{Gluing\\,Data}). \\tag{31.21}〕",
+    "page": "1864",
+    "body_sha256": "5680e8dd9f79369600d8d6831842792c9426cc84196276532e2f5c35681fd5ab",
+    "originals": [
+     "C16/section-31-25~5"
+    ],
+    "formulas": "C16#20",
+    "figures": "",
+    "applied": [],
+    "analysis": "The five slots in (31.21) now have a declared reading in the same order as FORMAL/02 §4. D indexes the objects, F supplies states, and each χ_U takes such a state into its local carrier. The final data relate local descriptions.",
+    "challenge": "A bare list of carrier sets does not determine the maps χ_U or transport along all arrows. The tuple is interpreted with the separately declared local data.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-25~6": {
+    "body": "The tuple is a convenience, not a replacement for the source Unified Transduction Object.",
+    "page": "1864",
+    "body_sha256": "ca442d68a23e37319e337184fe8a1ad12acd9367958b3ac3ceee6601b5e0411e",
+    "originals": [
+     "C16/section-31-25~6"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "No reconstruction of the full Unified Transduction Object from these five entries is performed.",
+    "challenge": "Two fabric descriptions may share a tuple of displayed roles while supporting different identity-witness transports. The source warning prevents claiming an equivalence.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-41": {
+  "unit": "C16/section-31-41",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1872",
+  "input_hash": "ca839b99ea0480d135a83a406cada644166462f7822a53482eea2e9485cba2af",
+  "current": "ca839b99ea0480d135a83a406cada644166462f7822a53482eea2e9485cba2af",
+  "graph": "ccfda15fda94031f3c8938e79aa6ddbf5895d7a7625387197368fa09f49aacc0",
+  "conclusion": "Clearing the base labels preserves the selector rule. Lift eligibility combines typed membership with every active control.",
+  "stress_test": "The selector remains contingent on availability. Lift eligibility combines typed membership with every active control.",
+  "archive": {
+   "analysis": "r16/d73b6ebac8e084a62f9d500663e38b5f39691fb7b61b161814b23ab357934ce5.json",
+   "challenge": "r16/4307e328b37768958d742615a5e202a0c8a1be0cc4d806506555eec834f4e078.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-39",
+   "C16/section-31-40"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-39": {
+    "original": "417c32893baad454b8ab1b9a116ec785216148dc45c63c86cb27330f32067d0e",
+    "current": "417c32893baad454b8ab1b9a116ec785216148dc45c63c86cb27330f32067d0e",
+    "signature": "874501dc0bd52a5afd5e3c4cba8f3955199590fb06a7958b7de313e888aa8642",
+    "application": "stable statement"
+   },
+   "C16/section-31-40": {
+    "original": "89f3acfb7ae8ab2cefcf42bc9a4b30ed0821b6b05450d641f9a0a13f30be4589",
+    "current": "89f3acfb7ae8ab2cefcf42bc9a4b30ed0821b6b05450d641f9a0a13f30be4589",
+    "signature": "c9533e3903a7b4cca595d325af5c3eff2900090d8fddb780854660d5e9a90b62",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Transduction/section-10-25",
+   "C16/section-31-7",
+   "C16/section-31-17",
+   "C16/section-31-44",
+   "C16/section-31-46"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-41~1": {
+    "body": "31.41 Constraints on connection selection",
+    "page": "1872",
+    "body_sha256": "67b8c05b29b6367efac0f63a2dcf7b9a5e8d9962a2a6e898a630e003e827b3ee",
+    "originals": [
+     "C16/section-31-41~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading separates admissibility constraints from selection.",
+    "challenge": "The p.1855 constraints are prerequisites for any proposed choice.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-41~2": {
+    "body": "A connection selector must respect the declared ancestry, transported chirality class and invariant residue. Its input and output must have the required types, and its selected lift must satisfy Bandwidth, environmental and history admissibility. These constraints precede any domain-specific choice. They do not prove that an admissible lift exists or that it is unique.",
+    "page": "1872",
+    "body_sha256": "9a0debc96095c87818ba659e8a285225834489c2a046b5f842e18cb3510e99b2",
+    "originals": [
+     "C16/section-31-41~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Intersect the typed family with the restrictions on ancestry, chirality transport, invariant residue, bandwidth, environment and history. The remaining family can have any cardinality.",
+    "challenge": "Conflicting restrictions selecting opposite bits leave the empty set. If all tests accept both bits there are two candidates. Neither existence nor uniqueness is automatic.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-41~3": {
+    "body": "Figure 31.14. Constraints on connection selection. The admissibility relation supplies candidate continuations in a target state fiber. Bandwidth may restrict the operative subset; a Connection selector chooses only when a suitable member exists. Companion subjects incorporated here: Connection versus transduction. Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Universality, invertibility, faithfulness, loop triviality and physical realization require their separate source conditions. Source-scoped. §31.41",
+    "page": "1872",
+    "body_sha256": "cc9ceea6213337162c90b2657873c730e6c75becadc22cde331fe70718f93116",
+    "originals": [
+     "C16/section-31-41~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V31-0025",
+    "applied": [],
+    "analysis": "Figure 31.14 shows the difference between candidate targets, operative restrictions and one displayed selection over a fixed base arrow. The interrupted guide now leaves U,V and the blue dependency arrow unambiguous. The three state alternatives lie over that same base direction.",
+    "challenge": "On p.1855 the solid arrow reaches y2 while y1 and y3 are dashed. This single choice does not prove that y2 is uniquely admissible or that all starts allow a lift. Remove all three targets by an environmental filter. U→V remains typed but no operative lift follows.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-26": {
+  "unit": "C16/section-31-26",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1864 1865",
+  "input_hash": "583be393a96a7aef8d6219555e4c7e6f5bfb4d4122db2c34abdca76277f345a0",
+  "current": "583be393a96a7aef8d6219555e4c7e6f5bfb4d4122db2c34abdca76277f345a0",
+  "graph": "800c8739f1eca83baa88dc38e9e5c3c0ba55d3d2bc94771052792067975f3bd3",
+  "conclusion": "Local variation or agreement alone does not decide the global fabric. The revised orientation symbols make the visual contrast explicit. The local carriers and extra gluing information in ChirFabric permit nonconstant local data and keep track of the missing global information.",
+  "stress_test": "The local countermodels test underdetermination of transport, with no claim of a physical handedness reversal. The local carriers and extra gluing information in ChirFabric permit nonconstant local data and keep track of the missing global information.",
+  "archive": {
+   "analysis": "r16/a5efa47330f7aff6bf43b209336265fdc3249ad1b121859f3aa951bb713687ca.json",
+   "challenge": "r16/87ea32a478bad45b555879813e3a37a0b36f06f3020bf5d160edeabd7ef33b2e.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-25"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-25": {
+    "original": "1b4b2113a722abbd932cd41537ef8310726df2e7025d4b14d9b1148abdf3ccb7",
+    "current": "1b4b2113a722abbd932cd41537ef8310726df2e7025d4b14d9b1148abdf3ccb7",
+    "signature": "48a9f6feebf9a64a7af69cfd22b176af6d975585e018945d5ecce76360b634d4",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-26~1": {
+    "body": "31.26 Local versus global chirality",
+    "page": "1864",
+    "body_sha256": "1ea50e83a0c16bd7c61e9284a1b4a928249541991acdd493f71b80c29025c522",
+    "originals": [
+     "C16/section-31-26~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading distinguishes local values from the organization relating sites.",
+    "challenge": "Global equality would require compatibility information beyond a local label.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-26~2": {
+    "body": "Local chirality states may vary while belonging to one global chirality fabric. Conversely, two locally similar chirality readouts need not imply identical global fabric/history.",
+    "page": "1864",
+    "body_sha256": "d5316c0409f6a1468ab1a0d1e6e38289abdc98a56d52043c77984aeef5519a18",
+    "originals": [
+     "C16/section-31-26~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "On two sites with binary labels, a transition exchanging the two values relates opposite labels in one fabric. Conversely, sampling only the first site gives the same reading whether the transition copies or exchanges at the second. Global transport can therefore differ while sampled data agree.",
+    "challenge": "Even identical local carriers and local sampled values permit different monodromies on a cycle. Fixing all transition maps and histories as well would change the problem.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-26~3": {
+    "body": "Figure 31.8. Local versus global chirality. Opposite helical strokes are illustrative orientation glyphs. Source chirality is organizational admissibility/transport grammar; no literal physical helices or geometric metric are inferred. Companion subjects incorporated here: Chirality and local modes. Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Colors and handedness indicate roles only; they do not identify a physical six-basin field profile. Source-scoped. §31.26",
+    "page": "1865",
+    "body_sha256": "1d332ceaca81547e1f881aabd5b384aeda694d8f0367cfd8ed80190f9bc10728",
+    "originals": [
+     "C16/section-31-26~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V31-0014",
+    "applied": [],
+    "analysis": "Fig. 31.8 now reflects the solid and dashed violet paths about the local axis. The two glyphs show opposing offsets at corresponding heights under + and −. The caption says these are examples of orientation marks only.",
+    "challenge": "The prior generator used sign only to label identical projected curves. In the updated figure the solid trace at the rightmost teal offset corresponds to the leftmost violet offset. This tests the drawing, not physical chirality.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-35": {
+  "unit": "C16/section-31-35",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1868 1869",
+  "input_hash": "28370cb9369f47319709e49b52056e9481e0325a8e1bc2fb4efde6b3a957e58e",
+  "current": "28370cb9369f47319709e49b52056e9481e0325a8e1bc2fb4efde6b3a957e58e",
+  "graph": "1c9bbfbafa2a6395a025cbf642a0333556c9a90b64a9c889c8385a173ae1914d",
+  "conclusion": "HistOrbit is a reachable set under admissible evolution and need not be an orbit of a group action. The fabric supplies the operative starting data, while directed histories define reachability.",
+  "stress_test": "One-way accessibility and loss of path multiplicity distinguish the set from stronger orbital claims. The fabric supplies the operative starting data, while directed histories define reachability.",
+  "archive": {
+   "analysis": "r16/4c59f7d629c78530f3a1ab083c31dc7df67f779bf4851a26d564a0a0ac9c53a8.json",
+   "challenge": "r16/22f51fff8e0d91c8854ae6a93948026d3ea31f989ffa385bf44688b08cd346eb.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-25",
+   "C16/section-31-31"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-25": {
+    "original": "1b4b2113a722abbd932cd41537ef8310726df2e7025d4b14d9b1148abdf3ccb7",
+    "current": "1b4b2113a722abbd932cd41537ef8310726df2e7025d4b14d9b1148abdf3ccb7",
+    "signature": "48a9f6feebf9a64a7af69cfd22b176af6d975585e018945d5ecce76360b634d4",
+    "application": "stable statement"
+   },
+   "C16/section-31-31": {
+    "original": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "current": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "signature": "08e3b32a0e0692089d3c946d87f86c529951d052345c1494b42f08f7c195faa2",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-35~1": {
+    "body": "31.35 History orbit",
+    "page": "1868",
+    "body_sha256": "6714c54270650654b64de9d51c31e6c4faf220e74a388f54d22987f59ed2a2f2",
+    "originals": [
+     "C16/section-31-35~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading introduces a reachability object.",
+    "challenge": "Group terminology might suggest symmetry under reversal. Reachability here is directed.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-35~2": {
+    "body": "The History orbit starts from the supplied Fabric FabOrbit.",
+    "page": "1868",
+    "body_sha256": "0f3c023c3e69fe8dc29cfa27a27d8dabb52116945fea10c8e0f9f69e777f7782",
+    "originals": [
+     "C16/section-31-35~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "FabOrbit denotes the given fabric input, distinguished from the resulting set of operative states.",
+    "challenge": "Changing the starting fabric can alter the result even when the underlying graph is unchanged.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-35~3": {
+    "body": "The source braces the History Orbit",
+    "page": "1868",
+    "body_sha256": "021b1bb87bcdab2b2952513b2a2ae7c11bb085a090370e79ef0362d0445bfff0",
+    "originals": [
+     "C16/section-31-35~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "FORMAL/03_HISTORY_PATH_ALGEBRA.md §5 supplies the source meaning of the notation.",
+    "challenge": "The source description contains no universal path lifting or inverse law.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-35~4": {
+    "body": "〔C16#26 \\mathrm{HistOrbit}(\\mathrm{FabOrbit}) \\tag{31.27}〕",
+    "page": "1868",
+    "body_sha256": "6ace072375ce9b21b4bd19c52a7f51c97a93999e2b4541994f020a6c68f43db6",
+    "originals": [
+     "C16/section-31-35~4"
+    ],
+    "formulas": "C16#26",
+    "figures": "",
+    "applied": [],
+    "analysis": "The argument in (31.27) is the starting fabric. The result collects states reached along admissible histories.",
+    "challenge": "A path to state z is evidence for membership of z, not automatically an element of the state set itself.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-35~5": {
+    "body": "as the set of History-reachable operative states of a fabric under admissible evolution.",
+    "page": "1868",
+    "body_sha256": "7d15a866881f9178c46f631e8a4ec3fb877c77347fb369049b308eb026cffcef",
+    "originals": [
+     "C16/section-31-35~5"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A state belongs precisely when an admitted evolution reaches it. Multiple histories with the same target contribute a single state at this level of description.",
+    "challenge": "With one nonidentity arrow a→b, b is reachable from a but a need not be reachable from b. The relation need not partition the states.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-35~6": {
+    "body": "Figure 31.11. History orbit. The finite two-route diagram separates an observed endpoint from the histories and witnesses of the two paths. Endpoint agreement is weaker than identical History and does not certify formal Identity. Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Universality, invertibility, faithfulness, loop triviality and physical realization require their separate source conditions. Source-scoped. §31.35",
+    "page": "1869",
+    "body_sha256": "c3e3f08f3364542f73da8cb411d4c3d7ce43bfd5c99e71ef28e9cbf8a653ea0c",
+    "originals": [
+     "C16/section-31-35~6"
+    ],
+    "formulas": "",
+    "figures": "AERA-V31-0020",
+    "applied": [],
+    "analysis": "Fig. 31.11 shows upper and lower witness routes from x0 to a common readable endpoint xR. The interior labels u1,u2 versus d1,d2 retain their different orders.",
+    "challenge": "The merged terminal node in Fig. 31.11 cannot prove consistency of the upper and lower witness classes. Only common readable location is shown.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-44": {
+  "unit": "C16/section-31-44",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1873",
+  "input_hash": "0a6b1a5f73e058601ec73b27525bd4e7e712b20dfec93c26417810479aea3f0e",
+  "current": "0a6b1a5f73e058601ec73b27525bd4e7e712b20dfec93c26417810479aea3f0e",
+  "graph": "3d3b9faf1d28d36f5752a24590c5e8968dc505c52a25cb30cf2a3c8b477e6f4f",
+  "conclusion": "The disclosed base map distinguishes a lift from a change of context. The selector of §41 acts over an existing dependency arrow.",
+  "stress_test": "The three outputs do not entail changes of base. The selector of §41 acts over an existing dependency arrow.",
+  "archive": {
+   "analysis": "r16/3b2454106414524a76812dd300656a705f5a56f9f5c463b9dc42182b567529e1.json",
+   "challenge": "r16/e098502b9d04dc10192b0cf0ecf77cdced29a090521e64d036d24df670254559.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-39",
+   "C16/section-31-40",
+   "C16/section-31-41"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-39": {
+    "original": "417c32893baad454b8ab1b9a116ec785216148dc45c63c86cb27330f32067d0e",
+    "current": "417c32893baad454b8ab1b9a116ec785216148dc45c63c86cb27330f32067d0e",
+    "signature": "874501dc0bd52a5afd5e3c4cba8f3955199590fb06a7958b7de313e888aa8642",
+    "application": "stable statement"
+   },
+   "C16/section-31-40": {
+    "original": "89f3acfb7ae8ab2cefcf42bc9a4b30ed0821b6b05450d641f9a0a13f30be4589",
+    "current": "89f3acfb7ae8ab2cefcf42bc9a4b30ed0821b6b05450d641f9a0a13f30be4589",
+    "signature": "c9533e3903a7b4cca595d325af5c3eff2900090d8fddb780854660d5e9a90b62",
+    "application": "stable statement"
+   },
+   "C16/section-31-41": {
+    "original": "ca839b99ea0480d135a83a406cada644166462f7822a53482eea2e9485cba2af",
+    "current": "ca839b99ea0480d135a83a406cada644166462f7822a53482eea2e9485cba2af",
+    "signature": "ccfda15fda94031f3c8938e79aa6ddbf5895d7a7625387197368fa09f49aacc0",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-44~1": {
+    "body": "31.44 Connection versus transduction",
+    "page": "1873",
+    "body_sha256": "c765461c6744efdcc3cd788beeb485fb90170b6c9185928177f6ca0409596f08",
+    "originals": [
+     "C16/section-31-44~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The distinction is between transport and changes of context.",
+    "challenge": "It is not a decomposition theorem for every transduction.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-44~2": {
+    "body": "Transport moves state along a declared dependency/base context. Transduction may change the dependency/base context itself. Connection-selected transport is therefore a suboperation inside the larger transduction architecture.",
+    "page": "1873",
+    "body_sha256": "0f6148755af7cb42756d88eeb67b570ac716b361afda66d9312f7a16ccffb997",
+    "originals": [
+     "C16/section-31-44~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "An arrow in a fixed dependency system can change the current base object. Replacing the dependency system changes the available arrows themselves.",
+    "challenge": "Selecting another target in the original fiber does not create a new base relation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-44~3": {
+    "body": "Figure 31.15. Transduction Connection. The admissibility relation supplies candidate continuations in a target state fiber. Bandwidth may restrict the operative subset; a Connection selector chooses only when a suitable member exists. Companion subjects incorporated here: Candidate lift family; Connection selection. Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Universality, invertibility, faithfulness, loop triviality and physical realization require their separate source conditions. Source-scoped. §31.37",
+    "page": "1873",
+    "body_sha256": "9ea3af8f66cddb218007d86adaada55e1b60839123919d3af378575e8d067946",
+    "originals": [
+     "C16/section-31-44~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V31-0022",
+    "applied": [],
+    "analysis": "The p1856 diagram places three candidates above a single base arrow. Filtering may leave a proper subset before selection. In Fig 31.15 each continuation from x to some yi leaves the bottom arrow U→V fixed, as required for the transport case.",
+    "challenge": "A formal endpoint with no surviving controlled lift is unavailable. The picture does not rank the candidates. Selecting y2 instead of y1 changes the state above V, without replacing U or V.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-46": {
+  "unit": "C16/section-31-46",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1874",
+  "input_hash": "7ac9524f4ae9e3883c029fcdd6a95737885a1a7ef798c05ce49a3c8c5f5bba75",
+  "current": "7ac9524f4ae9e3883c029fcdd6a95737885a1a7ef798c05ce49a3c8c5f5bba75",
+  "graph": "f04dbc3d6f5db84e3dcd242727024e49cad8581c8fed484c2758069afb1a3e8e",
+  "conclusion": "Only composable admitted lifts produce a path map. Use the actual output of each §41 selection as the next source.",
+  "stress_test": "Composition remains partial. Use the actual output of each §41 selection as the next source.",
+  "archive": {
+   "analysis": "r16/2d9252805d8e18613249b7da94b931fb4d10b7ca68f1aa190b38e351dc3fcb5f.json",
+   "challenge": "r16/9149488b86270727052f9ea9ccda716f55d02dfc6bfcd3caa5186f15121a04d3.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-40",
+   "C16/section-31-41",
+   "C16/section-31-42"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-40": {
+    "original": "89f3acfb7ae8ab2cefcf42bc9a4b30ed0821b6b05450d641f9a0a13f30be4589",
+    "current": "89f3acfb7ae8ab2cefcf42bc9a4b30ed0821b6b05450d641f9a0a13f30be4589",
+    "signature": "c9533e3903a7b4cca595d325af5c3eff2900090d8fddb780854660d5e9a90b62",
+    "application": "stable statement"
+   },
+   "C16/section-31-41": {
+    "original": "ca839b99ea0480d135a83a406cada644166462f7822a53482eea2e9485cba2af",
+    "current": "ca839b99ea0480d135a83a406cada644166462f7822a53482eea2e9485cba2af",
+    "signature": "ccfda15fda94031f3c8938e79aa6ddbf5895d7a7625387197368fa09f49aacc0",
+    "application": "stable statement"
+   },
+   "C16/section-31-42": {
+    "original": "3577ffb6e2e5df61de21908137c4c03d6e07575c14b4dd105c4d7de755be9e4e",
+    "current": "3577ffb6e2e5df61de21908137c4c03d6e07575c14b4dd105c4d7de755be9e4e",
+    "signature": "7962aa7c1783b16243cf55d7800cbe4d174374e70ef8fcfb7a9e21b577b26102",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-17",
+   "C16/section-31-47",
+   "C16/section-31-48",
+   "C16/section-31-52",
+   "C16/section-31-59",
+   "C16/section-31-68",
+   "C16/section-31-125",
+   "C16/section-31-143",
+   "C16/section-31-144",
+   "C19/section-34-1358"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-46~1": {
+    "body": "31.46 Path transport",
+    "page": "1874",
+    "body_sha256": "77e0c09a9c81d0736884ce179523b4ea2703f68e609f92aa7faf2dee1248252c",
+    "originals": [
+     "C16/section-31-46~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The transport is along a specified path. Production-02 C16 lines 450–64 give an ordered composite of selected lifts. The revised statement distinguishes the composite arrow from its effect on states.",
+    "challenge": "The heading on p.1857 would not justify transport along an arbitrary list of unrelated edges. The first condition requires composability.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-46~2": {
+    "body": "For a composable path",
+    "page": "1874",
+    "body_sha256": "168b2733e9122ae4d44a67deb95bb748ae03f27e1535d74d5e2af585604a3127",
+    "originals": [
+     "C16/section-31-46~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Each base target must equal the next base source. This condition is needed even before lifting.",
+    "challenge": "Choose edges with mismatched intermediate objects. The composite would be undefined even if both edges separately admitted lifts.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-46~3": {
+    "body": "〔C16#32 \\gamma =f_{n} \\circ \\cdots \\circ f_{1}, \\tag{31.33}〕",
+    "page": "1874",
+    "body_sha256": "13c3edf48b7e159b508f25c3213e279d361f0ceaa8383fd7e0970fc60f54f577",
+    "originals": [
+     "C16/section-31-46~3"
+    ],
+    "formulas": "C16#32",
+    "figures": "",
+    "applied": [],
+    "analysis": "Equation (31.33) orders f₁ first through fₙ last. Keep this factorization as part of the input path.",
+    "challenge": "For two steps the visible rightmost factor acts first. Replacing the word by a separately chosen lift of the direct base composite could change the action.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-46~4": {
+    "body": "from U to V, index the states x by the number of completed lifts, starting at zero. Select each lift 〔C16#115 \\mathrm{LiftArrow}_{f_i,x_{i-1}}〕 at its actual source state with the controls for that step. Then",
+    "page": "1874",
+    "body_sha256": "742c4b0f5782f2e164d051ec3c4436c5448f1c1343cb9e21f164c21ff64c2d68",
+    "originals": [
+     "C16/section-31-46~4"
+    ],
+    "formulas": "C16#115",
+    "figures": "",
+    "applied": [],
+    "analysis": "Induct on completed steps. Start at x₀. After the first i−1 selections the input to step i is xᵢ₋₁ with the then current controls. Each allowed choice gives the next state at the next base object. After the single U→V lift in §41, the next base source must be V and the next fibre input must be the chosen yi.",
+    "challenge": "Suppose the first lift exchanges marks and the next exists only at mark one. Starting from zero succeeds, whereas feeding zero to both steps would incorrectly reject the path. The printed subscript uses the actual predecessor. If the next lift starts from y3 but the first selected y2, the base paths may still compose where the lifted pair fails.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-46~5": {
+    "body": "〔C16#33 \\begin{gathered}\\mathrm{LiftArrow}_{f_n,x_{n-1}}\\circ\\cdots\\circ\\mathrm{LiftArrow}_{f_1,x_0}\\colon (U,x_0)\\to(V,x_n),\\\\[0.3em]\\mathrm{PickTrans}_{\\gamma}^{\\mathrm{Conn}}(x_0)=x_n.\\end{gathered} \\tag{31.34}〕",
+    "page": "1874",
+    "body_sha256": "bbc13c24299800001b35a7ebc091af4b5770d6a8ba32497ce78c085e9415e2fc",
+    "originals": [
+     "C16/section-31-46~5"
+    ],
+    "formulas": "C16#33",
+    "figures": "",
+    "applied": [],
+    "analysis": "Since successive endpoints match, the composite in (31.34) has source (U,x₀) and target (V,xₙ). Taking the state of that target gives the second displayed line. The resulting state forgets possible distinctions between parallel lifted arrows.",
+    "challenge": "At n equal to two the left factor uses x₁ and the right factor x₀. Both lines end with x₂. Two differently labeled arrows could have that endpoint, so the second line cannot recover the first in general.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-46~6": {
+    "body": "Fix the selector, initial controls and rule for updating them. The first line of (31.34) gives a lifted arrow for each eligible start. The second defines a partial map on states. Its domain consists of the starts admitting all successive selections, each subsequent lift beginning at the actual target of the preceding lift with the updated controls.",
+    "page": "1874",
+    "body_sha256": "2c233649bd95b4ceb943caadebe77911f69772d13e4a03d59c27d65f8ae31bf3",
+    "originals": [
+     "C16/section-31-46~6"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Fixing the selection and control update makes each successful prefix deterministic. Its successor is defined precisely if selection succeeds there. Induction therefore gives a single output on exactly the successful starts. Existence of alternatives does not extend the chosen map by itself.",
+    "challenge": "One allowed first move can lead to a dead end while another reaches a state with a second move. A search for any successful path would then have a larger domain than the selected transport. The final paragraph refers to the fixed selector and updated controls.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-34": {
+  "unit": "C16/section-31-34",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1868",
+  "input_hash": "7c213f8740b8011038813ddffa541b682f90e7ac1f62fd69be1adf44cc97de75",
+  "current": "7c213f8740b8011038813ddffa541b682f90e7ac1f62fd69be1adf44cc97de75",
+  "graph": "4912c99074754399eb955402223159b87bce6451bb82bfe226dee41af2dddee0",
+  "conclusion": "At a readable return, change of the actual starting identity class is sufficient to witness non-return under an exact classifier. A joint native realization remains open. The record endpoints, separate witness notion and readable comparison (30.19) provide the inputs for the conditional distinction.",
+  "stress_test": "An exact classifier and tested starting class are indispensable. A nontrivial map fixing that class yields no such witness. The record endpoints, separate witness notion and readable comparison (30.19) provide the inputs for the conditional distinction.",
+  "archive": {
+   "analysis": "r16/b10e354c08c5df9fe6f50134b9dd39a6db17cbe0cc181ca0a46c2ad01737d2cc.json",
+   "challenge": "r16/d8d6ee05e41baf2ac00fab91094ee129095fb0af2422dbc2d8c0ca9709f51855.json"
+  },
+  "premise_intersection": [
+   "C15/section-30-19",
+   "C16/section-31-19",
+   "C16/section-31-31"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C15/section-30-19": {
+    "original": "f18d736bbe8d19916f878635272b933bb7b1c1cd949b8196250d29fbd1b3ba49",
+    "current": "f18d736bbe8d19916f878635272b933bb7b1c1cd949b8196250d29fbd1b3ba49",
+    "signature": "f86397a55744702df1b7db99a9c857b0b7213fd0e1820a7b9fde4a142ae4ddca",
+    "application": "stable statement"
+   },
+   "C16/section-31-19": {
+    "original": "003450af0c8d3c5bc2e3f01aebb1ad6b4130e24ebfd1642876713267b90c1966",
+    "current": "003450af0c8d3c5bc2e3f01aebb1ad6b4130e24ebfd1642876713267b90c1966",
+    "signature": "33fe449555057423ad5a26496c8e2ac22fd0fa737bc794f787f8efcc606ab7d9",
+    "application": "stable statement"
+   },
+   "C16/section-31-31": {
+    "original": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "current": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "signature": "08e3b32a0e0692089d3c946d87f86c529951d052345c1494b42f08f7c195faa2",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-36",
+   "C16/section-31-74",
+   "C16/section-31-76",
+   "C16/section-31-78"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-34~1": {
+    "body": "31.34 Closed readable History loop",
+    "page": "1868",
+    "body_sha256": "6a6f7c9722ed3f3bba8b8944b1306858d7f5ade179cdd731b815954f7fa7dc91",
+    "originals": [
+     "C16/section-31-34~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading names operative closure, with no assumption of a return on all underlying data.",
+    "challenge": "The loop designation is relative to a readout.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-34~2": {
+    "body": "A History path 〔C16#143 \\mathrm{HistPath}〕 is closed at operative/readable level when",
+    "page": "1868",
+    "body_sha256": "79926f40de1eec4c79c48a0f67caabede872400edfb35b5111571522a4fa6e20",
+    "originals": [
+     "C16/section-31-34~2"
+    ],
+    "formulas": "C16#143",
+    "figures": "",
+    "applied": [],
+    "analysis": "Both the initial and final states must be in the scope of the endpoint readout and the readouts comparable.",
+    "challenge": "For states over different fibers, the comparison needs a common output type. It cannot be assumed for arbitrary states.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-34~3": {
+    "body": "〔C16#25 \\mathrm{HistEnd}_{R}(\\mathrm{tgt}(\\mathrm{HistPath} )) \\sim \\mathrm{HistEnd}_{R}(\\mathrm{src}(\\mathrm{HistPath} )). \\tag{31.26}〕",
+    "page": "1868",
+    "body_sha256": "3f2625c16ea55622c96733c1f6f49a9d352ca67013add632d9a65567ea32b15d",
+    "originals": [
+     "C16/section-31-34~3"
+    ],
+    "formulas": "C16#25",
+    "figures": "",
+    "applied": [],
+    "analysis": "(31.26) compares the images of the final and initial states. Class agreement can be weaker than literal equality of these states.",
+    "challenge": "A constant HistEnd projection satisfies (31.26) for every pair and so cannot by itself certify Formal Identity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-34~4": {
+    "body": "Equation (31.26) specifies readable closure. On an admitted loop with this closure, suppose transport on witness classes is well defined independently of representatives and the comparison classifies Formal Identity exactly on the domain. Formal Identity fails to return at the chosen start if transport moves that starting class to a different class. Moving only other classes is insufficient. Existence of the joint native witness remains unestablished (§31.140).",
+    "page": "1868",
+    "body_sha256": "413319b9e040a139371d33d0cbe5d1d8c4f5fc5088ce288ce09b5a75081f0553",
+    "originals": [
+     "C16/section-31-34~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Write c for the initial witness class and H for the admitted class action. If H(c) differs from c and equality of classes exactly classifies Formal Identity on this domain, then identity does not return at that start. Independence of representatives is necessary to form H on classes. The native example is explicitly left separate.",
+    "challenge": "Let H swap classes b and c while fixing a. Its action is nonidentity but the start a returns. If representatives of a can produce both a and b then the class action itself is not defined. Both issues are explicitly excluded.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-47": {
+  "unit": "C16/section-31-47",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1874 1875",
+  "input_hash": "2f8b1617bda5cf837233f0c87d1f865d31d24f3eb06d286ccf9d82b54eef4c39",
+  "current": "2f8b1617bda5cf837233f0c87d1f865d31d24f3eb06d286ccf9d82b54eef4c39",
+  "graph": "e9c99d1d07bae82aaf0d68ce41d7121abfe7c2bd646a2997c415b34f31874b4b",
+  "conclusion": "Concatenation consistency does not force comparison-triviality on distinct routes. The selection data and retained route record must be available across the cut in a composite.",
+  "stress_test": "A direct comparison must be declared. The selection data and retained route record must be available across the cut in a composite.",
+  "archive": {
+   "analysis": "r16/ad866464dc7bab8c21d7ba49decb28bf0fccde32214a21981eb25138e51eb0ad.json",
+   "challenge": "r16/23d0afe23475a2987eb734eb72de8d337a006551eeb8476aa7576067e06c803b.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-46",
+   "C16/section-31-50"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-46": {
+    "original": "7ac9524f4ae9e3883c029fcdd6a95737885a1a7ef798c05ce49a3c8c5f5bba75",
+    "current": "7ac9524f4ae9e3883c029fcdd6a95737885a1a7ef798c05ce49a3c8c5f5bba75",
+    "signature": "f04dbc3d6f5db84e3dcd242727024e49cad8581c8fed484c2758069afb1a3e8e",
+    "application": "stable statement"
+   },
+   "C16/section-31-50": {
+    "original": "657c0313663821ef5598bf1fed85b36c51adcee460f979c239f4b4cb01ebc4d2",
+    "current": "657c0313663821ef5598bf1fed85b36c51adcee460f979c239f4b4cb01ebc4d2",
+    "signature": "bb25f2f4815eee801210cdd86b7826661b041c9040f90ca7c7101f7f8d603f0b",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-17",
+   "C16/section-31-116",
+   "C16/section-31-125",
+   "C16/section-31-143",
+   "C16/section-31-170",
+   "C19/section-34-1321",
+   "C19/section-34-1359"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-47~1": {
+    "body": "31.47 Path coherence",
+    "page": "1874",
+    "body_sha256": "dc7be394d35d9377f11d279f70707199406a9a3f90c3026cd20f36850c63ce25",
+    "originals": [
+     "C16/section-31-47~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The subject is compatibility under concatenation, consistent with production-02 C16 lines 466–74.",
+    "challenge": "The heading promises no comparison between arbitrary parallel paths through different intermediate objects.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-47~2": {
+    "body": "For composable path segments 〔C16#113 \\gamma_1,\\gamma_2〕 , compare the two evaluations only at starts where both exist and admit the stated equivalence. Pass the updated controls into the second segment. Coherence then requires",
+    "page": "1874",
+    "body_sha256": "dbd7b9d7f75a24ed04ce4d590785e2d42d839d64040769205c76370b9439888c",
+    "originals": [
+     "C16/section-31-47~2"
+    ],
+    "formulas": "C16#113",
+    "figures": "",
+    "applied": [],
+    "analysis": "Use the terminal state and updated controls of the first segment as input to the second. Both comparisons require defined outputs at the same start and the specified equivalence. If controls carry memory, the second evaluation depends on that memory as well as its displayed state.",
+    "challenge": "Let the first segment set a control bit to one without changing the state. Let the second copy that bit into the state. A reset to zero would change the answer. The paragraph above (31.35) excludes this reset.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-47~3": {
+    "body": "〔C16#34 \\mathrm{PickTrans}_{\\gamma _{2} \\circ \\gamma _{1}} \\sim \\mathrm{PickTrans}_{\\gamma_{2}} \\circ \\mathrm{PickTrans}_{\\gamma_{1}}. \\tag{31.35}〕",
+    "page": "1874",
+    "body_sha256": "90cc6f8833f8edda8ff1c5818d4439434e627fa650b2778b36070e03e4aa6283",
+    "originals": [
+     "C16/section-31-47~3"
+    ],
+    "formulas": "C16#34",
+    "figures": "",
+    "applied": [],
+    "analysis": "For successive evaluation of a word, splitting its ordered list and carrying all controls forward gives the same result by induction on the second segment. A separately supplied combined action must satisfy (31.35) at the chosen comparison level. Equality on a common domain need not imply equal domains.",
+    "challenge": "On p.1857 the comparison symbol is a tilde. If one partial action is defined only at zero and another also at one, agreement at zero alone still says nothing about one. The sentence above restricts the comparison accordingly.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-47~4": {
+    "body": "This is composition coherence, not global flatness.",
+    "page": "1874",
+    "body_sha256": "67b3ce17bd57514bb42860e6fe03d9bac467f43b7216ab57beb1289fbfd9c56b",
+    "originals": [
+     "C16/section-31-47~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Assign total two-mark copy maps to all but one edge of a diamond and an exchange map to that edge. Defining path maps by composition ensures concatenation coherence while the two routes produce different marks.",
+    "challenge": "The last line on p.1857 separates these properties. Parenthesizing a fixed word differently preserves its result, while changing its route need not.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-47~5": {
+    "body": "Figure 31.16. Path coherence. A finite dependency/path category is depicted with typed arrows and composed paths. A drawn edge carries no metric distance or automatic physical dynamical law. Companion subjects incorporated here: Transported components. Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry. Source-scoped. §31.47",
+    "page": "1875",
+    "body_sha256": "c76960da5f499dc277632f96cc519e10e5f6d17647bd0195531253bf30921b63",
+    "originals": [
+     "C16/section-31-47~5"
+    ],
+    "formulas": "",
+    "figures": "AERA-V31-0029",
+    "applied": [],
+    "analysis": "Figure 31.16 displays typed routes in a finite example. Both two-step words have source U and target Z. A further depicted direct arrow need not be identified with either composite without relations in the chosen category. The revised upper and lower arrivals flank the direct horizontal dashed chord at Z. With paths through V and W represented as words, splitting the upper word at V still gives the same computed composite as unsplit evaluation.",
+    "challenge": "At p.1858 the upper route passes through V and the lower through W. The dashed link shares their outer endpoints. Neither the colors nor its shorter drawn route certifies equality of their transports or a least-cost path. The direct U→Z map can be constant while the upper composite copies two marks. This violates no word-splitting law unless a base relation plus descent to that relation is added.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-48": {
+  "unit": "C16/section-31-48",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1875",
+  "input_hash": "521415e76dcaefbd745204519ab588930f6ccda1b8439ff4df06e8f6ccdae30b",
+  "current": "521415e76dcaefbd745204519ab588930f6ccda1b8439ff4df06e8f6ccdae30b",
+  "graph": "45eca9c398cac3e27c93df67032f5a13f3c981875ffccba39d99befea64954b2",
+  "conclusion": "The amended two-route drawing preserves the need to carry evidence of class membership even when the state projection is unchanged. This explains the distinct entry for witness transport. Identity-Witness transport acts on the §31.19 certificates, separately from points.",
+  "stress_test": "A state update forgetting the incoming route can still reach xR but cannot decide which of two branch-specific proof records to append. Identity-Witness transport acts on the §31.19 certificates, separately from points.",
+  "archive": {
+   "analysis": "r16/08fda478786e735420a78bbab51f706227621495f55cd3ba8136e8b6112011e1.json",
+   "challenge": "r16/6c86abfd4c533b6791a63b00b0944167e1229b76399b51befad1d05c5aa203ae.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-13",
+   "C16/section-31-19",
+   "C16/section-31-31",
+   "C16/section-31-46"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-13": {
+    "original": "6770b3e594a9ff2884263d49eccc646f77dced9581045aec18232737eb0a9347",
+    "current": "6770b3e594a9ff2884263d49eccc646f77dced9581045aec18232737eb0a9347",
+    "signature": "16a269b3fdfab711f2948ca7fd4f92c9cf3f50a29eba15d3062909ca01b4ac02",
+    "application": "stable statement"
+   },
+   "C16/section-31-19": {
+    "original": "003450af0c8d3c5bc2e3f01aebb1ad6b4130e24ebfd1642876713267b90c1966",
+    "current": "003450af0c8d3c5bc2e3f01aebb1ad6b4130e24ebfd1642876713267b90c1966",
+    "signature": "33fe449555057423ad5a26496c8e2ac22fd0fa737bc794f787f8efcc606ab7d9",
+    "application": "stable statement"
+   },
+   "C16/section-31-31": {
+    "original": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "current": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "signature": "08e3b32a0e0692089d3c946d87f86c529951d052345c1494b42f08f7c195faa2",
+    "application": "stable statement"
+   },
+   "C16/section-31-46": {
+    "original": "7ac9524f4ae9e3883c029fcdd6a95737885a1a7ef798c05ce49a3c8c5f5bba75",
+    "current": "7ac9524f4ae9e3883c029fcdd6a95737885a1a7ef798c05ce49a3c8c5f5bba75",
+    "signature": "f04dbc3d6f5db84e3dcd242727024e49cad8581c8fed484c2758069afb1a3e8e",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-49"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-48~1": {
+    "body": "31.48 Transported components",
+    "page": "1875",
+    "body_sha256": "53c739b590ffd7a072df66eb0bdcb0ed53995459de346df4559cfc04732477e9",
+    "originals": [
+     "C16/section-31-48~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading concerns the components of a single event record. A transport on states is one projection of such a record.",
+    "challenge": "Page 1858 follows the title with a list of different components. The common placement of the entries makes none a definition of the others.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-48~2": {
+    "body": "A full transport event may carry several distinct records:",
+    "page": "1875",
+    "body_sha256": "1ea1729aab88a8cb26d27897d8cc1d6f94d9ae5aef2e1c318269a9a246552789",
+    "originals": [
+     "C16/section-31-48~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The list specifies possible fields carried by a transport event. The operative model or its update law decides which are mandatory.",
+    "challenge": "The introductory “may” leaves a simple state map possible. The following §31.49 separately gives a requirement for successful transport under UTO-L3.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-48~3": {
+    "body": "state transport",
+    "page": "1875",
+    "body_sha256": "4c805542b9e85c502e104d402971f01a27ef0b0e278586b0c442d172ccc9b73a",
+    "originals": [
+     "C16/section-31-48~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The state component records the actual selected target in its destination fiber. It can agree for two choices of arrow.",
+    "challenge": "Two parallel arrows can each end at t. The first line in the list has no field that would distinguish which arrow was used.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-48~4": {
+    "body": "chirality transport",
+    "page": "1875",
+    "body_sha256": "1456dfb27334a048c702dd4540b58cb2ea97db8e97ecab48061b6d045474fcb9",
+    "originals": [
+     "C16/section-31-48~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Chirality information may live in another local carrier or depend on a chosen transport convention. Equality of the displayed state reading need not record that convention.",
+    "challenge": "Page 1858 gives chirality its own entry. There is no assertion there that the transported datum must reduce to a two-valued sign.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-48~5": {
+    "body": "Identity-Witness transport",
+    "page": "1875",
+    "body_sha256": "c7b2d02e7f53e0ad7a1cb2cb808691ddeec783123f3895ac82546ef6203fdf72",
+    "originals": [
+     "C16/section-31-48~5"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A transported Identity Witness carries evidence of formal class membership or a status update under the applicable contract. Merely arriving somewhere furnishes no such certificate. The amended two-route drawing preserves the need to carry evidence of class membership even when the state projection is unchanged. This explains the distinct entry for witness transport.",
+    "challenge": "Forgetting a witness while keeping a state would change this entry without removing the first one. Its separate printed line makes that omission detectable. A state update forgetting the incoming route can still reach xR but cannot decide which of two branch-specific proof records to append.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-48~6": {
+    "body": "History append",
+    "page": "1875",
+    "body_sha256": "6eb0e52ba86d0802bf65e0f94d344a18a40f3e48fab348a1193f719c31aad866",
+    "originals": [
+     "C16/section-31-48~6"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "History append records the event word in its actual order, with matching endpoints. It is not a set union over visited states.",
+    "challenge": "Traversing the same closed route twice would append two occurrences. The word “append” in the list is consistent with retaining multiplicity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-48~7": {
+    "body": "provenance append",
+    "page": "1875",
+    "body_sha256": "dd3f4e55e1240e325cf5a3e6463d086d1af4fa978166588dc33a3afe66a54cbf",
+    "originals": [
+     "C16/section-31-48~7"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Provenance identifies the origin or conditions of a transition. The same sequence of displayed states can result from distinct selections and contexts.",
+    "challenge": "Two runs through one state sequence can use different permitted arrows. Keeping a separate provenance entry allows the printed list to distinguish the runs.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-48~8": {
+    "body": "holonomy update.",
+    "page": "1875",
+    "body_sha256": "b639ed046fc853dedb7c900f5e103f4d94fc213f10ef436e79bfe89042587167",
+    "originals": [
+     "C16/section-31-48~8"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Holonomy update records how admitted loop transport acts on its relevant data. It may use information accumulated across the several steps.",
+    "challenge": "The p. 1858 list does not say that each individual step is closed. Recording a loop effect can require the preceding record as well as the step.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-48~9": {
+    "body": "They must not be conflated.",
+    "page": "1875",
+    "body_sha256": "5589eed520eec886444cff97f272c3fb10b0ffbd6239bf289c363e0ea575dc2c",
+    "originals": [
+     "C16/section-31-48~9"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A projection onto any one of these fields need not determine the rest. This is a distinction of functions, not a claim of statistical independence.",
+    "challenge": "An endpoint comparison can succeed while a witness comparison fails. The closing caution rules out replacing one test by the other.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-36": {
+  "unit": "C16/section-31-36",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1869 1870 1871",
+  "input_hash": "463abf39b62e0a2bd00bcd8502c325fd5b78b243028e9424b03850f3be6834cd",
+  "current": "463abf39b62e0a2bd00bcd8502c325fd5b78b243028e9424b03850f3be6834cd",
+  "graph": "eb5fb126b46b3317f34325ebc9b32b3f5b0b74cdb45f9c3f1a340ed0f9ec3aec",
+  "conclusion": "A single local readout can forget which admissible path reached its address. The sphere diagram represents the local directions. The ordered route and its projected endpoint are distinguished in (31.26). S³ as base and the S² fiber arise in the Atlas example.",
+  "stress_test": "Forgetting an intermediate route is possible without identifying S³ with its local S² readouts. The ordered route and its projected endpoint are distinguished in (31.26). S³ as base and the S² fiber arise in the Atlas example.",
+  "archive": {
+   "analysis": "r16/eded793e2c7842e5b6e39a717e46bd648934e69746b36d7bf219583a1e75a014.json",
+   "challenge": "r16/cc3e05bd8e1b95fa0cffcecf27ab87999bc70be78d5a67611c59f37fb2a81062.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-31",
+   "C16/section-31-34",
+   "C17/section-32-23",
+   "C17/section-32-315"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-31": {
+    "original": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "current": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "signature": "08e3b32a0e0692089d3c946d87f86c529951d052345c1494b42f08f7c195faa2",
+    "application": "stable statement"
+   },
+   "C16/section-31-34": {
+    "original": "7c213f8740b8011038813ddffa541b682f90e7ac1f62fd69be1adf44cc97de75",
+    "current": "7c213f8740b8011038813ddffa541b682f90e7ac1f62fd69be1adf44cc97de75",
+    "signature": "4912c99074754399eb955402223159b87bce6451bb82bfe226dee41af2dddee0",
+    "application": "stable statement"
+   },
+   "C17/section-32-23": {
+    "original": "ddb1d7eb52241ad7a0cc87c3c31a9c545d3ffa4735b9ce85909792398ed48eec",
+    "current": "ddb1d7eb52241ad7a0cc87c3c31a9c545d3ffa4735b9ce85909792398ed48eec",
+    "signature": "b104b54d3e1728ebaf84be2ecc07aa879bb832a50fc76f56a3d4cf174dcf8a7d",
+    "application": "stable statement"
+   },
+   "C17/section-32-315": {
+    "original": "a9f403f0795bd7f97d5973345e09ede5b60f54c0b4ba9922bc2c2e0dbeee9279",
+    "current": "a9f403f0795bd7f97d5973345e09ede5b60f54c0b4ba9922bc2c2e0dbeee9279",
+    "signature": "d5e80899d1a4edb4776c7e216e2c0c2abef3df42925bc71c92497fc3e4cdedf6",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-36~1": {
+    "body": "31.36 History and S3",
+    "page": "1869",
+    "body_sha256": "57cfc76f3c0b8fe06e369b0bfc33825a29aef964f11b08a7fb65c973f80a27e7",
+    "originals": [
+     "C16/section-31-36~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading relates histories to the continuity domain.",
+    "challenge": "The title alone supplies no injectivity theorem for a history projection.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-36~2": {
+    "body": "In the current Time-Space atlas, S3 is the principal continuity/history carrier among localized S2 readouts. A local S2 presentation may therefore fail to retain the entire S3 History that produced it.",
+    "page": "1869",
+    "body_sha256": "2f5bc3490d9ad1d58714ce0263c25c39e31e2df82415213895d6fdd0869d0021",
+    "originals": [
+     "C16/section-31-36~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "In the S³×S² realization a curve on S³ and its carried directions can terminate at one pair (p,v) also reached by another curve. Reading only the final direction cannot generally reconstruct the intervening base path.",
+    "challenge": "Take a constant base path and one that traverses a small loop at the same p. In a trivialized bundle keep the same final v. Under an admissible endpoint-only readout they agree despite different histories. A readout retaining all events would behave differently.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-36~3": {
+    "body": "Figure 31.12. History Path Algebra. The finite two-route diagram separates an observed endpoint from the histories and witnesses of the two paths. Endpoint agreement is weaker than identical History and does not certify formal Identity. Companion subjects incorporated here: History path; Closed readable History loop. Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Universality, invertibility, faithfulness, loop triviality and physical realization require their separate source conditions. Source-scoped. §31.30",
+    "page": "1870",
+    "body_sha256": "eda490b7af72f4cfd2c82b7c552fc56b8317b5ace1489306a07781e0a81ce631",
+    "originals": [
+     "C16/section-31-36~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V31-0017",
+    "applied": [],
+    "analysis": "Fig. 31.12 shows paths with common observed endpoint and different intermediate marks. Closure of a readout gives no equality of the ordered marks.",
+    "challenge": "Equal endpoints of the two branches do not supply a reverse traversal between the intermediate sites.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-36~4": {
+    "body": "Figure 31.13. History and S3. A standard S² sphere is used to illustrate localized readable coordinates. The S³ history carrier mentioned by the source is not the same geometric object and is not represented by a physical 3D sphere. Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry. Source-scoped. §31.36",
+    "page": "1871",
+    "body_sha256": "0f11672603d5989de074c605bf1e1d0accce5e1a6f19783167e322d549916df3",
+    "originals": [
+     "C16/section-31-36~4"
+    ],
+    "formulas": "",
+    "figures": "AERA-V31-0021",
+    "applied": [],
+    "analysis": "Fig. 31.13 draws the sphere of local directions. Its two intrinsic dimensions concern the fiber while the stated history carrier has intrinsic dimension three.",
+    "challenge": "The plotted S² can sit in three Euclidean coordinates yet is intrinsically two-dimensional. It does not depict the three-dimensional base as an ordinary sphere.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-49": {
+  "unit": "C16/section-31-49",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1875 1876",
+  "input_hash": "0c6d8ef02f751e4a2c35407e48ee7460473bd7429716de39e7bd3a7ac39ecc23",
+  "current": "0c6d8ef02f751e4a2c35407e48ee7460473bd7429716de39e7bd3a7ac39ecc23",
+  "graph": "846fce7cd8ae3abc52f5ece71199dfd63ad4ac6dbe80b57a87e4ae0694830025",
+  "conclusion": "The section identifies which data a successful event adds to the previous record, even on a return to the same location. UTO-L3 in §27.184 requires appending the traversed path and updating relevant holonomy records after admissible execution. The other obligations there, including witness status, remain in force. A nonempty closed path adds events even if its final readout equals the initial one. A four-edge closed record has the same base endpoints as the empty record at that initial state. The event counts four and zero already distinguish their words. Neither count alone certifies a witness. ",
+  "stress_test": "The heading on p. 1858 says update and the following statement explicitly names the successful-transport law. The statement on p. 1858 requires successful transport. A failed choice supplies no successful completed path to append under this law. The resulting record distinguishes a completed cycle from a stationary initial readout. Figure 31.17 on p. 1859 traces 0→1→2→3→0, with one arrow on each side. The instruction to compare the transported witness at return is consistent with the caption withholding an identity proof. ",
+  "archive": {
+   "analysis": "lift/C16_section-31-49.source.json",
+   "challenge": "lift/C16_section-31-49.reader.json"
+  },
+  "premise_intersection": [
+   "C12/section-27-184",
+   "C16/section-31-31",
+   "C16/section-31-48"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C12/section-27-184": {
+    "original": "da3c0f257a0f21b33cb2f2d91a1addb81df45d5307368216fb0370dd6be8f99d",
+    "current": "da3c0f257a0f21b33cb2f2d91a1addb81df45d5307368216fb0370dd6be8f99d",
+    "signature": "58ae0c1e5753399a207e97a2afb6ef7b99d2485d0b1c7e6ac56fe0de6b3aa14d",
+    "application": "stable statement"
+   },
+   "C16/section-31-31": {
+    "original": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "current": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "signature": "08e3b32a0e0692089d3c946d87f86c529951d052345c1494b42f08f7c195faa2",
+    "application": "stable statement"
+   },
+   "C16/section-31-48": {
+    "original": "521415e76dcaefbd745204519ab588930f6ccda1b8439ff4df06e8f6ccdae30b",
+    "current": "521415e76dcaefbd745204519ab588930f6ccda1b8439ff4df06e8f6ccdae30b",
+    "signature": "45eca9c398cac3e27c93df67032f5a13f3c981875ffccba39d99befea64954b2",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C16/section-31-115",
+   "C16/section-31-122",
+   "C16/section-31-130",
+   "C16/section-31-131",
+   "C16/section-31-146",
+   "C16/section-31-153",
+   "C16/section-31-170"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-49~1": {
+    "body": "31.49 History update",
+    "page": "1875",
+    "body_sha256": "70ece0be9e5ce8ada5db56350fcc286627e7f2a52a2dae4924b290f2a9236c10",
+    "originals": [
+     "C16/section-31-49~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The section identifies which data a successful event adds to the previous record, even on a return to the same location.",
+    "challenge": "The heading on p. 1858 says update and the following statement explicitly names the successful-transport law.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-49~2": {
+    "body": "Unified Transduction Object law UTO-L3 requires successful transport to append the path to History and update relevant holonomy records. Readout closure therefore does not erase path provenance.",
+    "page": "1875",
+    "body_sha256": "c351e438d3335ff772065ecf0c5826b9f74300dd922d92ee029dcd620fda6bee",
+    "originals": [
+     "C16/section-31-49~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "UTO-L3 in §27.184 requires appending the traversed path and updating relevant holonomy records after admissible execution. The other obligations there, including witness status, remain in force. A nonempty closed path adds events even if its final readout equals the initial one.",
+    "challenge": "The statement on p. 1858 requires successful transport. A failed choice supplies no successful completed path to append under this law. The resulting record distinguishes a completed cycle from a stationary initial readout.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-49~3": {
+    "body": "Figure 31.17. History update. Four displayed states form an oriented closed cycle. Return to the initial state or identity class does not erase the intervening event history and does not establish equality with an unshown alternative history. Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Universality, invertibility, faithfulness, loop triviality and physical realization require their separate source conditions. Source-scoped. §31.49",
+    "page": "1876",
+    "body_sha256": "5e1681db8e201999a316acbdf19d1aaa8351bcd5eccd2ef6648408f936c25b81",
+    "originals": [
+     "C16/section-31-49~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V31-0031",
+    "applied": [],
+    "analysis": "A four-edge closed record has the same base endpoints as the empty record at that initial state. The event counts four and zero already distinguish their words. Neither count alone certifies a witness.",
+    "challenge": "Figure 31.17 on p. 1859 traces 0→1→2→3→0, with one arrow on each side. The instruction to compare the transported witness at return is consistent with the caption withholding an identity proof.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-28": {
+  "unit": "C16/section-31-28",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1865 1866",
+  "input_hash": "535f7b91ff161c226271f9365aa7190b1ce442f79153d40c24ccc09da2e72c0d",
+  "current": "535f7b91ff161c226271f9365aa7190b1ce442f79153d40c24ccc09da2e72c0d",
+  "graph": "25758eac59b2c789d72602c0d9fb68cc3fbfa8f9743d8e708987f25f938a8cfd",
+  "conclusion": "A domain may respond to inherited data but cannot rewrite those data. The diagram concerns the separate continuum interface caveat. The inherited organizational data are constrained by Pipeline 2. The figure separately invokes the pathwise comparison.",
+  "stress_test": "Reassigning history to match a selected route would violate the source boundary. The figure supplies no bridge proof. The inherited organizational data are constrained by Pipeline 2. The figure separately invokes the pathwise comparison.",
+  "archive": {
+   "analysis": "r16/38201a5674f92425b0af4a2aa6083059822eac830ebdbcfe0c2635f86bee108a.json",
+   "challenge": "r16/fe227a0d9556aeeaaca9da1c40446233c25c4f8ea3c213a4f841044ffe4fc048.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-22",
+   "C16/section-31-59"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-22": {
+    "original": "914397f5e1111bcad4d943095c98f34c45a6e3eeb344cdb35e2da6be23c225e3",
+    "current": "914397f5e1111bcad4d943095c98f34c45a6e3eeb344cdb35e2da6be23c225e3",
+    "signature": "fae22458778d24fad31e9e5711f17278184dfb196edc46add0e634c232c195f8",
+    "application": "stable statement"
+   },
+   "C16/section-31-59": {
+    "original": "e2896df39cd059241068b5a142e54ea7492b512f4a89333847c63b570574dd98",
+    "current": "e2896df39cd059241068b5a142e54ea7492b512f4a89333847c63b570574dd98",
+    "signature": "f08dee7bd6aeec6a5f1845f006d610b59660e70d8a726bc718b28ec84aabc79f",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C16/section-31-28~1": {
+    "body": "31.28 Chirality ledger firewall",
+    "page": "1865",
+    "body_sha256": "cc46036d9c951a4a4e08a61b4251ad60d775d30ec4bd1b03769281881a1ddf20",
+    "originals": [
+     "C16/section-31-28~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The ledger refers to preserved ancestry under downstream processing.",
+    "challenge": "Read-only ancestry is compatible with changing downstream decisions.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-28~2": {
+    "body": "In Pipeline 2 / UCM work, chirality is treated as an inherited/read-only ledger: domains may read chirality, respond to imbalance, constrain occupancy, alter corridor selection, and report consequences; they may not invent or erase chirality ancestry.",
+    "page": "1865",
+    "body_sha256": "419539debd9c26f1a8edbfeb4de11639875b407d7a051a24a584cdb9c319046b",
+    "originals": [
+     "C16/section-31-28~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "FORMAL/02 §7 allows occupancy and corridor decisions conditional on the inherited chirality. One can vary the selected route while retaining the input record, so a response is consistent with the read-only condition.",
+    "challenge": "Reading the same ledger in different environments may change the selected corridor. This neither changes past chirality nor implies a deterministic corridor.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C16/section-31-28~3": {
+    "body": "Figure 31.9. Chirality ledger firewall. The native pathwise or algebraic defect is separated from a downstream Hermitian/differential curvature object. Any identification of the two needs an explicit typed compatibility construction and remains conditional. Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Universality, invertibility, faithfulness, loop triviality and physical realization require their separate source conditions. Source-scoped. §31.28",
+    "page": "1866",
+    "body_sha256": "0b145da8af8405d7450cecb32e38f178e11704526c82441cce0d7449553fc8f4",
+    "originals": [
+     "C16/section-31-28~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V31-0016",
+    "applied": [],
+    "analysis": "Fig. 31.9 shows two boxes for native path data and smooth representation with a tentative bridge. Its subject is how such comparisons might be read downstream, without identifying path defects with a Hermitian connection or changing ancestral data.",
+    "challenge": "A nonsmooth branching graph may have a path defect yet no differentiable realization. The question-mark bridge in Fig. 31.9 correctly leaves the extra structure open.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C16/section-31-33": {
+  "unit": "C16/section-31-33",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1868",
+  "input_hash": "e406b3efe8bdf70570d81ba16bf32cc95e6b101c3cbace77f536d59b6164ce69",
+  "current": "e406b3efe8bdf70570d81ba16bf32cc95e6b101c3cbace77f536d59b6164ce69",
+  "graph": "7d165c071560e315b32cfc83d6449d61dbd7422eaa85501d13589c9d184e8f0c",
+  "conclusion": "A return at the last event does not prove preservation along every prefix. The T4 controls suffice for that proof route rather than supplying a general necessity theorem. The event convention fixes prefix order. The earlier conditional persistence theorem gives the compatible-chain route to a result for all admitted times.",
+  "stress_test": "A two-swap evolution refutes endpoint sufficiency. The amended use of T4 avoids affirming the converse. The event convention fixes prefix order. The earlier conditional persistence theorem gives the compatible-chain route to a result for all admitted times.",
+  "archive": {
+   "analysis": "r16/d2bf6fcc56fbaa1e14143f6a4ca8dfd37ef02095198b4f9896b49dfe956c2458.json",
+   "challenge": "r16/9236f5344ceb3b64bb95ee8f195f384e50e9196c3cb5c4badbde9f41dae2227a.json"
+  },
+  "premise_intersection": [
+   "C12/section-27-105",
+   "C16/section-31-31"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C12/section-27-105": {
+    "original": "7b025660d171839be9913b01ba1d5c89429f967f0e74501feb7f0d28bab39ea9",
+    "current": "7b025660d171839be9913b01ba1d5c89429f967f0e74501feb7f0d28bab39ea9",
+    "signature": "96555288ba42fa919009245389524124de96ed88631e67962697ed5b3cf01133",
+    "application": "stable statement"
+   },
+   "C16/section-31-31": {
+    "original": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "current": "7f1f29931c694caddd7b817c79e733f9c97ed71ecbc0899db34546eb02805845",
+    "signature": "08e3b32a0e0692089d3c946d87f86c529951d052345c1494b42f08f7c195faa2",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "same local implication and unmodified input statements",
+  "passages": {
+   "C16/section-31-33~1": {
+    "body": "31.33 Prefix structure",
+    "page": "1868",
+    "body_sha256": "c8c71e20b4ba32b56a7c2a7c280a68c6d71d69ec41b9ad390ce45a8abaaf07f6",
+    "originals": [
+     "C16/section-31-33~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading introduces partial records of one history.",
+    "challenge": "Prefixes must refer to the same ordered record, not independently optimal paths to intermediate sites.",
+    "use": "Same inputs and local inference",
+    "route": "no_inference"
+   },
+   "C16/section-31-33~2": {
+    "body": "For 〔C16#128 h=(e_1,\\ldots,e_n)〕 , define prefixes",
+    "page": "1868",
+    "body_sha256": "47e22945af93a0ed3277a1838a2d24d862a881fd03cbb6868b26fcb444a48a4b",
+    "originals": [
+     "C16/section-31-33~2"
+    ],
+    "formulas": "C16#128",
+    "figures": "",
+    "applied": [],
+    "analysis": "The tuple is listed in execution order e1 through en, independent of the written order of composition.",
+    "challenge": "Listing the tuple in reverse order can destroy composability when e1 and e2 have different sources.",
+    "use": "Same inputs and local inference",
+    "route": "technical"
+   },
+   "C16/section-31-33~3": {
+    "body": "〔C16#24 h|k=e_{k}\\cdots e_{1}. \\tag{31.25}〕",
+    "page": "1868",
+    "body_sha256": "dd42e41dc724a47fb542db3a3567113d6da44e23e4ff7b02c8c5b21e646490d0",
+    "originals": [
+     "C16/section-31-33~3"
+    ],
+    "formulas": "C16#24",
+    "figures": "",
+    "applied": [],
+    "analysis": "(31.25) uses the rightmost factor first. Prefix k ends at x_k, with the empty prefix interpreted by the identity record of §31.31.",
+    "challenge": "At k=1 the prefix is e1, not en. At k=n the whole path is recovered.",
+    "use": "Same inputs and local inference",
+    "route": "technical"
+   },
+   "C16/section-31-33~4": {
+    "body": "A return at the endpoint can conceal a change at a proper prefix. To prove persistence throughout the History by T4 (§27.105), check its hypotheses, including compatible witness chains for every ordered pair of admitted times.",
+    "page": "1868",
+    "body_sha256": "df63d33ff797a92d7c771721f9c9e4bfdf29da33512d225f0b197101a0ec2848",
+    "originals": [
+     "C16/section-31-33~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "For every ordered pair of admitted time points T4 needs a valid witness chain composable at the intermediate fibers. Inductively composing the chain gives a valid witness for that pair, including the identity at equal times. This applies under the other declared hypotheses of §27.105 as the revision now states.",
+    "challenge": "Two successive exchanges of two marks return the original mark while the intermediate mark differs. Conversely a constant identity can persist without a successful invocation of T4. The new wording only requires the hypotheses when using that theorem.",
+    "use": "Same inputs and local inference",
+    "route": "technical"
+   }
+  }
+ },
+ "C16/section-31-20": {
+  "unit": "C16/section-31-20",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1863",
+  "input_hash": "054fc5b59a6dc10d8a6a3d5b851e68efbbc5fcc4f63dbe446bdc3c3393460108",
+  "current": "feb5f3ae674aa86de418175a6fa5c5a8160be103c8ae4da204db336f7944fb5b",
+  "graph": "8e77658fb0243f704321b438234c5467cf607ccb5e90e5f5990a46a4f7f4afd3",
+  "conclusion": "A selected lift is meaningful only on a specified nonempty target set and with a declared comparison.",
+  "stress_test": "A tie at every priority of a selection policy still gives two allowed targets.",
+  "archive": {
+   "analysis": "r16/6a4fa41860e7659a7c216fcbe63e5cfee110a91055c2f622fb70b78be95d9602.json",
+   "challenge": "r16/3548897941c9daaead30050da18514c04a848e9903f5d04fd7f95898eecf9338.json"
+  },
+  "premise_intersection": [
+   "C16/section-31-17",
+   "C16/section-31-18",
+   "C16/section-31-19"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C16/section-31-17": {
+    "original": "5b3e45532560488bba713dbe3274320148f65d0bfc0e569420933b6f20173ead",
+    "current": "63890969aa145abfbdc5e2cf943faf569b52cc8d607746be736588f4b412d126",
+    "signature": "669cf56ec4e013a69ee833e79939c5eae505613bc5af57f1f191fe43b6cba04d",
+    "application": "direct change"
+   },
+   "C16/section-31-18": {
+    "original": "402f20d0eb078d6813f4da4d70ec3834d2fd246906a634740df6a7de49a57837",
+    "current": "402f20d0eb078d6813f4da4d70ec3834d2fd246906a634740df6a7de49a57837",
+    "signature": "7554f1780a47002567d81635f5dc5a25c1efeda7ad49fed89a8f093895ab3e08",
+    "application": "stable statement"
+   },
+   "C16/section-31-19": {
+    "original": "003450af0c8d3c5bc2e3f01aebb1ad6b4130e24ebfd1642876713267b90c1966",
+    "current": "003450af0c8d3c5bc2e3f01aebb1ad6b4130e24ebfd1642876713267b90c1966",
+    "signature": "33fe449555057423ad5a26496c8e2ac22fd0fa737bc794f787f8efcc606ab7d9",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {
+   "T06-07-114": {
+    "reason": "A selected lift is meaningful only on a specified nonempty target set and with a declared comparison.",
+    "challenge": "A tie at every priority of a selection policy still gives two allowed targets.",
+    "disposition": "repaired",
+    "location": "atlas/reviews.json"
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "C16/section-31-20~1": {
+    "body": "31.20 Model inputs and required witnesses",
+    "page": "1863",
+    "body_sha256": "6463e7c96aa2e463cc117531dfddf3c7a26f3bd501aedd4991ab06af23517863",
+    "originals": [
+     "C16/section-31-20~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "T06-07-114"
+    ],
+    "analysis": "A selected lift is meaningful only on a specified nonempty target set and with a declared comparison.",
+    "challenge": "A tie at every priority of a selection policy still gives two allowed targets.",
+    "route": "no_inference"
+   },
+   "C16/section-31-20~2": {
+    "body": "For a selected lift, specify the admitted path, its endpoint fibers, the allowed targets and a choice when the verdict requires one. A comparison also needs the identity or readout relation on those targets. The following implications use these data only on their stated domains.",
+    "page": "1863",
+    "body_sha256": "5d87b15639f28583f80fbbeffb3d651acdf83bd0ff3c071a384f41b2582978fd",
+    "originals": [
+     "C16/section-31-20~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "T06-07-114"
+    ],
+    "analysis": "A selected lift is meaningful only on a specified nonempty target set and with a declared comparison.",
+    "challenge": "A tie at every priority of a selection policy still gives two allowed targets.",
+    "route": "technical"
+   }
+  }
+ }
+}

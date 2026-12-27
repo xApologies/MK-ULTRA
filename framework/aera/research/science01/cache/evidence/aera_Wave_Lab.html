@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>aera · Wave lab</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.52 system-ui,sans-serif;margin:0;color:#142f45;background:#f4f6f4}
+main{max-width:1340px;margin:auto;padding:30px 4%}
+header,.bar,.lab{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #abbdbe;padding-bottom:13px}
+.k{font-size:.77rem;font-weight:750;text-transform:uppercase;letter-spacing:.11em;color:#15685c}
+.brand{font:700 1.65rem Georgia,serif;letter-spacing:.02em}
+h1,h2{font:400 clamp(1.9rem,4vw,2.95rem)/1.12 Georgia,serif;margin:.56em 0 .28em}
+h2{font-size:clamp(1.47rem,2vw,1.77rem)}
+p{margin:.5em 0 1em}
+.intro{max-width:81ch;font-size:1.07rem;color:#3b5062}
+.bar{padding:17px 22px;background:#19364c;color:white;border-radius:13px;margin:22px 0;gap:24px}
+.controls{flex:1 1 235px;min-width:0}
+label{font-size:.95rem;font-weight:550}
+output{font-weight:700;color:#9deadc;font-size:1.1rem}
+input{display:block;accent-color:#60d4b8;width:100%;height:22px;margin:5px 0 0;cursor:pointer}
+button{background:#f7faf9;color:#17394f;border:1px solid #dde7e4;border-radius:7px;font:600 .9rem system-ui;padding:11px 14px;cursor:pointer}
+button:hover{background:#d9f4eb} button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #be7700;outline-offset:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+section{min-width:0;background:white;border:1px solid #d5dfde;padding:23px;border-radius:13px;display:flex;flex-direction:column}
+.desc{color:#395467;margin:.3em 0 10px;min-height:4.55em}
+.legend{display:flex;align-items:center;gap:5px 16px;flex-wrap:wrap;font-size:.83rem;font-weight:640;margin-bottom:11px}
+.legend span{display:flex;align-items:center;gap:7px}
+i{display:inline-block;width:23px;border-top:3px solid currentColor}
+.teal{color:#007565}.rust{color:#9d4108}.violet{color:#6439b1}
+.dash{border-top-style:dashed}.dot{border-top:4px dotted}
+.cap{color:#405869;font-size:.82rem;margin-bottom:1px}
+svg{display:block;width:100%;font-size:13.3px}
+table{font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:.85rem;width:100%;margin:12px 0 6px}
+th,td{padding:7px 0;border-bottom:1px solid #dce5e5;text-align:right}
+th:first-child,td:first-child{text-align:left}th{color:#365364;font-size:.8rem}
+.note{font-size:.91rem;margin:.75em 0;color:#395467}
+.msg{border-left:4px solid #017566;color:#094d44;background:#e6f6f0;padding:12px 13px;margin-top:auto;font-size:.91rem}
+.warn{background:#fff1e6;border-color:#ae470a;color:#7d3307}
+.foot{margin:21px 0 0;padding:18px 0;border-top:1px solid #adbdbe;max-width:100%}
+details{margin:14px 0;font-size:.96rem}
+summary{font-weight:bold;color:#125e58;cursor:pointer}
+details p{max-width:94ch}
+.formula{font-family:Georgia,serif;font-size:1.04em}
+small{display:block;margin-top:16px;color:#365364}
+@media(max-width:940px){.cards{grid-template-columns:1fr}.bar{gap:15px}.desc{min-height:auto}}
+@media(max-width:520px){main{padding:16px 12px}section{padding:15px}table{font-size:.78rem}th{font-size:.75rem}header{gap:7px}.k{font-size:.71rem}.legend{gap:6px 12px}.bar{padding:15px}}
+@media print{body{background:white}.bar{background:white;color:#17394f;border:1px solid #bacccc}output{color:#105c57}.btns,input{display:none}.cards{display:block}section{break-inside:avoid;margin-bottom:10px}svg{max-width:430px}main{padding:0}}
+</style>
+<main>
+<header><span class="brand">aera <span style="color:#98aeb3">/</span> Wave lab</span><span class="k">Private research · Conditional models</span></header>
+<h1>Can a smooth wave hide a growing disturbance?</h1>
+<p class="intro">A wave travels across a grid. Change the links and it can travel more evenly in different directions. Give each site an internal pair and the average can look calm while the two values pull apart. Try <b>s = 0.600</b> to see both effects.</p>
+<div class="bar">
+<div class="controls">
+<div class="lab"><label for="ka">Wave number × spacing · ka</label><output id="z" for="ka">0.050</output></div>
+<input type="range" id="ka" min=".01" max=".5" step=".005" value=".05">
+</div>
+<div class="controls">
+<div class="lab"><label for="speed">Step coefficient · s</label><output id="s" for="speed">0.500</output></div>
+<input type="range" id="speed" min=".250" max=".650" step=".001" value=".5">
+</div>
+<div class="btns"><button id="half">s = 0.500</button><button id="six">s = 0.600</button><button id="reset">Reset</button></div>
+</div>
+<noscript>Please open this file in a browser with JavaScript enabled to calculate the curves.</noscript>
+<div class="cards">
+<section aria-labelledby="lh">
+<span class="k">01 · What the average shows</span>
+<h2 id="lh">Turn the direction of travel</h2>
+<p class="desc">Start along one edge of a cube. Turn toward the opposite corner. The lines show how much the radial group speed falls below the reference speed. A negative value means this component exceeds that reference.</p>
+<div class="legend"><span class="rust"><i></i>6 links · toy</span><span class="teal"><i class="dash"></i>18 links · average</span></div>
+<div class="cap">Speed deficit in parts per million (ppm)</div>
+<svg id="direction" role="img" aria-label="Speed deficits from axis to body diagonal" aria-describedby="speech1"></svg>
+<table aria-label="Radial speed divided by reference speed"><thead><tr><th>Radial speed / c</th><th>Axis</th><th>Body diagonal</th></tr></thead><tbody id="vtab"></tbody></table>
+<p class="note" id="speech1"></p>
+<div class="msg" role="status" id="toy"></div>
+</section>
+<section aria-labelledby="rh">
+<span class="k">02 · What the average hides</span>
+<h2 id="rh">Watch a pair drift apart</h2>
+<p class="desc">Each pair has two values. Their difference can grow even as their average obeys a stable wave equation. Here the connections change every step on a 33³ grid.</p>
+<div class="legend"><span class="teal"><i></i>s = 0.500</span><span class="rust"><i class="dash"></i>s = 0.600</span><span class="violet"><i class="dot"></i>Live s</span></div>
+<div class="cap">Hidden history norm / initial norm · logarithmic scale</div>
+<svg id="period" role="img" aria-label="Growth over 80 two-step periods" aria-describedby="speech2"></svg>
+<table aria-label="Two step period analysis"><thead><tr><th>Step s</th><th>Trace</th><th>Radius</th><th>At period 80</th></tr></thead><tbody id="htab"></tbody></table>
+<p class="note" id="speech2"></p>
+<div role="status" class="msg" id="state"></div>
+</section>
+</div>
+<div class="foot"><b>What these tests mean.</b> The grid, the two sites per cell, their switching rule and the clock are chosen inputs. The curves describe mathematical examples. They cannot establish a physical ER foam, a Time Shell, a graviton or a measured speed in nature.
+<details><summary>How the direction test works</summary>
+<p>Here <i style="display:inline;border:0">a</i> is the grid spacing, k the magnitude of the wave vector, T one update interval and c the long-wave speed we choose. The coefficient s = cT/a is dimensionless. We follow the unit direction n = (cos α, sin α/√2, sin α/√2), from α = 0° to arctan √2 ≈ 54.736°. This samples one arc, not the whole sphere.</p>
+<p>With q = ka n and yᵢ = sin²(qᵢ/2), the toy uses λ = 4∑yᵢ. The averaged graph uses six axis links of weight 1/3 and twelve face diagonals of weight 1/6. Its λ is the toy value minus (8/3)∑<sub>i&lt;j</sub> yᵢyⱼ. The exact radial ratio is <span class="formula">n · ∇λ / [2√(λ(1 − s²λ/4))]</span>. This component need not be the magnitude of the group velocity. The plot uses one million times one minus the ratio. A negative value means faster than c along this direction.</p>
+<p>For short steps in wave number the toy’s leading deficit is (ka)²(∑nᵢ⁴ − s²)/8. The averaged graph replaces ∑nᵢ⁴ with 1, so the first directional variation moves to fourth order in ka. Agreement improves over directions while a common deficit remains. The toy’s strict high-frequency condition is 3s² &lt; 1. The averaged branch has λ ≤ 16/3 and stays below its upper endpoint throughout the slider range. The spatially constant mean can drift under a nonzero initial slope.</p></details>
+<details><summary>How the hidden mode and stability warning work</summary>
+<p>Only s changes the second plot. Its wave vector is fixed at q = 2π(16,16,0)/33. The hidden amplitude is half the difference of the pair values. The initial history (current, previous) is (1,0). We plot its Euclidean length after each period of two updates, divided by the initial length. The live dots coincide with a reference line at either preset.</p>
+<p>At an even step, like members of neighboring pairs connect. At an odd step, both members receive the same neighbor average. Each pair has internal weight 1/2. With λ from the averaged graph, the hidden update is (u,v) ↦ ((2 − x)u − v,u), where x is s²(1 + λ) on even steps and 5s² on odd steps. The period matrix has determinant one and trace (2 − x<sub>even</sub>)(2 − x<sub>odd</sub>) − 2.</p>
+<p>Absolute trace below 2 means bounded oscillations. Above 2, one multiplier exceeds unit magnitude. At 2, repeated multipliers can give linear growth unless the matrix is ± identity. The grid test checks all 35,937 wave vectors, including the constant hidden mode. A stable selected mode alone cannot establish stability of the whole graph.</p></details>
+<small>Computed in this browser · No network connection required · Based on the supplied worked example and the separate paired-graph benchmark. The 18-link average is per cell. Reference curves and the live curve use the same initial history.</small>
+</div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),pi=Math.PI,end=Math.atan(Math.SQRT2);
+const teal='#007565',rust='#a3440c',violet='#6439b1';
+function symbol(q,paired=true){
+ const [a,b,c]=q.map(x=>Math.sin(x/2)**2);
+ return 4*(a+b+c)-(paired?8*(a*b+a*c+b*c)/3:0)
+}
+function speed(angle,z,s,paired){
+ const n=[Math.cos(angle),Math.sin(angle)/Math.SQRT2,Math.sin(angle)/Math.SQRT2],q=n.map(x=>x*z);
+ const l=symbol(q,paired),co=q.map(Math.cos);
+ const num=q.reduce((t,u,i)=>t+n[i]*Math.sin(u)*(paired?(1+co[(i+1)%3]+co[(i+2)%3])/3:1),0);
+ return num/Math.sqrt(l*(1-s*s*l/4))
+}
+const l0=symbol([32*pi/33,32*pi/33,0]);
+const grid=[];
+for(let i=0;i<=16;i++)for(let j=0;j<=16;j++)for(let k=0;k<=16;k++){
+ grid.push([symbol([i,j,k].map(x=>x*2*pi/33)),(i?2:1)*(j?2:1)*(k?2:1)])
+}
+function test(l,s){
+ const a=2-s*s*(1+l),b=2-5*s*s,t=a*b-2;
+ const d=Math.abs(t),edge=Math.abs(d-2)<1e-12;
+ const type=edge?(Math.abs(a)+Math.abs(b)<1e-12?'bounded':'boundary'):d>2?'unstable':'bounded';
+ return {a,b,t,type,radius:d>2?(d+Math.sqrt(d*d-4))/2:1}
+}
+function run(s){
+ const m=test(l0,s);let x=1,y=0;m.v=[1];m.s=s;
+ for(let i=0;i<80;i++){
+  const z=m.a*x-y;y=z;x=m.b*z-x;m.v.push(Math.hypot(x,y))
+ }
+ return m
+}
+function nice(x){return Math.abs(x)>=100000?x.toExponential(4).replace('e+','e'):x.toFixed(5)}
+function chart(id,series,y0,y1,ticks,fmt,xt,xlabel){
+ const el=$(id),w=Math.max(275,Math.round(el.getBoundingClientRect().width)),h=w<385?225:250;
+ const L=52,R=w-12,T=14,B=h-49,fs=w<385?11:12;
+ let a='';
+ const px=u=>L+(R-L)*u,py=y=>B-(B-T)*(y-y0)/(y1-y0);
+ function text(x,y,t,anchor='middle'){return '<text x="'+x+'" y="'+y+'" font-size="'+fs+'" fill="#335067" text-anchor="'+anchor+'">'+t+'</text>'}
+ for(const y of ticks){
+  a+='<line x1="'+L+'" x2="'+R+'" y1="'+py(y)+'" y2="'+py(y)+'" stroke="'+(y===0?'#92abba':'#dde5e7')+'"/>'+text(L-8,py(y)+4,fmt(y),'end')
+ }
+ for(const [u,v]of xt)a+=text(px(u),B+18,v,u===0?'start':u===1?'end':'middle');
+ a+=text((L+R)/2,h-5,xlabel);
+ for(const [data,color,dash]of series){
+  const points=data.map((v,i)=>[px(i/(data.length-1)).toFixed(2),py(v).toFixed(2)]);
+  if(dash==='dot'){a+=points.map(([x,y],i)=>i%2?'':'<circle cx="'+x+'" cy="'+y+'" r="2.5" fill="'+color+'" stroke="#fff" stroke-width=".7"/>').join('')}
+  else a+='<polyline points="'+points.join(' ')+'" stroke="'+color+'" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+ }
+ el.setAttribute('viewBox','0 0 '+w+' '+h);el.innerHTML=a;
+}
+function msg(id,warning,label,t){const v=$(id);v.className=warning?'msg warn':'msg';v.innerHTML='<b>'+label+'</b> '+t}
+const r0=run(.5),r1=run(.6);
+function draw(){
+ const z=+$('ka').value,s=+$('speed').value;
+ $('z').value=z.toFixed(3);$('s').value=s.toFixed(3);
+ const ab=[false,true].map(k=>Array.from({length:181},(_,i)=>speed(i*end/180,z,s,k)));
+ const [a,b]=ab.map(v=>v.map(x=>1e6*(1-x)));
+ const near=Math.min(0,...a,...b),far=Math.max(...a,...b),base=10**Math.floor(Math.log10((far-near)/4));
+ const inc=[1,2,2.5,5,10].map(x=>x*base).find(x=>5*x>=far-near);
+ const lo=inc*Math.floor(near/inc),hi=inc*Math.ceil(far/inc),labels=[];
+ for(let i=lo;i<=hi+.01*inc;i+=inc)labels.push(i);
+ chart('direction',[[a,rust,'none'],[b,teal,'7 4']],lo,hi,labels,y=>String(+y.toFixed(2)),[[0,'0°'],[.3653,'20°'],[.7305,'40°'],[1,'54.74°']],'Angle from axis toward body diagonal');
+ $('vtab').innerHTML=ab.map((v,i)=>'<tr><td class="'+(i?'teal':'rust')+'">'+(i?'18 links':'6 links')+'</td><td>'+v[0].toFixed(10)+'</td><td>'+v.at(-1).toFixed(10)+'</td></tr>').join('');
+ const spread=v=>+(Math.max(...v)-Math.min(...v)).toPrecision(5);
+ $('speech1').textContent='The range along this arc is '+spread(a)+' ppm with 6 links and '+spread(b)+' ppm with 18. A flatter line means less directional variation.';
+ const high=3*s*s>=1;
+ msg('toy',high,high?'Toy stability warning.':'Toy oscillatory band. ',high?'The strict whole-grid test fails at s ≥ 1/√3. The long waves drawn above can still look smooth.':'All nonconstant modes pass the strict test for the 6-link example.');
+ const live=run(s),cases=[r0,r1,live],cc=[teal,rust,violet];
+ const top=Math.ceil(Math.log10(Math.max(...cases.flatMap(x=>x.v)))),lower=Math.min(-1,Math.floor(Math.log10(Math.min(...cases.flatMap(x=>x.v)))));
+ const marks=[];for(let i=lower;i<=top;i++)if(i===lower||i%Math.ceil((top-lower)/6)===0)marks.push(i);
+ chart('period',cases.map((v,i)=>[v.v.map(Math.log10),cc[i],['none','7 4','dot'][i]]),lower,top,marks,i=>i===0?'1×':i===-1?'0.1×':'1e'+i+'×',[0,20,40,60,80].map(t=>[t/80,t]),'Two-step periods');
+ $('htab').innerHTML=cases.map((m,i)=>'<tr><td style="color:'+cc[i]+'">'+(i===2?'Live ':'')+m.s.toFixed(3)+'</td><td>'+m.t.toFixed(6)+'</td><td>'+m.radius.toFixed(6)+'</td><td>'+nice(m.v.at(-1))+'×</td></tr>').join('');
+ $('speech2').textContent='Fixed mode (16, 16, 0) is '+live.type+' at the live setting. One period spans two steps. Radius above 1 means exponential growth.';
+ let u=0,j=0;
+ for(const [l,c]of grid){const k=test(l,s).type;if(k==='unstable')u+=c;if(k==='boundary')j+=c}
+ msg('state',u+j>0,u?'Hidden instability.':j?'Boundary case.':'Hidden modes bounded.',u.toLocaleString('en-US')+' of 35,937 wave vectors grow exponentially.'+(j?' '+j+' at a repeated root.':'')+(u&&live.type==='bounded'?' Other directions fail even though the selected mode is bounded.':''));
+}
+for(const id of ['ka','speed'])$(id).addEventListener('input',draw);
+$('half').onclick=()=>{$('speed').value=.5;draw()};
+$('six').onclick=()=>{$('speed').value=.6;draw()};
+$('reset').onclick=()=>{$('speed').value=.5;$('ka').value=.05;draw()};
+window.addEventListener('resize',draw);draw();
+</script>
+</html>

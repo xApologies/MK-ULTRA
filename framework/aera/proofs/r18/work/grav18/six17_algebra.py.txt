@@ -1,0 +1,187 @@
+import sympy as s
+if not __debug__:raise ValueError("assertions required")
+M=s.Matrix
+eye=s.eye
+diag=s.diag
+R=s.Rational
+Z=s.zeros
+g=diag(-1,1,1,1)
+def dot(x,y):return (x.T*g*y)[0]
+def fro(x,y):return (x.T*y).trace()
+def clear(z):return z.applyfunc(s.simplify)
+def same(u,v):return clear(u-v).is_zero_matrix
+records=[]
+def note(ref,what,failed):
+ print(ref,what,failed,sep='\n',flush=True)
+ records.append(dict(anchors=ref,test=what,boundary=failed))
+# 1. Dual minors isolate dependence on time component alone. Work with original,
+# un-trace-reversed symmetric tensors. The imaginary unit in a pure-gauge wave is a scale.
+k=M(s.symbols("k0:4"))
+E=eye(4)
+def harmonic(X):return (X-g*fro(g,X)/2)*g*k
+def gauge(a):return k*a.T+a*k.T
+T=[E[:,0]*E[:,0].T+g/2]+[E[:,0]*E[:,i].T+E[:,i]*E[:,0].T for i in range(1,4)]
+A=M.hstack(*[harmonic(X) for X in T])
+B=M.hstack(*[gauge(a)[:,0] for a in E.columnspace()])
+dA=s.factor(A.det())
+assert s.factor(B.det())==2*k[0]**4
+assert same(M.hstack(*[harmonic(gauge(a)) for a in E.columnspace()]),dot(k,k)*eye(4))
+assert dA==k[0]**4
+assert dA.subs(dict.fromkeys(k,0))==0
+# Opposite-frequency complex plane wave, complex amplitude, rational oblique screen.
+k0=M([17,-8,0,15]); p=M([0,15,0,8])/17;q=E[:,2]
+assert dot(p,p)==dot(q,q)==1 and dot(k0,p)==dot(k0,q)==dot(k0,k0)==dot(p,q)==0
+def pol(p,q):return p*p.T-q*q.T,p*q.T+q*p.T
+a,b=3-4*s.I,2+5*s.I
+F=a*pol(p,q)[0]+b*pol(p,q)[1]
+u,v=R(-5,13),R(12,13)
+aa,bb=[fro(F,x)/2 for x in pol(u*p+v*q,-v*p+u*q)]
+for h in (1,-1):
+ assert s.expand(aa+h*s.I*bb-(u-h*s.I*v)**2*(a+h*s.I*b))==0
+# Transported action through isometry diag(1,-1). Misidentification with untransported generator fails.
+V=diag(1,-1); J=M([[0,2],[-2,0]])
+assert V.T*V==eye(2) and V*J!=J*V and V*(-J)==J*V
+note('§§1.20,1.29,1.42 · (1.122–131, 1.142–143)',
+ f'Original-tensor harmonic minor {dA}, equal to k0^4 for real null k. Gauge time minor 2k0^4. Harmonic of a gauge perturbation equals k² times its parameter. Complex ± combinations transform with (−5/13 ∓ 12i/13)² on a non-axis screen.',
+ 'Both minors vanish at zero. Even a surjective isometry of the two amplitudes may reverse the generator. Image invariance alone cannot certify an independently specified rotation.')
+# 2. A pair of disconnected weighted edges. Each endpoint has a nontrivial Jordan part,
+# independent of whether a boundary readout sees the associated eigenmode.
+z,t,x,y,w=s.symbols('z t x y w',real=True)
+L=diag(M([[1,-1],[-1,1]]),M([[2,-2],[-2,2]]))
+for lam,r in [(0,1),(4,-1)]:
+ T=M([[2-lam,-1],[1,0]])
+ N=T-r*eye(2)
+ assert N!=Z(2) and N*N==Z(2)
+ assert T**37==r**37*eye(2)+37*r**36*N
+P=diag(s.ones(2)/2,s.ones(2)/2)
+res=(L-z*eye(4)).inv().applyfunc(lambda a:s.residue(a,z,0))
+assert res==-P
+a=M([1,0,1,0]);b=M([1,0,-1,0])
+assert P*a!=Z(4,1) and P*b!=Z(4,1)
+assert s.cancel((b.T*(L-z*eye(4)).inv()*a)[0]-1/((z-4)*(z-2)))==0
+D=s.hessian((x-y-w+z)**2+(x-w)**4,(x,y,w,z))
+ones=s.ones(4,1)
+assert same(D*ones,Z(4,1)) and not same(D*b,Z(4,1))
+# L + D at (x,y,w,z)=(1,0,0,0) has one zero eigenvalue rather than two.
+assert (L+D.subs({x:1,y:0,w:0,z:0})).rank()==3
+note('§§1.14,1.34,1.43 · (1.48–56, 1.164–165)',
+ 'Weights 1 and 2 on disjoint edges give eigenvalues 0,0,2,4. Both endpoint transfer matrices have nonzero nilpotent part with square zero, yielding linear growth. A shift-invariant Hessian annihilates the constant and lifts one relative zero mode.',
+ 'Each of the source and detector sees the zero eigenspace separately. Their joint matrix element is 1/[(z−4)(z−2)], regular at zero by cancellation. The bare pole cannot substitute for an observed pole.')
+# 3. Affine channel map with all non-ER terms nonzero. Negative gain, non-orthogonal frame.
+Xi=M([[1,1,0,0],[0,1,1,0],[0,0,1,1],[0,0,0,2]])
+gain=-R(1,4); W0=(s.ones(4)+eye(4))/200; W=W0+diag(2,1,3,4)/1000
+p=M([2,1,0,1])/40;q=M([1,0,1,-2])/40
+h=p*p.T-q*q.T; cc=diag(1,2,0,0)/1000
+out=g+h+cc+gain*Xi*(W-W0)*Xi.T
+assert out.det()<0 and out[1:,1:].is_positive_definite
+def inverse(y):return W0+Xi.inv()*y*Xi.inv().T/gain
+assert inverse(out-g-h-cc)==W
+for y in [out-g,out-g-h,out-g-cc]:assert inverse(y)!=W
+# Stronger than a repeated column. Distinct columns, fixed zero diagonal and positive off-diagonals.
+X=Xi.row_join(Xi[:,0]+Xi[:,1])
+d=M([-1,-1,0,0,1]);q=eye(5)[:,2]
+N=d*q.T+q*d.T
+W1=(s.ones(5)-eye(5))/200
+W2=W1+N/400
+assert X.rank()==4 and X*d==Z(4,1) and X*W1*X.T==X*W2*X.T and W1!=W2
+assert all(W2[i,i]==0 and all(W2[i,j]>0 for j in range(5) if i!=j) for i in range(5))
+y=g+gain*X*W1*X.T
+assert y.det()<0 and y[1:,1:].is_positive_definite
+note('§§2.7,2.12–13 · (2.16–19, 2.42, 2.47)',
+ 'Full-rank unequal columns, gain −1/4, reference weights and both phase and chromatic increments give the exact Lorentzian round trip. Omitting either increment changes the decoded weights.',
+ 'With a fifth distinct column equal to the first two summed, an invisible symmetric update d e₃ᵀ + e₃ dᵀ retains zero diagonal and positive off-diagonals. Even excluding self-weights does not restore uniqueness. Full-packet recovery presupposes the external context.')
+
+
+# 4. A nonorthogonal chart with nonzero shift, variable field metric and two nontrivial
+# chromatic fields in seven. All derivatives are taken before numerical specialization.
+U=M([[1,0,0,0],[R(1,3),1,0,0],[0,0,1,0],[0,0,0,1]])
+G=U.T*g*U
+y=s.Symbol("y",real=True);coords=(t,x,y,z); u,v,w=s.symbols("u v w")
+phi=M([u,v,w]); fields=M([x*t+t**2,x+t,t-x]); ev=dict(zip(phi,fields))
+C=M([[1+v**2,v*w],[v*w,2+w**2]])
+b=C*phi[1:,:]
+K=M([[3]]).row_join(b.T/5).col_join((b/5).row_join(C))
+potential=u*u/2+v*v+w*w
+F=fields.jacobian(coords)
+D=F.T*K.subs(ev)*F
+lag=lambda Y: -fro(Y,D)/2-potential.subs(ev)
+T=D+G*lag(G.inv())
+# Off-diagonal inverse metric variation probes both contraction and determinant terms.
+point={t:2,x:-1}; variation=M([[0,1,0,0],[1,-2,0,0],[0,0,1,0],[0,0,0,0]])
+Y=G.inv()+z*variation
+matter=lag(Y).subs(point)/s.sqrt(-Y.det())
+assert s.simplify(-2*matter.diff(z).subs(z,0)-fro(variation,T).subs(point))==0
+def div(Q):
+ return M([sum(Q[j,i].diff(coords[j]) for j in range(4)) for i in range(Q.cols)])
+el=div(G.inv()*F.T*K.subs(ev))-M([fro(G.inv(),F.T*K.diff(q).subs(ev)*F)/2+potential.diff(q).subs(ev) for q in phi])
+assert same(div(G.inv()*T),F.T*el)
+assert not same(F.T*el,Z(4,1))
+# Potential stationarity is independent of conservation for constant nonextremal fields.
+assert potential.diff(u).subs(u,1)==1 and div(-eye(4)/2)==Z(4,1)
+c,Gn=s.symbols("c Gn",positive=True)
+assert s.simplify((1/(2*c))/(c**3/(16*s.pi*Gn)))==8*s.pi*Gn/c**4
+note('§§1.184,1.241,1.253–254,2.9–10,3.54 · (1.307,1.362–363,2.23–34,3.157)',
+ 'A chart with nonzero shift, nonconstant nondiagonal chromatic metric, two active chromatic fields and five zero spectators verifies a mixed inverse-metric direction and ∇T = (Dφ)ᵀ EL off shell. The metric sign reverses under inverse-metric variation. Physical actions at x⁰ = ct give (1/2c)/(c³/16πG) = 8πG/c⁴.',
+ 'Constant phase 1 at nonstationary potential u²/2 has divergence-free stress and nonzero phase residual. This local test uses compactly supported variations, with no extrapolation to a null boundary or a joint.')
+# 5. Massive scattering family. Incoming energies fixed, outgoing legs adjust to emit tk.
+# The family is physical on 0 < t < 1. No specific scattering theory or full amplitude
+# is posited. Verify the conditional coefficient with nonconstant hard factors.
+k=M([1,0,0,1]);eps=diag(0,1,-1,0)
+pY=s.sqrt(9-5*t)
+legs=[M([-5,i*3,0,0]) for i in (-1,1)]+[M([5-t/2,0,i*pY,-t/2]) for i in (-1,1)]
+assert sum(legs,Z(4,1))+t*k==Z(4,1)
+beta=s.symbols('beta',positive=True)
+def amplitude(p):
+ P=p+t*k
+ assert s.expand(dot(p,p))==-16 and dot(p,k) in (-5,5)
+ den=s.expand(dot(P,P)+16)
+ B=beta*(g*(p*P.T+P*p.T)*g-g*(dot(p,P)+16))
+ assert same(B*(P-p),beta*den*g*p) and den==2*t*dot(p,k)
+ return s.cancel(t*(s.I*fro(eps,B)/2)*(-s.I)/(beta*den))
+terms=list(map(amplitude,legs))
+assert s.cancel(sum(terms)-(R(18,5)-t))==0
+xi=M([2,1,-1,5]);gauge=g*(k*xi.T+xi*k.T)*g
+Delta=sum(fro(gauge,p*p.T)/(2*dot(p,k)) for p in legs)
+assert s.simplify(Delta+t*dot(k,xi))==0
+scaled=sum((2+(i+1)*t)*d for i,d in enumerate(terms))+s.sqrt(t)
+assert s.limit(scaled,t,0,dir='+')==R(36,5)
+assert s.limit(scaled+terms[0],t,0,dir='+')!=R(36,5)
+tail=t/(1-s.exp(-t))
+assert s.limit(tail,t,0,dir='+')==1
+note('§1.33 · (1.160–163) with (1.307,2.23–25)',
+ 'Four signed massive legs with m=4 satisfy the mass shell and Σp=−tk exactly for 0<t<1. Each p·k is ±5. For the unit coupling and plus tensor the four scaled attachments sum to 18/5−t. Gauge variation is −t k·ξ. Hard factors 2+(i+1)t with scaled remainder √t give 36/5.',
+ 'Changing one hard limit changes the answer. The remainder Σexp(−nt) has scaled limit 1 despite every scaled fixed term vanishing. No claim about a microscopic scattering model follows.')
+# 6. Flat spatial slicing of de Sitter with unit H, non-holonomic non-diagonal frame.
+# For κ=2, Λ=1 use an independently constant potential U=1; its stress is -g.
+a=s.exp(t); metric=diag(-1,a**2,a**2,a**2)
+A=eye(4);A[1,1]=a;A[1,2]=x
+B=A.inv()
+gamma=[M(4,4,lambda i,j:sum(metric.inv()[i,r]*(metric[r,j].diff(coords[mu])+metric[r,mu].diff(coords[j])-metric[j,mu].diff(coords[r]))/2 for r in range(4))) for mu in range(4)]
+C=[clear(B*(gamma[i]*A+A.diff(coords[i]))) for i in range(4)]
+assert all(same(A*C[i]*B-A.diff(coords[i])*B,gamma[i]) for i in range(4))
+def dirder(Y,i):return sum((A[m,i]*Y.diff(coords[m]) for m in range(4)),Z(*Y.shape))
+def comb(Y,V):return sum((V[i]*Y[i] for i in range(4)),Z(*Y[0].shape))
+Cs=[comb(C,A[:,i]) for i in range(4)]
+K=A.T*metric*A
+assert all(same(dirder(K,i),Cs[i].T*K+K*Cs[i]) for i in range(4))
+def curv(i,j):
+ f=B*(dirder(A[:,j],i)-dirder(A[:,i],j))
+ assert same(Cs[i][:,j]-Cs[j][:,i],f)
+ raw=dirder(Cs[j],i)-dirder(Cs[i],j)+Cs[i]*Cs[j]-Cs[j]*Cs[i]
+ return clear(raw-comb(Cs,f)),clear(raw)
+pairs={(i,j):curv(i,j) for i in range(4) for j in range(4)}
+def ric(k):return M(4,4,lambda b,d:sum(pairs[c,d][k][c,b] for c in range(4)))
+assert same(ric(0),3*K) and not same(ric(1),3*K)
+scalar=s.simplify((K.inv()*ric(0)).trace());assert scalar==12
+Ein=ric(0)-K*scalar/2
+source=-K
+residual=Ein+K-2*source
+assert same(B.T*residual*B,Z(4)) and same(B.T*source*B,-metric)
+assert same(B.T*(Ein+K-source)*B,-metric)
+# H→−H reverses extrinsic curvature at t=0 but preserves the constraint.
+for sign in (-1,1):
+ q=sign*eye(3);assert q.trace()**2-(q*q).trace()==2*1+2*2*1
+note('§§2.1,2.9,2.11–14 · (2.26,2.35–47)',
+ 'On g = diag(−1,e²ᵗ,e²ᵗ,e²ᵗ), use e₁=eᵗ∂ₓ, e₂=∂ᵧ+x∂ₓ and the two other coordinate vectors. Metric compatibility, zero torsion and both connection directions hold. The native Ricci tensor is 3K, scalar 12. A constant unit potential gives T=−g. Λ=1 and κ=2 give zero residual in both frames.',
+ 'Removing the bracket changes Ricci. Replacing κ by 1 gives residual −g. At t=0, the expanding and contracting slicings have identical spatial metric and source but opposite extrinsic curvatures. Both satisfy the Hamiltonian constraint, illustrating the need for retained initial data.')
+assert len(records)==6

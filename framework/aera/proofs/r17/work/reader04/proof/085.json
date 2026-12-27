@@ -1,0 +1,3575 @@
+{
+ "C01/section-16-499": {
+  "unit": "C01/section-16-499",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1471 1472",
+  "input_hash": "13063779e3aea6df991fe9add676a94a808fe4d86bda530e0dc2bef9cca24d19",
+  "current": "13063779e3aea6df991fe9add676a94a808fe4d86bda530e0dc2bef9cca24d19",
+  "graph": "009c358a6373c76224189c1a9dabb99653cea37e63453af93432cd7f8829cd60",
+  "conclusion": "The chart is everywhere defined on the complex plane.",
+  "stress_test": "Denominator and orientation survive pole and axis tests.",
+  "archive": {
+   "analysis": "r16/df5d3eac6d5547601e52cb8e360d9aa3116d6eb26d4692a444281aaaa78f7065.json",
+   "challenge": "r16/cb9d022957b92cb9ad54c82c3f6cf9e9e0bc9b1a926094d4377ab62c86fbf72e.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [
+   "C01/section-16-500",
+   "C01/section-16-501",
+   "C01/section-16-502",
+   "C01/section-16-505",
+   "C01/section-16-508"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-499~1": {
+    "body": "16.499 Definition SR1 — Riemann Address",
+    "page": "1471",
+    "body_sha256": "9189503f6798a2f9b71dd1ea68d0d2cab999ef2721d40e4bfaab7bfc646c185b",
+    "originals": [
+     "C01/section-16-499~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The address is the preimage parameter, not another physical coordinate.",
+    "challenge": "A real-only input cannot cover arbitrary sphere longitude.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-499~2": {
+    "body": "Let",
+    "page": "1471",
+    "body_sha256": "e947a3d4f4a1b23611f8aa204b2bb149785cfb02f5ccc687d1eb10b059e0d5aa",
+    "originals": [
+     "C01/section-16-499~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The binding introduces the real and imaginary parts.",
+    "challenge": "The components are parameters, not complex variables independently.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-499~3": {
+    "body": "〔C01#69 \\zeta=u+iv\\in\\mathbb C. \\tag{16.33}〕",
+    "page": "1471",
+    "body_sha256": "1a474dfb34c65f533cee54efdd293b1f17c9731ab04078a0ee5ad6bf32a4a00d",
+    "originals": [
+     "C01/section-16-499~3"
+    ],
+    "formulas": "C01#69",
+    "figures": "",
+    "applied": [],
+    "analysis": "Writing ζ=u+iv fixes the sign of the second coordinate.",
+    "challenge": "ζ=i fixes u=0,v=1.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-499~4": {
+    "body": "The inverse stereographic projection into the Riemann sphere is",
+    "page": "1472",
+    "body_sha256": "3f1a1866a620ccb6eb6acd50cff1029edf3b60c0651206ac3b814e341c2ea083",
+    "originals": [
+     "C01/section-16-499~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The target is the sphere under inverse projection.",
+    "challenge": "Choosing the south pole as projection center would reverse the subsequent sign convention.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-499~5": {
+    "body": "〔C01#70 X=\\frac{2u}{1+u^2+v^2},\\quad Y=\\frac{2v}{1+u^2+v^2},\\quad Z=\\frac{u^2+v^2-1}{1+u^2+v^2}. \\tag{16.34}〕",
+    "page": "1472",
+    "body_sha256": "340850f6b9cae53fcbd670d273ec8b8eba5769819362fbceafbab3287f17643f",
+    "originals": [
+     "C01/section-16-499~5"
+    ],
+    "formulas": "C01#70",
+    "figures": "",
+    "applied": [],
+    "analysis": "Put r²=u²+v². The line from north pole (0,0,1) to (u,v,0) has point (tu,tv,1−t). Its second sphere intersection has t=2/(1+r²), yielding (16.34).",
+    "challenge": "The formula maps i to (0,1,0), zero to the south pole and |ζ|→∞ to the north pole. No finite denominator vanishes.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-500": {
+  "unit": "C01/section-16-500",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1472",
+  "input_hash": "44709994a720355fc5574ce6cfe9ca5504a473ec0bde67ac9572d94181f3ca1a",
+  "current": "44709994a720355fc5574ce6cfe9ca5504a473ec0bde67ac9572d94181f3ca1a",
+  "graph": "fc4c1a9d07c456fbcdc0b34e69230c1baf0ec56878baa9c451bc8a6c753dd4e0",
+  "conclusion": "The formulas map every finite address to the sphere. The common positive denominator in the three components permits a direct norm check.",
+  "stress_test": "Closure leaves provenance as extra structure. The common positive denominator in the three components permits a direct norm check.",
+  "archive": {
+   "analysis": "r16/3dcd760b0f47947ed5523edafafb40f6334705a4f960b546efdae4d1d420b036.json",
+   "challenge": "r16/8812098116a267f46cb683cb16c038e778748603ded11c49e36badbb0b154d2c.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-499"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-499": {
+    "original": "13063779e3aea6df991fe9add676a94a808fe4d86bda530e0dc2bef9cca24d19",
+    "current": "13063779e3aea6df991fe9add676a94a808fe4d86bda530e0dc2bef9cca24d19",
+    "signature": "009c358a6373c76224189c1a9dabb99653cea37e63453af93432cd7f8829cd60",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-501"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-500~1": {
+    "body": "16.500 Theorem SRT1 — Sphere Closure",
+    "page": "1472",
+    "body_sha256": "0b5b5c737db97dee88201944a6e8154fd1c0e44ddd77e2fcb72f29d91988cc3b",
+    "originals": [
+     "C01/section-16-500~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Sphere closure names a norm identity.",
+    "challenge": "A theorem of physical compactness would require premises outside the chart.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-500~2": {
+    "body": "〔C01#71 X^2+Y^2+Z^2=1. \\tag{16.35}〕",
+    "page": "1472",
+    "body_sha256": "20a7366e66154fc44ebed46f6d6d485cf6de369b9f18a13662f69c215af6d7e2",
+    "originals": [
+     "C01/section-16-500~2"
+    ],
+    "formulas": "C01#71",
+    "figures": "",
+    "applied": [],
+    "analysis": "Squaring gives numerator 4r²+(r²−1)²=(1+r²)² and denominator (1+r²)².",
+    "challenge": "At 1+i, (2/3,2/3,1/3) has norm one. The sign of Z agrees with the exterior of the unit disk.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-500~3": {
+    "body": "This identity is downstream of the projection formulas; it does not erase their ancestry.",
+    "page": "1472",
+    "body_sha256": "f9d169e2e616406f2584c9108fcc6d22a85128850a1d451247cfcae2d71a1d41",
+    "originals": [
+     "C01/section-16-500~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The norm alone does not specify which address maps to a given point. The construction supplies that extra relation.",
+    "challenge": "Reflecting Y is norm preserving but changes a nonreal address, exposing why the norm alone is insufficient.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-500~4": {
+    "body": "Figure 16.93. Theorem SRT1 — Sphere Closure. Inverse stereographic projection associates a complex coordinate to a point of the Riemann sphere. This is conventional mathematics used to present the manuscript’s complex-branch inheritance construction. Conditions: The chart omits the compactification point; The sphere is a mathematical target, not a physical ambient universe. Conventional mathematical realization / calculated example. §16.500",
+    "page": "1472",
+    "body_sha256": "1eaaa88d2aea792dec2a7e4234d184b9c785945f9aa98da27095b44352537e78",
+    "originals": [
+     "C01/section-16-500~4"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0136",
+    "applied": [],
+    "analysis": "The rendered finite address and blue sphere are consistent with a chart omitting the compactifying north pole.",
+    "challenge": "A visible full wireframe cannot assert surjectivity of the finite chart. The accompanying condition states the omitted point.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-502": {
+  "unit": "C01/section-16-502",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1473 1474",
+  "input_hash": "0941327b5a31f7df8cab7479701190276f2555749bfdab8bd85079da44385758",
+  "current": "0941327b5a31f7df8cab7479701190276f2555749bfdab8bd85079da44385758",
+  "graph": "c194916d57894a9da99c39157ba2510e247d4a76b82a500c8211c3da03fc1556",
+  "conclusion": "Scaling equivalence preserves the ratio and the infinity chart. Homogeneous coordinates extend the finite address of SR1.",
+  "stress_test": "Projective scale and pair ordering remain separate. Homogeneous coordinates extend the finite address of SR1.",
+  "archive": {
+   "analysis": "r16/cfd2624e958599d608aced2a1f05f64487aa47bb1e1d58cee0311f89d6a3b9e1.json",
+   "challenge": "r16/00015dc47b2334289602d8f6a08cb143aff546139cc61ddf4188bbf6e0a276d1.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-499"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-499": {
+    "original": "13063779e3aea6df991fe9add676a94a808fe4d86bda530e0dc2bef9cca24d19",
+    "current": "13063779e3aea6df991fe9add676a94a808fe4d86bda530e0dc2bef9cca24d19",
+    "signature": "009c358a6373c76224189c1a9dabb99653cea37e63453af93432cd7f8829cd60",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-503",
+   "C01/section-16-504",
+   "C01/section-16-507",
+   "C01/section-16-508",
+   "C01/section-16-509"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-502~1": {
+    "body": "16.502 Definition SR3 — Homogeneous Ordered Lift",
+    "page": "1473",
+    "body_sha256": "9ecc2b87bfb660c008c5b8c7e421a9672155d1971df8de0d23b90878aa1dc364",
+    "originals": [
+     "C01/section-16-502~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The homogeneous lift retains order.",
+    "challenge": "Interchanging slots generically reciprocates the finite ratio rather than preserving it.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-502~2": {
+    "body": "Represent a Riemann point by a nonzero ordered complex pair",
+    "page": "1473",
+    "body_sha256": "23c84009f1ddd893f719821411f45dd8606cdfcfeb0b7083812735463160cbc6",
+    "originals": [
+     "C01/section-16-502~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Nonzero means excluding only the pair (0,0).",
+    "challenge": "The legitimate pair (0,1) tests that nonzero need not mean each entry is nonzero.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-502~3": {
+    "body": "〔C01#73 U|V \\tag{16.37}〕",
+    "page": "1473",
+    "body_sha256": "bcbcbe675175883227f3ce6a5ac8b70b11a5588e80e03220a0eaab429b1d3e0e",
+    "originals": [
+     "C01/section-16-502~3"
+    ],
+    "formulas": "C01#73",
+    "figures": "",
+    "applied": [],
+    "analysis": "The bar separates two complex slots.",
+    "challenge": "U|V cannot mean quotient alone since V may vanish.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-502~4": {
+    "body": "with projective ratio 〔C01#74 \\zeta=U/V〕 where 〔C01#75 V\\ne0〕 , modulo common nonzero complex scaling. The pair 〔C01#76 (U,V)〕 is denoted 〔C01#77 (A,B)〕 in §10.85, reserving its final uppercase 〔C01#78 V〕 for the organization-lift coordinate. The present pair notation and the final five-coordinate notation refer to different levels.",
+    "page": "1473",
+    "body_sha256": "2e92c848a686ba174f93b1f9b814897f60eaf7ea1b66930a005c4c5267cb16b5",
+    "originals": [
+     "C01/section-16-502~4"
+    ],
+    "formulas": "C01#74 C01#75 C01#76 C01#77 C01#78",
+    "figures": "",
+    "applied": [],
+    "analysis": "A common nonzero multiplier cancels in U/V. Finite classes have representative (ζ,1), and the remaining class has (1,0). Renaming the pair A,B avoids conflict with the suspension coordinate.",
+    "challenge": "Using the outer V as denominator would fail already on the suspension equator. The local names are distinguished.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-502~5": {
+    "body": "Figure 16.95. Definition SR3 — Homogeneous Ordered Lift. Two linked circles give a three-dimensional analogy for nontrivial fiber linking in Hopf-type geometry. Actual Hopf fibers live in S³ and project to CP¹≅S²; this drawing is only a recognizable projected link. Conditions: Finite embedded circles are used as an analogy; The source’s unit-norm conditions and Hopf map must be retained independently. Conventional mathematical realization / calculated example. §16.502",
+    "page": "1474",
+    "body_sha256": "32806c1dd4a744a1ab10f32c93be2a05b1e35e64404c4350f0d0189653a8107e",
+    "originals": [
+     "C01/section-16-502~5"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0138",
+    "applied": [],
+    "analysis": "The amended panel preserves both projected traces and alternates overpasses. Signed planar crossings have opposite signs before accounting for which loop is over. Their link has absolute linking number one. The panel remains an analogy.",
+    "challenge": "A single upper loop at both crossings would represent the unlink. The corrected derivative gives blue above at the top and violet above below. All three related source hashes match the reviewed replacements.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-501": {
+  "unit": "C01/section-16-501",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1472 1473",
+  "input_hash": "4c9c9fd3ba03d9c000e40f589ac5dc90e5eeb9a51b6dc54877eae62060ac29fa",
+  "current": "4c9c9fd3ba03d9c000e40f589ac5dc90e5eeb9a51b6dc54877eae62060ac29fa",
+  "graph": "4a3169a5be98f2ee42e65bfb19c607714376ac002c270e295099070ff78058d3",
+  "conclusion": "Finite address recovery is two-sided on the punctured sphere. Division by one minus the third component inverts the common scale in (16.34).",
+  "stress_test": "The inverse fails only at the excluded sphere point. Division by one minus the third component inverts the common scale in (16.34).",
+  "archive": {
+   "analysis": "r16/1d79da5336b7a6fa3e7380a5743978ec4a10b58c610434df80f3846312e454e7.json",
+   "challenge": "r16/455c37d1ed0ccaae9ab8ff61a2797ed0d8c3fad275c4c1d91db4d3a7383e43da.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-499",
+   "C01/section-16-500"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-499": {
+    "original": "13063779e3aea6df991fe9add676a94a808fe4d86bda530e0dc2bef9cca24d19",
+    "current": "13063779e3aea6df991fe9add676a94a808fe4d86bda530e0dc2bef9cca24d19",
+    "signature": "009c358a6373c76224189c1a9dabb99653cea37e63453af93432cd7f8829cd60",
+    "application": "stable statement"
+   },
+   "C01/section-16-500": {
+    "original": "44709994a720355fc5574ce6cfe9ca5504a473ec0bde67ac9572d94181f3ca1a",
+    "current": "44709994a720355fc5574ce6cfe9ca5504a473ec0bde67ac9572d94181f3ca1a",
+    "signature": "fc4c1a9d07c456fbcdc0b34e69230c1baf0ec56878baa9c451bc8a6c753dd4e0",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-501~1": {
+    "body": "16.501 Definition SR2 — Recovery",
+    "page": "1472",
+    "body_sha256": "6fd2018a03c8f0a9fc303c4e3ccde4135b9fb2447c4db97aeda8e979e22be84c",
+    "originals": [
+     "C01/section-16-501~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The object recovered is ζ.",
+    "challenge": "Recovery of a phase would be stronger than the asserted SR2 claim.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-501~2": {
+    "body": "Away from the compactification point,",
+    "page": "1472",
+    "body_sha256": "8ac26a795320a4744e92ee34e2ee8ee94deeb42203d1fd6469281ba3c0610464",
+    "originals": [
+     "C01/section-16-501~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "On the real unit sphere Z=1 occurs only at the north pole.",
+    "challenge": "The denominator near north can be arbitrarily small. No uniform conditioning bound follows.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-501~3": {
+    "body": "〔C01#72 \\zeta=\\frac{X+iY}{1-Z}. \\tag{16.36}〕",
+    "page": "1472",
+    "body_sha256": "926622016062d941e76eea28eb947a1f31ab80cd383e04d1354e51dae65b39ea",
+    "originals": [
+     "C01/section-16-501~3"
+    ],
+    "formulas": "C01#72",
+    "figures": "",
+    "applied": [],
+    "analysis": "The numerator is 2ζ/(1+r²) and denominator is 2/(1+r²). Their ratio is ζ.",
+    "challenge": "Using 1+Z instead fails at zero address. The printed minus sign avoids it.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-501~4": {
+    "body": "Thus the complex address is recoverable on the stated chart.",
+    "page": "1472",
+    "body_sha256": "d59441e589310d4229253b6f8868bbaa40fdc488bcb8bf0e79677c3e5b5feb7a",
+    "originals": [
+     "C01/section-16-501~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Conversely the recovered modulus squared is (1+Z)/(1−Z). Substitution into the three projection formulas restores (X,Y,Z).",
+    "challenge": "The south pole gives ζ=0 and equator gives |ζ|=1, testing reverse substitution.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-501~5": {
+    "body": "Figure 16.94. Definition SR2 — Recovery. The upper chain carries explicit local identity witnesses, while the lower arrow shows why matching endpoint labels alone do not provide a valid transport proof. Persistence is recoverability under declared invariants. Conditions: Witness composition must exist on the admitted path; No unique physical identity map is asserted. Source-scoped semantic/typed diagram. §16.501",
+    "page": "1473",
+    "body_sha256": "e9e5b422d3a15fbf5b8d81eec6412ae99248ea616e60733ffd018ca5e9f333a1",
+    "originals": [
+     "C01/section-16-501~5"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0137",
+    "applied": [],
+    "analysis": "The upper arrows of Figure 16.94 represent composable witnesses. Here the witness is the explicit inverse rather than equality of endpoint labels in the lower row.",
+    "challenge": "A chain with an absent middle witness would not prove transport. The lower dashed connection is explicitly insufficient.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-508": {
+  "unit": "C01/section-16-508",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1477",
+  "input_hash": "b7be99c0ccd153c5bb10965b8977419e5e2c508bb4e3de7f59bc67d40a7c446a",
+  "current": "b7be99c0ccd153c5bb10965b8977419e5e2c508bb4e3de7f59bc67d40a7c446a",
+  "graph": "2874c072a1406bfe8d4abdf553d3e8dbed5900eb353c96283fc5f3659887a847",
+  "conclusion": "Invertibility is weaker than a round isometry or distinguished SU(2) lift. The finite coordinate, infinity and homogeneous action give an explicit countermodel.",
+  "stress_test": "The revised counterexample separates projective recovery from unitarity. The finite coordinate, infinity and homogeneous action give an explicit countermodel.",
+  "archive": {
+   "analysis": "r16/634a48cd79fbf3e850181cb0f630c21934255a39ca885074edcd36176ff07105.json",
+   "challenge": "r16/75fff44c9715cb4efd5797f2a928adf406eb5cf68fda248c19a787c0c227e2a6.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-499",
+   "C01/section-16-502"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-499": {
+    "original": "13063779e3aea6df991fe9add676a94a808fe4d86bda530e0dc2bef9cca24d19",
+    "current": "13063779e3aea6df991fe9add676a94a808fe4d86bda530e0dc2bef9cca24d19",
+    "signature": "009c358a6373c76224189c1a9dabb99653cea37e63453af93432cd7f8829cd60",
+    "application": "stable statement"
+   },
+   "C01/section-16-502": {
+    "original": "0941327b5a31f7df8cab7479701190276f2555749bfdab8bd85079da44385758",
+    "current": "0941327b5a31f7df8cab7479701190276f2555749bfdab8bd85079da44385758",
+    "signature": "c194916d57894a9da99c39157ba2510e247d4a76b82a500c8211c3da03fc1556",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-508~1": {
+    "body": "16.508 No-Go SRN2 — Recoverability Does Not Force SU(2)",
+    "page": "1477",
+    "body_sha256": "2d597c2683cd0b4f7320621e0102f556272a818240d5e629ae84745ef7669152",
+    "originals": [
+     "C01/section-16-508~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The proposed implication is tested by an invertible projective map.",
+    "challenge": "Choosing a group of symmetry lifts requires more than a chart inverse.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-508~2": {
+    "body": "Doubling the complex coordinate is an invertible projective transformation fixing zero and infinity. It moves the unit circle off the equator, so it is not a round isometry. Requiring a Hermitian norm on the lifts restricts linear symmetries to unitary maps. Restricting further to determinant one gives SU(2), but opposite lifts have the same projective action.",
+    "page": "1477",
+    "body_sha256": "20d7f0399418ff1aa5420d62916f6c601caae2e6026993edab814167e5816882",
+    "originals": [
+     "C01/section-16-508~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The diagonal complex action (U,V)↦(2U,V) preserves the projective relation and is invertible. At |ζ|=1 it gives Z=3/5 instead of 0, changing distance to the fixed north pole. A norm-preserving complex linear lift is unitary by polarization. Determinant one selects SU(2), with opposite lifts giving one map on lines.",
+    "challenge": "Even rescaling diag(2,1) by 1/√2 gives determinant one while preserving its unequal singular values. The resulting projective action is still nonisometric, and ±I both act trivially on lines.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-497": {
+  "unit": "C01/section-16-497",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1470 1471",
+  "input_hash": "6ede3bd821ef5e0724b747c1ae858f04ace0e144e8c73b8d341f6725cc49fe7e",
+  "current": "6ede3bd821ef5e0724b747c1ae858f04ace0e144e8c73b8d341f6725cc49fe7e",
+  "graph": "648fae8f7e76eaa7f2e8cb048d28100248081092ef64124e115e5eec123be8b7",
+  "conclusion": "Normalization and retention are distinct requirements. The suspension formula of §10.85 supplies the outer operation referenced here.",
+  "stress_test": "A mere five-coordinate norm does not supply ancestry. The suspension formula of §10.85 supplies the outer operation referenced here.",
+  "archive": {
+   "analysis": "r16/17bb826da90b1b8b39b807698a0a18e8f56293fff181d7fb642d9af765c23601.json",
+   "challenge": "r16/de1a213fccfa8ffa5dc86c7b5d0838a72f082759d52688fdaa8e5081a313b30f.json"
+  },
+  "premise_intersection": [
+   "Transduction/section-10-85"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Transduction/section-10-85": {
+    "original": "e07d1dff75ecf911301791597b24e843ca7191f15ffa119141bcdc59a3dbca24",
+    "current": "e07d1dff75ecf911301791597b24e843ca7191f15ffa119141bcdc59a3dbca24",
+    "signature": "b83fde83c4517333435ea6c7c02340793b5d6f1d7993e634aab28f15549282be",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-497~1": {
+    "body": "16.497 SQUARE-ROOT INHERITANCE, RIEMANN COMPACTIFICATION, AND HOPF LIFT",
+    "page": "1470",
+    "body_sha256": "ffd043f84df44814651b1c25f355d956672e8e716cdba346e7f357231641133b",
+    "originals": [
+     "C01/section-16-497~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading lists the three levels of the construction in order.",
+    "challenge": "Taking a new square root at every stage would introduce multiple unrecorded branch decisions.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-497~2": {
+    "body": "The complex identity admitted at the initial distinction is carried through explicitly defined representations. The construction below supplies the ordered Riemann/Hopf input to the inherited five-coordinate state of §10.85; its normalization and recovery are separate parts of that specification.",
+    "page": "1470",
+    "body_sha256": "f5f1af3b18d7257113686e682f7a7f6e01d4066fc04e7796c8c15ffc5d1428f2",
+    "originals": [
+     "C01/section-16-497~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A finite address determines a Riemann direction. A normalized ordered lift also needs phase. Scaling by √(1−ν²) and appending ν recovers that representative only when |ν|<1 or separate pole data are supplied.",
+    "challenge": "Changing only the phase leaves the Riemann point fixed. Recovering its lift from that projection alone would fail.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-497~3": {
+    "body": "Figure 16.92. SQUARE-ROOT INHERITANCE, RIEMANN COMPACTIFICATION, AND HOPF LIFT. Inverse stereographic projection associates a complex coordinate to a point of the Riemann sphere. This is conventional mathematics used to present the manuscript’s complex-branch inheritance construction. Conditions: The chart omits the compactification point; The sphere is a mathematical target, not a physical ambient universe. Conventional mathematical realization / calculated example. §16.497",
+    "page": "1471",
+    "body_sha256": "23b9ad1ee8da494cd0ebb3a2abe5f62c3c346071065c8ee9c1258c802dde7224",
+    "originals": [
+     "C01/section-16-497~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0135",
+    "applied": [],
+    "analysis": "The sphere panel marks a finite complex coordinate and its image. It explicitly limits the picture to a chart of a mathematical carrier.",
+    "challenge": "At the north pole no finite chart coordinate gives Z=1. The caption explicitly omits this case.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-498": {
+  "unit": "C01/section-16-498",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1471",
+  "input_hash": "588625c0f867d85133c25fc5b7fa0f666948a40a8106bf7f8b713eba11354b95",
+  "current": "588625c0f867d85133c25fc5b7fa0f666948a40a8106bf7f8b713eba11354b95",
+  "graph": "69d001b341347f10b7c75021dacba8a0f95957e2f18437ae35ce03dc1fee6fed",
+  "conclusion": "Root sets and the chosen branch are distinguished. The initial encoding uses (10.159a) and descendant recovery is limited by the lawful ladder domain.",
+  "stress_test": "The discrete branch is recoverable under the stated choices. The initial encoding uses (10.159a) and descendant recovery is limited by the lawful ladder domain.",
+  "archive": {
+   "analysis": "r16/768d10715d1a173b80727d8820267db16f8d4386795db7b15d9308c1ae7fb590.json",
+   "challenge": "r16/a7040ea5db2d2796e1f83eef0d26c3146927413c85864bcefa3ffa3240e5c4be.json"
+  },
+  "premise_intersection": [
+   "Transduction/section-10-85"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Transduction/section-10-85": {
+    "original": "e07d1dff75ecf911301791597b24e843ca7191f15ffa119141bcdc59a3dbca24",
+    "current": "e07d1dff75ecf911301791597b24e843ca7191f15ffa119141bcdc59a3dbca24",
+    "signature": "b83fde83c4517333435ea6c7c02340793b5d6f1d7993e634aab28f15549282be",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-498~1": {
+    "body": "16.498 Rule SR0 — Complex Admission",
+    "page": "1471",
+    "body_sha256": "78355507d213069f9c293be323362b79976f88f8159054191581a6c601bcf4b9",
+    "originals": [
+     "C01/section-16-498~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The rule specifies where complex labels enter.",
+    "challenge": "An analytic square-root function on the entire plane is unnecessary.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-498~2": {
+    "body": "At the 〔C01#62 S^0〕 distinction,",
+    "page": "1471",
+    "body_sha256": "e15170e4d8dae211622f8a9e3a3a23fc7564c7841054567223dc926ca3029641",
+    "originals": [
+     "C01/section-16-498~2"
+    ],
+    "formulas": "C01#62",
+    "figures": "",
+    "applied": [],
+    "analysis": "At dimension zero the unit sphere has two points.",
+    "challenge": "The zero-sphere is not the number zero.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-498~3": {
+    "body": "〔C01#63 S^0=\\{-1,+1\\}. \\tag{16.31}〕",
+    "page": "1471",
+    "body_sha256": "0bdb3a73d585d2292710c55b9bd6be368f3492193d9c4ce4b29d42f9231a6644",
+    "originals": [
+     "C01/section-16-498~3"
+    ],
+    "formulas": "C01#63",
+    "figures": "",
+    "applied": [],
+    "analysis": "The real unit norm constraint gives precisely the two signs in (16.31).",
+    "challenge": "Adding 0 to the carrier would violate unit norm.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-498~4": {
+    "body": "The historical notation lists all algebraic roots of the two initial values:",
+    "page": "1471",
+    "body_sha256": "9fe916e52b6ae324b21a36d338b1a211f2aaa5433dd970d39f633cbcb6491cea",
+    "originals": [
+     "C01/section-16-498~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Historical root notation is explicitly multivalued.",
+    "challenge": "Principal square roots alone would omit two listed solutions.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-498~5": {
+    "body": "〔C01#64 \\sqrt{-1}=\\pm i,\\qquad \\sqrt{+1}=\\pm1. \\tag{16.32}〕",
+    "page": "1471",
+    "body_sha256": "7eabe13207ccbf6afca2185f680953e469236e8981d8cdc8c92cc326d58f2ab7",
+    "originals": [
+     "C01/section-16-498~5"
+    ],
+    "formulas": "C01#64",
+    "figures": "",
+    "applied": [],
+    "analysis": "The factorizations (r−i)(r+i) and (r−1)(r+1) exhaust the degree-two solutions.",
+    "challenge": "Substitution gives (−i)²=−1 and (−1)²=1 also, checking both signs.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-498~6": {
+    "body": "Here the signs in (16.32) describe the solution sets of 〔C01#65 r^2=-1〕 and 〔C01#66 r^2=+1〕 , respectively, rather than a single-valued analytic square-root function. The inherited construction chooses 〔C01#67 f(+1)=1〕 and 〔C01#68 f(-1)=i〕 , as in (10.159a); squaring recovers each initial state. Alternative branches need their own labels when they are distinguished.",
+    "page": "1471",
+    "body_sha256": "ed5622e29ca6aaf8bfc31c0f8387eed6a681d400855b367d0597d4d807bf752c",
+    "originals": [
+     "C01/section-16-498~6"
+    ],
+    "formulas": "C01#65 C01#66 C01#67 C01#68",
+    "figures": "",
+    "applied": [],
+    "analysis": "Restricting to 1,i makes squaring a left inverse for the two labels. Branch sign beyond that choice requires extra information.",
+    "challenge": "Squaring cannot distinguish i and −i. The chosen source encoding includes only one, and the alternative-label warning matters.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-498~7": {
+    "body": "The operative Genesis rule is not “take a square root at every dimension.” It is:",
+    "page": "1471",
+    "body_sha256": "66e45be0f8c02b64e72f936645968e741d69a9d94d48c31ab13cfa367c7e44cd",
+    "originals": [
+     "C01/section-16-498~7"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Subsequent operations are projection and lift with recoverability constraints.",
+    "challenge": "The actual next formula has no iterated root ambiguity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-498~8": {
+    "body": "the complex identity admitted by this operation remains recoverable through every lawful descendant representation in the declared projection ladder.",
+    "page": "1471",
+    "body_sha256": "3f1a864b7bc2f85804f5ef8f1f0a398b7d4d3799bac37650a41d6c2cfb668aff",
+    "originals": [
+     "C01/section-16-498~8"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "At a lawful nonpolar descendant recover the norm-one pair, then the projective ratio on the finite sign chart, then its square. The declaration requires retained witnesses where a projection alone would fail.",
+    "challenge": "At ν=1 the suspension identifies every q. No pole recovery from five coordinates alone is claimed on the declared nonpolar recovery chart.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-503": {
+  "unit": "C01/section-16-503",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1474 1475",
+  "input_hash": "d120d75a56f753a1364976329c0177c324c5e150faa78c9332b225e07914c00e",
+  "current": "d120d75a56f753a1364976329c0177c324c5e150faa78c9332b225e07914c00e",
+  "graph": "e38cbd927c6a1915ca2a8f477130418b6882a7e30830759e9f73ec9885b35ce1",
+  "conclusion": "A local circle parameter survives the unit-norm constraint. The finite representative is normalized here. The infinity chart is (10.159k).",
+  "stress_test": "Phase is local and cannot be recovered from the projected address alone. The finite representative is normalized here. The infinity chart is (10.159k).",
+  "archive": {
+   "analysis": "r16/dbb2509645874f3910034b54aa0d2672c89abbe048997410cf6e4819bc0b9895.json",
+   "challenge": "r16/c95d4a3de39e07544f7d21be5230657cf427ac9a16a68e2651c12c12ba5f5e14.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-502",
+   "Transduction/section-10-85"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-502": {
+    "original": "0941327b5a31f7df8cab7479701190276f2555749bfdab8bd85079da44385758",
+    "current": "0941327b5a31f7df8cab7479701190276f2555749bfdab8bd85079da44385758",
+    "signature": "c194916d57894a9da99c39157ba2510e247d4a76b82a500c8211c3da03fc1556",
+    "application": "stable statement"
+   },
+   "Transduction/section-10-85": {
+    "original": "e07d1dff75ecf911301791597b24e843ca7191f15ffa119141bcdc59a3dbca24",
+    "current": "e07d1dff75ecf911301791597b24e843ca7191f15ffa119141bcdc59a3dbca24",
+    "signature": "b83fde83c4517333435ea6c7c02340793b5d6f1d7993e634aab28f15549282be",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-504",
+   "C01/section-16-505"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-503~1": {
+    "body": "16.503 Definition SR4 — Norm-One Phase Lift",
+    "page": "1474",
+    "body_sha256": "caed2d75389e7dd651f04467fcc3fd7956a74854ae7760966e1d41a7055f23d0",
+    "originals": [
+     "C01/section-16-503~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The lift keeps a phase rather than passing directly to the quotient.",
+    "challenge": "Treating the unit condition as fixing a unique representative would remove the circle.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-503~2": {
+    "body": "A normalized representative may be written",
+    "page": "1474",
+    "body_sha256": "5d30a82e4b41b469041465c78e47f3c46948ebdd8df3756aa55583ae281aa807",
+    "originals": [
+     "C01/section-16-503~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Starting from (ζ,1), its positive length is √(1+|ζ|²).",
+    "challenge": "An arbitrary λ of modulus two fails normalization.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-503~3": {
+    "body": "〔C01#79 U=e^{i\\theta}\\frac{\\zeta}{\\sqrt{1+|\\zeta|^2}},\\qquad V=e^{i\\theta}\\frac{1}{\\sqrt{1+|\\zeta|^2}}. \\tag{16.38}〕",
+    "page": "1474",
+    "body_sha256": "2fee065b3acc4e31070ef540e33a699ec3cfb54e5d9a58d68838f20befe7c4f1",
+    "originals": [
+     "C01/section-16-503~3"
+    ],
+    "formulas": "C01#79",
+    "figures": "",
+    "applied": [],
+    "analysis": "Dividing by that length and multiplying by e^{iθ} gives all norm-one multiples.",
+    "challenge": "At ζ=0 the lower slot retains e^{iθ}, checking the choice of chart.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-503~4": {
+    "body": "Then",
+    "page": "1474",
+    "body_sha256": "0597f441dcca7c9bb0a79da4d94d03c523c031a3384009afff47ac1fd1a72b95",
+    "originals": [
+     "C01/section-16-503~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Taking moduli removes the phase factor.",
+    "challenge": "The numerator’s phase contributes no residual scale.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-503~5": {
+    "body": "〔C01#80 |U|^2+|V|^2=1. \\tag{16.39}〕",
+    "page": "1474",
+    "body_sha256": "e499100a440862bc8bfcf005da0c31627877157a494d3510cdb65932b4e6f43c",
+    "originals": [
+     "C01/section-16-503~5"
+    ],
+    "formulas": "C01#80",
+    "figures": "",
+    "applied": [],
+    "analysis": "The sum becomes (|ζ|²+1)/(1+|ζ|²)=1.",
+    "challenge": "At |ζ|=1 both squared magnitudes are 1/2.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-503~6": {
+    "body": "The residual 〔C01#81 e^{i\\theta}〕 is the 〔C01#82 S^1〕 fiber. In the real-coordinate presentation of §10.85 it is 〔C01#83 \\eta=a+ib〕 . The second chart and phase transition in (10.159k) are required at the omitted projective address; one local phase choice is not a global continuous section of the Hopf bundle.",
+    "page": "1474",
+    "body_sha256": "9711d0f3399c05b329c40f363dd477aec1fd757e17bece87e3bd2faccadd37b6",
+    "originals": [
+     "C01/section-16-503~6"
+    ],
+    "formulas": "C01#81 C01#82 C01#83",
+    "figures": "",
+    "applied": [],
+    "analysis": "On overlap rewrite (ζ,1)=ζ(1,1/ζ), giving phase ηζ/|ζ| at infinity. A global section would trivialize the circle bundle and imply S³≅S²×S¹, impossible by fundamental groups.",
+    "challenge": "For ζ=i,η=1 the other chart needs η∞=i. A conjugate transition gives the negative lift, distinguishable before projection. At ζ=∞ (16.38) itself is unavailable.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-503~7": {
+    "body": "Figure 16.96. Definition SR4 — Norm-One Phase Lift. Two linked circles give a three-dimensional analogy for nontrivial fiber linking in Hopf-type geometry. Actual Hopf fibers live in S³ and project to CP¹≅S²; this drawing is only a recognizable projected link. Conditions: Finite embedded circles are used as an analogy; The source’s unit-norm conditions and Hopf map must be retained independently. Conventional mathematical realization / calculated example. §16.503",
+    "page": "1475",
+    "body_sha256": "910298cee9b671369df186bba5fb315ae293e25b824684955288a808a9eece18",
+    "originals": [
+     "C01/section-16-503~7"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0139",
+    "applied": [],
+    "analysis": "The linked loops illustrate fibers, while the analytic phase and normalization are established separately. Both crossings and labels were rechecked on the revised vector.",
+    "challenge": "A linked loop sketch alone cannot establish bundle nontriviality. The fundamental-group obstruction uses the normalized total space, with no reliance on the drawing.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-509": {
+  "unit": "C01/section-16-509",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1477 1478",
+  "input_hash": "e7fb9a6ee17f03eb1346af3e5edc52cb1c2981fc50dd52f0f9fda8caa27c3518",
+  "current": "e7fb9a6ee17f03eb1346af3e5edc52cb1c2981fc50dd52f0f9fda8caa27c3518",
+  "graph": "21ad4f79655879cb976c0a77e2d0acba4a8b4a5ed2d02711bdaac68dec85283c",
+  "conclusion": "Partial versus saturated recovery does not select a group. Ordered pair notation, witnessed recovery, and distinct present corridor usages are all required to read this historical schema.",
+  "stress_test": "No stage vocabulary or group rank transfer is needed. Ordered pair notation, witnessed recovery, and distinct present corridor usages are all required to read this historical schema.",
+  "archive": {
+   "analysis": "r16/34b7b971dccf0a71d0397e4317e79471d28d5127891d70677277cf7d64e2b945.json",
+   "challenge": "r16/7f3a301adf744258d6263f368f3290074af67f803c331bc92eeba2a61e1c214c.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-502",
+   "C01/section-16-661",
+   "C01/section-16-662",
+   "Nature/section-N-10",
+   "Nature/section-N-9"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-502": {
+    "original": "0941327b5a31f7df8cab7479701190276f2555749bfdab8bd85079da44385758",
+    "current": "0941327b5a31f7df8cab7479701190276f2555749bfdab8bd85079da44385758",
+    "signature": "c194916d57894a9da99c39157ba2510e247d4a76b82a500c8211c3da03fc1556",
+    "application": "stable statement"
+   },
+   "C01/section-16-661": {
+    "original": "02ca7edf92f1901af8e8715f524f877fa196918715237b8ab050fbf670c12615",
+    "current": "02ca7edf92f1901af8e8715f524f877fa196918715237b8ab050fbf670c12615",
+    "signature": "28daa2fb99b757a26200c4fdc4cfc615a16066a7d5da9eb5a52b495d2dc018cc",
+    "application": "stable statement"
+   },
+   "C01/section-16-662": {
+    "original": "350f091f009092d690b1c3745e7ae272745eebabcc93950728713c14af3236b0",
+    "current": "350f091f009092d690b1c3745e7ae272745eebabcc93950728713c14af3236b0",
+    "signature": "3f7a5b4d073d7f99e23eabe317fee8adae62c3fd4a04e4f8fa7829102ed75a99",
+    "application": "stable statement"
+   },
+   "Nature/section-N-10": {
+    "original": "a08b0ddf9ed57e7bb5ab705b62fd1ade1d5a4e1a270a66ec1882e8001a0e7b6f",
+    "current": "a08b0ddf9ed57e7bb5ab705b62fd1ade1d5a4e1a270a66ec1882e8001a0e7b6f",
+    "signature": "903f28f49d1a6028d1313e0af7f0675b297aee1da0371dd2c40414aef9fe2834",
+    "application": "stable statement"
+   },
+   "Nature/section-N-9": {
+    "original": "471bffb9a9683a5cc46cda91c28f0a15af0c8b7405934dbb0bda5ecc7d138161",
+    "current": "471bffb9a9683a5cc46cda91c28f0a15af0c8b7405934dbb0bda5ecc7d138161",
+    "signature": "63c3de30c96e43db7c98fdb74845cd0a21a76daa8b47f3f78bd80d0906979f7c",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-510"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-509~1": {
+    "body": "16.509 T0→T5 CHIRALITY-SEED MECHANISM",
+    "page": "1477",
+    "body_sha256": "2af3d896f01c1d12b8ae57a875dc1480bfbe0f3a5b894ed66bb64984c6090fd3",
+    "originals": [
+     "C01/section-16-509~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "T0 through T5 names the historical chirality construction.",
+    "challenge": "The arrows need no elapsed-time interpretation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-509~2": {
+    "body": "The historical stage schema below has a domain-relative recovery construction, but it does not determine a group or its rank.",
+    "page": "1477",
+    "body_sha256": "7e49a6a5f3b05612b7b8abfc74cca995c96644bdae299072a77aa30e13a0638f",
+    "originals": [
+     "C01/section-16-509~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A return to an identity class may be witnessed without a unique inverse transformation or a total composition law. No particular rank follows.",
+    "challenge": "A noninvertible map within a single admitted identity class can preserve class membership while failing bijectivity. Saturation of class recovery alone does not force a group of updates.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-509~3": {
+    "body": "Here the historical T4/T5 labels refer to partial recoverability and recovery saturation, respectively. The later witnessed definitions in §§16.661–16.662 supply those meanings, as made explicit below. They must not be substituted for the current Nature corridor’s T4 lock and T5 core/shell formation: the two stage vocabularies describe different roles. Neither vocabulary selects a unitary group or its rank.",
+    "page": "1477",
+    "body_sha256": "826809ca4b5997983a7bdcbee8ef21984456321253118bd0712509e20497ade6",
+    "originals": [
+     "C01/section-16-509~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Sections 16.661 and 16.662 distinguish existence of an admissible return for a given change from a requirement over all contractually specified changes. N.9 and N.10 concern a localized lock and shell redistribution, which are separate conditions.",
+    "challenge": "A witnessed return with no shell data does not certify Nature T5. The historical term is explicitly separated.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-509~4": {
+    "body": "Let 〔C01#93 Q=U|V〕 denote a generic ordered complex chirality address inherited from the prior representation layer.",
+    "page": "1477",
+    "body_sha256": "dac32e1f333ca94366f911b842c5b806a7770af1395ac0c3489bcf83c08759da",
+    "originals": [
+     "C01/section-16-509~4"
+    ],
+    "formulas": "C01#93",
+    "figures": "",
+    "applied": [],
+    "analysis": "Q denotes the inherited ordered complex pair, not a representation rank.",
+    "challenge": "The ordered pair has two slots but that count is not a Lie rank.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-509~5": {
+    "body": "Figure 16.99. T0→T5 CHIRALITY-SEED MECHANISM. In this historical stage schema, the T0–T5 ordered pipeline advances from carrier through direction, graph, paths and Persistence selection to a candidate closed realization. Before closure only partial/path structures are warranted; a total automorphism group is a question at T5, not an inherited guarantee. Conditions: Stage labels are structural, not physical time coordinates; No unitary group or rank is inferred from colors or path length. Source-defined structural schema, conditional readout. §16.509",
+    "page": "1478",
+    "body_sha256": "485773d7726aecc56e4a646d6fef5f7f0ae04b462d8d6a07685422443be597a7",
+    "originals": [
+     "C01/section-16-509~5"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0142",
+    "applied": [],
+    "analysis": "The diagram marks the group question only after selection and closure. An arrow sequence exhibits the order of construction, with no assertion of sufficient group axioms.",
+    "challenge": "The question mark on the automorphism target and lower note correctly bar an inference of SU(2) or SU(3).",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-504": {
+  "unit": "C01/section-16-504",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1475",
+  "input_hash": "dc7049779f3f05dd6a18461a41d7027217cbbdecfc406795282210aefaa9d219",
+  "current": "dc7049779f3f05dd6a18461a41d7027217cbbdecfc406795282210aefaa9d219",
+  "graph": "bb6e3f1851d70d924d973cddcff8c2aa2d1a4349c296e91a319d389a518648a5",
+  "conclusion": "Projection of S³ onto CP¹ has S¹ fibers. The pair space has four real components and each projective line supplies a unit circle.",
+  "stress_test": "Even the exceptional projective address has a circular fiber. The pair space has four real components and each projective line supplies a unit circle.",
+  "archive": {
+   "analysis": "r16/3a4a9a3cb66fdefccdb4449235ac25091bf04652898c69f24db05083e4e08017.json",
+   "challenge": "r16/859dfe47e296d7539be94f93e2e08f2ec89893a34c05436d5ef54c5db0882770.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-502",
+   "C01/section-16-503"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-502": {
+    "original": "0941327b5a31f7df8cab7479701190276f2555749bfdab8bd85079da44385758",
+    "current": "0941327b5a31f7df8cab7479701190276f2555749bfdab8bd85079da44385758",
+    "signature": "c194916d57894a9da99c39157ba2510e247d4a76b82a500c8211c3da03fc1556",
+    "application": "stable statement"
+   },
+   "C01/section-16-503": {
+    "original": "d120d75a56f753a1364976329c0177c324c5e150faa78c9332b225e07914c00e",
+    "current": "d120d75a56f753a1364976329c0177c324c5e150faa78c9332b225e07914c00e",
+    "signature": "e38cbd927c6a1915ca2a8f477130418b6882a7e30830759e9f73ec9885b35ce1",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-504~1": {
+    "body": "16.504 Theorem SRT2 — Hopf Carrier Representation",
+    "page": "1475",
+    "body_sha256": "9d28e26707ae19dd44cf002c7f47a66f730fc9c496aa7662ad17f19178745b49",
+    "originals": [
+     "C01/section-16-504~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The theorem names a fibration rather than a product decomposition.",
+    "challenge": "A globally continuous choice of phase would be an extra conclusion.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-504~2": {
+    "body": "The norm-one ordered complex pairs form an 〔C01#84 S^3〕 carrier projecting to 〔C01#85 \\mathbb{CP}^1\\cong S^2〕 with 〔C01#86 S^1〕 fibers.",
+    "page": "1475",
+    "body_sha256": "f2d6d245fd96a2ddd59d2941e803710bab941821e3be56d24d7dfba9cbfda85c",
+    "originals": [
+     "C01/section-16-504~2"
+    ],
+    "formulas": "C01#84 C01#85 C01#86",
+    "figures": "",
+    "applied": [],
+    "analysis": "The unit sphere in ℂ² is S³. Each complex line through the origin meets it in exactly the multiples of any one unit vector by scalars of modulus one. The two projective charts identify its line space with the finite plane plus infinity, hence S².",
+    "challenge": "Over infinity the pairs are exactly (e^{iθ},0), and over zero they are (0,e^{iθ}); these disjoint circles show neither degenerates to a point.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-505": {
+  "unit": "C01/section-16-505",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1475 1476",
+  "input_hash": "7c122bae509cb927947c29a5c8bf04fbb3d654af3a90b520c82b45a08ea85a4c",
+  "current": "7c122bae509cb927947c29a5c8bf04fbb3d654af3a90b520c82b45a08ea85a4c",
+  "graph": "6e971a86c5711a17cbac163f1c46a7a02004e39b4739a2698fc59f5a1d0d520a",
+  "conclusion": "Equation (16.40) agrees with inverse stereographic projection. The phase lift and finite chart allow direct comparison of the readouts.",
+  "stress_test": "Normalization is indispensable for a sphere-valued map. The phase lift and finite chart allow direct comparison of the readouts.",
+  "archive": {
+   "analysis": "r16/f8674722372384b782906b79880f64e9ca3e10563bbdd9d0b6aa7ad551232116.json",
+   "challenge": "r16/caf0822f8ca635a38568fe1dc1bb53e352ebaa07d343f59b9a06a6546bc2fe1d.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-499",
+   "C01/section-16-503"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-499": {
+    "original": "13063779e3aea6df991fe9add676a94a808fe4d86bda530e0dc2bef9cca24d19",
+    "current": "13063779e3aea6df991fe9add676a94a808fe4d86bda530e0dc2bef9cca24d19",
+    "signature": "009c358a6373c76224189c1a9dabb99653cea37e63453af93432cd7f8829cd60",
+    "application": "stable statement"
+   },
+   "C01/section-16-503": {
+    "original": "d120d75a56f753a1364976329c0177c324c5e150faa78c9332b225e07914c00e",
+    "current": "d120d75a56f753a1364976329c0177c324c5e150faa78c9332b225e07914c00e",
+    "signature": "e38cbd927c6a1915ca2a8f477130418b6882a7e30830759e9f73ec9885b35ce1",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-506",
+   "C01/section-16-507"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-505~1": {
+    "body": "16.505 Definition SR5 — Hopf Readout",
+    "page": "1475",
+    "body_sha256": "7c0fdcd1b06919825153bc941688a537fe2ac3e7c5104e3fbfe9585acec39959",
+    "originals": [
+     "C01/section-16-505~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The readout gives a real triple on normalized pairs.",
+    "challenge": "Reversing conjugation order would change the orientation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-505~2": {
+    "body": "〔C01#87 X=2\\operatorname{Re}(U\\overline V),\\quad Y=2\\operatorname{Im}(U\\overline V),\\quad Z=|U|^2-|V|^2. \\tag{16.40}〕",
+    "page": "1475",
+    "body_sha256": "69bcbf2058673559ee3b403a99e00a2275043dd5126b97276b3799bd6b23c172",
+    "originals": [
+     "C01/section-16-505~2"
+    ],
+    "formulas": "C01#87",
+    "figures": "",
+    "applied": [],
+    "analysis": "The mixed product loses common phase and equals ζ/(1+|ζ|²) for finite ζ. The norm difference gives (|ζ|²−1)/(1+|ζ|²). At V=0 the formula gives the north pole.",
+    "challenge": "The pair (i,1)/√2 gives Y=+1. Dropping normalization gives Y=2 and violates closure, correctly excluded.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-505~3": {
+    "body": "Figure 16.97. Definition SR5 — Hopf Readout. Two linked circles give a three-dimensional analogy for nontrivial fiber linking in Hopf-type geometry. Actual Hopf fibers live in S³ and project to CP¹≅S²; this drawing is only a recognizable projected link. Conditions: Finite embedded circles are used as an analogy; The source’s unit-norm conditions and Hopf map must be retained independently. Conventional mathematical realization / calculated example. §16.505",
+    "page": "1476",
+    "body_sha256": "15bb98a30239a93e0aa0ca3148846eb22b10c70ce9231203c18f923bc468efc9",
+    "originals": [
+     "C01/section-16-505~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0140",
+    "applied": [],
+    "analysis": "The revised diagram illustrates linked circles only. In particular the analytic map, rather than the projection of the two drawn loops, determines Z.",
+    "challenge": "The amended overpass pattern has two same-sign link crossings after the strand order is taken into account. A planar projection alone does not supply the complex coordinates.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-510": {
+  "unit": "C01/section-16-510",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1478 1479",
+  "input_hash": "dc7fff4a346025d1981ac07f97c371d2afa107eaa9d28f277fb9201a8a0a57eb",
+  "current": "dc7fff4a346025d1981ac07f97c371d2afa107eaa9d28f277fb9201a8a0a57eb",
+  "graph": "e78e55c1f6d1f1287cbbc65f589dd4016fdfd7fed36d350e13e42c068002c8ba",
+  "conclusion": "The comparison does not assign a state product. The admissible ordered state set is the domain carrying the new binary relation.",
+  "stress_test": "A binary predicate suffices for the displayed assertion. The admissible ordered state set is the domain carrying the new binary relation.",
+  "archive": {
+   "analysis": "r16/6200e4b8a2f9146b1ae402161039bf79582a838b6f874e698f64ae92d921a81c.json",
+   "challenge": "r16/6bb072066ffada8ddfb41cc2feb9a3c3341186bd31a585a619f722b4dce028f4.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-509"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-509": {
+    "original": "e7fb9a6ee17f03eb1346af3e5edc52cb1c2981fc50dd52f0f9fda8caa27c3518",
+    "current": "e7fb9a6ee17f03eb1346af3e5edc52cb1c2981fc50dd52f0f9fda8caa27c3518",
+    "signature": "21ad4f79655879cb976c0a77e2d0acba4a8b4a5ed2d02711bdaac68dec85283c",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-511"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-510~1": {
+    "body": "16.510 T0 — Admissible Chirality Carrier",
+    "page": "1478",
+    "body_sha256": "0cce0461b5909b898789738da833163adb03d70a95314f502dc7504de88f1bd6",
+    "originals": [
+     "C01/section-16-510~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "T0 is the historical carrier stage.",
+    "challenge": "T0 alone cannot justify claims about later lock selection.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-510~2": {
+    "body": "Native structure: - admissible ordered states; - recoverable ancestry; - chirality comparison; - no persistence closure; - no total state multiplication.",
+    "page": "1478",
+    "body_sha256": "4fa81b976f5eafb1bfc95f97f4f0d5b89f26964961065693a3ae845344c3369a",
+    "originals": [
+     "C01/section-16-510~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Ancestry and comparison are required data. Neither persistence closure nor multiplication is presumed.",
+    "challenge": "The explicit negative clauses preclude presuming a multiplication from a list of two states.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-510~3": {
+    "body": "Model this minimally by an admissibility relation",
+    "page": "1478",
+    "body_sha256": "15bfba6bc598f8b594c428d635803f57518daed595a5bd46cdd42a883ac4a282",
+    "originals": [
+     "C01/section-16-510~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Recording yes or no on ordered pairs is enough to encode admissibility.",
+    "challenge": "An asymmetric relation is allowed here. Symmetry would be extra.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-510~4": {
+    "body": "〔C01#94 A_0(Q,Q'). \\tag{16.43}〕",
+    "page": "1478",
+    "body_sha256": "3c076419b5de51d45d32c2ae806786a06d4c94759e5d2e26052134f4ae0095df",
+    "originals": [
+     "C01/section-16-510~4"
+    ],
+    "formulas": "C01#94",
+    "figures": "",
+    "applied": [],
+    "analysis": "Equation (16.43) tests Q,Q′ without prescribing any output in the carrier.",
+    "challenge": "A singleton admitted transition on a two-element carrier need not give any total operation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-510~5": {
+    "body": "Figure 16.100. T0 — Admissible Chirality Carrier. The T0–T5 ordered pipeline advances from carrier through direction, graph, paths and Persistence selection to a candidate closed realization. Before closure only partial/path structures are warranted; a total automorphism group is a question at T5, not an inherited guarantee. Conditions: Stage labels are structural, not physical time coordinates; No unitary group or rank is inferred from colors or path length. Source-defined structural schema, conditional readout. §16.510",
+    "page": "1479",
+    "body_sha256": "9a6594681c907c7a92a1da1739a2c9dc56feba5bb80b73e0fd2a8622cff791e2",
+    "originals": [
+     "C01/section-16-510~5"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0143",
+    "applied": [],
+    "analysis": "In Figure 16.100 the first node precedes both direction and graph. No unitary rank is attached to that node.",
+    "challenge": "The T5 label in the image is marked as a candidate, so it cannot be read back as guaranteed closure of the initial relation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-507": {
+  "unit": "C01/section-16-507",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1477",
+  "input_hash": "6caf5d3ea76c6ebb51caf2ec762117b41c5e0a1da0e2789094d836d218dc5683",
+  "current": "6caf5d3ea76c6ebb51caf2ec762117b41c5e0a1da0e2789094d836d218dc5683",
+  "graph": "72e7b4298532ec1d018693c76dcf1a54a2c0ee48339c09f79769281f3f71ce2f",
+  "conclusion": "Discarding structure destroys the specified recovery witness. The bare real norm does not specify the complex pairs used by the readout.",
+  "stress_test": "The loss concerns unspecified structure, not intrinsic lack of a Hopf map on S³. The bare real norm does not specify the complex pairs used by the readout.",
+  "archive": {
+   "analysis": "r16/ce3d510fcc27401c8c780e2a95db5e38e8ea8be90fc8138eb981988ba3b1f43a.json",
+   "challenge": "r16/31e79b63f43561077b7148879f66a1b1999d41a5786247ec0b9405e71fe0cac2.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-502",
+   "C01/section-16-505"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-502": {
+    "original": "0941327b5a31f7df8cab7479701190276f2555749bfdab8bd85079da44385758",
+    "current": "0941327b5a31f7df8cab7479701190276f2555749bfdab8bd85079da44385758",
+    "signature": "c194916d57894a9da99c39157ba2510e247d4a76b82a500c8211c3da03fc1556",
+    "application": "stable statement"
+   },
+   "C01/section-16-505": {
+    "original": "7c122bae509cb927947c29a5c8bf04fbb3d654af3a90b520c82b45a08ea85a4c",
+    "current": "7c122bae509cb927947c29a5c8bf04fbb3d654af3a90b520c82b45a08ea85a4c",
+    "signature": "6e971a86c5711a17cbac163f1c46a7a02004e39b4739a2698fc59f5a1d0d520a",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-507~1": {
+    "body": "16.507 No-Go SRN1 — Generic Sphere Erasure",
+    "page": "1477",
+    "body_sha256": "6eff0195f25cfd14c6094faf453f4aa251d7b95001c7a280ebe4ad05d02e86b9",
+    "originals": [
+     "C01/section-16-507~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The no-go concerns erasure of the map.",
+    "challenge": "The title is limited by the words without retaining ancestry.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-507~2": {
+    "body": "Replacing the inherited Riemann/Hopf construction by a generic equation",
+    "page": "1477",
+    "body_sha256": "6251952f581dd97d6321ba8182872070f41b1796e662f7d90f2d2cfa1ccb0d15",
+    "originals": [
+     "C01/section-16-507~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Replacing the construction by one equation retains only a constraint.",
+    "challenge": "Keeping an explicit coordinate grouping would avoid the proposed erasure.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-507~3": {
+    "body": "〔C01#92 x^2+y^2+z^2+w^2=1 \\tag{16.42}〕",
+    "page": "1477",
+    "body_sha256": "4b9466ee70d4ec125b2249bf06e16c34b7f5a0918ff0503d8e7e8a7d1c183d5c",
+    "originals": [
+     "C01/section-16-507~3"
+    ],
+    "formulas": "C01#92",
+    "figures": "",
+    "applied": [],
+    "analysis": "Equation (16.42) specifies real S³.",
+    "challenge": "All orthogonal basis changes preserve this norm, so it cannot fix the complex ordering on its own.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-507~4": {
+    "body": "without retaining the projection ancestry is an information/provenance loss in Genesis.",
+    "page": "1477",
+    "body_sha256": "3ff5e69d81ecb9da8897d4a01f98ab97369f9e4b98789cb4f631d6117c29900b",
+    "originals": [
+     "C01/section-16-507~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "For example swapping the two complex blocks preserves that equation but changes generic Z. Without the retained block convention the original projection cannot be selected uniquely.",
+    "challenge": "The same real unit tuple can give opposite poles under exchanged pair conventions, directly exhibiting nonuniqueness.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-494": {
+  "unit": "C01/section-16-494",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1470",
+  "input_hash": "a4463f54a50118debd3c89b5add24fbb41724cc2e49602f729dfe8699a6f8942",
+  "current": "a4463f54a50118debd3c89b5add24fbb41724cc2e49602f729dfe8699a6f8942",
+  "graph": "609e1fbcc8356647778ac773d6c02119d6045d12bf9483fb3fc2a5971df00c94",
+  "conclusion": "Continuation lengths are nonnegative and sum to one. The coordinates are distances to the two bounds of White.",
+  "stress_test": "The lengths are capacities, not guaranteed increments. The coordinates are distances to the two bounds of White.",
+  "archive": {
+   "analysis": "r16/9aa5a029ec2a8047c87ed33660a33b2be357e4f93eaed0d7d793827f8563f623.json",
+   "challenge": "r16/2ee06a534330699f972424dd8745f636f8cd88dc463cb2e1b3bec05ed62945d2.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-482"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-482": {
+    "original": "77c0c851248c0ee7c6674534160a18d84392393123bee936b7cd9449664d838f",
+    "current": "77c0c851248c0ee7c6674534160a18d84392393123bee936b7cd9449664d838f",
+    "signature": "e6d438707a1ab8753a16df7b6285e6ce676974e8369ae362533ca75ee5b41097",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-494~1": {
+    "body": "16.494 Definition CR7 — Neon Continuation Extents",
+    "page": "1470",
+    "body_sha256": "1ac7d03e7e96253fbe2c13af5d5396e1ff64f69de8e9aa56e4e2fe5e30dd824b",
+    "originals": [
+     "C01/section-16-494~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The definition concerns available extent rather than actual motion.",
+    "challenge": "Continuation need not be autonomous dynamics.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-494~2": {
+    "body": "〔C01#59 L_-(x)=x,\\qquad L_+(x)=1-x. \\tag{16.30}〕",
+    "page": "1470",
+    "body_sha256": "440b876bdfef0e0d139ee6079efdf438b12dcc54388f7c127f2b70c5e0377be8",
+    "originals": [
+     "C01/section-16-494~2"
+    ],
+    "formulas": "C01#59",
+    "figures": "",
+    "applied": [],
+    "analysis": "For x in the interval, subtraction of endpoints yields x−0 and 1−x.",
+    "challenge": "At x=0 the downward extent vanishes. At x=1 the upward extent vanishes.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-494~3": {
+    "body": "These measure available bounded continuation toward 0 and 1 respectively in the current continuous-band model.",
+    "page": "1470",
+    "body_sha256": "817466a0e449482b98516978ffb83ccf4173cdeba506074a7c83db25b74495ef",
+    "originals": [
+     "C01/section-16-494~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A displacement of either sign is feasible within the corresponding bound for the continuous band.",
+    "challenge": "A discrete rule might disallow all interior steps even with positive metric extent, which is why the text specifies the continuous model.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-511": {
+  "unit": "C01/section-16-511",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1479 1480",
+  "input_hash": "6cf01cd639ae5157027f5ee7eec18d0c830d889d01b074228a0a13cf78efbbdd",
+  "current": "6cf01cd639ae5157027f5ee7eec18d0c830d889d01b074228a0a13cf78efbbdd",
+  "graph": "7f0842eb49db02a5a2721224d884a94742e3788524d0064bd8d019470363aad6",
+  "conclusion": "The directed weighting permits asymmetry without forcing it. Uses the carrier relation of T0 to define weights on admitted pairs.",
+  "stress_test": "No strict asymmetry or stochastic normalization has slipped in. Uses the carrier relation of T0 to define weights on admitted pairs.",
+  "archive": {
+   "analysis": "r16/1e253741e074411645b27e9c79610de18053cb6556b4439a2c638934188cd4ed.json",
+   "challenge": "r16/f10e1460c2d18464d3b627078c45442f910ab6f40a944d11b94b3849463ecc07.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-510"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-510": {
+    "original": "dc7fff4a346025d1981ac07f97c371d2afa107eaa9d28f277fb9201a8a0a57eb",
+    "current": "dc7fff4a346025d1981ac07f97c371d2afa107eaa9d28f277fb9201a8a0a57eb",
+    "signature": "e78e55c1f6d1f1287cbbc65f589dd4016fdfd7fed36d350e13e42c068002c8ba",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-512"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-511~1": {
+    "body": "16.511 T1 — Directed Chirality Bias",
+    "page": "1479",
+    "body_sha256": "95a99dc3bfbb0139f6724b26dfdbfe89f77de725c0476c2811be96dd46434dd0",
+    "originals": [
+     "C01/section-16-511~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "T1 adds a directed bias to the prior relation.",
+    "challenge": "Bias need not be chiral symmetry breaking in every instance.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-511~2": {
+    "body": "Introduce an oriented/weighted admissibility relation",
+    "page": "1479",
+    "body_sha256": "448f1456144ec3e2043864b606599baf2ce1eaccec43df2b4d722fdb6265ce91",
+    "originals": [
+     "C01/section-16-511~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A weight is attached to a directed transition, not to the destination in isolation.",
+    "challenge": "An ordered pair allowed only one way might not even have a reverse weight. No equality test is imposed there.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-511~3": {
+    "body": "〔C01#95 w_1(Q\\to Q') \\tag{16.44}〕",
+    "page": "1479",
+    "body_sha256": "38041de380b79d4ddcf4d06de739f73633620103741451851e1e76bd0e290852",
+    "originals": [
+     "C01/section-16-511~3"
+    ],
+    "formulas": "C01#95",
+    "figures": "",
+    "applied": [],
+    "analysis": "(16.44) orders Q before Q′. It need not define a probability law.",
+    "challenge": "Choosing weights 2 and 3 on two outgoing arrows would violate unit row sum, which the structural specification does not demand.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-511~4": {
+    "body": "with no requirement that",
+    "page": "1479",
+    "body_sha256": "a9bb5cdbb1fc9931a602b3e5b73500a844f9e980384cf9a5ba5c7ea28a03d203",
+    "originals": [
+     "C01/section-16-511~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The negative qualification extends over the following display.",
+    "challenge": "The lead explicitly negates an obligation, not the possibility of equality.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-511~5": {
+    "body": "〔C01#96 w_1(Q\\to Q')=w_1(Q'\\to Q). \\tag{16.45}〕",
+    "page": "1479",
+    "body_sha256": "1d4fdcd50fe3798a58142cf1ae3c1d6eb5f2f6d5ba8090d071a5d1b9daac5fcc",
+    "originals": [
+     "C01/section-16-511~5"
+    ],
+    "formulas": "C01#96",
+    "figures": "",
+    "applied": [],
+    "analysis": "(16.45) records the equality which is not required, with the same pair in reversed order.",
+    "challenge": "Assigning both directions weight 1 satisfies the definition, so the display must not be read as either mandatory symmetry or mandatory inequality.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-511~6": {
+    "body": "This is direction without persistence.",
+    "page": "1479",
+    "body_sha256": "76694caee3e54cfd261f1011515bb27f8ab8d6b556ac75e41c1299064da275b9",
+    "originals": [
+     "C01/section-16-511~6"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Selection of a direction alone provides no return history or recovery witness.",
+    "challenge": "A single irreversible edge suffices for direction without recovery.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-511~7": {
+    "body": "Figure 16.101. T1 — Directed Chirality Bias. The T0–T5 ordered pipeline advances from carrier through direction, graph, paths and Persistence selection to a candidate closed realization. Before closure only partial/path structures are warranted; a total automorphism group is a question at T5, not an inherited guarantee. Conditions: Stage labels are structural, not physical time coordinates; No unitary group or rank is inferred from colors or path length. Source-defined structural schema, conditional readout. §16.511",
+    "page": "1480",
+    "body_sha256": "935004782146e14b0dc768b30ec2db661157f8bcf5fce97c99be9ffbe6cf6c54",
+    "originals": [
+     "C01/section-16-511~7"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0144",
+    "applied": [],
+    "analysis": "In Fig.16.101 the arrow from carrier to direction changes the structure being considered. The closure label lies several roles later and is still conditional.",
+    "challenge": "There is no time coordinate or labeled clock on the T1 box; reading the pipeline as a dynamical calculation would fail.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-490": {
+  "unit": "C01/section-16-490",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1468",
+  "input_hash": "bd13ea59a25bb29019b579b3e7844971fb35839a9b340ad43724c17c05f45fa1",
+  "current": "bd13ea59a25bb29019b579b3e7844971fb35839a9b340ad43724c17c05f45fa1",
+  "graph": "bd61e5a1648b05bd7985ce710669eba8520baa94148a7d6759dc7b2c0300dede",
+  "conclusion": "Complement pairs the six anchors and preserves the square. The White interval carries the reflection and the pair construction lifts it coordinatewise.",
+  "stress_test": "The lifted action is simultaneous reflection. The White interval carries the reflection and the pair construction lifts it coordinatewise.",
+  "archive": {
+   "analysis": "r16/3ab938c82c63b6f26d30770e15b4eb201a99a80092174605ab567f4d67f10f8f.json",
+   "challenge": "r16/8febac3cf9a6f1a228a77a87400bce1f35a57e830cb2be8d70d4d1ae68325078.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-482",
+   "C01/section-16-483"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-482": {
+    "original": "77c0c851248c0ee7c6674534160a18d84392393123bee936b7cd9449664d838f",
+    "current": "77c0c851248c0ee7c6674534160a18d84392393123bee936b7cd9449664d838f",
+    "signature": "e6d438707a1ab8753a16df7b6285e6ce676974e8369ae362533ca75ee5b41097",
+    "application": "stable statement"
+   },
+   "C01/section-16-483": {
+    "original": "2bf9621a1b3b55eaa79c591a3039513b8a86bf44623eec9b6f3854bef7e87629",
+    "current": "2bf9621a1b3b55eaa79c591a3039513b8a86bf44623eec9b6f3854bef7e87629",
+    "signature": "bafc6adf7fdff0957ed83a05b6216704ca085b287c9ebbd78ed99c441cdcb214",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-491"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-490~1": {
+    "body": "16.490 Definition CR6 — Möbius Complement Candidate",
+    "page": "1468",
+    "body_sha256": "3faf05a67d0a594768c912e236f11e27b90e650c1ca36a999bbe3d26954c52fc",
+    "originals": [
+     "C01/section-16-490~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "CR6 names the candidate involution.",
+    "challenge": "The word complement does not specify a set complement or dictate charge conjugation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-490~2": {
+    "body": "On the White coordinate,",
+    "page": "1468",
+    "body_sha256": "1d3b3a8f7bc72d8f26ce3b3009a8de45d8ea54932da595ebc2ef4967af4e9b0b",
+    "originals": [
+     "C01/section-16-490~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The White coordinate fixes the domain and codomain.",
+    "challenge": "Allowing coordinates outside the closed interval would invalidate the intended self-map domain.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-490~3": {
+    "body": "〔C01#43 J(x)=1-x. \\tag{16.23}〕",
+    "page": "1468",
+    "body_sha256": "8a2d75e7d2f6af5704e29784dad170b8eeccfc87376499cbabd6899616925042",
+    "originals": [
+     "C01/section-16-490~3"
+    ],
+    "formulas": "C01#43",
+    "figures": "",
+    "applied": [],
+    "analysis": "Subtracting x from one maps both endpoints to each other and the center to itself.",
+    "challenge": "At one half there is a fixed point, so the involution need not act freely.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-490~4": {
+    "body": "Then 〔C01#44 J^2=\\mathrm{id}〕 and the basin anchors pair",
+    "page": "1468",
+    "body_sha256": "19b80209d89ed8d81355718f7dadc33b7e233581b7485717d183ffb59839d8c8",
+    "originals": [
+     "C01/section-16-490~4"
+    ],
+    "formulas": "C01#44",
+    "figures": "",
+    "applied": [],
+    "analysis": "Twice applying reflection gives 1−(1−x)=x.",
+    "challenge": "Repeated reflection restores the original inputs, with no sign left over.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-490~5": {
+    "body": "〔C01#45 R\\leftrightarrow V,\\quad O\\leftrightarrow B,\\quad Y\\leftrightarrow G. \\tag{16.24}〕",
+    "page": "1468",
+    "body_sha256": "4503b4bee9b3696520445e8c896ce69816f3e436748f43c629fbc95de4f37b14",
+    "originals": [
+     "C01/section-16-490~5"
+    ],
+    "formulas": "C01#45",
+    "figures": "",
+    "applied": [],
+    "analysis": "Index k at k/7 maps to 7−k, pairing 1 with 6, 2 with 5 and 3 with 4.",
+    "challenge": "Blue is 5/7 and orange 2/7, ruling out erroneously pairing blue with yellow.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-490~6": {
+    "body": "Lift to an ordered Cradle by",
+    "page": "1468",
+    "body_sha256": "e24e2efa71d20e0a455715174b8bc3739e95b70ccfba68866a2a21354e78ef35",
+    "originals": [
+     "C01/section-16-490~6"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The lift keeps the ordered slots separate.",
+    "challenge": "Reflecting only the left entry would fail to be the stated product lift.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-490~7": {
+    "body": "〔C01#46 J(a|b)=(1-a)|(1-b). \\tag{16.25}〕",
+    "page": "1468",
+    "body_sha256": "a3ef34d6b06740d82a20e3ad80ebcf55f2c1394e0dfedd89377a3698667bd341",
+    "originals": [
+     "C01/section-16-490~7"
+    ],
+    "formulas": "C01#46",
+    "figures": "",
+    "applied": [],
+    "analysis": "Equation (16.25) applies the same scalar map in each position without exchanging them.",
+    "challenge": "At (0,0) the lift gives (1,1), unlike reversal.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-496": {
+  "unit": "C01/section-16-496",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1470",
+  "input_hash": "29a1cd763cb3bc7de2f1e460780d2dc07bed0a2e7980ea5ecd4ada57b424a0c6",
+  "current": "0f85bf88739b6e181bc463a6abe78cc4ed3d196ca07f0cf79e936cd3451d466d",
+  "graph": "3e94fb34d2b0b09137ce0d418e063df9de505ec4ac482492baafc16ecca2f3da",
+  "conclusion": "A write rule is extra to a scalar midpoint. No write is used by the midpoint theorem.",
+  "stress_test": "At (0,1), writing one half on the left or on the right gives different ordered states.",
+  "archive": {
+   "analysis": "r16/7a4642f00978994e469d9cfd26c7cec1bc2f9acf259348fe918bb25ae1339d91.json",
+   "challenge": "r16/0a18f02557708238ee8a85fbd86a653b1f5884b8d23aabfd5310ace2cb01bc4b.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-483"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-483": {
+    "original": "2bf9621a1b3b55eaa79c591a3039513b8a86bf44623eec9b6f3854bef7e87629",
+    "current": "2bf9621a1b3b55eaa79c591a3039513b8a86bf44623eec9b6f3854bef7e87629",
+    "signature": "bafc6adf7fdff0957ed83a05b6216704ca085b287c9ebbd78ed99c441cdcb214",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {
+   "T06-07-036": {
+    "reason": "A write rule is extra to a scalar midpoint. No write is used by the midpoint theorem.",
+    "challenge": "At (0,1), writing one half on the left or on the right gives different ordered states.",
+    "disposition": "repaired",
+    "location": "atlas/reviews.json"
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "C01/section-16-496~1": {
+    "body": "16.496 CR-O2 — From a readout to an update",
+    "page": "1470",
+    "body_sha256": "2788706e69a80d9b61552d93665f31d18ea8079e1a1129e38e1e10316d7be540",
+    "originals": [
+     "C01/section-16-496~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "T06-07-036"
+    ],
+    "analysis": "A write rule is extra to a scalar midpoint. No write is used by the midpoint theorem.",
+    "challenge": "At (0,1), writing one half on the left or on the right gives different ordered states.",
+    "route": "no_inference"
+   },
+   "C01/section-16-496~2": {
+    "body": "A relation readout 〔C01#60 a|b:c〕 does not by itself specify whether 〔C01#61 c〕 overwrites an endpoint, both endpoints, neither endpoint, or seeds a neighboring relation. A single-valued update requires a receiving state, a designated location and a rule for writing the value there. The midpoint calculations use only the readout.",
+    "page": "1470",
+    "body_sha256": "9bf3275607a89226d390b52d033d9dc0334454d736825ffd9a7f1d35d818197a",
+    "originals": [
+     "C01/section-16-496~2"
+    ],
+    "formulas": "C01#60 C01#61",
+    "figures": "",
+    "applied": [
+     "T06-07-036"
+    ],
+    "analysis": "A write rule is extra to a scalar midpoint. No write is used by the midpoint theorem.",
+    "challenge": "At (0,1), writing one half on the left or on the right gives different ordered states.",
+    "route": "negative"
+   }
+  }
+ },
+ "C01/section-16-512": {
+  "unit": "C01/section-16-512",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1480",
+  "input_hash": "1a480473b0d0b3fa310925ae05156c60dddcda4cfd221cb6f71465f6a9b538d0",
+  "current": "1a480473b0d0b3fa310925ae05156c60dddcda4cfd221cb6f71465f6a9b538d0",
+  "graph": "8129ff29dcdb244f0843eec14fbe189e6e41cefb81d27205a59ea66d2e90c1f0",
+  "conclusion": "NavGraph records admissible local steps and bias. Turns the T1 weighted relation into an edge representation.",
+  "stress_test": "A weighted digraph works even at sinks and without a metric. Turns the T1 weighted relation into an edge representation.",
+  "archive": {
+   "analysis": "r16/5df89540f870586253364adb178309f878961b38733781acf41a0f9900e9b10d.json",
+   "challenge": "r16/a3cbba9dbedaad6c844b756de2cf5acc44f7b89d969f5161cf8f048f54a1cafa.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-511"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-511": {
+    "original": "6cf01cd639ae5157027f5ee7eec18d0c830d889d01b074228a0a13cf78efbbdd",
+    "current": "6cf01cd639ae5157027f5ee7eec18d0c830d889d01b074228a0a13cf78efbbdd",
+    "signature": "7f0842eb49db02a5a2721224d884a94742e3788524d0064bd8d019470363aad6",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-513"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-512~1": {
+    "body": "16.512 T2 — Navigable Recursive Geometry",
+    "page": "1480",
+    "body_sha256": "18abd0c054859bc0819d758bfc5a44f4a215062f42d2365ebf40f44e580b181b",
+    "originals": [
+     "C01/section-16-512~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The geometry in T2 is combinatorial.",
+    "challenge": "Recursive does not require every vertex to have a successor.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-512~2": {
+    "body": "NavGraph consists of the directed carrier and the data used to navigate its recursive structure.",
+    "page": "1480",
+    "body_sha256": "940d2ff0790e45646a1aa493e689f3467bb348ebf9a3eab11ed467a1f34f19b2",
+    "originals": [
+     "C01/section-16-512~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Navigation data include both available edges and their weights.",
+    "challenge": "An isolated address remains a vertex even with no navigable edge.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-512~3": {
+    "body": "The faithful low-level carrier is a directed weighted adjacency geometry",
+    "page": "1480",
+    "body_sha256": "9216d1ca0567023c5a5a5ff121bf9a69b1e238ff0cb1510626bc273748ba4087",
+    "originals": [
+     "C01/section-16-512~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A relation can be presented by an edge for every admitted ordered pair. This preserves incidence and direction.",
+    "challenge": "A one-way edge cannot be encoded by an undirected adjacency alone. Directedness is explicit.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-512~4": {
+    "body": "〔C01#97 \\mathrm{NavGraph}_2=(V,E,w). \\tag{16.46}〕",
+    "page": "1480",
+    "body_sha256": "e5fc69a0de4d6c38f9a10815a6b81d7fc86637de53b831b60a9c86c2399dbe26",
+    "originals": [
+     "C01/section-16-512~4"
+    ],
+    "formulas": "C01#97",
+    "figures": "",
+    "applied": [],
+    "analysis": "(16.46) separates vertices, directed edges and their weight function. The subscript 2 is the stage.",
+    "challenge": "E empty and w the empty function is a valid carrier instance; no division by total weight occurs.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-512~5": {
+    "body": "Vertices are admissible ordered states/addresses; edges are allowed local continuations; weights record chirality/admissibility bias.",
+    "page": "1480",
+    "body_sha256": "f31be37880682d10508ab44a86f36485fdf0a0dc6659e2c9c14237f3669c822a",
+    "originals": [
+     "C01/section-16-512~5"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The given dictionary recovers admissibility from E and bias from w rather than identifying a zero weight with an absent edge.",
+    "challenge": "Two admitted edges can share weight while having different targets. The endpoint data remain in E.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-486": {
+  "unit": "C01/section-16-486",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1466",
+  "input_hash": "f64a70c906585f81a33df790dd7a85c5feb23d9b8cff27b9f30a5896a8cc1c49",
+  "current": "f64a70c906585f81a33df790dd7a85c5feb23d9b8cff27b9f30a5896a8cc1c49",
+  "graph": "ddec1a13ec145a26a6a8c126c318b0c36125247e47761eea45aaf046834d296e",
+  "conclusion": "White is closed under this candidate. Only addition and division by positive two enter the chosen midpoint.",
+  "stress_test": "Interval closure holds at endpoints and on the interior. Only addition and division by positive two enter the chosen midpoint.",
+  "archive": {
+   "analysis": "r16/613cb1f0914fd2eb2a198a6d2007f7beb8a43effb4e05b7e8826b9f9c321e410.json",
+   "challenge": "r16/83e6280394d088835dc55dd966f3d35b8f5569183c5ebc2d777589bebdf46d37.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-485"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-485": {
+    "original": "a486f47c4e0222f1a09f9ca533853f59cd1381789c037e99060239547afc187c",
+    "current": "a486f47c4e0222f1a09f9ca533853f59cd1381789c037e99060239547afc187c",
+    "signature": "dd16883dc07b5b2c4f4662570141c5c8d17bbb1c08f624b358cb3b8dc84fb098",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-487",
+   "C01/section-16-489"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-486~1": {
+    "body": "16.486 Theorem CRT1 — White Midpoint Closure",
+    "page": "1466",
+    "body_sha256": "3e01c2146ed36c409b3a1c813422aef367ecb825783f8d88dcb56a709882b1e7",
+    "originals": [
+     "C01/section-16-486~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The named result refers to the interval, rather than the discrete anchor set.",
+    "challenge": "Requiring closure of the six colors would fail already for adjacent R and O.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-486~2": {
+    "body": "For 〔C01#39 a,b\\in[0,1]〕 ,",
+    "page": "1466",
+    "body_sha256": "b4a1c1ff200ef89ab69103e239c7f6f92772fa1f0bf770ac2a4ed5bec5f41445",
+    "originals": [
+     "C01/section-16-486~2"
+    ],
+    "formulas": "C01#39",
+    "figures": "",
+    "applied": [],
+    "analysis": "Both a and b have lower bound zero and upper bound one.",
+    "challenge": "Including endpoints does not require strict positivity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-486~3": {
+    "body": "〔C01#40 \\mu(a,b)\\in[0,1]. \\tag{16.20}〕",
+    "page": "1466",
+    "body_sha256": "467dc50efe045a5d92914bfbbf35b04d4c79de098c7bfa01eefb407ad6324469",
+    "originals": [
+     "C01/section-16-486~3"
+    ],
+    "formulas": "C01#40",
+    "figures": "",
+    "applied": [],
+    "analysis": "Summing bounds yields 0≤a+b≤2. Positive division therefore yields (16.20).",
+    "challenge": "The extreme pairs (0,0) and (1,1) attain the two bounds, so neither should be removed.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-488": {
+  "unit": "C01/section-16-488",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1467 1468",
+  "input_hash": "6e89650fb39bee2653f02b817f0ea94443fe5c05f243f08d55e1c678ac598e68",
+  "current": "6e89650fb39bee2653f02b817f0ea94443fe5c05f243f08d55e1c678ac598e68",
+  "graph": "d8885188599d5bb90710dd371801e2ec7ac1a90a966ec0ca68d4137344adbd0b",
+  "conclusion": "One scalar readout need not retain orientation. The formula for μ depends only on the sum of the two entries.",
+  "stress_test": "The scalar forgets order exactly where a reversal could distinguish values. The formula for μ depends only on the sum of the two entries.",
+  "archive": {
+   "analysis": "r16/e38638fc620cb973e9e3a683bb6fe964928d7cc88b47f1b8f4182dc5c01cbe48.json",
+   "challenge": "r16/8b6f9d82b5c7ab804ea1a4e3db133e344caca1d72e453cd9ac2c97345b99ef80.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-485"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-485": {
+    "original": "a486f47c4e0222f1a09f9ca533853f59cd1381789c037e99060239547afc187c",
+    "current": "a486f47c4e0222f1a09f9ca533853f59cd1381789c037e99060239547afc187c",
+    "signature": "dd16883dc07b5b2c4f4662570141c5c8d17bbb1c08f624b358cb3b8dc84fb098",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-488~1": {
+    "body": "16.488 Lemma CRL2 — Idempotence and Symmetric Readout",
+    "page": "1467",
+    "body_sha256": "e71bf2a1480019934f5b698a5f082296c78806d814c8f3932b51448a52685e32",
+    "originals": [
+     "C01/section-16-488~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Idempotence is diagonal reproduction. Symmetry concerns reversed inputs.",
+    "challenge": "A symmetric operation can fail to reproduce diagonals, for example normalized product ab. Each identity must be tested.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-488~2": {
+    "body": "〔C01#41 \\mu(a,a)=a,\\qquad \\mu(a,b)=\\mu(b,a). \\tag{16.21}〕",
+    "page": "1467",
+    "body_sha256": "0a8a0ea1fd075c83f42fe0981fbc163d89dede2a10975e0f9ba9d55085be9cd3",
+    "originals": [
+     "C01/section-16-488~2"
+    ],
+    "formulas": "C01#41",
+    "figures": "",
+    "applied": [],
+    "analysis": "At a=a, the numerator is twice a. For reversed entries ordinary real addition commutes, unchanged under division by two.",
+    "challenge": "A weighted average with unequal weights preserves the diagonal but changes when swapping unequal values.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-488~3": {
+    "body": "Thus the scalar readout can erase orientation retained by the ordered carrier.",
+    "page": "1467",
+    "body_sha256": "03e67f223fdd135ceaad2d11150614b39de6d450668a9e4a73d91f5c436155e4",
+    "originals": [
+     "C01/section-16-488~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "For unequal occupancies the ordered inputs remain distinguishable even though their means agree.",
+    "challenge": "Equal inputs already lack an orientation witness from their values. The passage says can, not always.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-488~4": {
+    "body": "Figure 16.89. Lemma CRL2 — Idempotence and Symmetric Readout. The ordered state (a,b) retains orientation while the symmetric midpoint μ(a,b)=(a+b)/2 forgets it. The two highlighted reversed pairs have the same scalar midpoint despite remaining distinct ordered carriers. Conditions: a,b∈[0,1] and ordinary real arithmetic in the displayed model; This example is not a universal law of native closure. Conventional mathematical realization / calculated example. §16.488",
+    "page": "1468",
+    "body_sha256": "7a124dc38291e843d3714b49c3da877dd50e9007fd887f1d65ec5e45048a8bc8",
+    "originals": [
+     "C01/section-16-488~4"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0132",
+    "applied": [],
+    "analysis": "The two plotted orientations have first coordinates 0.2 and 0.8. This provides a concrete many-to-one example.",
+    "challenge": "The selected points lie apart from the fixed diagonal. Plotting the same point twice would not support the example.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-495": {
+  "unit": "C01/section-16-495",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1470",
+  "input_hash": "465928e9c461268d733d00ad07eb0e04fce31d8595cff72279fcb7d5578165d3",
+  "current": "c18340eaba9b0bb72c5d6a1c0b7fcb3a766438985a509b0da7d2ea0425de4646",
+  "graph": "51df21fe6b53c433e3e6a71bdca050111789e5ed3b4027e66205f3234ecb945c",
+  "conclusion": "The arithmetic midpoint is an explicit rule and its internality follows by convexity.",
+  "stress_test": "The minimum lies in the interval but returns zero rather than one half at (0,1).",
+  "archive": {
+   "analysis": "r16/77a232ad1f4e6cc331a1f111c57f3318bc0cf507897e0e5995c5f8f51a1707c1.json",
+   "challenge": "r16/ef9b2651ab63924d7185a5cc1d4c30b143bd9c143080a55756c6a80ca9f62798.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-485"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-485": {
+    "original": "a486f47c4e0222f1a09f9ca533853f59cd1381789c037e99060239547afc187c",
+    "current": "a486f47c4e0222f1a09f9ca533853f59cd1381789c037e99060239547afc187c",
+    "signature": "dd16883dc07b5b2c4f4662570141c5c8d17bbb1c08f624b358cb3b8dc84fb098",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {
+   "T06-07-035": {
+    "reason": "The arithmetic midpoint is an explicit rule and its internality follows by convexity.",
+    "challenge": "The minimum lies in the interval but returns zero rather than one half at (0,1).",
+    "disposition": "repaired",
+    "location": "atlas/reviews.json"
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "C01/section-16-495~1": {
+    "body": "16.495 CR-O1 — The midpoint hypothesis",
+    "page": "1470",
+    "body_sha256": "8b493d3ab25fac52ee5454658d32f41da7d3f6a41529e9eaf0ffa935aa9f0566",
+    "originals": [
+     "C01/section-16-495~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "T06-07-035"
+    ],
+    "analysis": "The arithmetic midpoint is an explicit rule and its internality follows by convexity.",
+    "challenge": "The minimum lies in the interval but returns zero rather than one half at (0,1).",
+    "route": "no_inference"
+   },
+   "C01/section-16-495~2": {
+    "body": "We adopt the arithmetic midpoint as the scalar readout of this model. Interval closure follows from convexity. Closure alone would also allow the smaller of the two entries, which gives a different value on the pair zero and one.",
+    "page": "1470",
+    "body_sha256": "f3de4682c591edea4813ce1e90ff25ac02f57297db0dfd9e909aac38dd1a2345",
+    "originals": [
+     "C01/section-16-495~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "T06-07-035"
+    ],
+    "analysis": "The arithmetic midpoint is an explicit rule and its internality follows by convexity.",
+    "challenge": "The minimum lies in the interval but returns zero rather than one half at (0,1).",
+    "route": "proved"
+   }
+  }
+ },
+ "C01/section-16-491": {
+  "unit": "C01/section-16-491",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1469",
+  "input_hash": "fea0dbf708e2c3bc9dd015f3c1a1c587a7f1af9c5b36058c1dc2a40d69e1ad33",
+  "current": "fea0dbf708e2c3bc9dd015f3c1a1c587a7f1af9c5b36058c1dc2a40d69e1ad33",
+  "graph": "c3d3322bddc579d68e42feff1d1849bfb7da3e833a76109ae61599c57bf3305b",
+  "conclusion": "The full action generates V4. The two involutions act on the same ordered square.",
+  "stress_test": "Full-square scope prevents confusion with restricted actions. The two involutions act on the same ordered square.",
+  "archive": {
+   "analysis": "r16/0c578f4b2f356b8fbc330ec46a24293c3df5faa426f3f31ce58dd6bb3d7992b9.json",
+   "challenge": "r16/38c98da3183f1a7f6c6f8cd88f64e4be2833d7b23b7b70432a0982def6d5f529.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-484",
+   "C01/section-16-490"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-484": {
+    "original": "691876c3ba8b808fe5405652fe96cf7df305d3b171b0c0ecab97578f5d5ed15c",
+    "current": "691876c3ba8b808fe5405652fe96cf7df305d3b171b0c0ecab97578f5d5ed15c",
+    "signature": "c4de0165cf0276ad88687566a057b493acb506fbb401ed63db047020674243cc",
+    "application": "stable statement"
+   },
+   "C01/section-16-490": {
+    "original": "bd13ea59a25bb29019b579b3e7844971fb35839a9b340ad43724c17c05f45fa1",
+    "current": "bd13ea59a25bb29019b579b3e7844971fb35839a9b340ad43724c17c05f45fa1",
+    "signature": "bd61e5a1648b05bd7985ce710669eba8520baa94148a7d6759dc7b2c0300dede",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-492",
+   "C01/section-16-493",
+   "C01/section-16-506"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-491~1": {
+    "body": "16.491 Theorem CRT2 — Klein Four Closure",
+    "page": "1469",
+    "body_sha256": "7c7f252b46828c6fd471c55e243461ef224e7296e34795bc7827da27a1b47800",
+    "originals": [
+     "C01/section-16-491~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The label is group closure, distinct from interval closure.",
+    "challenge": "A cyclic group of order four would require an element of order four.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-491~2": {
+    "body": "The reversal 〔C01#47 \\rho〕 and complement 〔C01#48 J〕 commute and are involutions. As transformations of the full ordered square,",
+    "page": "1469",
+    "body_sha256": "98cbda732ae0e260a72a18d3a3e64820da66efde8f430e07e4cef11718662c9f",
+    "originals": [
+     "C01/section-16-491~2"
+    ],
+    "formulas": "C01#47 C01#48",
+    "figures": "",
+    "applied": [],
+    "analysis": "Both maps square to identity, and equal-coordinate reflection commutes with swapping by direct substitution.",
+    "challenge": "On a+b=1 the restrictions coincide, ruling out unconditional independence on smaller carriers.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-491~3": {
+    "body": "〔C01#49 \\langle\\rho,J\\rangle\\cong \\mathbb Z_2\\times\\mathbb Z_2=V_4. \\tag{16.26}〕",
+    "page": "1469",
+    "body_sha256": "710202e0b42847a4b43b6b46d426e45feb8db5be792b008779c907f7ed3f3c70",
+    "originals": [
+     "C01/section-16-491~3"
+    ],
+    "formulas": "C01#49",
+    "figures": "",
+    "applied": [],
+    "analysis": "There are at most four maps by parity reduction and at least four from evaluating the two generators and product and identity at (0,1/2). Every nonidentity has order two, giving the stated group.",
+    "challenge": "At (0,1/2) the four images occupy all four side midpoints, independently testing distinctness.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-513": {
+  "unit": "C01/section-16-513",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1480 1481",
+  "input_hash": "9fc61ee3ae286edd2bd56679925a4275b6b066bab4d4d86ce0f223272e4c5701",
+  "current": "9fc61ee3ae286edd2bd56679925a4275b6b066bab4d4d86ce0f223272e4c5701",
+  "graph": "7767d31062a47622887baf62e59ce11080cb0489ed738d4c4672c8f96a8e982a",
+  "conclusion": "History composition is associative on admitted concatenations. The T2 adjacency supplies endpoints of the directed paths.",
+  "stress_test": "The order and the admitted-domain condition survive the path tests. The T2 adjacency supplies endpoints of the directed paths.",
+  "archive": {
+   "analysis": "r16/50740261a92bfdd89b452394b46f367bd84b5206e30bdd53cd44a16a4b8c9e17.json",
+   "challenge": "r16/0e3c7606bf2ebf6e5a712ff8eaff4a52cfe7d62afc5d61a4ed1395237fafc710.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-512"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-512": {
+    "original": "1a480473b0d0b3fa310925ae05156c60dddcda4cfd221cb6f71465f6a9b538d0",
+    "current": "1a480473b0d0b3fa310925ae05156c60dddcda4cfd221cb6f71465f6a9b538d0",
+    "signature": "8129ff29dcdb244f0843eec14fbe189e6e41cefb81d27205a59ea66d2e90c1f0",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-514",
+   "C01/section-16-515",
+   "C01/section-16-540",
+   "C01/section-16-541"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-513~1": {
+    "body": "16.513 T3 — History Composition",
+    "page": "1480",
+    "body_sha256": "297c63da982698ddad1e429b4f59635116da98c5d26b7e12ec82561a0242c8c5",
+    "originals": [
+     "C01/section-16-513~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "At T3 edges can be retained in order as paths.",
+    "challenge": "T3 does not imply all paths are loops.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-513~2": {
+    "body": "Admissible transitions become retained paths.",
+    "page": "1480",
+    "body_sha256": "79031667c68321c5b3bbf2d289c664d04418c2e52fc7122c6ec738ba99387a2e",
+    "originals": [
+     "C01/section-16-513~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A one-edge path embeds an admitted transition in the history carrier.",
+    "challenge": "Two-step histories with the same endpoints and different middle vertices remain distinct words.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-513~3": {
+    "body": "For",
+    "page": "1480",
+    "body_sha256": "ca15ebc05a3c5c1348753b209c4452c54022dbe565d9943b11c795e3af9eb0b0",
+    "originals": [
+     "C01/section-16-513~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The displayed inputs must admit the indicated common endpoint.",
+    "challenge": "If the second initial vertex is Q′₁≠Q₁, the input declaration fails.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-513~4": {
+    "body": "〔C01#98 p:Q_0\\to Q_1,\\qquad q:Q_1\\to Q_2, \\tag{16.47}〕",
+    "page": "1480",
+    "body_sha256": "9e71f07bbe71c574b8a6605b169ec99cefd664853a429dda8c6c3017ee90022b",
+    "originals": [
+     "C01/section-16-513~4"
+    ],
+    "formulas": "C01#98",
+    "figures": "",
+    "applied": [],
+    "analysis": "(16.47) gives terminal(p)=Q₁=initial(q).",
+    "challenge": "For Q₀,Q₁,Q₂ distinct in a chain, reversing the factors loses composability.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-513~5": {
+    "body": "define History concatenation",
+    "page": "1480",
+    "body_sha256": "d4a0f3de09565875270b7f451396d2a818a13cfaa9b0d880a3618cc3cfbac913",
+    "originals": [
+     "C01/section-16-513~5"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Use path concatenation without deleting internal witnesses.",
+    "challenge": "Concatenation must preserve the intermediate records even if their aggregate weight is zero.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-513~6": {
+    "body": "〔C01#99 q\\circ p:Q_0\\to Q_2. \\tag{16.48}〕",
+    "page": "1480",
+    "body_sha256": "cffa3aff9cfb045c8207607305672cbc5eb63fb19a501dc61581f38ef8c41d58",
+    "originals": [
+     "C01/section-16-513~6"
+    ],
+    "formulas": "C01#99",
+    "figures": "",
+    "applied": [],
+    "analysis": "(16.48) has endpoints initial(p),terminal(q), so q acts second despite being the left symbol.",
+    "challenge": "The displayed codomain is Q₂, rather than Q₁ or Q₀.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-513~7": {
+    "body": "This operation is associative where defined and generally ordered/partial.",
+    "page": "1480",
+    "body_sha256": "c95b64bb376486ddb422dab36ea8a7bcf95a7b7f9945066d4d64cec816921bde",
+    "originals": [
+     "C01/section-16-513~7"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "With a third path r the two admitted groupings both give the word p then q then r. No interchange of p,q is involved. Missing matches or inadmissible joins leave composition partial.",
+    "challenge": "A filter excluding three-step paths can leave both binary subpaths available while their longer composition is not. The claim is limited to defined compositions.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-513~8": {
+    "body": "Figure 16.102. T3 — History Composition. At T3, concatenate admitted paths in order, first p and then q. The T0–T5 ordered pipeline advances from carrier through direction, graph, paths and Persistence selection to a candidate closed realization. Before closure only partial/path structures are warranted; a total automorphism group is a question at T5, not an inherited guarantee. Conditions: Stage labels are structural, not physical time coordinates; No unitary group or rank is inferred from colors or path length. Source-defined structural schema, conditional readout. §16.513",
+    "page": "1481",
+    "body_sha256": "a46835d181adfd4a6866b37d195ac505c179f92dff670862e3697f56da26002c",
+    "originals": [
+     "C01/section-16-513~8"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0145",
+    "applied": [],
+    "analysis": "Fig.16.102 points to paths after graph construction. Its caption adds the exact p then q order and stops short of a group assertion.",
+    "challenge": "The figure's left-to-right stage order does not reverse the function-composition convention in (16.48).",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-487": {
+  "unit": "C01/section-16-487",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1466 1467",
+  "input_hash": "44597ec27066690392026f7aea29a97e64a1f804b4a6b101c109b172f8666ad1",
+  "current": "44597ec27066690392026f7aea29a97e64a1f804b4a6b101c109b172f8666ad1",
+  "graph": "561a73ecec782ae79cc48b852529754c1ffd3990fc049a224fc8d62728251405",
+  "conclusion": "The argument uses order convexity. The proof elaborates the immediately preceding interval statement.",
+  "stress_test": "The general argument does not depend on the selected central pair. The proof elaborates the immediately preceding interval statement.",
+  "archive": {
+   "analysis": "r16/254940ba9e2c3db836bb08db18879b81a5dc5b5fd696fb01e26d128194f4eb26.json",
+   "challenge": "r16/9f0e0d2eb0cafae5946db4918fecf6768f7300db192ae4fa6066b3b55daf778c.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-486"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-486": {
+    "original": "f64a70c906585f81a33df790dd7a85c5feb23d9b8cff27b9f30a5896a8cc1c49",
+    "current": "f64a70c906585f81a33df790dd7a85c5feb23d9b8cff27b9f30a5896a8cc1c49",
+    "signature": "ddec1a13ec145a26a6a8c126c318b0c36125247e47761eea45aaf046834d296e",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-487~1": {
+    "body": "16.487 Proof",
+    "page": "1466",
+    "body_sha256": "b9858d88c8fe9d648336ca7bcccc01cb10a75bcc41fd726cd471dd1115a3561c",
+    "originals": [
+     "C01/section-16-487~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The unnumbered proof takes its variables and domain from (16.20).",
+    "challenge": "No proof of microscopic midpoint selection was inserted under this heading.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-487~2": {
+    "body": "The arithmetic mean of two numbers in a closed interval lies in that interval. ∎",
+    "page": "1466",
+    "body_sha256": "ad06520a4fded0706fd9628d4289b23696e20ed630292884b558292ed4e87851",
+    "originals": [
+     "C01/section-16-487~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "For a≤b, both μ−a and b−μ equal (b−a)/2≥0. Exchanging a,b covers the other order.",
+    "challenge": "When a=b the difference proof gives two equalities, precluding a strict between assertion.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-487~3": {
+    "body": "Figure 16.88. Theorem CRT1 — White Midpoint Closure. The ordered state (a,b) retains orientation while the symmetric midpoint μ(a,b)=(a+b)/2 forgets it. The two highlighted reversed pairs have the same scalar midpoint despite remaining distinct ordered carriers. Conditions: a,b∈[0,1] and ordinary real arithmetic in the displayed model; This example is not a universal law of native closure. Conventional mathematical realization / calculated example. §16.486",
+    "page": "1467",
+    "body_sha256": "a8b68293f74da33c25ff0e543c5d7eb23e3e5d76cfaed91dad23bfbed2f0bf47",
+    "originals": [
+     "C01/section-16-487~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0131",
+    "applied": [],
+    "analysis": "The panel tests central output for reversed unequal inputs and labels the bounding square. Closure for all points comes from the preceding order argument.",
+    "challenge": "A noncentral point such as (0,0.4) maps to 0.2, inside the square’s projected range even off the shown dashed line.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-489": {
+  "unit": "C01/section-16-489",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1468",
+  "input_hash": "c46e8c71646d6e7ab3ced0bbead2a87c94014640f7828425227c2e09f0bc09d2",
+  "current": "c46e8c71646d6e7ab3ced0bbead2a87c94014640f7828425227c2e09f0bc09d2",
+  "graph": "d9142d62aed876bdccfc931f25ba74424e3a2b11568e97567e2bf6fcbed2314c",
+  "conclusion": "A new explicit expansion isolates the failure locus. Interval closure justifies iterated means.",
+  "stress_test": "The qualifier excludes a false universal inequality. Interval closure justifies iterated means.",
+  "archive": {
+   "analysis": "r16/480dc462cb14c84f9dc34e9935ee0e980b765ac2a0b0e413262e6732f8640c5c.json",
+   "challenge": "r16/b4efba2f3a86bce08cd0003d693da43b03d8a7b170095e19f87e63de003d0612.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-485",
+   "C01/section-16-486"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-485": {
+    "original": "a486f47c4e0222f1a09f9ca533853f59cd1381789c037e99060239547afc187c",
+    "current": "a486f47c4e0222f1a09f9ca533853f59cd1381789c037e99060239547afc187c",
+    "signature": "dd16883dc07b5b2c4f4662570141c5c8d17bbb1c08f624b358cb3b8dc84fb098",
+    "application": "stable statement"
+   },
+   "C01/section-16-486": {
+    "original": "f64a70c906585f81a33df790dd7a85c5feb23d9b8cff27b9f30a5896a8cc1c49",
+    "current": "f64a70c906585f81a33df790dd7a85c5feb23d9b8cff27b9f30a5896a8cc1c49",
+    "signature": "ddec1a13ec145a26a6a8c126c318b0c36125247e47761eea45aaf046834d296e",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-489~1": {
+    "body": "16.489 Lemma CRL3 — Nonassociativity",
+    "page": "1468",
+    "body_sha256": "2354feda737c426f7714648f838319cbd23d9ccf1602fbc82e9f2bf0aeb0a494",
+    "originals": [
+     "C01/section-16-489~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A binary operation is nonassociative if one admissible triple fails.",
+    "challenge": "Nonassociative and never associative on any triple would differ.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-489~2": {
+    "body": "In general,",
+    "page": "1468",
+    "body_sha256": "1a6278a2a8cf106471e06024fe34363460ffe4c0ec79cfb1eea0b565bb089dd8",
+    "originals": [
+     "C01/section-16-489~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Generically permits exceptional triples.",
+    "challenge": "An equal pair of outer entries should therefore be tested.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-489~3": {
+    "body": "〔C01#42 \\mu(\\mu(a,b),c)\\ne\\mu(a,\\mu(b,c)). \\tag{16.22}〕",
+    "page": "1468",
+    "body_sha256": "81d0beb00b377bcc63e19e8005a289c095e07fc4333fa5065d461e117faf106e",
+    "originals": [
+     "C01/section-16-489~3"
+    ],
+    "formulas": "C01#42",
+    "figures": "",
+    "applied": [],
+    "analysis": "The left and right expansions are (a+b+2c)/4 and (2a+b+c)/4.",
+    "challenge": "With (0,0,1) the two outcomes are 1/2 and 1/4. With (1,0,1) both are 3/4.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-489~4": {
+    "body": "Subtracting the right side from the left gives one quarter of the third entry minus one quarter of the first. Thus the bracketings differ precisely when the outer entries differ, and recursive bracketing can retain composition history.",
+    "page": "1468",
+    "body_sha256": "4cb834d0807fa1dc2232b88f924e46323613646e8348a832e78148eb1794546f",
+    "originals": [
+     "C01/section-16-489~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Their difference (c−a)/4 matches the revised prose. Equality precisely when c=a demonstrates retention is possible without universal recoverability.",
+    "challenge": "The first test gives a positive difference, confirming subtraction order. The second rules out a unique decoder for all brackets.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-492": {
+  "unit": "C01/section-16-492",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1469",
+  "input_hash": "28f5b1185b5d8520c3f8b6b89a781719bf2b06e6fa4fea9bfe456b77c23958b6",
+  "current": "28f5b1185b5d8520c3f8b6b89a781719bf2b06e6fa4fea9bfe456b77c23958b6",
+  "graph": "f82fcc285d88901b9dd4f8ba5c45604badbc2e1b8c5700e41d044c5dc5ecebc0",
+  "conclusion": "Four independent words are now distinguished explicitly. The preceding claim is checked by calculation with the six specified anchors.",
+  "stress_test": "The revised argument certifies independence. The preceding claim is checked by calculation with the six specified anchors.",
+  "archive": {
+   "analysis": "r16/2c19d24c67480421e64ea7e443372b4cc5eef94c1c24e9235d2571fb309a14c5.json",
+   "challenge": "r16/be737c1dd39efe7063e6fe9168acbdebe9f305fd0bb6f4f021db204e52a6dc24.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-482",
+   "C01/section-16-491"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-482": {
+    "original": "77c0c851248c0ee7c6674534160a18d84392393123bee936b7cd9449664d838f",
+    "current": "77c0c851248c0ee7c6674534160a18d84392393123bee936b7cd9449664d838f",
+    "signature": "e6d438707a1ab8753a16df7b6285e6ce676974e8369ae362533ca75ee5b41097",
+    "application": "stable statement"
+   },
+   "C01/section-16-491": {
+    "original": "fea0dbf708e2c3bc9dd015f3c1a1c587a7f1af9c5b36058c1dc2a40d69e1ad33",
+    "current": "fea0dbf708e2c3bc9dd015f3c1a1c587a7f1af9c5b36058c1dc2a40d69e1ad33",
+    "signature": "c3d3322bddc579d68e42feff1d1849bfb7da3e833a76109ae61599c57bf3305b",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-492~1": {
+    "body": "16.492 Proof",
+    "page": "1469",
+    "body_sha256": "126623235c2383b899b2f6fb693f84907ff1516c49216dcefcf94178a849ae54",
+    "originals": [
+     "C01/section-16-492~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The proof concerns transformations, not merely formal generators.",
+    "challenge": "Commuting involutions can be identical. Bounding the number of words alone fails.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-492~2": {
+    "body": "〔C01#50 \\rho^2=J^2=\\mathrm{id}〕 . Direct evaluation gives",
+    "page": "1469",
+    "body_sha256": "a908b2eefb4808db26ebd5563da75301d9986928b7cf458e18b5d8129376d765",
+    "originals": [
+     "C01/section-16-492~2"
+    ],
+    "formulas": "C01#50",
+    "figures": "",
+    "applied": [],
+    "analysis": "Swapping twice and subtracting from one twice restore both coordinates.",
+    "challenge": "Both maps fix the center. That point cannot certify the full order.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-492~3": {
+    "body": "〔C01#51 \\rho J(a|b)=(1-b)|(1-a)=J\\rho(a|b). \\tag{16.27}〕",
+    "page": "1469",
+    "body_sha256": "bb41b1e741ef21e21a04f27ab1496a119fa50245f5db92c9a4ad97e3de2276af",
+    "originals": [
+     "C01/section-16-492~3"
+    ],
+    "formulas": "C01#51",
+    "figures": "",
+    "applied": [],
+    "analysis": "Both orders of action have output (1−b,1−a).",
+    "challenge": "At (0,1) the composed map fixes the pair by either route.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-492~4": {
+    "body": "Every word reduces to the identity, reversal, complement or their product. Applied to the ordered red and orange anchors these give red and orange, orange and red, violet and blue, and blue and violet, respectively. The four distinct maps therefore generate 〔C01#52 V_4〕 . ∎",
+    "page": "1469",
+    "body_sha256": "334b667f368c386a2396f36c799c48b1708c4a2c412c468f401aa4c3221eb405",
+    "originals": [
+     "C01/section-16-492~4"
+    ],
+    "formulas": "C01#52",
+    "figures": "",
+    "applied": [],
+    "analysis": "Parity reduction leaves four maps. The orbit of (1/7,2/7) has ordered numerators (1,2),(2,1),(6,5),(5,6), verifying the color argument.",
+    "challenge": "Red and orange are distinct and their sum is 3/7, not one. Neither degeneracy affects the anchor orbit.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-492~5": {
+    "body": "Figure 16.90. Theorem CRT2 — Klein Four Closure. Reversal ρ(a,b)=(b,a) and complement J(a,b)=(1−a,1−b) are commuting involutions. Their generic orbit contains four states, while special central-fiber points can have smaller orbits. Conditions: The model uses real ordered pairs in [0,1]²; Generic orbit cardinality can fall at special fixed points. Conventional mathematical realization / calculated example. §16.491",
+    "page": "1469",
+    "body_sha256": "bfe46bf3f600ccaacf637b79cbe1ff7636492f95c4380dd86b692c62300ad196",
+    "originals": [
+     "C01/section-16-492~5"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0133",
+    "applied": [],
+    "analysis": "Figure 16.90 has horizontal reversal and vertical reflection. Both paths to the opposite corner match. Four distinct states require avoiding the diagonal and anti-diagonal.",
+    "challenge": "At a=b≠1/2 the diagram also has only two states. The caption lists possible central exceptions rather than claiming exhaustiveness.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-493": {
+  "unit": "C01/section-16-493",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1469 1470",
+  "input_hash": "a386442d1de3931341967b05d3dec83167dfeabfe965b79b3e0b732a7ed5bd99",
+  "current": "a386442d1de3931341967b05d3dec83167dfeabfe965b79b3e0b732a7ed5bd99",
+  "graph": "14cac6467d7a5fd20ef3f2f2ad48a78f1fbdcbed267f49a2cfcdcb107c25318d",
+  "conclusion": "The center is the sole singleton on the central fiber. The midpoint specifies the fiber and the full action supplies the orbit candidates.",
+  "stress_test": "Sizes one and two both occur. The midpoint specifies the fiber and the full action supplies the orbit candidates.",
+  "archive": {
+   "analysis": "r16/d161c6f35fbf4739c66a0782e50e0484e208998e9d14a114fb2d2991541aec6c.json",
+   "challenge": "r16/efe01881d8a26241caf2f1c880e4bc2c9092fdf77c049d46f34f31783a7071cb.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-485",
+   "C01/section-16-491"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-485": {
+    "original": "a486f47c4e0222f1a09f9ca533853f59cd1381789c037e99060239547afc187c",
+    "current": "a486f47c4e0222f1a09f9ca533853f59cd1381789c037e99060239547afc187c",
+    "signature": "dd16883dc07b5b2c4f4662570141c5c8d17bbb1c08f624b358cb3b8dc84fb098",
+    "application": "stable statement"
+   },
+   "C01/section-16-491": {
+    "original": "fea0dbf708e2c3bc9dd015f3c1a1c587a7f1af9c5b36058c1dc2a40d69e1ad33",
+    "current": "fea0dbf708e2c3bc9dd015f3c1a1c587a7f1af9c5b36058c1dc2a40d69e1ad33",
+    "signature": "c3d3322bddc579d68e42feff1d1849bfb7da3e833a76109ae61599c57bf3305b",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-493~1": {
+    "body": "16.493 Corollary CRC1 — Central White Fiber",
+    "page": "1469",
+    "body_sha256": "cb4a0ce8d3a3463ee97754d1e39b6e06f1f88a9f7973caee59b2e45b17b75f8d",
+    "originals": [
+     "C01/section-16-493~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The fiber is the preimage of one scalar.",
+    "challenge": "The statement concerns orbits within a level set.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-493~2": {
+    "body": "If",
+    "page": "1469",
+    "body_sha256": "1e3abf61a37e3cad36b11b459b1cc39e76feb6a0c369fe5270957468288dcc5c",
+    "originals": [
+     "C01/section-16-493~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The implication assumes the stated central value.",
+    "challenge": "If the mean is 0.4 the premise fails.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-493~3": {
+    "body": "〔C01#53 \\mu(a,b)=\\frac12, \\tag{16.28}〕",
+    "page": "1469",
+    "body_sha256": "cbff8851b0530f8038e4cbaa570580759337efe605dae117dd0a808cd088e1c1",
+    "originals": [
+     "C01/section-16-493~3"
+    ],
+    "formulas": "C01#53",
+    "figures": "",
+    "applied": [],
+    "analysis": "Equation (16.28) imposes a+b=1 by multiplication by two.",
+    "challenge": "An input near 1/2 does not justify equality of the two maps.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-493~4": {
+    "body": "then 〔C01#54 a+b=1〕 and",
+    "page": "1469",
+    "body_sha256": "f9003cfbf8eb782634a4fc25e256b033ec3d423ec79f4ae200cf14516887cefc",
+    "originals": [
+     "C01/section-16-493~4"
+    ],
+    "formulas": "C01#54",
+    "figures": "",
+    "applied": [],
+    "analysis": "Thus b=1−a and a=1−b.",
+    "challenge": "At (0.1,0.9) both produce (0.9,0.1).",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-493~5": {
+    "body": "〔C01#55 J(a|b)=\\rho(a|b). \\tag{16.29}〕",
+    "page": "1469",
+    "body_sha256": "64e462cba52c85df4357d640f76c2f54387aad197fe589ad48021d54beae468c",
+    "originals": [
+     "C01/section-16-493~5"
+    ],
+    "formulas": "C01#55",
+    "figures": "",
+    "applied": [],
+    "analysis": "The complement is (b,a), exactly the reversal.",
+    "challenge": "The same equality would force 1−a=b, so it cannot hold off that fiber.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-493~6": {
+    "body": "Thus each 〔C01#56 V_4〕 orbit on the central fiber has at most two states: exactly two when 〔C01#57 (a,b)\\ne(1/2,1/2)〕 , and one at the fixed midpoint 〔C01#58 (1/2,1/2)〕 . This is an orbit-by-orbit statement, not a claim that the whole central fiber contains only two states.",
+    "page": "1470",
+    "body_sha256": "f846f05a39fc09c35074b1aab19861e199ed023a363b290bed2de661a0ef9c7b",
+    "originals": [
+     "C01/section-16-493~6"
+    ],
+    "formulas": "C01#56 C01#57 C01#58",
+    "figures": "",
+    "applied": [],
+    "analysis": "On this invariant line all words reduce to identity or swap. They agree exactly when a=b, forcing a=b=1/2. Continuously many inputs remain.",
+    "challenge": "Both (0,1) and (1/4,3/4) lie on it but are in distinct orbits. The center has no distinct reverse.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-493~7": {
+    "body": "Figure 16.91. Corollary CRC1 — Central White Fiber. Reversal ρ(a,b)=(b,a) and complement J(a,b)=(1−a,1−b) are commuting involutions. Their generic orbit contains four states, while special central-fiber points can have smaller orbits. Conditions: The model uses real ordered pairs in [0,1]²; Generic orbit cardinality can fall at special fixed points. Conventional mathematical realization / calculated example. §16.493",
+    "page": "1470",
+    "body_sha256": "8177b1f9f190dc744e2ba733af5e8ca838ba8f3f7517cc0cdec03600534ffd13",
+    "originals": [
+     "C01/section-16-493~7"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0134",
+    "applied": [],
+    "analysis": "The panel shows the ambient action. Specializing its right and lower left nodes to a+b=1 identifies them and collapses the last node to the initial one.",
+    "challenge": "Reading four different diagram vertices as four mandatory states would contradict the fixed-point substitution. Conditional labeling avoids that reading.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-506": {
+  "unit": "C01/section-16-506",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1476 1477",
+  "input_hash": "760cc7f325b9d3501f6234057911e120f1324a3816b97945906c428f56125213",
+  "current": "760cc7f325b9d3501f6234057911e120f1324a3816b97945906c428f56125213",
+  "graph": "51d457f36a1e4d23405bfbabd8289e63c2204663b473a539a6c8439550062e3b",
+  "conclusion": "Exchange induces a half-turn about the first sphere axis. The conjugate product fixes the sign convention, and the square action is a separate comparison.",
+  "stress_test": "The action is nonidentity but has fixed directions. The conjugate product fixes the sign convention, and the square action is a separate comparison.",
+  "archive": {
+   "analysis": "r16/0f9694b1788031e62d21cfca04eaeebd6caa48f7df9a7696a6bdc27403b3c44c.json",
+   "challenge": "r16/c690cb54e3e34d1d9250f5d62f77aa6ac06d91bd1ce0ef6a4968dfccf84fea84.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-491",
+   "C01/section-16-505",
+   "Transduction/section-10-85"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-491": {
+    "original": "fea0dbf708e2c3bc9dd015f3c1a1c587a7f1af9c5b36058c1dc2a40d69e1ad33",
+    "current": "fea0dbf708e2c3bc9dd015f3c1a1c587a7f1af9c5b36058c1dc2a40d69e1ad33",
+    "signature": "c3d3322bddc579d68e42feff1d1849bfb7da3e833a76109ae61599c57bf3305b",
+    "application": "stable statement"
+   },
+   "C01/section-16-505": {
+    "original": "7c122bae509cb927947c29a5c8bf04fbb3d654af3a90b520c82b45a08ea85a4c",
+    "current": "7c122bae509cb927947c29a5c8bf04fbb3d654af3a90b520c82b45a08ea85a4c",
+    "signature": "6e971a86c5711a17cbac163f1c46a7a02004e39b4739a2698fc59f5a1d0d520a",
+    "application": "stable statement"
+   },
+   "Transduction/section-10-85": {
+    "original": "e07d1dff75ecf911301791597b24e843ca7191f15ffa119141bcdc59a3dbca24",
+    "current": "e07d1dff75ecf911301791597b24e843ca7191f15ffa119141bcdc59a3dbca24",
+    "signature": "b83fde83c4517333435ea6c7c02340793b5d6f1d7993e634aab28f15549282be",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-506~1": {
+    "body": "16.506 Lemma SRL1 — Ordered Reversal Action",
+    "page": "1476",
+    "body_sha256": "d865162e816aa847f8e9e578f1460b772e3628fffe15b5fa8bf399e200cb3c7c",
+    "originals": [
+     "C01/section-16-506~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Reversal acts on the two complex slots.",
+    "challenge": "A swap is not necessarily orientation reversing on the sphere.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-506~2": {
+    "body": "Under 〔C01#88 U|V\\mapsto V|U〕 ,",
+    "page": "1476",
+    "body_sha256": "2b9b1a20dff1356f26bf1da8478b0ae03cd15d833b308e36bf635c9a8f1ef6c5",
+    "originals": [
+     "C01/section-16-506~2"
+    ],
+    "formulas": "C01#88",
+    "figures": "",
+    "applied": [],
+    "analysis": "Swapping preserves the sum of squared norms and commutes with common multiplication.",
+    "challenge": "At (1,0) in pair notation swapping exchanges the north and south poles.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-506~3": {
+    "body": "〔C01#89 (X,Y,Z)\\mapsto (X,-Y,-Z). \\tag{16.41}〕",
+    "page": "1476",
+    "body_sha256": "09efbf9d6347c09eff8c8128c28b1e5b5eb1fc365e9b3510786d6d6bd7482020",
+    "originals": [
+     "C01/section-16-506~3"
+    ],
+    "formulas": "C01#89",
+    "figures": "",
+    "applied": [],
+    "analysis": "The readout acquires exactly two minus signs.",
+    "challenge": "The real matrix diag(1,−1,−1) has determinant +1 and square identity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-506~4": {
+    "body": "Thus the ordered boundary relation has a nontrivial resolved action. Indeed, swapping the pair conjugates 〔C01#90 U\\overline V〕 , preserving its real part and reversing its imaginary part, while 〔C01#91 |U|^2-|V|^2〕 reverses sign. This proves (16.41) and agrees with the explicitly composed representation in (10.159l).",
+    "page": "1476",
+    "body_sha256": "a07f7137526ef3d06a482050e3433af3a378a55aa3d7b8722157f6df9e909e07",
+    "originals": [
+     "C01/section-16-506~4"
+    ],
+    "formulas": "C01#90 C01#91",
+    "figures": "",
+    "applied": [],
+    "analysis": "VU* is the complex conjugate of UV*. The imaginary part changes sign and the norm difference reverses, reproducing (10.159l).",
+    "challenge": "For U=V=1/√2 the image (1,0,0) is fixed. For U=i/√2,V=1/√2 the second component flips, ruling out identity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-506~5": {
+    "body": "Figure 16.98. A separate real-pair comparison of reversal. On the displayed real square, reversal ρ(a,b)=(b,a) and complement J(a,b)=(1−a,1−b) are commuting involutions. Their generic orbit contains four states, while special central-fiber points can have smaller orbits. This is a comparison of ordered real pairs; it does not depict the complex Hopf readout or prove (16.41), whose conjugation argument is given in the text. Conditions: The model uses real ordered pairs in [0,1]²; Generic orbit cardinality can fall at special fixed points. Conventional mathematical realization / calculated example. §16.506",
+    "page": "1477",
+    "body_sha256": "ca14e279ec7e2a5c2d38f79c576da019dce17dd291182e4eeb38e5c4947eb9b5",
+    "originals": [
+     "C01/section-16-506~5"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0141",
+    "applied": [],
+    "analysis": "The panel uses real complement and reversal, visibly giving (1−b,1−a) by either route. The caption isolates it from the proof of the complex formula.",
+    "challenge": "The displayed real square has a global complement absent from the Hopf proof. Reading it as the complex map is explicitly precluded.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-514": {
+  "unit": "C01/section-16-514",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1481",
+  "input_hash": "fb4acb2c3f93582f242c4a53aa4dfd901bc0feffd2cb0b7d36b10a10bef125df",
+  "current": "fb4acb2c3f93582f242c4a53aa4dfd901bc0feffd2cb0b7d36b10a10bef125df",
+  "graph": "deaf1b6a8bcc8b9059a37a03d27b1b0bcabc010f21c7ce4ef249e05323c00f5c",
+  "conclusion": "The T3 data warrant path composition without a state group. The partial associative operation is the T3 concatenation.",
+  "stress_test": "Neither a global unit nor invertibility can be deduced from matching endpoints. The partial associative operation is the T3 concatenation.",
+  "archive": {
+   "analysis": "r16/c059ce88147c11003ea5518927f123d60f48481c9cb09c908238eda8059a14b1.json",
+   "challenge": "r16/21cc30b9955b70976cb18140c19e847a0b6f41a5bb2e55fa438f098ea2d75c38.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-513"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-513": {
+    "original": "9fc61ee3ae286edd2bd56679925a4275b6b066bab4d4d86ce0f223272e4c5701",
+    "current": "9fc61ee3ae286edd2bd56679925a4275b6b066bab4d4d86ce0f223272e4c5701",
+    "signature": "7767d31062a47622887baf62e59ce11080cb0489ed738d4c4672c8f96a8e982a",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-517"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-514~1": {
+    "body": "16.514 Theorem PT1 — Pre-Group Closure",
+    "page": "1481",
+    "body_sha256": "900269e9d7a20bffaa29f05630a690be588671ed800e5a10b0277c80f4f3dd6f",
+    "originals": [
+     "C01/section-16-514~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "PT1 addresses the structure already supplied at T3.",
+    "challenge": "Pre-group refers to pipeline placement, not a claim that a particular algebraic pregroup is constructed.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-514~2": {
+    "body": "The mathematically natural T3 structure is a path-category / semigroupoid-like object, not a group of states.",
+    "page": "1481",
+    "body_sha256": "0686df7332cccbb7fb00b508651604f07e68e2bf2a9a2e8cf5baacd98f5c1491",
+    "originals": [
+     "C01/section-16-514~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "On the free path carrier concatenation on matched endpoints gives the semigroupoid operation, and adjoining length-zero paths gives local identities. Further admissibility filters can restrict composition, hence the qualified terminology. A multiplication of arbitrary states is absent.",
+    "challenge": "The graph a→b with no reverse gives no inverse to the positive-length path, and that path cannot multiply with itself. Even adding both empty paths gives distinct local identities.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-514~3": {
+    "body": "Figure 16.103. Theorem PT1 — Pre-Group Closure. At T3 in Figure 16.102, partial path composition alone supplies no group of states. The T0–T5 ordered pipeline advances from carrier through direction, graph, paths and Persistence selection to a candidate closed realization. Before closure only partial/path structures are warranted; a total automorphism group is a question at T5, not an inherited guarantee. Conditions: Stage labels are structural, not physical time coordinates; No unitary group or rank is inferred from colors or path length. Source-defined structural schema, conditional readout. §16.514",
+    "page": "1481",
+    "body_sha256": "6f10e5f243bfa440f56fb7baa1261d3bf9ec97980ec4a9b01aca0b810d17dcff",
+    "originals": [
+     "C01/section-16-514~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0146",
+    "applied": [],
+    "analysis": "The reference to Fig.16.102 in Fig.16.103 correctly places partial composition before selection and the question of closure.",
+    "challenge": "The diagram's final question cannot be used as an inverse at T3.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-515": {
+  "unit": "C01/section-16-515",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1482",
+  "input_hash": "d8d727e8fc2c3462acd5c7abcb915256e760d8836c6328a72a3bb8f5a4e47b54",
+  "current": "d8d727e8fc2c3462acd5c7abcb915256e760d8836c6328a72a3bb8f5a4e47b54",
+  "graph": "3d5b434bb59ec080bb24fbe5e90c47d6548697a3aa417329786c7c7b589974be",
+  "conclusion": "T4 is a per-redistribution predicate monotone for restrictions of admissible returns at fixed identity test. The return history uses ordered paths, the later recoverability test and a fixed family of available generators.",
+  "stress_test": "The return predicate survives a provenance and restriction challenge. The return history uses ordered paths, the later recoverability test and a fixed family of available generators.",
+  "archive": {
+   "analysis": "r16/a573270ac2a5afb57c3469642fa7632ba1c414225b043e7aa43de2d563d4d90e.json",
+   "challenge": "r16/df466ab919939df74257ff7a01ef52cabd616ef2874d97fe9aebaae2cb4c30f3.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-513",
+   "C01/section-16-661",
+   "C01/section-16-664"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-513": {
+    "original": "9fc61ee3ae286edd2bd56679925a4275b6b066bab4d4d86ce0f223272e4c5701",
+    "current": "9fc61ee3ae286edd2bd56679925a4275b6b066bab4d4d86ce0f223272e4c5701",
+    "signature": "7767d31062a47622887baf62e59ce11080cb0489ed738d4c4672c8f96a8e982a",
+    "application": "stable statement"
+   },
+   "C01/section-16-661": {
+    "original": "02ca7edf92f1901af8e8715f524f877fa196918715237b8ab050fbf670c12615",
+    "current": "02ca7edf92f1901af8e8715f524f877fa196918715237b8ab050fbf670c12615",
+    "signature": "28daa2fb99b757a26200c4fdc4cfc615a16066a7d5da9eb5a52b495d2dc018cc",
+    "application": "stable statement"
+   },
+   "C01/section-16-664": {
+    "original": "d1d8c635cb70ababe03c8aab6465ed5a945b3827e7c14343a52c631d254b7048",
+    "current": "d1d8c635cb70ababe03c8aab6465ed5a945b3827e7c14343a52c631d254b7048",
+    "signature": "07e8b066a137cba6bcf353a70cea4222cacdbb63dce8766cc52c4d71be62f36e",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-516"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-515~1": {
+    "body": "16.515 T4 — Persistence-Asymmetry Selection",
+    "page": "1482",
+    "body_sha256": "c456e14750564b0e92e647a0eb3623b57822d3d9040df1133e1ab98863edaae9",
+    "originals": [
+     "C01/section-16-515~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Selection here acts on histories, with the T4 label historical.",
+    "challenge": "T4 selection is not maximization of a persistence score.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-515~2": {
+    "body": "In this historical stage schema, T4 approaches closure without asserting full recovery saturation.",
+    "page": "1482",
+    "body_sha256": "b856993734d6840793423d81f22a7377b1f1f5b88b21459d3ada7c3d61907ee3",
+    "originals": [
+     "C01/section-16-515~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Testing one transition is logically weaker than recovery for a whole family.",
+    "challenge": "A domain with one reversible and one irreversible transformation shows success for a path without saturation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-515~3": {
+    "body": "Retain the historical schematic notation",
+    "page": "1482",
+    "body_sha256": "35343162f154c580fe2eec0474c08662def86a0683ea659b749e61eef1e94fc5",
+    "originals": [
+     "C01/section-16-515~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The old symbol is introduced before its witness-based interpretation.",
+    "challenge": "The historical symbol alone would lack a test; (16.49a) supplies it.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-515~4": {
+    "body": "〔C01#100 P_4(p) \\tag{16.49}〕",
+    "page": "1482",
+    "body_sha256": "4766d48a6ca7a7163c6e4985be0b77433fb54193372a9dd203962c0074dea6cf",
+    "originals": [
+     "C01/section-16-515~4"
+    ],
+    "formulas": "C01#100",
+    "figures": "",
+    "applied": [],
+    "analysis": "(16.49) leaves p schematic. The next formula instantiates a particular redistribution r.",
+    "challenge": "No arithmetic comparison between P₄(p) values is invoked.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-515~5": {
+    "body": "and give it the domain-relative recovery meaning supplied by the later Genesis construction. Fix an admitted redistribution 〔C01#101 r:x\\to y〕 , an identity contract 〔C01#102 \\sim_I〕 , the required provenance witnesses, and the Bandwidth-filtered family of admissible histories. Its persistence predicate is",
+    "page": "1482",
+    "body_sha256": "e0fe5aeb059453fd97107299934b4aa4ab764fdcec49c41b006c0652b33c93bf",
+    "originals": [
+     "C01/section-16-515~5"
+    ],
+    "formulas": "C01#101 C01#102",
+    "figures": "",
+    "applied": [],
+    "analysis": "Fixing x,y, identity, provenance and the admissible histories specifies the typed return test.",
+    "challenge": "Changing the identity class while restricting arrows could create apparent success; that changes the stipulated data.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-515~6": {
+    "body": "〔C01#103 P_4(r)=1\\quad\\Longleftrightarrow\\quad \\exists\\,h:y\\to x'\\ \\text{admissible},\\quad x'\\sim_I x, \\quad\\text{required provenance is retained}. \\tag{16.49a}〕",
+    "page": "1482",
+    "body_sha256": "4ee1d1cc3258cab27b5e15d7ec524529e589754b8f16578057ee2ea59d7da061",
+    "originals": [
+     "C01/section-16-515~6"
+    ],
+    "formulas": "C01#103",
+    "figures": "",
+    "applied": [],
+    "analysis": "In (16.49a), r reaches y and h starts at y, with terminal(h) in the original identity class and required provenance retained. This witnesses persistence without forcing terminal(h)=x.",
+    "challenge": "A return with the same readout but lost provenance fails the conjunctive witness test.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-515~7": {
+    "body": "Let 〔C01#104 \\mathrm{RecoverMoves}_4〕 denote the family of redistributions satisfying this recovery condition. The predicate tests for recovery witnesses rather than assigning an unspecified numerical score. Testing the condition requires both an admitted return path and the identity witness; equal endpoint readouts alone do not suffice. Bandwidth filters the available return paths, so removing generators cannot create a return path that was absent before. Indeed every path in the restricted graph is already a path in the original graph, and the same identity/witness test still applies. The converse need not hold: restriction can remove the only admitted return path.",
+    "page": "1482",
+    "body_sha256": "e81dd27822a29e7f7e868e65461e5526ab19c0d833b917203501f4b835f26340",
+    "originals": [
+     "C01/section-16-515~7"
+    ],
+    "formulas": "C01#104",
+    "figures": "",
+    "applied": [],
+    "analysis": "A generator subset gives a path subset with the same witness rules. Existence over the smaller family implies existence over the larger. A two-node graph with a single return edge loses the only return when that edge is removed.",
+    "challenge": "Given a remaining r, delete all routes from y to the required class. The predicate becomes false and cannot become true by removing still more edges. Replacing the grammar or adding hidden histories would not be mere restriction.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-515~8": {
+    "body": "This supplies a typed persistence test for each declared domain and Bandwidth state. It does not select a Bandwidth-update law, guarantee recovery for every redistribution, or justify a closed automorphism group.",
+    "page": "1482",
+    "body_sha256": "f4717b2f3d954bb15db084f84119c4f13aaae022594a550914264059698d913f",
+    "originals": [
+     "C01/section-16-515~8"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This is a membership predicate for RecoverMoves, not a dynamical law for changing the allowed set.",
+    "challenge": "Even recovery of every tested r does not identify one unique recovery strategy.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-515~9": {
+    "body": "Figure 16.104. T4 — Persistence-Asymmetry Selection. In this historical stage schema, the T0–T5 ordered pipeline advances from carrier through direction, graph, paths and Persistence selection to a candidate closed realization. Before closure only partial/path structures are warranted; a total automorphism group is a question at T5, not an inherited guarantee. Conditions: Stage labels are structural, not physical time coordinates; No unitary group or rank is inferred from colors or path length. Source-defined structural schema, conditional readout. §16.515",
+    "page": "1482",
+    "body_sha256": "cb26106c1411fc9568f3ce1b48ff28af288549b0940723d15b0a16b54bdc05aa",
+    "originals": [
+     "C01/section-16-515~9"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0147",
+    "applied": [],
+    "analysis": "The T4 box in Fig.16.104 bears selection, with T5 marked separately, so it does not assert saturation of the filtered family.",
+    "challenge": "No arrow on the stage schematic supplies a return history for a particular object.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-516": {
+  "unit": "C01/section-16-516",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1482 1483",
+  "input_hash": "82601f6954528f3d6a6edaaead0cbd76e80b16527c0e4ac8804c814162660fb3",
+  "current": "82601f6954528f3d6a6edaaead0cbd76e80b16527c0e4ac8804c814162660fb3",
+  "graph": "daf08792f1f52c16383ad85290fdd58a2437b666e831fc0ab799ee50b97bb1a8",
+  "conclusion": "Closure has a conditional witnessed interpretation. The shell product remains an untyped historical interface. Saturation quantifies over the recovery test on the declared bounded family.",
+  "stress_test": "The construction does not turn local returns into global dynamics or determine the shell product. Saturation quantifies over the recovery test on the declared bounded family.",
+  "archive": {
+   "analysis": "r16/5aa3633a174f2bf045d04aff32d2839aa715315d64718d2bd2ce1cf6fd888a6f.json",
+   "challenge": "r16/9d1a60f9dd9bfcf68d7afa51e4c2a6617d81aa74a1d49991e3a2d49f7f5f4f41.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-515",
+   "C01/section-16-662"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-515": {
+    "original": "d8d727e8fc2c3462acd5c7abcb915256e760d8836c6328a72a3bb8f5a4e47b54",
+    "current": "d8d727e8fc2c3462acd5c7abcb915256e760d8836c6328a72a3bb8f5a4e47b54",
+    "signature": "3d5b434bb59ec080bb24fbe5e90c47d6548697a3aa417329786c7c7b589974be",
+    "application": "stable statement"
+   },
+   "C01/section-16-662": {
+    "original": "350f091f009092d690b1c3745e7ae272745eebabcc93950728713c14af3236b0",
+    "current": "350f091f009092d690b1c3745e7ae272745eebabcc93950728713c14af3236b0",
+    "signature": "3f7a5b4d073d7f99e23eabe317fee8adae62c3fd4a04e4f8fa7829102ed75a99",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-517",
+   "C01/section-16-518"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-516~1": {
+    "body": "16.516 T5 — Persistence Closure",
+    "page": "1482",
+    "body_sha256": "0f8a1f6e742cb7c45dcbb79a67c79ad00959e554137005843636ab5132831096",
+    "originals": [
+     "C01/section-16-516~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The T5 heading records a role in the historical ordering.",
+    "challenge": "Historical T5 cannot be read as a proof that all Nature transitions close.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-516~2": {
+    "body": "In this historical stage schema, T5 is the first stage at which a bounded persistent chirality-bearing realization 〔C01#105 P〕 becomes admissible.",
+    "page": "1482",
+    "body_sha256": "2f14f0c330c74e6d18fb64f2d3f1767a0c35100918886c725e7caf6b98a2f590",
+    "originals": [
+     "C01/section-16-516~2"
+    ],
+    "formulas": "C01#105",
+    "figures": "",
+    "applied": [],
+    "analysis": "The admission of a bounded persistent realization follows by the stage specification, not by existence for every T4 family.",
+    "challenge": "An unbounded domain falls outside the stated admissible object.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-516~3": {
+    "body": "WitClosure takes the indicated recovery history and quotient to the witnessed persistence closure.",
+    "page": "1483",
+    "body_sha256": "d7f7be52ff7805ded1bddc0c89c7df750303132de0d3c8355445bf8ae98fe5b8",
+    "originals": [
+     "C01/section-16-516~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "WitClosure names the role of closing witnessed presentations, subject to the identity contract.",
+    "challenge": "If mutual recovery is unavailable, one-way recovery cannot by itself support identification of presentations.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-516~4": {
+    "body": "Write schematically",
+    "page": "1483",
+    "body_sha256": "946f54c10d9f1431911affa2dc1b01e040d79f108fb41cf0f80330d6dfcc543c",
+    "originals": [
+     "C01/section-16-516~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Schematic status is explicit before the formula.",
+    "challenge": "A schematic expression need not define a total function on all generator families.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-516~5": {
+    "body": "〔C01#106 P=\\operatorname{WitClosure}_5(\\mathrm{RecoverMoves}_4,Q) \\tag{16.50}〕",
+    "page": "1483",
+    "body_sha256": "0d285e0e9d86e4e480f3685f999be972c9be38474cdff20f27a1d764bec44964",
+    "originals": [
+     "C01/section-16-516~5"
+    ],
+    "formulas": "C01#106",
+    "figures": "",
+    "applied": [],
+    "analysis": "(16.50) passes a selected recovery family and ordered address Q. It is not an algorithm on arbitrary path lists.",
+    "challenge": "Two histories starting at the same Q can lead to different classes. (16.50) does not assert a unique output for unspecified contracts.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-516~6": {
+    "body": "In the later witnessed construction, closure is relative to a bounded domain and its admitted internal redistribution family. That family is recovery-saturated when every admitted internal transformation required by the domain’s closure contract has a recovery history satisfying (16.49a). Where mutually recoverable presentations are quotiented, the quotient is permitted only under the declared identity contract and with the required History retained in witnesses. Expression (16.50) denotes this witnessed closure role. It neither specifies a unique numerical closure algorithm nor supplies dynamics that create saturation from arbitrary initial data. These are the recovered definitions of §§16.661–16.662, not a new T4-to-T5 law for the current Nature corridor.",
+    "page": "1483",
+    "body_sha256": "3b169180a3f009278f760d6d63efd17bc91c5e9afbb1ae0ba220429dd79d1189",
+    "originals": [
+     "C01/section-16-516~6"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "To test a candidate bounded object, quantify over each required internal transformation and supply its admissible return and witnesses. A quotient additionally needs mutual recovery with retained records. These premises neither select dynamics nor infer the current Nature handoff.",
+    "challenge": "Without reflexivity and transitivity a proposed identification might not define a quotient. The text permits quotienting only under the declared contract while retaining witnesses; it does not derive a quotient from arbitrary reachability.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-516~7": {
+    "body": "The recovery test does not type the distinct historical chirality-localization operation below. In particular, witnessed closure alone does not determine a tensor product or the localization map that turns a persistent carrier into a Time Shell.",
+    "page": "1483",
+    "body_sha256": "65b597e5acf10f8e1150faa1c6b1270c557e7072d37d8a41d58ee62e835fbb8e",
+    "originals": [
+     "C01/section-16-516~7"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Recoverability tests a return path and equivalence relation. It has no bilinear structure or localization operator as output.",
+    "challenge": "Even a reversible two-state graph need not carry vector addition.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-516~8": {
+    "body": "The working source relation",
+    "page": "1483",
+    "body_sha256": "e30bdd27db262c94bb0c422adeb3667183d0094f53b46cfd13df2e9c25575712",
+    "originals": [
+     "C01/section-16-516~8"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The following formula has historical status.",
+    "challenge": "Source status alone is no operator-typing rule.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-516~9": {
+    "body": "〔C01#107 \\mathrm{ClosureShell}_s=\\mathrm{CloseState}_c\\otimes \\mathrm{ChirFactor} \\tag{16.51}〕",
+    "page": "1483",
+    "body_sha256": "df3dbeca936b7a02db3582498c0498229e8d236b62c2719f04e2ca6bd340e5d0",
+    "originals": [
+     "C01/section-16-516~9"
+    ],
+    "formulas": "C01#107",
+    "figures": "",
+    "applied": [],
+    "analysis": "(16.51) records closure and chirality factors with an unspecified binary operation. Its syntax alone cannot define a tensor product.",
+    "challenge": "Interpreting ⊗ as a tensor product would require specified modules and scalar ring or a monoidal carrier, absent from the persistence data.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-516~10": {
+    "body": "is retained as an interface statement with the type of 〔C01#108 \\otimes〕 left open.",
+    "page": "1483",
+    "body_sha256": "a617a0b18102dfd1a92bee2a19bcbc419d233f139681cd3615ea61bf73355be4",
+    "originals": [
+     "C01/section-16-516~10"
+    ],
+    "formulas": "C01#108",
+    "figures": "",
+    "applied": [],
+    "analysis": "The explicit open type blocks any deduction requiring tensor coordinates.",
+    "challenge": "No such interpretation is asserted.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-516~11": {
+    "body": "Figure 16.105. T5 — Persistence Closure. In this historical stage schema, the T0–T5 ordered pipeline advances from carrier through direction, graph, paths and Persistence selection to a candidate closed realization. Before closure only partial/path structures are warranted; a total automorphism group is a question at T5, not an inherited guarantee. Conditions: Stage labels are structural, not physical time coordinates; No unitary group or rank is inferred from colors or path length. Source-defined structural schema, conditional readout. §16.516",
+    "page": "1483",
+    "body_sha256": "da572de1942b8fb165236a6d1d8bbbe6c92b1fd6792de9a3dd13f7e538895e28",
+    "originals": [
+     "C01/section-16-516~11"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0148",
+    "applied": [],
+    "analysis": "Fig.16.105 preserves the question at the closed carrier and does not draw a map to the shell.",
+    "challenge": "The T5 endpoint in Fig.16.105 leaves Aut(P) open as the prose requires.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-517": {
+  "unit": "C01/section-16-517",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1483 1484",
+  "input_hash": "af99a51cf1de7c75dc674712f0c4741b86fec0210151a6b6f810589d82ef1954",
+  "current": "af99a51cf1de7c75dc674712f0c4741b86fec0210151a6b6f810589d82ef1954",
+  "graph": "a90bffacf6282481fa09b4c3fc2b5e2465d31b1faaf1dac5f384b666aa756538",
+  "conclusion": "T5 is the first place in this historical pipeline where the specified object can support its own group question. Partial path structure is contrasted with the persistent object introduced at T5.",
+  "stress_test": "The first-stage qualifier is scoped to one persistent object. Partial path structure is contrasted with the persistent object introduced at T5.",
+  "archive": {
+   "analysis": "r16/50f8d2279fb20c6bcb8865af6d234db4db06b78c5cd05b37203abbb340bafec8.json",
+   "challenge": "r16/701692b220f0d879a7e95e1bbd7332d0879f6b5032c9daad226fce38c44064d0.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-514",
+   "C01/section-16-516"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-514": {
+    "original": "fb4acb2c3f93582f242c4a53aa4dfd901bc0feffd2cb0b7d36b10a10bef125df",
+    "current": "fb4acb2c3f93582f242c4a53aa4dfd901bc0feffd2cb0b7d36b10a10bef125df",
+    "signature": "deaf1b6a8bcc8b9059a37a03d27b1b0bcabc010f21c7ce4ef249e05323c00f5c",
+    "application": "stable statement"
+   },
+   "C01/section-16-516": {
+    "original": "82601f6954528f3d6a6edaaead0cbd76e80b16527c0e4ac8804c814162660fb3",
+    "current": "82601f6954528f3d6a6edaaead0cbd76e80b16527c0e4ac8804c814162660fb3",
+    "signature": "daf08792f1f52c16383ad85290fdd58a2437b666e831fc0ab799ee50b97bb1a8",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-517~1": {
+    "body": "16.517 Theorem PT2 — Group-Emergence Placement",
+    "page": "1483",
+    "body_sha256": "17b82b52720f02d50ef9c25a210d88df8c9753ab36e0c0d95a8b2e262e35e1b9",
+    "originals": [
+     "C01/section-16-517~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "PT2 locates a question rather than proving existence of a group.",
+    "challenge": "An automorphism group of an earlier graph can exist without contradicting PT2.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-517~2": {
+    "body": "T5 is the first pipeline stage at which it is lawful to ask for a genuine automorphism/holonomy group of one persistent closed realization.",
+    "page": "1483",
+    "body_sha256": "ba4c37b9fcc5ce036a890cbef69ef5968145773f269c83626201446470e0c7e7",
+    "originals": [
+     "C01/section-16-517~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The requested group acts on one persistent closed realization. Earlier stages describe ordered states, paths or selection without that object. Once P is available at T5 the object-relative question is defined.",
+    "challenge": "A T2 symmetry permuting vertices does not act on a specified persistent closed realization by that fact alone.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-517~3": {
+    "body": "It does not follow that the group is 〔C01#109 SU(2)〕 , 〔C01#110 SU(3)〕 , or even unitary.",
+    "page": "1484",
+    "body_sha256": "ac205761ad956d068a2ae26f15ef7bda1fcaf4db5890e6c7dd6e4aadfd03b57f",
+    "originals": [
+     "C01/section-16-517~3"
+    ],
+    "formulas": "C01#109 C01#110",
+    "figures": "",
+    "applied": [],
+    "analysis": "No positive invariant form, complex dimension or determinant-one property occurs in the closure condition. In particular unitary identification needs independent data.",
+    "challenge": "An invertible scaling by 2 on a complex line preserves no positive Hermitian length. Closure of a set of automorphisms would still be insufficient for unitarity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ }
+}

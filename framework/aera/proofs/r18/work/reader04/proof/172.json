@@ -1,0 +1,2499 @@
+{
+ "AtlasBecoming/section-33-168": {
+  "unit": "AtlasBecoming/section-33-168",
+  "current": "2304afb4576f5bda498a310ea71cc199e74b0fcba413a7f3890f1997e3d5f05f",
+  "previous": "2304afb4576f5bda498a310ea71cc199e74b0fcba413a7f3890f1997e3d5f05f",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2318",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The operator is a well-defined refinement on equivalences.",
+  "challenge": "Equality of signatures survives disabled transitions without identifying them with a readable null state.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-169": {
+    "application": "The finite bound counts strict splits, excluding a final equality check. Count the classes of the signature equivalence at each iteration.",
+    "objection": "All tested size extremes satisfy the strict-refinement bound. Count the classes of the signature equivalence at each iteration."
+   },
+   "AtlasBecoming/section-33-170": {
+    "application": "The greatest relation gives the fewest observationally sound blocks. Stable refers to equality under the operator on equivalences contained in R₀.",
+    "objection": "Coarsest refers to all strong observation-respecting congruences, with exact domain matching. Stable refers to equality under the operator on equivalences contained in R₀."
+   },
+   "AtlasBecoming/section-33-171": {
+    "application": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+    "objection": "All finite tests include both current output and arbitrarily delayed failure. Use definedness and terminal q after every finite word, including length zero."
+   },
+   "AtlasBecoming/section-33-173": {
+    "application": "SixGate distinguishes 4 and 5 from their same-parity peers at depth one. The two remaining nonsingleton blocks split at depth two. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test.",
+    "objection": "A second route to the split uses the shortest distinguishing words on all ordered pairs. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test."
+   },
+   "AtlasBecoming/section-33-174": {
+    "application": "The constructive witness and shortest-word extension are valid for the finite deterministic model. They go beyond the question left open in the supplied live model. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "objection": "Delayed enabledness success is essential. Direct comparison with finite-word enumeration corroborates the proof. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion."
+   },
+   "AtlasBecoming/section-33-175": {
+    "application": "The negative controls isolate information outside the deterministic finite quotient. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+    "objection": "Examples separate strong congruence from finite-depth behavior and from a general nondeterministic extension. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-168~1": {
+    "body": "33.168 Setup and definitions",
+    "pages": "2318",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-168~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-168~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Notation for the finite-system definitions, no existence claim about a physical model.",
+    "challenge": "Setup only, so the question is consistency rather than reachability."
+   },
+   "AtlasBecoming/section-33-168~2": {
+    "body": "Let S be a finite state set, A a finite alphabet, and 〔AtlasBecoming#1133 \\rho〕 :A→Par(S) assign a deterministic partial endomap to each letter. Write 〔AtlasBecoming#1134 a(x)\\downarrow〕 when the operation is defined at x. Fix 〔AtlasBecoming#1135 q:S\\to Q〕 . A word a₁…aₙ executes left-to-right, and 〔AtlasBecoming#1136 \\llbracket w\\rrbracket(x)〕 is undefined if any step fails. The empty word is the identity.",
+    "pages": "2318",
+    "formulas": "AtlasBecoming#1133 AtlasBecoming#1134 AtlasBecoming#1135 AtlasBecoming#1136",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-168~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-168~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A word acts as the composition of its partial maps with the first letter applied first. The domain of a concatenation requires both first-part success and membership of that result in the next domain. Identity on the empty word gives a total starting observation.",
+    "challenge": "If a(x) fails then ba need not fail when b moves x first. This distinguishes reading order from composition notation."
+   },
+   "AtlasBecoming/section-33-168~3": {
+    "body": "The initial equivalence 〔AtlasBecoming#1137 R_0〕 is 〔AtlasBecoming#1138 xR_0y〕 iff 〔AtlasBecoming#1139 q(x)=q(y)〕 . A strong transition congruence C is an equivalence relation such that 〔AtlasBecoming#1140 xCy〕 implies (i) 〔AtlasBecoming#1141 a(x)\\downarrow\\Longleftrightarrow a(y)\\downarrow〕 for every a, and (ii) when defined, 〔AtlasBecoming#1142 a(x)Ca(y)〕 . An observation-respecting congruence also satisfies 〔AtlasBecoming#1143 C\\subseteq R_0〕 .",
+    "pages": "2318",
+    "formulas": "AtlasBecoming#1137 AtlasBecoming#1138 AtlasBecoming#1139 AtlasBecoming#1140 AtlasBecoming#1141 AtlasBecoming#1142 AtlasBecoming#1143",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-168~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-168~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Equality of q-values is reflexive, symmetric and transitive. A strong congruence demands agreement on the domain of each letter in addition to successor compatibility. The inclusion makes q constant on classes.",
+    "challenge": "With q constant, x enabled and y disabled would be related by R₀. Without the explicit domain test one could not form a quotient transition."
+   },
+   "AtlasBecoming/section-33-168~4": {
+    "body": "For an equivalence relation R define 〔AtlasBecoming#1144 T(R)〕 : 〔AtlasBecoming#1145 xT(R)y〕 iff x R y and, for each a, both transitions are undefined or both defined with 〔AtlasBecoming#1146 a(x)Ra(y)〕 . This is an equivalence relation (check reflexivity, symmetry and transitivity componentwise) and 〔AtlasBecoming#1147 T(R)\\subseteq R〕 . Define 〔AtlasBecoming#1148 R_{n+1}=T(R_n)〕 .",
+    "pages": "2318",
+    "formulas": "AtlasBecoming#1144 AtlasBecoming#1145 AtlasBecoming#1146 AtlasBecoming#1147 AtlasBecoming#1148",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-168~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-168~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Attach to x its R-class and a tuple indexed by a, using a distinguished disabled marker disjoint from S/R or the R-class of a(x). Equality of these signatures is precisely T(R), proving equivalence. Its first coordinate enforces refinement.",
+    "challenge": "A disabled and an enabled letter returning the same conventional null mark would collide if the marker were untagged. The explicit both-defined or both-undefined alternatives keep them apart."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-177": {
+  "unit": "AtlasBecoming/section-33-177",
+  "current": "abb8ea7ac29c7d142d95881fb08e8e966582971cf2299d7c781017134b3d9b4d",
+  "previous": "abb8ea7ac29c7d142d95881fb08e8e966582971cf2299d7c781017134b3d9b4d",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2321 2322",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "A transition to a new version can change the claim, the available justification or neither.",
+  "challenge": "Selective revalidation is compatible with both truth-preserving and truth-changing edits.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "AtlasBecoming/section-33-177~1": {
+    "body": "33.177 Certificates under changed definitions",
+    "pages": "2321",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-177~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-177~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The chapter asks when to reuse a previously checked certificate.",
+    "challenge": "A certificate of equality for identical actions is a useful test when one action changes."
+   },
+   "AtlasBecoming/section-33-177~2": {
+    "body": "A mathematical statement may remain true after a transformation law changes, may become false, or may require a fresh proof. A change to an unrelated definition should not force the Atlas to recheck every historical certificate. Conversely, preserving a stale certificate as currently valid simply because it was valid when created would violate the Atlas’s central provenance commitments. The challenge is to distinguish historical validity (the certificate was valid for an earlier version) from current validity (acceptance under the present interpretation, by rechecking or justified transfer).",
+    "pages": "2321",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-177~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-177~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A law change can preserve a theorem with an obsolete proof, or it can invalidate the theorem. The revised current-validity clause explicitly permits rechecking or justified transfer.",
+    "challenge": "Change one of two identity actions to a bit flip. Equality fails but totality survives, despite the common input edit."
+   },
+   "AtlasBecoming/section-33-177~3": {
+    "body": "This is also an opportunity to distinguish the truth of a proposition from the status of our evidence . The model must distinguish separate statuses: verified for version v, needs revalidation, verified for current version, and refuted under current version. ‘Needs revalidation’ is not synonymous with ‘false’.",
+    "pages": "2321",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-177~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-177~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Historical acceptance and unknown current status are compatible. A refutation requires separate contrary evidence, so the four descriptions are version-indexed predicates rather than mutually exclusive facts across time.",
+    "challenge": "Two formerly identical laws may still coincide at one input even if they differ elsewhere. Flagging that input’s certificate cannot itself refute the equality."
+   },
+   "AtlasBecoming/section-33-177~4": {
+    "body": "Figure 33.78. Certificates under changed definitions. A changed definition triggers revalidation of the certificates in its complete dependency impact set. A certificate requiring revalidation is not thereby false; its previous version and qualification remain recorded. This conclusion relies on the impact analysis including every relevant dependency. Conditions: Dependency-impact coverage must be complete for the stated preservation conclusion. Schematic arrows do not independently certify dependency completeness or validity after a change. Source-scoped diagram. §33.177",
+    "pages": "2322",
+    "formulas": "",
+    "figures": "AERA-V33-0088",
+    "originals": [
+     "AtlasBecoming/section-33-177~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-177~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "In the repaired diagram the A→R→p→T chain and A→q feed the potential impact set. Independent C also feeds q but does not depend on A. The caption makes completeness conditional.",
+    "challenge": "Following the reversed graph from A would miss q and T. In the active panel arrowheads terminate at the downstream nodes. Treating q as independent because it cites C as well would lose an A-dependent proof."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-186": {
+  "unit": "AtlasBecoming/section-33-186",
+  "current": "537819046294d0774a0caaad10db42ef5957035532d02079c2449f40f0bbc408",
+  "previous": "537819046294d0774a0caaad10db42ef5957035532d02079c2449f40f0bbc408",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2328",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Marks the transport of proofs between theories.",
+  "challenge": "The signpost does not establish soundness of a translator.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "AtlasBecoming/section-33-186~1": {
+    "body": "33.186 Proof transport between theories",
+    "pages": "2328",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-186~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-186~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Marks the transport of proofs between theories.",
+    "challenge": "The signpost does not establish soundness of a translator."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-188": {
+  "unit": "AtlasBecoming/section-33-188",
+  "current": "39106a890f16094799711edfadf91dd2a05caa8cb65ede08b30d8dfcfe3c1f6f",
+  "previous": "39106a890f16094799711edfadf91dd2a05caa8cb65ede08b30d8dfcfe3c1f6f",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2328",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Judgment objects, proof arrows and semantic arrows agree under specified compatible functors. The extra compatibility is a hypothesis.",
+  "challenge": "An arbitrary proof functor fails the proposed comparison even when all arrow equations are trivial.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-189": {
+    "application": "Both algebraic preservation laws and the composite comparison follow. Faithfulness and path independence are separate. Take (33.38) first for u→v and then for v→w. Both middle proof and middle semantic categories must match.",
+    "objection": "Typing rejects the reversed comparison order. A collapse model separates identity laws from preservation of individual derivations. Take (33.38) first for u→v and then for v→w. Both middle proof and middle semantic categories must match."
+   },
+   "AtlasBecoming/section-33-191": {
+    "application": "Two functors can preserve every conclusion and have compatible semantics but admit no natural isomorphism. The parallel-arrow proof is a supplementary derivation. A27C is tested both at the level of proof-record labels and with the proof-as-arrow typing required by §33.188.",
+    "objection": "The supplementary parallel-proof example withstands the strongest proof-as-arrow reading of A27C. A27C is tested both at the level of proof-record labels and with the proof-as-arrow typing required by §33.188."
+   },
+   "AtlasBecoming/section-33-192": {
+    "application": "The illustrated common source a may be logged before b and c in either order. The two timestamps of b,c do not determine an edge between them. Reconfirm that record order does not imply the causal relation.",
+    "objection": "Removing the a<c requirement yields the further order cab in the textual example. The two different partial orders share log abc, so the changed caption reinforces the warning. Reconfirm that record order does not imply the causal relation."
+   },
+   "AtlasBecoming/section-33-194": {
+    "application": "The rejected shortcuts conflate syntax, semantics, derivations or provenance. Natural comparison and version equality are tested against the two countermodels and the record-preservation requirement.",
+    "objection": "Each failed shortcut lacks an actual implication under the stated hypotheses. Natural comparison and version equality are tested against the two countermodels and the record-preservation requirement."
+   },
+   "AtlasBecoming/section-33-195": {
+    "application": "Changing syntax under a checked functor can preserve composition, whereas semantic compatibility requires an additional argument.",
+    "objection": "A translation swapping interpretations of two atomic predicates can preserve syntactic composition while changing truth."
+   },
+   "AtlasBecoming/section-33-197": {
+    "application": "Unsupported derivations are relative to the chosen translator and its possible derived replacements. Comparing total T_m with a translator having missing cases motivates the partial proof function.",
+    "objection": "A missing primitive need not prevent all possible translations. Comparing total T_m with a translator having missing cases motivates the partial proof function."
+   },
+   "AtlasBecoming/section-33-199": {
+    "application": "A28A proves target entailment only. Source truth, faithful interpretation and authenticity remain separate obligations. The theorem uses target checker soundness on the precise translated sequent. Migration compatibility in (33.38) addresses a different assertion.",
+    "objection": "A tautological target and a wrong-goal proof test both directions of the trust boundary. The theorem uses target checker soundness on the precise translated sequent. Migration compatibility in (33.38) addresses a different assertion."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-188~1": {
+    "body": "33.188 A restricted mathematical model",
+    "pages": "2328",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-188~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-188~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The restriction is to migrations modeled on a whole proof category or a specified subcategory.",
+    "challenge": "Tested whether the restricted language smuggles semantic fidelity into ordinary functoriality."
+   },
+   "AtlasBecoming/section-33-188~2": {
+    "body": "Let 〔AtlasBecoming#1249 V〕 be a directed graph of theory versions and approved migrations. Associate to each version 〔AtlasBecoming#1250 v〕 a category 〔AtlasBecoming#1251 P_v〕 of judgments and derivations, and a semantic interpretation 〔AtlasBecoming#1252 J_v:P_v\\to S_v〕 . An accepted certificate is a typed, checked derivation 〔AtlasBecoming#1253 p:A\\to B〕 in 〔AtlasBecoming#1254 P_v〕 . The soundness of the proof checker and interpretation is an assumption requiring independent justification.",
+    "pages": "2328",
+    "formulas": "AtlasBecoming#1249 AtlasBecoming#1250 AtlasBecoming#1251 AtlasBecoming#1252 AtlasBecoming#1253 AtlasBecoming#1254",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-188~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-188~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A judgment is an object. A derivation from A to B is an arrow, so its domain, codomain and checker version are essential inputs.",
+    "challenge": "Use a two-object discrete category. Both identity and a constant object map preserve all existing arrows."
+   },
+   "AtlasBecoming/section-33-188~3": {
+    "body": "An approved migration 〔AtlasBecoming#1255 m:v\\to w〕 includes a functor 〔AtlasBecoming#1256 T_m:P_v\\to P_w〕 and explicit semantic-compatibility evidence. In a convenient case, with a semantic translation 〔AtlasBecoming#1257 U_m:S_v\\to S_w〕 , require a natural isomorphism",
+    "pages": "2328",
+    "formulas": "AtlasBecoming#1255 AtlasBecoming#1256 AtlasBecoming#1257",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-188~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-188~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "T translates judgments and arrows. U translates semantic objects and maps. Compatibility must compare these two processes in the same category.",
+    "challenge": "Interpret both categories identically and let U be identity. A constant proof translation would then need to compare the collapsed object with the missing one."
+   },
+   "AtlasBecoming/section-33-188~4": {
+    "body": "〔AtlasBecoming#1258 \\theta_m:J_w\\circ T_m\\Rightarrow U_m\\circ J_v. \\tag{33.38}〕",
+    "pages": "2328",
+    "formulas": "AtlasBecoming#1258",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-188~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-188~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Both sides of (33.38) map P_v to S_w. Naturality on p says U_m J_v(p) after the component at A equals the component at B after J_w T_m(p).",
+    "challenge": "At that object no connecting arrow exists, so (33.38) cannot follow solely from preservation of composition."
+   },
+   "AtlasBecoming/section-33-188~5": {
+    "body": "This is a modeling requirement , not a consequence of the existence of 〔AtlasBecoming#1259 T_m〕 . In particular, an arbitrary functor between proof categories need not preserve the intended interpretation of a theorem. Some migrations will only be defined on a subcategory of translatable judgments; the total-functor model here is deliberately restricted.",
+    "pages": "2328",
+    "formulas": "AtlasBecoming#1259",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-188~5"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-188~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A constant functor can collapse all proof objects, so functoriality alone cannot supply a comparison with an intended nonconstant interpretation.",
+    "challenge": "Deleting one necessary identity from a partial translation prevents its admitted objects and arrows from forming a category."
+   },
+   "AtlasBecoming/section-33-188~6": {
+    "body": "Definition A27A (transport certificate). Given accepted 〔AtlasBecoming#1260 p:A\\to B〕 at version 〔AtlasBecoming#1261 v〕 , a validated migration produces 〔AtlasBecoming#1262 T_m(p):T_m(A)\\to T_m(B)〕 at version 〔AtlasBecoming#1263 w〕 , together with a new immutable record of its source, migration, checker version, and semantic comparison. The original proof and its original version remain in the archive.",
+    "pages": "2328",
+    "formulas": "AtlasBecoming#1260 AtlasBecoming#1261 AtlasBecoming#1262 AtlasBecoming#1263",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-188~6"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-188~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The arrow T_m(p) has its endpoints by the definition of a functor. Validation still needs the target proof check and semantic comparison. The new event links to the old one.",
+    "challenge": "Even for the identity functor, running a transfer twice can create two independent verification events. It cannot justify overwriting the source record."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-178": {
+  "unit": "AtlasBecoming/section-33-178",
+  "current": "50f4fc54a8ea0d1184b43d31279f73707463ac5c168b191eb59dadd412832952",
+  "previous": "50f4fc54a8ea0d1184b43d31279f73707463ac5c168b191eb59dadd412832952",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2322",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The version binds the partial actions and the certificate binds both proposition and evidence. The state-indexed VersionTest uses both enabled orders and equal endpoints of ExchangeTest in (33.31) for a specified interpretation.",
+  "challenge": "Version and event identity cannot be inferred from certificate syntax alone. The state-indexed VersionTest uses both enabled orders and equal endpoints of ExchangeTest in (33.31) for a specified interpretation.",
+  "premises": {
+   "AtlasBecoming/section-33-149": {
+    "result": "The two-composite test is a well-typed local diamond.",
+    "application": "The version binds the partial actions and the certificate binds both proposition and evidence. The state-indexed VersionTest uses both enabled orders and equal endpoints of ExchangeTest in (33.31) for a specified interpretation.",
+    "challenge": "Version and event identity cannot be inferred from certificate syntax alone. The state-indexed VersionTest uses both enabled orders and equal endpoints of ExchangeTest in (33.31) for a specified interpretation.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-179": {
+    "application": "Adequate support preserves acceptance under agreement on the support. A26B remains valid with its complete impact set. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B.",
+    "objection": "Checker transfer depends on the entire semantic support, not the presence or typographical position of a version identifier. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B."
+   },
+   "AtlasBecoming/section-33-180": {
+    "application": "Set v=v₀ and v′=v₁. Both restrictions to i and {b,i} agree, preserving C2 and C4. Neither containing a agrees, so C1,C3 need the direct checks. The increment change tests Adequacy on two interpretations.",
+    "objection": "Trying to infer current acceptance at input 1 from ρ_v fails. In ρ_{v′} the first move of ab is missing. The increment change tests Adequacy on two interpretations."
+   },
+   "AtlasBecoming/section-33-182": {
+    "application": "Off the impact set, ρ_v and ρ_{v′} agree on every dependency, including indirect imports. Thus the checker on a fixed accepted claim still accepts. A26B compares each complete transitive support with the set of changed keys.",
+    "objection": "Suppose a rule called inside an imported lemma changes. Omitting that indirect edge would wrongly make the two interpretations look interchangeable. A26B compares each complete transitive support with the set of changed keys."
+   },
+   "AtlasBecoming/section-33-200": {
+    "application": "The three outcomes classify a translation attempt with a decided term check when supplied. Staleness is a version relation. Availability of an output, acceptance by the checker and provenance under the current version are logically different tests.",
+    "objection": "The negative and positive cases are separable by actual proof terms. Availability of an output, acceptance by the checker and provenance under the current version are logically different tests."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-178~1": {
+    "body": "33.178 Versioned interpretations",
+    "pages": "2322",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-178~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-178~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Versioning is needed even for a fixed alphabet, since a letter can change domain.",
+    "challenge": "Two copies of one operation name need not denote the same partial map."
+   },
+   "AtlasBecoming/section-33-178~2": {
+    "body": "CertEvidence is the checkable proof or verification artifact for the stated proposition at this interpretation version.",
+    "pages": "2322",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-178~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-178~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "CertEvidence supplies a proof to check. Giving the label without the artifact does not instantiate a certificate.",
+    "challenge": "A record containing a proposition and a timestamp without a checkable proof fails the stated evidence slot."
+   },
+   "AtlasBecoming/section-33-178~3": {
+    "body": "Fix a state set S and a finite operation alphabet A. A versioned interpretation is a map 〔AtlasBecoming#1195 \\rho_v:A\\to\\operatorname{Par}(S)〕 , where 〔AtlasBecoming#1196 \\operatorname{Par}(S)〕 is the set of partial functions 〔AtlasBecoming#1197 S\\rightharpoonup S〕 . The subscript v is a stable, immutable version identifier, ideally a content hash of the relevant definitions and their imported dependencies. A certificate c is a record",
+    "pages": "2322",
+    "formulas": "AtlasBecoming#1195 AtlasBecoming#1196 AtlasBecoming#1197",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-178~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-178~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A version associates to each letter a possibly partial deterministic endomap. A dependency can change even with the external alphabet and state set fixed.",
+    "challenge": "Let a be identity at 0 only in one version and nowhere in the next. Both interpretations have the same finite alphabet and carrier."
+   },
+   "AtlasBecoming/section-33-178~4": {
+    "body": "〔AtlasBecoming#1198 c=(\\mathrm{id},\\varphi,\\mathrm{CertEvidence},v,D,\\mathrm{provenance}), \\tag{33.35}〕",
+    "pages": "2322",
+    "formulas": "AtlasBecoming#1198",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-178~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-178~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "(33.35) separates certificate identity, proposition, evidence, interpretation ID, support and provenance. Only the second slot is the assertion.",
+    "challenge": "Keeping the same version field while silently changing its imported operation would break the immutable reference required by the tuple."
+   },
+   "AtlasBecoming/section-33-178~5": {
+    "body": "where 〔AtlasBecoming#1199 \\varphi〕 is a precisely stated proposition about the interpretation, 〔AtlasBecoming#1200 \\mathrm{CertEvidence}〕 is a checkable proof or verification artifact, v is the interpretation version, and D is an explicitly declared sound dependency support : the operation definitions and assumptions whose semantics can affect the certificate’s verification. Dependency support may be an overapproximation; an incomplete support set is unsafe. Certificate IDs and event IDs are distinct. Provenance includes the original record and checker version; it does not substitute for proof.",
+    "pages": "2322",
+    "formulas": "AtlasBecoming#1199 AtlasBecoming#1200",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-178~5"
+    ],
+    "reference": "graph/source-judgments.json",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Support must include semantic inputs of verification. A larger support flags more changes but agreement on it still implies agreement on a sufficient smaller one. The version binds the partial actions and the certificate binds both proposition and evidence. The state-indexed VersionTest uses both enabled orders and equal endpoints of ExchangeTest in (33.31) for a specified interpretation.",
+    "challenge": "Two checkers could accept the same syntax under different imported assumptions. Omitting the imports would make their identical evidence fields misleading. Version and event identity cannot be inferred from certificate syntax alone. The state-indexed VersionTest uses both enabled orders and equal endpoints of ExchangeTest in (33.31) for a specified interpretation."
+   },
+   "AtlasBecoming/section-33-178~6": {
+    "body": "For the simplest case, 〔AtlasBecoming#1201 \\varphi〕 is the state-indexed exchange statement 〔AtlasBecoming#1202 \\operatorname{VersionTest}_v(x;a,b)〕 obtained by evaluating ExchangeTest in (33.31) under the operation definitions at version v. A certificate’s status is always relative to its version: 〔AtlasBecoming#1203 \\operatorname{valid\\,at}(v)〕 is historical, while 〔AtlasBecoming#1204 \\operatorname{valid\\,at}(v')〕 requires checking or a justified transport theorem. When the Atlas says a proof has been superseded, it must not erase the earlier proof.",
+    "pages": "2322",
+    "formulas": "AtlasBecoming#1201 AtlasBecoming#1202 AtlasBecoming#1203 AtlasBecoming#1204",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-178~6"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-178~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Substituting the versioned action into (33.31) gives exactly VersionTest at x. Moving version cannot preserve the exchange merely by reusing its printed name.",
+    "challenge": "Take b total identity in the preceding domain-change test. The two executions at 0 existed and agreed before the edit. Both failing afterwards does not satisfy (33.31), which requires both to exist."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-169": {
+  "unit": "AtlasBecoming/section-33-169",
+  "current": "3203cf807bf20a1a0cd3585db40e19aa1d77e427121dd4738423ba979cb21876",
+  "previous": "3203cf807bf20a1a0cd3585db40e19aa1d77e427121dd4738423ba979cb21876",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2318",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The finite bound counts strict splits, excluding a final equality check. Count the classes of the signature equivalence at each iteration.",
+  "challenge": "All tested size extremes satisfy the strict-refinement bound. Count the classes of the signature equivalence at each iteration.",
+  "premises": {
+   "AtlasBecoming/section-33-168": {
+    "result": "The operator is a well-defined refinement on equivalences.",
+    "application": "The finite bound counts strict splits, excluding a final equality check. Count the classes of the signature equivalence at each iteration.",
+    "challenge": "All tested size extremes satisfy the strict-refinement bound. Count the classes of the signature equivalence at each iteration.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-166": {
+    "application": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+    "objection": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two."
+   },
+   "AtlasBecoming/section-33-170": {
+    "application": "The greatest relation gives the fewest observationally sound blocks. Stable refers to equality under the operator on equivalences contained in R₀.",
+    "objection": "Coarsest refers to all strong observation-respecting congruences, with exact domain matching. Stable refers to equality under the operator on equivalences contained in R₀."
+   },
+   "AtlasBecoming/section-33-171": {
+    "application": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+    "objection": "All finite tests include both current output and arbitrarily delayed failure. Use definedness and terminal q after every finite word, including length zero."
+   },
+   "AtlasBecoming/section-33-172": {
+    "application": "The induced partial dynamics is representative-independent and preserves observations. Strong congruence on the same deterministic version permits the quotient operation.",
+    "objection": "The induced maps preserve definedness, not arbitrary hidden distinctions. Strong congruence on the same deterministic version permits the quotient operation."
+   },
+   "AtlasBecoming/section-33-173": {
+    "application": "SixGate distinguishes 4 and 5 from their same-parity peers at depth one. The two remaining nonsingleton blocks split at depth two. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test.",
+    "objection": "A second route to the split uses the shortest distinguishing words on all ordered pairs. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test."
+   },
+   "AtlasBecoming/section-33-174": {
+    "application": "The constructive witness and shortest-word extension are valid for the finite deterministic model. They go beyond the question left open in the supplied live model. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "objection": "Delayed enabledness success is essential. Direct comparison with finite-word enumeration corroborates the proof. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion."
+   },
+   "AtlasBecoming/section-33-176": {
+    "application": "The first distinguishing depth gives the shortest length with the same version and observations.",
+    "objection": "If observations already differ, the empty word is the shortest witness. A nonempty requirement would be incorrect."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-169~1": {
+    "body": "33.169 Proposition A25A — Finite stabilization",
+    "pages": "2318",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-169~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-169~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A25A deals with termination at fixed transitions.",
+    "challenge": "No claim is made about the cost of one refinement."
+   },
+   "AtlasBecoming/section-33-169~2": {
+    "body": "For finite S, the descending sequence 〔AtlasBecoming#1149 R_0\\supseteq R_1\\supseteq\\cdots〕 stabilizes after at most 〔AtlasBecoming#1150 |S|-|S/R_0|〕 strict refinements, and its fixed point 〔AtlasBecoming#1151 R_*〕 is an observation-respecting strong transition congruence.",
+    "pages": "2318",
+    "formulas": "AtlasBecoming#1149 AtlasBecoming#1150 AtlasBecoming#1151",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-169~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-169~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The initial count is |S/R₀|. A strict inclusion must separate at least one previously related pair and cannot merge old classes.",
+    "challenge": "For S empty the two counts are zero. For injective q no split is possible. With one block and two states the one-enabled test achieves the one-split bound."
+   },
+   "AtlasBecoming/section-33-169~3": {
+    "body": "Proof. Every strict refinement splits at least one equivalence class, increasing the number of classes. There are at most |S| classes. At a fixed point 〔AtlasBecoming#1152 R_*=T(R_*)〕 , the defining clauses give matching enabledness and related successors. Inclusion in 〔AtlasBecoming#1153 R_0〕 follows by construction. QED.",
+    "pages": "2318",
+    "formulas": "AtlasBecoming#1152 AtlasBecoming#1153",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-169~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-169~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "After at most |S|−|S/R₀| increases, two successive relations must agree. Iterating an unchanged deterministic rule then repeats forever. At equality all related pairs meet the enabledness and successor clauses and retain the initial q equality.",
+    "challenge": "When A is empty, T(R)=R immediately regardless of size. This distinguishes a maximum bound from an exact iteration count."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-189": {
+  "unit": "AtlasBecoming/section-33-189",
+  "current": "648a53e8433bbc8c82b6ef9a5cdeaf7e1e3990ee5649484d8a072112c6b746a0",
+  "previous": "648a53e8433bbc8c82b6ef9a5cdeaf7e1e3990ee5649484d8a072112c6b746a0",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2328 2329",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Both algebraic preservation laws and the composite comparison follow. Faithfulness and path independence are separate. Take (33.38) first for u→v and then for v→w. Both middle proof and middle semantic categories must match.",
+  "challenge": "Typing rejects the reversed comparison order. A collapse model separates identity laws from preservation of individual derivations. Take (33.38) first for u→v and then for v→w. Both middle proof and middle semantic categories must match.",
+  "premises": {
+   "AtlasBecoming/section-33-188": {
+    "result": "Judgment objects, proof arrows and semantic arrows agree under specified compatible functors. The extra compatibility is a hypothesis.",
+    "application": "Both algebraic preservation laws and the composite comparison follow. Faithfulness and path independence are separate. Take (33.38) first for u→v and then for v→w. Both middle proof and middle semantic categories must match.",
+    "challenge": "Typing rejects the reversed comparison order. A collapse model separates identity laws from preservation of individual derivations. Take (33.38) first for u→v and then for v→w. Both middle proof and middle semantic categories must match.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-190": {
+    "application": "A27B holds for actual finite chains of certified strict replacements. The composed translations are functors by A27A. Congruence of equality under composition then handles insertion in larger paths.",
+    "objection": "Strict local equality does lift. Replacing equality by arbitrary chosen comparisons does not give higher coherence. The composed translations are functors by A27A. Congruence of equality under composition then handles insertion in larger paths."
+   },
+   "AtlasBecoming/section-33-195": {
+    "application": "Changing syntax under a checked functor can preserve composition, whereas semantic compatibility requires an additional argument.",
+    "objection": "A translation swapping interpretations of two atomic predicates can preserve syntactic composition while changing truth."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-189~1": {
+    "body": "33.189 Composition theorem",
+    "pages": "2328",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-189~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-189~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The theorem treats sequential total functors with a matching intermediate category.",
+    "challenge": "Asked whether the conclusion holds for mere functions on proof syntax."
+   },
+   "AtlasBecoming/section-33-189~2": {
+    "body": "Proposition A27A. For approved functorial migrations 〔AtlasBecoming#1264 T_m:P_u\\to P_v〕 and 〔AtlasBecoming#1265 T_n:P_v\\to P_w〕 , their composite 〔AtlasBecoming#1266 T_n\\circ T_m〕 preserves proof identities and composition. When the semantic comparisons are well-typed and composable, their composite gives semantic compatibility for the composite migration.",
+    "pages": "2328",
+    "formulas": "AtlasBecoming#1264 AtlasBecoming#1265 AtlasBecoming#1266",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-189~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-189~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Functorial preservation of identity arrows does not require injectivity of the proof translation. The semantic clause additionally needs composable comparisons.",
+    "challenge": "A term translator may send identities to nonidentity endomorphisms. Such a translator is excluded."
+   },
+   "AtlasBecoming/section-33-189~3": {
+    "body": "Proof. For any object 〔AtlasBecoming#1267 A〕 ,",
+    "pages": "2328",
+    "formulas": "AtlasBecoming#1267",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-189~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-189~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For A in P_u the intermediate object is T_m(A) in P_v, an object of the domain of T_n.",
+    "challenge": "Using an object of P_w as input to T_m fails unless a new identification is supplied."
+   },
+   "AtlasBecoming/section-33-189~4": {
+    "body": "〔AtlasBecoming#1268 (T_n\\circ T_m)(1_A)=T_n(1_{T_m(A)})=1_{T_nT_m(A)}. \\tag{33.39}〕",
+    "pages": "2328",
+    "formulas": "AtlasBecoming#1268",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-189~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-189~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Applying the identity law at A for T_m and then at T_m(A) for T_n gives (33.39).",
+    "challenge": "The unique functor to the terminal category satisfies (33.39) while identifying all identities. Thus the printed identity law is not injectivity."
+   },
+   "AtlasBecoming/section-33-189~5": {
+    "body": "For composable proofs 〔AtlasBecoming#1269 p,q〕 ,",
+    "pages": "2328",
+    "formulas": "AtlasBecoming#1269",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-189~5"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-189~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For p:A→B and q:B→C the shared endpoint becomes T_m(B), then T_nT_m(B).",
+    "challenge": "With three distinct judgments the reverse p∘q is ill-typed, so swapping the variables is not a harmless order change."
+   },
+   "AtlasBecoming/section-33-189~6": {
+    "body": "〔AtlasBecoming#1270 (T_n\\circ T_m)(q\\circ p)=T_n(T_m(q)\\circ T_m(p))=(T_nT_m(q))\\circ(T_nT_m(p)). \\tag{33.40}〕",
+    "pages": "2328",
+    "formulas": "AtlasBecoming#1270",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-189~6"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-189~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The first equality in (33.40) expands the inner functor at q∘p. The second expands the outer functor at T_m(q)∘T_m(p), preserving order.",
+    "challenge": "The terminal functor also preserves (33.40) while sending any two parallel derivations to the same arrow."
+   },
+   "AtlasBecoming/section-33-189~7": {
+    "body": "The semantic comparison is obtained by whiskering and vertically composing the given natural transformations, provided the semantic translation functors match. Thus composition is lawful under the stated hypotheses. QED.",
+    "pages": "2328",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-189~7"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-189~7",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Whisker θ_n on the right by T_m, from J_w T_n T_m to U_n J_v T_m. Whisker θ_m on the left by U_n, reaching U_n U_m J_u. Composing those natural isomorphisms preserves naturality and invertibility.",
+    "challenge": "The unwhiskered θ_m lands in S_v and θ_n in S_w. Direct vertical composition fails. Only the indicated whiskered middle U_n J_v T_m matches."
+   },
+   "AtlasBecoming/section-33-189~8": {
+    "body": "Limit: Functoriality alone establishes no computational efficiency, no identical proof syntax, and no equivalence of provenance records.",
+    "pages": "2328",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-189~8"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-189~8",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Nothing in the laws bounds time or records the implementation. Passing to a nonfaithful image may even identify different proof arrows.",
+    "challenge": "Deliberately adding a delay to a translator does not change its functor. Runtime cannot be inferred from these laws."
+   },
+   "AtlasBecoming/section-33-189~9": {
+    "body": "Figure 33.83. Composition theorem. A commuting version diamond needs explicit proof-transport coherence; equal theorems can have different transported proofs. This single plate also treats the adjoining topics: Composition of partial migrations. All schematic arrows or coordinates must be read with the chapter’s stated map types and domains. Conditions: A commuting version diamond needs explicit proof-transport coherence; equal theorems can have different transported proofs; Diagrammatic coordinates and colors are schematic unless an exact finite instance is declared; A proof is relative to its named axiom/checker version. External historical evidence, provenance and operational status have separate trust requirements. Source-scoped diagram. §33.189",
+    "pages": "2329",
+    "formulas": "",
+    "figures": "AERA-V33-0093",
+    "originals": [
+     "AtlasBecoming/section-33-189~9"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-189~9",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Figure 33.83 compares two routes, each a legitimate instance of sequential composition when approved. It supplies no equality between the resulting composites and no rule for extending partial domains.",
+    "challenge": "The two routes in the diagram could differ by a nontrivial proof permutation on one leg. No path independence appears in A27A."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-179": {
+  "unit": "AtlasBecoming/section-33-179",
+  "current": "e2699df4cdaefa7ad5702d120021c684bc5a2373c89ff217ed02f25efbf146b4",
+  "previous": "e2699df4cdaefa7ad5702d120021c684bc5a2373c89ff217ed02f25efbf146b4",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2323",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Adequate support preserves acceptance under agreement on the support. A26B remains valid with its complete impact set. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B.",
+  "challenge": "Checker transfer depends on the entire semantic support, not the presence or typographical position of a version identifier. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B.",
+  "premises": {
+   "AtlasBecoming/section-33-178": {
+    "result": "The version binds the partial actions and the certificate binds both proposition and evidence. The state-indexed VersionTest uses both enabled orders and equal endpoints of ExchangeTest in (33.31) for a specified interpretation.",
+    "application": "Adequate support preserves acceptance under agreement on the support. A26B remains valid with its complete impact set. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B.",
+    "challenge": "Checker transfer depends on the entire semantic support, not the presence or typographical position of a version identifier. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-166": {
+    "application": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+    "objection": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two."
+   },
+   "AtlasBecoming/section-33-180": {
+    "application": "Set v=v₀ and v′=v₁. Both restrictions to i and {b,i} agree, preserving C2 and C4. Neither containing a agrees, so C1,C3 need the direct checks. The increment change tests Adequacy on two interpretations.",
+    "objection": "Trying to infer current acceptance at input 1 from ρ_v fails. In ρ_{v′} the first move of ab is missing. The increment change tests Adequacy on two interpretations."
+   },
+   "AtlasBecoming/section-33-181": {
+    "application": "Assign ρ and ρ′ the same a but opposite values of g(0). Their agreement on {a} cannot preserve acceptance by the checker reading g. Adequacy quantifies over pairs with agreement on D.",
+    "objection": "Adding g to D makes those interpretations fail the agreement premise. The observed change is no counterexample to adequate-support reuse. Adequacy quantifies over pairs with agreement on D."
+   },
+   "AtlasBecoming/section-33-182": {
+    "application": "Off the impact set, ρ_v and ρ_{v′} agree on every dependency, including indirect imports. Thus the checker on a fixed accepted claim still accepts. A26B compares each complete transitive support with the set of changed keys.",
+    "objection": "Suppose a rule called inside an imported lemma changes. Omitting that indirect edge would wrongly make the two interpretations look interchangeable. A26B compares each complete transitive support with the set of changed keys."
+   },
+   "AtlasBecoming/section-33-184": {
+    "application": "The change to a prevents the disjointness test at either input. Only direct evaluation under the primed version separates preservation at 0 from failure at 1. A26 separates a lost reuse guarantee from a failed certificate.",
+    "objection": "Flagging every intersecting support as false would wrongly reject ab=i at 0. Each version returns 0 there. A26 separates a lost reuse guarantee from a failed certificate."
+   },
+   "AtlasBecoming/section-33-185": {
+    "application": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+    "objection": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut."
+   },
+   "AtlasBecoming/section-33-187": {
+    "application": "When ρ_v and ρ_{v′} coincide on adequate support, the unchanged proof passes. Translating it instead creates a different artifact to check. A26 gives one case requiring no translation.",
+    "objection": "After removing a rule one can sometimes prove the claim afresh. Current provability cannot retroactively preserve the removed rule or the old proof. A26 gives one case requiring no translation."
+   },
+   "AtlasBecoming/section-33-203": {
+    "application": "Replacing the interpretation input without changing c can still change the axiom meaning. The primed judgment is a separate check unless transport is justified. Perpetual acceptance would dispense with agreement across versions.",
+    "objection": "Keep a proof citing p byte-identical but change the named formula in the second theory. The reference no longer proves the same goal. Perpetual acceptance would dispense with agreement across versions."
+   },
+   "AtlasBecoming/section-33-211": {
+    "application": "On adequate support agreement of interpretations preserves both the outcome and meaning. Historical evidence alone provides no such agreement. Selective revalidation requires A26 adequacy even when all old verdicts are archived.",
+    "objection": "A new checker might accept the same evidence by coincidence. One observed matching verdict does not prove an omitted assumption irrelevant. Selective revalidation requires A26 adequacy even when all old verdicts are archived."
+   },
+   "AtlasBecoming/section-33-213": {
+    "application": "A proof using a single unchanged axiom and introduction rule can survive an edit to an unrelated axiom under adequate support. R029-4 rejects blanket invalidation using A26.",
+    "objection": "If a checker consults the entire basis this small support may fail. That dependence is extra information and does not make every edit affect every possible certificate. R029-4 rejects blanket invalidation using A26."
+   },
+   "AtlasBecoming/section-33-219": {
+    "application": "The binary permutation witness separates two braid pastings even though pairwise swaps are invertible. Coherence therefore requires equalizing the chosen parallel pastings in the interpretation. Extending comparisons also requires transformations that respect the equivalence. A8 asks for a coherence equation respected by the interpretation. The one-object length model has genuine invertible comparison cells but does not validate the braid equation.",
+    "objection": "A suffix can project a previously hidden coordinate to a visible one. Equality after one projection cannot replace equality of states or a verified congruence. Even assuming formal inverse checks adds no restriction on the bit involution beyond self-cancellation. Starting at 000 still distinguishes the composites, so a quotient that equates them would fail to carry that interpretation."
+   },
+   "AtlasBecoming/section-33-225": {
+    "application": "Interpret v and v′ as versions 1 and 2. Both versions use the same arithmetic, shear and inversion. Altering only R changes no input of the proof of B. The stress test applies A26 to the unchanged support of B.",
+    "objection": "If subtraction became addition in the inverse shear, (0,1) would return (2,1). This would be an edit inside the support of B, unlike the actual update. The stress test applies A26 to the unchanged support of B."
+   },
+   "AtlasBecoming/section-33-231": {
+    "application": "For closed balls the triangle inequality forces separation greater than twice the radius for disjointness, and the midpoint lies in both when equality holds. The finite decoder test uses the stated version.",
+    "objection": "Changing to open balls can eliminate contact at equality. This rules out applying the strict inequality to arbitrary error sets."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-179~1": {
+    "body": "33.179 Dependency soundness",
+    "pages": "2323",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-179~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-179~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The issue is sufficient semantic support, not minimal dependency sets.",
+    "challenge": "An unchanged printed library name is insufficient if the resolver changes its imported version."
+   },
+   "AtlasBecoming/section-33-179~2": {
+    "body": "Let 〔AtlasBecoming#1205 \\operatorname{CertCheck}(c,\\rho )〕 be a deterministic sound checker for the claimed proposition, returning accept or reject. For a certificate c, call a dependency set D adequate if for any interpretations 〔AtlasBecoming#1206 \\rho,\\rho^{\\prime}〕 agreeing on all symbols and imported assumptions in D, 〔AtlasBecoming#1207 \\operatorname{CertCheck}(c,\\rho )=\\operatorname{CertCheck}(c,\\rho ')〕 (and the certificate’s proposition has the same meaning). A purely syntactic dependency collector can establish adequacy when the checker is compositional and has no undeclared global inputs; otherwise it is only a heuristic.",
+    "pages": "2323",
+    "formulas": "AtlasBecoming#1205 AtlasBecoming#1206 AtlasBecoming#1207",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-179~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-179~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Determinism alone would not imply invariance. Adequacy demands equal decisions for interpretations ρ and ρ′ agreeing on D, and requires the claim's meaning fixed there. Syntactic collection is justified only if it captures every semantic input transitively.",
+    "challenge": "An imported library outside D switching from exact equality to tolerance would change the verifier even with identical direct inputs. This violates adequacy, not the implication with that premise."
+   },
+   "AtlasBecoming/section-33-179~3": {
+    "body": "Proposition A26A — Safe non-invalidation. Suppose c has adequate dependency set D. If versions v and v’ agree on D, and c was valid under v, then the same certificate checker accepts c under v’.",
+    "pages": "2323",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-179~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-179~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Agreement on D is the premise and reuse of an acceptance is the conclusion. The direction cannot be reversed because two different dependencies may give the same verdict.",
+    "challenge": "A support containing all keys may make reuse impossible for a harmless edit. This loses efficiency without harming soundness."
+   },
+   "AtlasBecoming/section-33-179~4": {
+    "body": "Proof. Adequacy states that agreement on D implies equal checker outcomes. Since 〔AtlasBecoming#1208 \\operatorname{CertCheck}(c,\\rho_v)=\\mathrm{accept}〕 , 〔AtlasBecoming#1209 \\operatorname{CertCheck}(c,\\rho_{v^{\\prime}})=\\mathrm{accept}〕 . QED.",
+    "pages": "2323",
+    "formulas": "AtlasBecoming#1208 AtlasBecoming#1209",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-179~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-179~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Substitute ρᵥ and the interpretation at v′ into the adequacy condition. Agreement on D makes the second decision identical to accept at v. The prime belongs to the version label in that second subscript.",
+    "challenge": "If the old check rejected, the argument would yield rejection at v′, not acceptance. The displayed acceptance premise fixes the direction even for differing version IDs."
+   },
+   "AtlasBecoming/section-33-179~5": {
+    "body": "Limit. This is a statement about checker outcomes, not about an unsound or incompletely specified checker. To infer mathematical truth, one additionally assumes soundness of CertCheck and correct version binding of all axioms, libraries, and interpretations.",
+    "pages": "2323",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-179~5"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-179~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The argument transports an output value. Truth of the intended assertion further requires that the implemented decision and imported axioms match the interpreted claim.",
+    "challenge": "An inconsistent or unfaithful axiom interpretation can make a derivable proposition fail in the intended model. Correct binding is substantive."
+   },
+   "AtlasBecoming/section-33-179~6": {
+    "body": "Proposition A26B — Conservative impact analysis. Assume every certificate considered has adequate support. If a version change modifies exactly a set 〔AtlasBecoming#1210 \\Delta〕 of dependency keys, then every certificate c whose adequate support 〔AtlasBecoming#1211 D_c〕 is disjoint from 〔AtlasBecoming#1212 \\Delta〕 remains accepted (if previously accepted). Hence the set of certificates requiring revalidation is contained in 〔AtlasBecoming#1213 \\{c:D_c\\cap \\Delta \\ne \\varnothing \\}〕 . This candidate set can include certificates that remain true and revalidate successfully.",
+    "pages": "2323",
+    "formulas": "AtlasBecoming#1210 AtlasBecoming#1211 AtlasBecoming#1212 AtlasBecoming#1213",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-179~6"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-179~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "With adequate support for each certificate, every disjoint support is unchanged. Consequently only certificates in the nonempty-intersection set could need new evidence.",
+    "challenge": "If the checker version is omitted from the change set despite a rule change, disjointness cannot protect old acceptance. This falls outside the exact-change premise."
+   },
+   "AtlasBecoming/section-33-179~7": {
+    "body": "Proof. Apply Proposition A26A to every certificate with 〔AtlasBecoming#1214 D_c\\cap\\Delta=\\varnothing〕 . No unflagged certificate changes its checked outcome. QED.",
+    "pages": "2323",
+    "formulas": "AtlasBecoming#1214",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-179~7"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-179~7",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For every unflagged c, the exact change set gives pointwise agreement throughout its support. A26A applies to each previous acceptance independently.",
+    "challenge": "A syntactically changed total map can still preserve a specific fixed point. An impact-set member may still pass after revalidation."
+   },
+   "AtlasBecoming/section-33-179~8": {
+    "body": "A certificate depending on a modified symbol is not necessarily invalid : it is potentially affected . It must be rechecked, or carried forward by a separate formally justified proof-transport argument. In a dependency graph of derived lemmas, a change can propagate transitively; impact analysis must use the transitive closure of declared imports or a sound incremental build graph.",
+    "pages": "2323",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-179~8"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-179~8",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Taking transitive imports includes a proof that refers to a lemma depending on a changed axiom even if the proof does not name the axiom itself.",
+    "challenge": "A theorem importing a lemma importing a changed definition defeats checking direct theorem names alone. Closing imports restores the missing key."
+   },
+   "AtlasBecoming/section-33-179~9": {
+    "body": "Figure 33.79. Dependency soundness. Sound proof reuse requires complete semantic dependency tracking, not merely matching names. All schematic arrows or coordinates must be read with the chapter’s stated map types and domains. Conditions: Sound proof reuse requires complete semantic dependency tracking, not merely matching names; Diagrammatic coordinates and colors are schematic unless an exact finite instance is declared; A proof is relative to its named axiom/checker version. External historical evidence, provenance and operational status have separate trust requirements. Source-scoped diagram. §33.179",
+    "pages": "2323",
+    "formulas": "",
+    "figures": "AERA-V33-0089",
+    "originals": [
+     "AtlasBecoming/section-33-179~9"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-179~9",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Figure 33.79 traces both axiom→definition→proof→result and checker→import→proof. Distinct incoming arrows illustrate union of dependencies, not proof that nothing else is imported.",
+    "challenge": "In the corrected panel, loss of the checker→import leg would leave proof effects of a checker edit invisible. Its presence illustrates the test but cannot validate live graph completeness."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-170": {
+  "unit": "AtlasBecoming/section-33-170",
+  "current": "534eaf338ade9190548f963e5e4d2f4089025cf1656186f8d9988cd03a1f3600",
+  "previous": "534eaf338ade9190548f963e5e4d2f4089025cf1656186f8d9988cd03a1f3600",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2318 2319",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The greatest relation gives the fewest observationally sound blocks. Stable refers to equality under the operator on equivalences contained in R₀.",
+  "challenge": "Coarsest refers to all strong observation-respecting congruences, with exact domain matching. Stable refers to equality under the operator on equivalences contained in R₀.",
+  "premises": {
+   "AtlasBecoming/section-33-168": {
+    "result": "The operator is a well-defined refinement on equivalences.",
+    "application": "The greatest relation gives the fewest observationally sound blocks. Stable refers to equality under the operator on equivalences contained in R₀.",
+    "challenge": "Coarsest refers to all strong observation-respecting congruences, with exact domain matching. Stable refers to equality under the operator on equivalences contained in R₀.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-169": {
+    "result": "The finite bound counts strict splits, excluding a final equality check. Count the classes of the signature equivalence at each iteration.",
+    "application": "The greatest relation gives the fewest observationally sound blocks. Stable refers to equality under the operator on equivalences contained in R₀.",
+    "challenge": "Coarsest refers to all strong observation-respecting congruences, with exact domain matching. Stable refers to equality under the operator on equivalences contained in R₀.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-171": {
+    "application": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+    "objection": "All finite tests include both current output and arbitrarily delayed failure. Use definedness and terminal q after every finite word, including length zero."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-170~1": {
+    "body": "33.170 Proposition A25B — Coarsest stable refinement",
+    "pages": "2318",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-170~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-170~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A25B orders refinements by inclusion of pairs.",
+    "challenge": "The proposition would have the wrong order if it claimed a least relation."
+   },
+   "AtlasBecoming/section-33-170~2": {
+    "body": "〔AtlasBecoming#1154 R_*〕 contains every strong transition congruence C contained in 〔AtlasBecoming#1155 R_0〕 . Thus 〔AtlasBecoming#1156 R_*〕 is the coarsest stable refinement of the initial observation partition.",
+    "pages": "2318",
+    "formulas": "AtlasBecoming#1154 AtlasBecoming#1155 AtlasBecoming#1156",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-170~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-170~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Every admissible C is initially contained in R₀, and the limit itself is admissible by A25A.",
+    "challenge": "With constant q and no operations, every equivalence is stable but R* is the universal relation. It contains, rather than refines, the diagonal."
+   },
+   "AtlasBecoming/section-33-170~3": {
+    "body": "Proof. Induct on n. 〔AtlasBecoming#1157 C\\subseteq R_0〕 by hypothesis. If 〔AtlasBecoming#1158 C\\subseteq R_n〕 and 〔AtlasBecoming#1159 xCy〕 , the congruence conditions ensure matching enabledness and C-related successors, hence 〔AtlasBecoming#1160 R_n〕 -related successors. Therefore x T( 〔AtlasBecoming#1161 R_n〕 ) y and 〔AtlasBecoming#1162 C\\subseteq R_{n+1}〕 . Pass to the stable stage. QED.",
+    "pages": "2318",
+    "formulas": "AtlasBecoming#1157 AtlasBecoming#1158 AtlasBecoming#1159 AtlasBecoming#1160 AtlasBecoming#1161 AtlasBecoming#1162",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-170~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-170~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Suppose C⊆Rₙ. For xCy, the first test follows from inclusion. The disabled marker matches by strength and any two enabled successors are C-related, hence Rₙ-related. Thus all components match at step n+1. At stabilization the result follows for every C.",
+    "challenge": "The induction fails if a congruence may ignore one-sided disabledness. That weaker condition is explicitly excluded."
+   },
+   "AtlasBecoming/section-33-170~4": {
+    "body": "Figure 33.76. Coarsest stable observation refinement. Finite observation partitions may be refined until transition-stable; displayed blocks are illustrative. All schematic arrows or coordinates must be read with the chapter’s stated map types and domains. Conditions: Finite observation partitions may be refined until transition-stable; displayed blocks are illustrative; Diagrammatic coordinates and colors are schematic unless an exact finite instance is declared; Admissibility, typing, domain restrictions and required coherence or confluence hypotheses must be checked before a local rewrite or quotient is used. Source-scoped diagram. §33.170",
+    "pages": "2319",
+    "formulas": "",
+    "figures": "AERA-V33-0115",
+    "originals": [
+     "AtlasBecoming/section-33-170~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-170~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Figure 33.76 can be realized with constant q. Enable a only on 0123 and b only on 4567. Send 01 and 4 to 0, and 23 and 567 to 4 under the enabled letter. The first split records enabledness. The second records the two possible successor blocks. Each resulting block has a constant transition so no further split occurs.",
+    "challenge": "In the four-block example 4 and 5 share first-letter enabledness but ba succeeds only from 4. The second split is witnessed, whereas 5 and 7 have exactly equal responses thereafter."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-180": {
+  "unit": "AtlasBecoming/section-33-180",
+  "current": "4bc7226bf365b37601d8219e88a14f5193b7e5a6d868ba0317109a9772b8c2d0",
+  "previous": "4bc7226bf365b37601d8219e88a14f5193b7e5a6d868ba0317109a9772b8c2d0",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2324",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Set v=v₀ and v′=v₁. Both restrictions to i and {b,i} agree, preserving C2 and C4. Neither containing a agrees, so C1,C3 need the direct checks. The increment change tests Adequacy on two interpretations.",
+  "challenge": "Trying to infer current acceptance at input 1 from ρ_v fails. In ρ_{v′} the first move of ab is missing. The increment change tests Adequacy on two interpretations.",
+  "premises": {
+   "AtlasBecoming/section-33-178": {
+    "result": "The version binds the partial actions and the certificate binds both proposition and evidence. The state-indexed VersionTest uses both enabled orders and equal endpoints of ExchangeTest in (33.31) for a specified interpretation.",
+    "application": "Set v=v₀ and v′=v₁. Both restrictions to i and {b,i} agree, preserving C2 and C4. Neither containing a agrees, so C1,C3 need the direct checks. The increment change tests Adequacy on two interpretations.",
+    "challenge": "Trying to infer current acceptance at input 1 from ρ_v fails. In ρ_{v′} the first move of ab is missing. The increment change tests Adequacy on two interpretations.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-179": {
+    "result": "Adequate support preserves acceptance under agreement on the support. A26B remains valid with its complete impact set. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B.",
+    "application": "Set v=v₀ and v′=v₁. Both restrictions to i and {b,i} agree, preserving C2 and C4. Neither containing a agrees, so C1,C3 need the direct checks. The increment change tests Adequacy on two interpretations.",
+    "challenge": "Trying to infer current acceptance at input 1 from ρ_v fails. In ρ_{v′} the first move of ab is missing. The increment change tests Adequacy on two interpretations.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-183": {
+    "application": "Derived objects need the interpretation in their hypotheses unless invariance follows separately. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres.",
+    "objection": "A singleton admissibility change alters both future tests and recovery fibres without requiring any syntax change. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres."
+   },
+   "AtlasBecoming/section-33-184": {
+    "application": "The change to a prevents the disjointness test at either input. Only direct evaluation under the primed version separates preservation at 0 from failure at 1. A26 separates a lost reuse guarantee from a failed certificate.",
+    "objection": "Flagging every intersecting support as false would wrongly reject ab=i at 0. Each version returns 0 there. A26 separates a lost reuse guarantee from a failed certificate."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-180~1": {
+    "body": "33.180 Finite worked example: an operation’s domain shrinks",
+    "pages": "2324",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-180~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-180~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Removing one input tests partial domains without changing the values of any surviving transition.",
+    "challenge": "A value comparison over common inputs would miss a strict loss of domain."
+   },
+   "AtlasBecoming/section-33-180~2": {
+    "body": "Let 〔AtlasBecoming#1215 S=\\{0,1,2\\}〕 . Define version 〔AtlasBecoming#1216 v_0〕 by",
+    "pages": "2324",
+    "formulas": "AtlasBecoming#1215 AtlasBecoming#1216",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-180~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-180~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The carrier has both a lower and an upper boundary, so subtraction and addition need guards.",
+    "challenge": "Tested both endpoints of S. Neither increment at 2 nor decrement at 0 is available."
+   },
+   "AtlasBecoming/section-33-180~3": {
+    "body": "〔AtlasBecoming#1217 a_0(x)=x+1\\quad(x<2),\\qquad b(x)=x-1\\quad(x>0),\\qquad i(x)=x. \\tag{33.36}〕",
+    "pages": "2324",
+    "formulas": "AtlasBecoming#1217",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-180~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-180~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "In (33.36) a sends 0,1 to 1,2 and b sends 1,2 to 0,1. The identity is total.",
+    "challenge": "Wrapping modulo three would create both prohibited moves. No modular interpretation appears in (33.36)."
+   },
+   "AtlasBecoming/section-33-180~4": {
+    "body": "Define version 〔AtlasBecoming#1218 v_1〕 by changing only a:",
+    "pages": "2324",
+    "formulas": "AtlasBecoming#1218",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-180~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-180~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The version update isolates the increment operation. No changed checker or imported assumption is used here.",
+    "challenge": "Changing b alongside a could invalidate C4. The retained b table agrees at every state."
+   },
+   "AtlasBecoming/section-33-180~5": {
+    "body": "〔AtlasBecoming#1219 a_1(x)=x+1\\quad(x<1). \\tag{33.37}〕",
+    "pages": "2324",
+    "formulas": "AtlasBecoming#1219",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-180~5"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-180~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "In (33.37) the strict bound excludes 1 even though its old output 2 lies in the carrier.",
+    "challenge": "At x=1 replacing < by ≤ would leave the entire old operation unchanged."
+   },
+   "AtlasBecoming/section-33-180~6": {
+    "body": "Thus 〔AtlasBecoming#1220 a_0〕 is defined at 0 and 1, while 〔AtlasBecoming#1221 a_1〕 is defined only at 0. b and i are unchanged. We retain execution-order notation from the section “state-dependent exchange”: 〔AtlasBecoming#1222 ab〕 means apply a then b.",
+    "pages": "2324",
+    "formulas": "AtlasBecoming#1220 AtlasBecoming#1221 AtlasBecoming#1222",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-180~6"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-180~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Execution order ab applies b after a. Thus changing the first step may disable the whole word.",
+    "challenge": "Function composition read right to left without respecting word order would interchange which path failed."
+   },
+   "AtlasBecoming/section-33-180~7": {
+    "body": "Certificate C1: At initial state 1, the orders 〔AtlasBecoming#1223 ab〕 and 〔AtlasBecoming#1224 ba〕 both execute under 〔AtlasBecoming#1225 v_0〕 and return to 1. Under 〔AtlasBecoming#1226 v_1〕 , 〔AtlasBecoming#1227 ab〕 is undefined because 〔AtlasBecoming#1228 a_1(1)〕 is undefined; 〔AtlasBecoming#1229 ba〕 remains defined ( 〔AtlasBecoming#1230 1\\to0\\to1〕 ). The old swap certificate cannot be reused under 〔AtlasBecoming#1231 v_1〕 .",
+    "pages": "2324",
+    "formulas": "AtlasBecoming#1223 AtlasBecoming#1224 AtlasBecoming#1225 AtlasBecoming#1226 AtlasBecoming#1227 AtlasBecoming#1228 AtlasBecoming#1229 AtlasBecoming#1230 AtlasBecoming#1231",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-180~7"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-180~7",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "At 1 the old ab runs 1→2→1 and ba runs 1→0→1. Only the former loses its initial transition.",
+    "challenge": "Reevaluating ba at 1 probes a at 0, so editing a does not force this path to disappear."
+   },
+   "AtlasBecoming/section-33-180~8": {
+    "body": "Certificate C2: At initial state 0, 〔AtlasBecoming#1232 i〕 and the empty history agree. It depends only on i, which did not change. This certificate is safely retained.",
+    "pages": "2324",
+    "formulas": "AtlasBecoming#1232",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-180~8"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-180~8",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "At 0, i and the empty evaluation both output 0 and neither consults a.",
+    "challenge": "The empty word is not undefined at 0. Treating it as failure would produce a spurious C2 rejection."
+   },
+   "AtlasBecoming/section-33-180~9": {
+    "body": "Certificate C3: At initial state 1, 〔AtlasBecoming#1233 ab〕 and 〔AtlasBecoming#1234 i〕 agree under 〔AtlasBecoming#1235 v_0〕 . Under 〔AtlasBecoming#1236 v_1〕 the first path is undefined; the claim fails.",
+    "pages": "2324",
+    "formulas": "AtlasBecoming#1233 AtlasBecoming#1234 AtlasBecoming#1235 AtlasBecoming#1236",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-180~9"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-180~9",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "At 1 equality with i originally holds for ab. After the update i remains defined and ab fails.",
+    "challenge": "This compares ab to identity, not ab to ba. At x=0 equality would survive and could not serve as this counterexample."
+   },
+   "AtlasBecoming/section-33-180~10": {
+    "body": "Certificate C4: At initial state 2, 〔AtlasBecoming#1237 bi〕 and 〔AtlasBecoming#1238 b〕 agree under both versions; the dependency support 〔AtlasBecoming#1239 \\{b,i\\}〕 is unchanged.",
+    "pages": "2324",
+    "formulas": "AtlasBecoming#1237 AtlasBecoming#1238 AtlasBecoming#1239",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-180~10"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-180~10",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "At 2 decrement gives 1. Appending identity gives 1 again, independently of the increment table.",
+    "challenge": "At 2 the discarded increment is unreachable in either C4 expression."
+   },
+   "AtlasBecoming/section-33-180~11": {
+    "body": "The example demonstrates incremental soundness , not optimality of the dependency index. Two out of four certificates are rechecked, and two remain valid without reevaluation. Historical validity of C1 and C3 at 〔AtlasBecoming#1240 v_0〕 is preserved, even though they are false under 〔AtlasBecoming#1241 v_1〕 .",
+    "pages": "2324",
+    "formulas": "AtlasBecoming#1240 AtlasBecoming#1241",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-180~11"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-180~11",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Both and only C1,C3 use a. Retaining C2,C4 and separately storing the old C1,C3 verdicts realizes the conditional reuse rule. Set v=v₀ and v′=v₁. Both restrictions to i and {b,i} agree, preserving C2 and C4. Neither containing a agrees, so C1,C3 need the direct checks.",
+    "challenge": "A certificate at x=0 about a can survive despite intersection with the changed key. Thus the two-out-of-four count cannot prove minimality. Trying to infer current acceptance at input 1 from ρ_v fails. In ρ_{v′} the first move of ab is missing."
+   },
+   "AtlasBecoming/section-33-180~12": {
+    "body": "Figure 33.80. Finite worked example: an operation’s domain shrinks. The increment operation has admitted domain {0, 1} in version v₀ and {0} in version v₁. Input 1 therefore loses its old admissibility, while input 0 retains it. The old certificate at the removed input becomes stale for the new version, not retroactively false in its original version. Conditions: The underlying state carrier is {0, 1, 2}, and only the stated partial increment maps are used. Version-specific domains and certificates are kept distinct. Source-scoped diagram. §33.180",
+    "pages": "2324",
+    "formulas": "",
+    "figures": "AERA-V33-0090",
+    "originals": [
+     "AtlasBecoming/section-33-180~12"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-180~12",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Figure 33.80 shows 0→1→2 above and only 0→1 below for the increment. It leaves 2 in the state space despite the lost incoming edge.",
+    "challenge": "The lower figure does not introduce an identity loop at 1 as a substitute for its lost move. Such a repair would give the wrong domain."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-181": {
+  "unit": "AtlasBecoming/section-33-181",
+  "current": "3d21f67bdeecd128dc381b48d872eddffbb33b6a1e0d405f029ddb40461944ca",
+  "previous": "3d21f67bdeecd128dc381b48d872eddffbb33b6a1e0d405f029ddb40461944ca",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2325",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Assign ρ and ρ′ the same a but opposite values of g(0). Their agreement on {a} cannot preserve acceptance by the checker reading g. Adequacy quantifies over pairs with agreement on D.",
+  "challenge": "Adding g to D makes those interpretations fail the agreement premise. The observed change is no counterexample to adequate-support reuse. Adequacy quantifies over pairs with agreement on D.",
+  "premises": {
+   "AtlasBecoming/section-33-179": {
+    "result": "Adequate support preserves acceptance under agreement on the support. A26B remains valid with its complete impact set. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B.",
+    "application": "Assign ρ and ρ′ the same a but opposite values of g(0). Their agreement on {a} cannot preserve acceptance by the checker reading g. Adequacy quantifies over pairs with agreement on D.",
+    "challenge": "Adding g to D makes those interpretations fail the agreement premise. The observed change is no counterexample to adequate-support reuse. Adequacy quantifies over pairs with agreement on D.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "AtlasBecoming/section-33-181~1": {
+    "body": "33.181 Why version identifiers alone are not enough",
+    "pages": "2325",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-181~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-181~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This is a test of what the version label binds.",
+    "challenge": "A timestamp for a mutable reference does not supply its old target."
+   },
+   "AtlasBecoming/section-33-181~2": {
+    "body": "A version tag that points to mutable external definitions does not guarantee reproducibility. A sound archived certificate needs the exact semantics of all dependencies, or immutable references to them. A cryptographic hash can help detect accidental substitution, but a hash is not a proof that the mathematical interpretation is correct. Checker identity, proof calculus, imported axioms, and trusted base assumptions must be specified. A checksum of the source development establishes byte integrity, not mathematical soundness.",
+    "pages": "2325",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-181~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-181~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A reproducible judgment requires interpretable dependency content, rules and calculus as well as the bytes presented. A correct match against a retained digest can only check that content.",
+    "challenge": "The same axiom bytes interpreted by different rule engines can entail different judgments. Preserving only those bytes is insufficient."
+   },
+   "AtlasBecoming/section-33-181~3": {
+    "body": "Counterexample — Hidden dependency. Suppose a certificate is marked 〔AtlasBecoming#1242 D=\\{a\\}〕 , but the checker silently reads a global admissibility predicate g. Changing g while leaving a unchanged may change the result. Proposition A26A does not apply because D was not adequate. This is a concrete reason to require dependency closure rather than trust arbitrary handwritten dependency lists.",
+    "pages": "2325",
+    "formulas": "AtlasBecoming#1242",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-181~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-181~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Holding a fixed while varying g can change admission. The two environments agree on the claimed support and disagree on the decision, contradicting adequacy. Assign ρ and ρ′ the same a but opposite values of g(0). Their agreement on {a} cannot preserve acceptance by the checker reading g.",
+    "challenge": "Take a total identity and a checker requiring g(0). Flipping only g(0) changes the outcome for the very same action, even deterministically. Adding g to D makes those interpretations fail the agreement premise. The observed change is no counterexample to adequate-support reuse."
+   },
+   "AtlasBecoming/section-33-181~4": {
+    "body": "Counterexample — Changed meaning, unchanged label. A certificate referring to ‘operation a’ by name alone is ambiguous if a has been redefined. Stable semantic identities or immutable versioned definitions are mandatory. A name is not a content-addressed mathematical object.",
+    "pages": "2325",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-181~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-181~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Two definitions under one mutable name offer no unique way to interpret old records. Binding a stable reference to actual definitions removes that ambiguity.",
+    "challenge": "Two versions of a with domains {0} and {0,1} disagree at 1. The name alone cannot establish which domain bound the certificate."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-182": {
+  "unit": "AtlasBecoming/section-33-182",
+  "current": "30cc7105944edc139f1b64f8aa824aa4fdbd605d429c415071243f2ff5263a01",
+  "previous": "30cc7105944edc139f1b64f8aa824aa4fdbd605d429c415071243f2ff5263a01",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2325 2326",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Off the impact set, ρ_v and ρ_{v′} agree on every dependency, including indirect imports. Thus the checker on a fixed accepted claim still accepts. A26B compares each complete transitive support with the set of changed keys.",
+  "challenge": "Suppose a rule called inside an imported lemma changes. Omitting that indirect edge would wrongly make the two interpretations look interchangeable. A26B compares each complete transitive support with the set of changed keys.",
+  "premises": {
+   "AtlasBecoming/section-33-178": {
+    "result": "The version binds the partial actions and the certificate binds both proposition and evidence. The state-indexed VersionTest uses both enabled orders and equal endpoints of ExchangeTest in (33.31) for a specified interpretation.",
+    "application": "Off the impact set, ρ_v and ρ_{v′} agree on every dependency, including indirect imports. Thus the checker on a fixed accepted claim still accepts. A26B compares each complete transitive support with the set of changed keys.",
+    "challenge": "Suppose a rule called inside an imported lemma changes. Omitting that indirect edge would wrongly make the two interpretations look interchangeable. A26B compares each complete transitive support with the set of changed keys.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-179": {
+    "result": "Adequate support preserves acceptance under agreement on the support. A26B remains valid with its complete impact set. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B.",
+    "application": "Off the impact set, ρ_v and ρ_{v′} agree on every dependency, including indirect imports. Thus the checker on a fixed accepted claim still accepts. A26B compares each complete transitive support with the set of changed keys.",
+    "challenge": "Suppose a rule called inside an imported lemma changes. Omitting that indirect edge would wrongly make the two interpretations look interchangeable. A26B compares each complete transitive support with the set of changed keys.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-185": {
+    "application": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+    "objection": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-182~1": {
+    "body": "33.182 Incremental revalidation protocol",
+    "pages": "2325",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-182~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-182~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The protocol distinguishes a flagged claim from one with an adverse verdict.",
+    "challenge": "A waiver based solely on an old status would evade change detection."
+   },
+   "AtlasBecoming/section-33-182~2": {
+    "body": "Store a certificate’s immutable claim, source version, dependency support, proof artifact, and provenance.",
+    "pages": "2325",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-182~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-182~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "An immutable record contains the inputs to the previous check plus dependency and provenance information.",
+    "challenge": "A mutable alias in place of the stored proposition gives no fixed comparison target."
+   },
+   "AtlasBecoming/section-33-182~3": {
+    "body": "On a proposed new version, compute changed semantic dependency keys 〔AtlasBecoming#1243 \\Delta〕 , including changes to checker semantics or imported axioms.",
+    "pages": "2325",
+    "formulas": "AtlasBecoming#1243",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-182~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-182~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Delta includes changed imported semantics, even if operation text remains unchanged. This satisfies the full key premise of A26B.",
+    "challenge": "Changing only the checker to reject a formerly legal rule can flip a verdict despite an empty diff of the action table."
+   },
+   "AtlasBecoming/section-33-182~4": {
+    "body": "Mark any certificate with 〔AtlasBecoming#1244 D\\cap\\Delta\\ne\\varnothing〕 as needs revalidation ; propagate through dependent certificates.",
+    "pages": "2325",
+    "formulas": "AtlasBecoming#1244",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-182~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-182~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A path from a changed key through a lemma to a theorem induces an indirect dependency. Taking closure catches direct and indirect uses. Off the impact set, ρ_v and ρ_{v′} agree on every dependency, including indirect imports. Thus the checker on a fixed accepted claim still accepts.",
+    "challenge": "A proof depending on a changed definition solely through a lemma defeats a one-hop change search. Suppose a rule called inside an imported lemma changes. Omitting that indirect edge would wrongly make the two interpretations look interchangeable."
+   },
+   "AtlasBecoming/section-33-182~5": {
+    "body": "Recheck affected certificates against the new version. Record accepted , rejected , or unknown separately, with the checker version and evidence.",
+    "pages": "2325",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-182~5"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-182~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A new decision must specify which checker and evidence yielded it. Unknown records lack a reliable binary outcome.",
+    "challenge": "Testing with a tool timeout gives no decision on the mathematical truth of a rejected submission."
+   },
+   "AtlasBecoming/section-33-182~6": {
+    "body": "Preserve the historical status at the old version. Never overwrite it with the new status.",
+    "pages": "2325",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-182~6"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-182~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Preserving earlier verdicts is necessary to reproduce a view at a specified historical version.",
+    "challenge": "Overwriting rather than appending makes the pre-change evaluation unrecoverable even if the current result is true."
+   },
+   "AtlasBecoming/section-33-182~7": {
+    "body": "Mark derived equivalence classes within the complete dependency impact set as requiring revalidation; rebuild or amend them when their supporting certificates or interpreted relations no longer justify the current classes. A need for revalidation does not itself prove a former statement false. Preserve the earlier version and do not assume old canonical representatives remain current.",
+    "pages": "2325",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-182~7"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-182~7",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Equivalence classes depend on their defining relation and support. A changed relation may split or merge classes, invalidating a representative even if it is still an element.",
+    "challenge": "Splitting {0,1} into two singletons removes 0 as a representative of 1. Merely retaining the older representative map fails."
+   },
+   "AtlasBecoming/section-33-182~8": {
+    "body": "Implementation caveat: A production model should distinguish a checker failure (tool crashed or timed out) from a mathematical refutation (a counterexample was found or a complete decision procedure returned false). Neither should be silently treated as a valid proof.",
+    "pages": "2325",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-182~8"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-182~8",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A failed attempt to find a proof supplies no counterexample. A verified violating input refutes a universal proposition.",
+    "challenge": "A syntactically bad proof of a true identity may be rejected. The identity is not thereby refuted."
+   },
+   "AtlasBecoming/section-33-182~9": {
+    "body": "Figure 33.81. Incremental certificate revalidation protocol. A changed definition triggers revalidation of the certificates in its complete dependency impact set. A certificate requiring revalidation is not thereby false; its previous version and qualification remain recorded. This conclusion relies on the impact analysis including every relevant dependency. Conditions: Dependency-impact coverage must be complete for the stated preservation conclusion. Schematic arrows do not independently certify dependency completeness or validity after a change. Source-scoped diagram. §33.182",
+    "pages": "2326",
+    "formulas": "",
+    "figures": "AERA-V33-0116",
+    "originals": [
+     "AtlasBecoming/section-33-182~9"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-182~9",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The amended 33.81 arrows take impacts downstream from A to R and q, via R to p and T. The independent C supplies an input to q without being changed itself.",
+    "challenge": "Reversing the q←C leg would propagate a change of q to independent C. Arrowheads in the derivative preserve the intended forward information flow."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-187": {
+  "unit": "AtlasBecoming/section-33-187",
+  "current": "f43577ad7531040028491bd4cc89c076b75d9e7e78b91129fe30d79f057a6834",
+  "previous": "f43577ad7531040028491bd4cc89c076b75d9e7e78b91129fe30d79f057a6834",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2328",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "When ρ_v and ρ_{v′} coincide on adequate support, the unchanged proof passes. Translating it instead creates a different artifact to check. A26 gives one case requiring no translation.",
+  "challenge": "After removing a rule one can sometimes prove the claim afresh. Current provability cannot retroactively preserve the removed rule or the old proof. A26 gives one case requiring no translation.",
+  "premises": {
+   "AtlasBecoming/section-33-179": {
+    "result": "Adequate support preserves acceptance under agreement on the support. A26B remains valid with its complete impact set. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B.",
+    "application": "When ρ_v and ρ_{v′} coincide on adequate support, the unchanged proof passes. Translating it instead creates a different artifact to check. A26 gives one case requiring no translation.",
+    "challenge": "After removing a rule one can sometimes prove the claim afresh. Current provability cannot retroactively preserve the removed rule or the old proof. A26 gives one case requiring no translation.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "AtlasBecoming/section-33-187~1": {
+    "body": "33.187 And motivation",
+    "pages": "2328",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-187~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-187~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The motivation concerns certificate survival across theories.",
+    "challenge": "The distinction matters outside unchanged-support reuse."
+   },
+   "AtlasBecoming/section-33-187~2": {
+    "body": "The section “certificates under changed definitions” established a safe sufficient condition for avoiding revalidation when no dependencies change. That condition is conservative. A changed dependency may admit a translation of the original proof into a new theory. It is necessary to distinguish retaining an unchanged certificate, transporting a certificate, and constructing a fresh proof. The Atlas must also distinguish equality of conclusions from equality of translated derivations and of migration histories. A theorem’s survival does not imply the survival of its original proof.",
+    "pages": "2328",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-187~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-187~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The old proof may invoke a rule absent in the new system even if a replacement rule or different derivation proves its conclusion. A transport records a checked translation of the proof, whereas an independent derivation needs no such route. When ρ_v and ρ_{v′} coincide on adequate support, the unchanged proof passes. Translating it instead creates a different artifact to check.",
+    "challenge": "Remove an axiom named Q but keep P and P⇒Q. The direct axiom citation fails and modus ponens supplies a different proof. Neither conservatively flagging the old certificate nor recovering Q certifies unchanged reuse. After removing a rule one can sometimes prove the claim afresh. Current provability cannot retroactively preserve the removed rule or the old proof."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-171": {
+  "unit": "AtlasBecoming/section-33-171",
+  "current": "9c5df63b70437ecef613a493bcb5f9fd2bf730bb3a1a9a3089d09e97528c321c",
+  "previous": "9c5df63b70437ecef613a493bcb5f9fd2bf730bb3a1a9a3089d09e97528c321c",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2319",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+  "challenge": "All finite tests include both current output and arbitrarily delayed failure. Use definedness and terminal q after every finite word, including length zero.",
+  "premises": {
+   "AtlasBecoming/section-33-168": {
+    "result": "The operator is a well-defined refinement on equivalences.",
+    "application": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+    "challenge": "All finite tests include both current output and arbitrarily delayed failure. Use definedness and terminal q after every finite word, including length zero.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-169": {
+    "result": "The finite bound counts strict splits, excluding a final equality check. Count the classes of the signature equivalence at each iteration.",
+    "application": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+    "challenge": "All finite tests include both current output and arbitrarily delayed failure. Use definedness and terminal q after every finite word, including length zero.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-170": {
+    "result": "The greatest relation gives the fewest observationally sound blocks. Stable refers to equality under the operator on equivalences contained in R₀.",
+    "application": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+    "challenge": "All finite tests include both current output and arbitrarily delayed failure. Use definedness and terminal q after every finite word, including length zero.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-166": {
+    "application": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+    "objection": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two."
+   },
+   "AtlasBecoming/section-33-172": {
+    "application": "The induced partial dynamics is representative-independent and preserves observations. Strong congruence on the same deterministic version permits the quotient operation.",
+    "objection": "The induced maps preserve definedness, not arbitrary hidden distinctions. Strong congruence on the same deterministic version permits the quotient operation."
+   },
+   "AtlasBecoming/section-33-173": {
+    "application": "SixGate distinguishes 4 and 5 from their same-parity peers at depth one. The two remaining nonsingleton blocks split at depth two. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test.",
+    "objection": "A second route to the split uses the shortest distinguishing words on all ordered pairs. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test."
+   },
+   "AtlasBecoming/section-33-174": {
+    "application": "The constructive witness and shortest-word extension are valid for the finite deterministic model. They go beyond the question left open in the supplied live model. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "objection": "Delayed enabledness success is essential. Direct comparison with finite-word enumeration corroborates the proof. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion."
+   },
+   "AtlasBecoming/section-33-175": {
+    "application": "The negative controls isolate information outside the deterministic finite quotient. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+    "objection": "Examples separate strong congruence from finite-depth behavior and from a general nondeterministic extension. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds."
+   },
+   "AtlasBecoming/section-33-183": {
+    "application": "Derived objects need the interpretation in their hypotheses unless invariance follows separately. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres.",
+    "objection": "A singleton admissibility change alters both future tests and recovery fibres without requiring any syntax change. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres."
+   },
+   "AtlasBecoming/section-33-218": {
+    "application": "The layered description summarizes distinct predicates and does not claim universal identity or mathematical priority. The decoder criterion separates path records from endpoints, A25C separates state observations from traces and the authenticity countermodel separates derivation from attribution.",
+    "objection": "Separating examples prevent conflation across every listed layer. The decoder criterion separates path records from endpoints, A25C separates state observations from traces and the authenticity countermodel separates derivation from attribution."
+   },
+   "AtlasBecoming/section-33-219": {
+    "application": "The binary permutation witness separates two braid pastings even though pairwise swaps are invertible. Coherence therefore requires equalizing the chosen parallel pastings in the interpretation. Extending comparisons also requires transformations that respect the equivalence. A8 asks for a coherence equation respected by the interpretation. The one-object length model has genuine invertible comparison cells but does not validate the braid equation.",
+    "objection": "A suffix can project a previously hidden coordinate to a visible one. Equality after one projection cannot replace equality of states or a verified congruence. Even assuming formal inverse checks adds no restriction on the bit involution beyond self-cancellation. Starting at 000 still distinguishes the composites, so a quotient that equates them would fail to carry that interpretation."
+   },
+   "AtlasBecoming/section-33-230": {
+    "application": "Isomorphism holds on behavioral quotients. Physical equivalence would require more data. A global projection identity, when supplied, admits exact kernel-augmented inversion. Apply the finite result to two systems, the kernel-class test to independent Γ, and projection calculus separately to bounded Hilbert maps. Physical readouts retain their own premises.",
+    "objection": "The finite theorem, fiber criterion and Hilbert reconstruction pass separate tests. None supplies universal physical equivalence. Apply the finite result to two systems, the kernel-class test to independent Γ, and projection calculus separately to bounded Hilbert maps. Physical readouts retain their own premises."
+   },
+   "AtlasBecoming/section-33-231": {
+    "application": "For closed balls the triangle inequality forces separation greater than twice the radius for disjointness, and the midpoint lies in both when equality holds. The finite decoder test uses the stated version.",
+    "objection": "Changing to open balls can eliminate contact at equality. This rules out applying the strict inequality to arbitrary error sets."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-171~1": {
+    "body": "33.171 Proposition A25C — Characterization by all futures",
+    "pages": "2319",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-171~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-171~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A25C fixes what all futures means.",
+    "challenge": "All futures is relative to deterministic word tests."
+   },
+   "AtlasBecoming/section-33-171~2": {
+    "body": "Define 〔AtlasBecoming#1163 x\\equiv_{\\mathrm{future}}y〕 if for every finite word w, 〔AtlasBecoming#1164 \\llbracket w\\rrbracket(x)〕 and ⟦w⟧(y) have the same definedness and, when defined, the same q-observation. Then 〔AtlasBecoming#1165 \\equiv_{\\mathrm{future}}=R_*〕 .",
+    "pages": "2319",
+    "formulas": "AtlasBecoming#1163 AtlasBecoming#1164 AtlasBecoming#1165",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-171~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-171~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Assign to each state the function of a finite word returning failure or a tagged output. Equality of those functions is an equivalence even when the alphabet is empty.",
+    "challenge": "Two terminal states with different q agree on failure for every nonempty word. The empty word prevents their merger."
+   },
+   "AtlasBecoming/section-33-171~3": {
+    "body": "Proof. Strong congruence yields matching behavior for every word by induction on length, hence 〔AtlasBecoming#1166 R_*\\subseteq{\\equiv_{\\mathrm{future}}}〕 . Conversely the empty word shows 〔AtlasBecoming#1167 {\\equiv_{\\mathrm{future}}}\\subseteq R_0〕 . Testing a one-letter word shows matching enabledness; prepending a letter to arbitrary suffixes shows that defined successors are 〔AtlasBecoming#1168 \\equiv_{\\mathrm{future}}〕 -related. Hence 〔AtlasBecoming#1169 \\equiv_{\\mathrm{future}}〕 is an observation-respecting strong congruence, so Proposition A25B implies 〔AtlasBecoming#1170 {\\equiv_{\\mathrm{future}}}\\subseteq R_*〕 . QED.",
+    "pages": "2319",
+    "formulas": "AtlasBecoming#1166 AtlasBecoming#1167 AtlasBecoming#1168 AtlasBecoming#1169 AtlasBecoming#1170",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-171~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-171~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Starting from R*, each next letter either fails on both or sends the states to another R* pair, so successful word outputs agree. Conversely the empty word gives q equality, each letter tests enabledness and all words beginning with that letter test every suffix at its successors. This proves strength and A25B gives the reverse inclusion.",
+    "challenge": "States with a enabled and equal successor observations can differ on aa. The suffix argument tests aa and longer words and avoids truncating at one step."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-184": {
+  "unit": "AtlasBecoming/section-33-184",
+  "current": "3b23543bd33fc29328af1baf720b6770ba1f0b2d6633164e305f67565d719f3f",
+  "previous": "3b23543bd33fc29328af1baf720b6770ba1f0b2d6633164e305f67565d719f3f",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2326 2327",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The change to a prevents the disjointness test at either input. Only direct evaluation under the primed version separates preservation at 0 from failure at 1. A26 separates a lost reuse guarantee from a failed certificate.",
+  "challenge": "Flagging every intersecting support as false would wrongly reject ab=i at 0. Each version returns 0 there. A26 separates a lost reuse guarantee from a failed certificate.",
+  "premises": {
+   "AtlasBecoming/section-33-179": {
+    "result": "Adequate support preserves acceptance under agreement on the support. A26B remains valid with its complete impact set. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B.",
+    "application": "The change to a prevents the disjointness test at either input. Only direct evaluation under the primed version separates preservation at 0 from failure at 1. A26 separates a lost reuse guarantee from a failed certificate.",
+    "challenge": "Flagging every intersecting support as false would wrongly reject ab=i at 0. Each version returns 0 there. A26 separates a lost reuse guarantee from a failed certificate.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-180": {
+    "result": "Set v=v₀ and v′=v₁. Both restrictions to i and {b,i} agree, preserving C2 and C4. Neither containing a agrees, so C1,C3 need the direct checks. The increment change tests Adequacy on two interpretations.",
+    "application": "The change to a prevents the disjointness test at either input. Only direct evaluation under the primed version separates preservation at 0 from failure at 1. A26 separates a lost reuse guarantee from a failed certificate.",
+    "challenge": "Flagging every intersecting support as false would wrongly reject ab=i at 0. Each version returns 0 there. A26 separates a lost reuse guarantee from a failed certificate.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "AtlasBecoming/section-33-184~1": {
+    "body": "33.184 A failed initial test and its correction",
+    "pages": "2326",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-184~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-184~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The failed test is the expectation of invalidation at a surviving input.",
+    "challenge": "Asked whether a syntactic dependency suffices to force a change in the result."
+   },
+   "AtlasBecoming/section-33-184~2": {
+    "body": "An earlier version of the finite example mistakenly used initial state 0 for C3. At 0, 〔AtlasBecoming#1246 a_1〕 is still defined, so the certificate remained valid; the assertion failed. The corrected example uses C3 to initial state 1, where the change to a’s domain actually matters. The failed attempt is retained here because it demonstrates why test assumptions need checking rather than being selected to match a desired outcome.",
+    "pages": "2326",
+    "formulas": "AtlasBecoming#1246",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-184~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-184~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For x=0 both versions execute 0→1→0. For x=1 the old path returns to 1 while the revised path cannot begin. The revised control therefore tests the changed domain. The change to a prevents the disjointness test at either input. Only direct evaluation under the primed version separates preservation at 0 from failure at 1.",
+    "challenge": "The fifth row of each ab25test version returns (0,0) at the rejected initial input. The third changes from (1,1) to (undefined,1), isolating the strict domain cut. Flagging every intersecting support as false would wrongly reject ab=i at 0. Each version returns 0 there."
+   },
+   "AtlasBecoming/section-33-184~3": {
+    "body": "This finite example does not prove the general soundness of an arbitrary proof checker; that is the explicit assumption in Proposition A26A.",
+    "pages": "2326",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-184~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-184~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "An exhaustive computation of these inputs is not a proof for a checker with other rules. Acceptance transfer and interpretation soundness remain distinct.",
+    "challenge": "A checker hard-coded for the four examples could pass these cases and fail everywhere else."
+   },
+   "AtlasBecoming/section-33-184~4": {
+    "body": "Figure 33.82. A failed initial test and its correction. A checker timeout, logical counterexample, and accepted certificate are distinct outcomes. All schematic arrows or coordinates must be read with the chapter’s stated map types and domains. Conditions: A checker timeout, logical counterexample, and accepted certificate are distinct outcomes; Diagrammatic coordinates and colors are schematic unless an exact finite instance is declared; A proof is relative to its named axiom/checker version. External historical evidence, provenance and operational status have separate trust requirements. Source-scoped diagram. §33.184",
+    "pages": "2327",
+    "formulas": "",
+    "figures": "AERA-V33-0091",
+    "originals": [
+     "AtlasBecoming/section-33-184~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-184~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The split control diagram 33.82 contrasts a failed shortcut with checking by rules and witnesses. The caption separates an unresolved execution from a witness against a claim.",
+    "challenge": "A timeout on state 1 could not have demonstrated the lost move. Direct substitution into (33.37) supplies the necessary evidence."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-172": {
+  "unit": "AtlasBecoming/section-33-172",
+  "current": "be41f36fe352c79ddf26c4918d50945326cce2816a1eac573d02c6dcf0dd35cc",
+  "previous": "be41f36fe352c79ddf26c4918d50945326cce2816a1eac573d02c6dcf0dd35cc",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2319 2320",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The induced partial dynamics is representative-independent and preserves observations. Strong congruence on the same deterministic version permits the quotient operation.",
+  "challenge": "The induced maps preserve definedness, not arbitrary hidden distinctions. Strong congruence on the same deterministic version permits the quotient operation.",
+  "premises": {
+   "AtlasBecoming/section-33-169": {
+    "result": "The finite bound counts strict splits, excluding a final equality check. Count the classes of the signature equivalence at each iteration.",
+    "application": "The induced partial dynamics is representative-independent and preserves observations. Strong congruence on the same deterministic version permits the quotient operation.",
+    "challenge": "The induced maps preserve definedness, not arbitrary hidden distinctions. Strong congruence on the same deterministic version permits the quotient operation.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-171": {
+    "result": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+    "application": "The induced partial dynamics is representative-independent and preserves observations. Strong congruence on the same deterministic version permits the quotient operation.",
+    "challenge": "The induced maps preserve definedness, not arbitrary hidden distinctions. Strong congruence on the same deterministic version permits the quotient operation.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-175": {
+    "application": "The negative controls isolate information outside the deterministic finite quotient. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+    "objection": "Examples separate strong congruence from finite-depth behavior and from a general nondeterministic extension. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds."
+   },
+   "AtlasBecoming/section-33-230": {
+    "application": "Isomorphism holds on behavioral quotients. Physical equivalence would require more data. A global projection identity, when supplied, admits exact kernel-augmented inversion. Apply the finite result to two systems, the kernel-class test to independent Γ, and projection calculus separately to bounded Hilbert maps. Physical readouts retain their own premises.",
+    "objection": "The finite theorem, fiber criterion and Hilbert reconstruction pass separate tests. None supplies universal physical equivalence. Apply the finite result to two systems, the kernel-class test to independent Γ, and projection calculus separately to bounded Hilbert maps. Physical readouts retain their own premises."
+   },
+   "AtlasBecoming/section-33-231": {
+    "application": "For closed balls the triangle inequality forces separation greater than twice the radius for disjointness, and the midpoint lies in both when equality holds. The finite decoder test uses the stated version.",
+    "objection": "Changing to open balls can eliminate contact at equality. This rules out applying the strict inequality to arbitrary error sets."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-172~1": {
+    "body": "33.172 Proposition A25D — Sound quotient",
+    "pages": "2319",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-172~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-172~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A25D specifies which quotient is sound.",
+    "challenge": "Only the observable quotient is claimed."
+   },
+   "AtlasBecoming/section-33-172~2": {
+    "body": "For each operation a, define 〔AtlasBecoming#1171 \\bar a([x])=[a(x)]〕 when 〔AtlasBecoming#1172 a(x)\\downarrow〕 and undefined otherwise. This is independent of representative because 〔AtlasBecoming#1173 R_*〕 preserves enabledness and successor equivalence. The quotient map 〔AtlasBecoming#1174 \\pi:S\\to S/R_*〕 satisfies 〔AtlasBecoming#1175 \\pi(a(x))=\\bar a(\\pi(x))〕 whenever a(x) is defined. QED.",
+    "pages": "2319",
+    "formulas": "AtlasBecoming#1171 AtlasBecoming#1172 AtlasBecoming#1173 AtlasBecoming#1174 AtlasBecoming#1175",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-172~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-172~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Within a block, all states agree on whether the letter is enabled. If enabled, all land in one block. This defines the quotient and gives the commuting formula by evaluation.",
+    "challenge": "Representatives having different legal letters would make the definition inconsistent even if common successor outputs agreed. A25C excludes this."
+   },
+   "AtlasBecoming/section-33-172~3": {
+    "body": "Scope: This quotient preserves future enabledness and q-observable behavior, not raw event order, proof derivations, causal attribution, or the complete original state. Those remain separate Atlas records. “Coarsest” is relative to q, A and the exact version of 〔AtlasBecoming#1176 \\rho〕 .",
+    "pages": "2319",
+    "formulas": "AtlasBecoming#1176",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-172~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-172~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The map can merge states without preserving their distinct pasts. Finite future observations and enabledness are its exact comparison scope by A25C.",
+    "challenge": "For constant q and one everywhere-enabled identity letter, different initial states and histories collapse to one state. The caveat about recorded histories is essential."
+   },
+   "AtlasBecoming/section-33-172~4": {
+    "body": "Figure 33.77. Proposition A25D — Sound quotient. Finite observation partitions may be refined until transition-stable; displayed blocks are illustrative. All schematic arrows or coordinates must be read with the chapter’s stated map types and domains. Conditions: Finite observation partitions may be refined until transition-stable; displayed blocks are illustrative; Diagrammatic coordinates and colors are schematic unless an exact finite instance is declared; Admissibility, typing, domain restrictions and required coherence or confluence hypotheses must be checked before a local rewrite or quotient is used. Source-scoped diagram. §33.172",
+    "pages": "2320",
+    "formulas": "",
+    "figures": "AERA-V33-0087",
+    "originals": [
+     "AtlasBecoming/section-33-172~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-172~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Figure 33.77 repeats the illustrative partition. In the realization above both members of 23 have quotient successor 4, and none admits b. The diagram's refinement arrows do not encode time-ordered executions.",
+    "challenge": "Change only q to an injective observation in the illustrated system. All eight classes persist and the pictured compression disappears, consistent with version dependence."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-173": {
+  "unit": "AtlasBecoming/section-33-173",
+  "current": "7fedb8568e4085df0d9a4169ef87340389e7f19fb5a7d0071f67b4e5996670bf",
+  "previous": "7fedb8568e4085df0d9a4169ef87340389e7f19fb5a7d0071f67b4e5996670bf",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2320",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "SixGate distinguishes 4 and 5 from their same-parity peers at depth one. The two remaining nonsingleton blocks split at depth two. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test.",
+  "challenge": "A second route to the split uses the shortest distinguishing words on all ordered pairs. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test.",
+  "premises": {
+   "AtlasBecoming/section-33-168": {
+    "result": "The operator is a well-defined refinement on equivalences.",
+    "application": "SixGate distinguishes 4 and 5 from their same-parity peers at depth one. The two remaining nonsingleton blocks split at depth two. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test.",
+    "challenge": "A second route to the split uses the shortest distinguishing words on all ordered pairs. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-169": {
+    "result": "The finite bound counts strict splits, excluding a final equality check. Count the classes of the signature equivalence at each iteration.",
+    "application": "SixGate distinguishes 4 and 5 from their same-parity peers at depth one. The two remaining nonsingleton blocks split at depth two. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test.",
+    "challenge": "A second route to the split uses the shortest distinguishing words on all ordered pairs. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-171": {
+    "result": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+    "application": "SixGate distinguishes 4 and 5 from their same-parity peers at depth one. The two remaining nonsingleton blocks split at depth two. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test.",
+    "challenge": "A second route to the split uses the shortest distinguishing words on all ordered pairs. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-175": {
+    "application": "The negative controls isolate information outside the deterministic finite quotient. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+    "objection": "Examples separate strong congruence from finite-depth behavior and from a general nondeterministic extension. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-173~1": {
+    "body": "33.173 Worked experiment and failed hypothesis",
+    "pages": "2320",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-173~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-173~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The failed assertion is stability of the intermediate partition. Finite stabilization itself is unaffected.",
+    "challenge": "Tested the proposed fixed point by asking for a word distinguishing two members within one advertised block."
+   },
+   "AtlasBecoming/section-33-173~2": {
+    "body": "Use 〔AtlasBecoming#1177 S=\\{0,1,2,3,4,5\\}〕 , 〔AtlasBecoming#1178 q(x)=x\\bmod2〕 . Operations are 〔AtlasBecoming#1179 \\operatorname{SixFlip}(x)=(x+1)\\bmod6〕 , 〔AtlasBecoming#1180 \\operatorname{SixJump}(x)=(x+2)\\bmod6〕 , and 〔AtlasBecoming#1181 \\operatorname{SixGate}(x)=(x+2)\\bmod6〕 for 〔AtlasBecoming#1182 x\\notin\\{4,5\\}〕 , undefined otherwise.",
+    "pages": "2320",
+    "formulas": "AtlasBecoming#1177 AtlasBecoming#1178 AtlasBecoming#1179 AtlasBecoming#1180 AtlasBecoming#1181 AtlasBecoming#1182",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-173~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-173~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Reducing modulo six preserves parity for jump and gate on its domain, while flip changes parity. Only gate has disabled inputs. The active name now agrees with the partial operation in the definition.",
+    "challenge": "Mistakenly treating SixGate as total SixJump would leave every letter parity-determined and the original two parity blocks stable."
+   },
+   "AtlasBecoming/section-33-173~3": {
+    "body": "The initial partition is 〔AtlasBecoming#1183 \\{\\{0,2,4\\},\\{1,3,5\\}\\}〕 . The first refinement yields 〔AtlasBecoming#1184 \\{\\{0,2\\},\\{1,3\\},\\{4\\},\\{5\\}\\}〕 because SixGate is disabled at 4 and 5. The initial hypothesis that this four-block partition was stable is false. A second refinement splits 0 from 2 and 1 from 3, producing six singleton blocks. For example 〔AtlasBecoming#1185 \\operatorname{SixJump}(0)=2〕 and 〔AtlasBecoming#1186 \\operatorname{SixJump}(2)=4〕 , and the first refinement already separates 2 from 4. Thus the four-block partition fails stability.",
+    "pages": "2320",
+    "formulas": "AtlasBecoming#1183 AtlasBecoming#1184 AtlasBecoming#1185 AtlasBecoming#1186",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-173~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-173~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Within each initial parity fibre the first signatures differ only at the disabled element. SixJump then sends 0,2 to blocks {0,2},{4} and 1,3 to {1,3},{5}. These two distinctions force six singletons, fixed under T.",
+    "challenge": "Of 36 ordered pairs, 18 separate immediately by parity, 8 after one move and 4 after two moves. Only the 6 diagonal pairs survive. In particular SixJump then SixGate is defined at 0 but fails at 2."
+   },
+   "AtlasBecoming/section-33-173~4": {
+    "body": "This confirms the finite example; the propositions above provide the general mathematical proofs.",
+    "pages": "2320",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-173~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-173~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The example distinguishes exact rounds in this table. The bound here is four strict refinements, and the general proof uses block counts rather than this table.",
+    "challenge": "The finite word check alone cannot exclude later refinement in another model. Exhausting all unequal pairs here does exclude it in this one."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-174": {
+  "unit": "AtlasBecoming/section-33-174",
+  "current": "406b1ee2cf65b135c3d6be508461c77667c169ef0cefa817ca7c0a3d08afa8a7",
+  "previous": "406b1ee2cf65b135c3d6be508461c77667c169ef0cefa817ca7c0a3d08afa8a7",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2320 2321",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The constructive witness and shortest-word extension are valid for the finite deterministic model. They go beyond the question left open in the supplied live model. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+  "challenge": "Delayed enabledness success is essential. Direct comparison with finite-word enumeration corroborates the proof. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+  "premises": {
+   "AtlasBecoming/section-33-168": {
+    "result": "The operator is a well-defined refinement on equivalences.",
+    "application": "The constructive witness and shortest-word extension are valid for the finite deterministic model. They go beyond the question left open in the supplied live model. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "challenge": "Delayed enabledness success is essential. Direct comparison with finite-word enumeration corroborates the proof. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-169": {
+    "result": "The finite bound counts strict splits, excluding a final equality check. Count the classes of the signature equivalence at each iteration.",
+    "application": "The constructive witness and shortest-word extension are valid for the finite deterministic model. They go beyond the question left open in the supplied live model. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "challenge": "Delayed enabledness success is essential. Direct comparison with finite-word enumeration corroborates the proof. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-171": {
+    "result": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+    "application": "The constructive witness and shortest-word extension are valid for the finite deterministic model. They go beyond the question left open in the supplied live model. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "challenge": "Delayed enabledness success is essential. Direct comparison with finite-word enumeration corroborates the proof. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "AtlasBecoming/section-33-166": {
+    "application": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+    "objection": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two."
+   },
+   "AtlasBecoming/section-33-176": {
+    "application": "The first distinguishing depth gives the shortest length with the same version and observations.",
+    "objection": "If observations already differ, the empty word is the shortest witness. A nonempty requirement would be incorrect."
+   },
+   "AtlasBecoming/section-33-185": {
+    "application": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+    "objection": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut."
+   }
+  },
+  "passages": {
+   "AtlasBecoming/section-33-174~1": {
+    "body": "33.174 Algorithm and complexity",
+    "pages": "2320",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-174~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-174~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The algorithm concerns an explicit finite transition table and finite word length.",
+    "challenge": "For an alphabet with no letters the initial observation partition is stable. A pair is separable only by the empty word."
+   },
+   "AtlasBecoming/section-33-174~2": {
+    "body": "Start with the partition into q-fibers. At each iteration assign each state a signature consisting of its current block plus, for every operation, either an undefined marker or the current block of its successor. Split by signatures. Repeat until no block changes. The simple algorithm is finite and polynomial in |S| and |A|, subject to implementation overhead. This construction makes no optimal-runtime claim. A distinguishing suffix can be constructed rather than merely postulated. At the initial partition, a separated pair has the empty-word witness 〔AtlasBecoming#1187 q(x)\\ne q(y)〕 . If a refinement separates two previously equivalent states, either some letter is enabled at exactly one, giving a one-letter witness, or a letter is enabled at both and its successors already have a witness 〔AtlasBecoming#1188 w〕 , giving the witness 〔AtlasBecoming#1189 aw〕 in execution order. Induction on the refinement stage proves that every split has such a finite witness. A pair first split at stage 〔AtlasBecoming#1190 t〕 has a witness of length at most 〔AtlasBecoming#1191 t〕 .",
+    "pages": "2320",
+    "formulas": "AtlasBecoming#1187 AtlasBecoming#1188 AtlasBecoming#1189 AtlasBecoming#1190 AtlasBecoming#1191",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-174~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-174~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A state signature records its current block and, for each operation, its successor block or a unique undefined marker. Equality is exactly T(R). With n states and k letters, even comparing all pairs costs O(n²(k+1)) per round for table lookups, and at most n+1 rounds suffice. For first separation at t=0 use the empty word. For a new separation at t+1 choose a differing letter. Mismatched availability distinguishes immediately. Otherwise the differing successor blocks have a witness of length at most t by induction, and prepending the chosen letter distinguishes in at most t+1.",
+    "challenge": "With constant q, one available self-loop at x and no transition at y, successor labels alone cannot distinguish the starts unless undefined has its own marker. The first split is at t=1 with precisely that one-letter witness."
+   },
+   "AtlasBecoming/section-33-174~3": {
+    "body": "For a shortest distinguishing word, perform breadth-first search on ordered state pairs. At a pair with different observations, return the word reaching it. At a pair with unequal enabledness for a letter, enqueue a distinguished success node carrying that word followed by the letter; return it only when it is removed from the breadth-first queue. Thus all depth- 〔AtlasBecoming#1192 d〕 observation tests precede any return of an enabledness witness of length 〔AtlasBecoming#1193 d+1〕 . When both transitions are defined, enqueue the successor pair; when both are undefined, that letter cannot distinguish their subsequent observations and no successor is enqueued. Visit each ordered pair once. The finite search terminates after at most 〔AtlasBecoming#1194 |S|^2〕 pair visits and returns a shortest witness because each edge contributes one letter. If no witness is found, every reachable pair has equal observation and equal enabledness, giving future equivalence by induction on words. This is shortest-word certification for the finite deterministic model, not minimization of symbolic proof terms or a complexity theorem for an unspecified infinite native system.",
+    "pages": "2320 2321",
+    "formulas": "AtlasBecoming#1192 AtlasBecoming#1193 AtlasBecoming#1194",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-174~3"
+    ],
+    "reference": "graph/source-judgments.json",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Give pair vertices zero success distance when observations differ. Each jointly enabled letter yields a unit edge to the successor pair. Unequal enabledness yields a unit edge to an accepting node. Neither enabled gives no useful extension. A FIFO queue processes by length. Deduplicating a pair at first discovery keeps a shortest prefix, and any continuation uses only that pair. Therefore the first acceptance on removal has minimal length. At most n² ordinary vertices are visited. Exhaustion gives an invariant of equal readings and availability on the reachable pairs, implying agreement for every word. The constructive witness and shortest-word extension are valid for the finite deterministic model. They go beyond the question left open in the supplied live model. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "challenge": "On states 0,1,2,3 use q=(0,0,0,1), a=(0,2,undefined,undefined), b=(0,3,undefined,undefined). From (0,1), expanding a first exposes unequal a-enabledness for aa while b already distinguishes by observation. Returning aa immediately would miss b. The printed deferred success handles this, as reproduced in ab25negative.json. Independently checked BFS minimum against all words through length two on all 32,768 three-state binary-readout systems with two partial letters. The bound there follows from at most two strict splits. Delayed enabledness success is essential. Direct comparison with finite-word enumeration corroborates the proof. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-175": {
+  "unit": "AtlasBecoming/section-33-175",
+  "current": "f949211e4ee89600e5c0e19357661e409ebaaec5ef8d02eea66e8469f3114bd8",
+  "previous": "f949211e4ee89600e5c0e19357661e409ebaaec5ef8d02eea66e8469f3114bd8",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2321",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The negative controls isolate information outside the deterministic finite quotient. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+  "challenge": "Examples separate strong congruence from finite-depth behavior and from a general nondeterministic extension. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+  "premises": {
+   "AtlasBecoming/section-33-168": {
+    "result": "The operator is a well-defined refinement on equivalences.",
+    "application": "The negative controls isolate information outside the deterministic finite quotient. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+    "challenge": "Examples separate strong congruence from finite-depth behavior and from a general nondeterministic extension. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-171": {
+    "result": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+    "application": "The negative controls isolate information outside the deterministic finite quotient. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+    "challenge": "Examples separate strong congruence from finite-depth behavior and from a general nondeterministic extension. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-172": {
+    "result": "The induced partial dynamics is representative-independent and preserves observations. Strong congruence on the same deterministic version permits the quotient operation.",
+    "application": "The negative controls isolate information outside the deterministic finite quotient. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+    "challenge": "Examples separate strong congruence from finite-depth behavior and from a general nondeterministic extension. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-173": {
+    "result": "SixGate distinguishes 4 and 5 from their same-parity peers at depth one. The two remaining nonsingleton blocks split at depth two. The parity fibre is R0 of §33.168. Refining by T checks enabledness and successor fibres before applying the fixed point test.",
+    "application": "The negative controls isolate information outside the deterministic finite quotient. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+    "challenge": "Examples separate strong congruence from finite-depth behavior and from a general nondeterministic extension. Observation, definedness and deterministic one-letter successors are all inputs of the futures criterion. The six-state calculation tests omission of later rounds.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "AtlasBecoming/section-33-175~1": {
+    "body": "33.175 Negative controls, limits, and alternatives",
+    "pages": "2321",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-175~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-175~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The scope limits concern what changing the quotient data or system class can invalidate.",
+    "challenge": "Tested whether choosing all finite traces alone would always recover a branching equivalence."
+   },
+   "AtlasBecoming/section-33-175~2": {
+    "body": "A single-step check is insufficient: the failed four-block hypothesis is a counterexample. Ignoring definedness is unsound for partial maps. A quotient of states is not a compressed record of which event sequence occurred. Nondeterministic systems require an explicitly selected behavioral equivalence (e.g. bisimulation versus trace equivalence), which can produce different quotients. Infinite systems need not stabilize after finitely many steps. Changing q, the alphabet, or operation versions can invalidate all previous certificates.",
+    "pages": "2321",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-175~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-175~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "States 0,2 agree through one step but differ on SixJump then SixGate. Dropping domain flags conceals disabled letters. Two distinct event IDs with one action may induce identical class maps. On the naturals, constant q and a partial predecessor peel one bottom element per round without finite stabilization.",
+    "challenge": "Compare a followed by one state offering b,c with a leading nondeterministically to b-only or c-only. Their traces match, but no single exclusive successor can match both moves in a bisimulation. Infinite predecessor states m and m+1 separate on the word of length m+1."
+   },
+   "AtlasBecoming/section-33-175~3": {
+    "body": "This is an important transition from purely descriptive mathematics to a reproducible Atlas model algorithm. It is established automata/transition-system mathematics, not an independently novel theorem. What matters to this project is the explicit division between future-sufficient state abstraction and historical provenance. The exposition retains the mistaken four-block expectation, because it demonstrates how easy it is to stop refinement prematurely.",
+    "pages": "2321",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-175~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-175~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Recording the failed partition is mathematically useful because checking parity and enabledness just once misses the successor class. No new automata priority follows.",
+    "challenge": "Two differently tagged identity loops give indistinguishable state and future behavior but different free paths. Reproducibility of the quotient cannot identify which loop fired."
+   },
+   "AtlasBecoming/section-33-175~4": {
+    "body": "Do not treat equality of present observations as equality of future behavior. Keep event occurrences distinct from state classes. Always retain the interpretation version. Never call a finite experiment a general proof.",
+    "pages": "2321",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-175~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-175~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "All future words include the empty word so equality of observations is only necessary. Changing the selected partial action changes which words can test the equivalence.",
+    "challenge": "Changing the alphabet by adding a letter defined only at 0 breaks a formerly one-class constant observation quotient. A proof predicated on the original alphabet has to retain that binding."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-176": {
+  "unit": "AtlasBecoming/section-33-176",
+  "current": "34e6f49abd7d97d0b40b0305bc1e31ddb35657f66d3b19a47374ac0f2fd3136b",
+  "previous": "34e6f49abd7d97d0b40b0305bc1e31ddb35657f66d3b19a47374ac0f2fd3136b",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2321",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The first distinguishing depth gives the shortest length with the same version and observations.",
+  "challenge": "If observations already differ, the empty word is the shortest witness. A nonempty requirement would be incorrect.",
+  "premises": {
+   "AtlasBecoming/section-33-169": {
+    "result": "The finite bound counts strict splits, excluding a final equality check. Count the classes of the signature equivalence at each iteration.",
+    "application": "The first distinguishing depth gives the shortest length with the same version and observations.",
+    "challenge": "If observations already differ, the empty word is the shortest witness. A nonempty requirement would be incorrect.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-174": {
+    "result": "The constructive witness and shortest-word extension are valid for the finite deterministic model. They go beyond the question left open in the supplied live model. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "application": "The first distinguishing depth gives the shortest length with the same version and observations.",
+    "challenge": "If observations already differ, the empty word is the shortest witness. A nonempty requirement would be incorrect.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "AtlasBecoming/section-33-176~1": {
+    "body": "33.176 Shortest distinguishing continuations",
+    "pages": "2321",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-176~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-176~1",
+    "decisions": [
+     "T06-07-155"
+    ],
+    "route": "no_inference",
+    "analysis": "The first distinguishing depth gives the shortest length with the same version and observations.",
+    "challenge": "If observations already differ, the empty word is the shortest witness. A nonempty requirement would be incorrect."
+   },
+   "AtlasBecoming/section-33-176~2": {
+    "body": "For a distinguishable pair in the finite deterministic model, §33.174 supplies a shortest distinguishing continuation. The first level separating the pair bounds its word length, and agreement at all earlier levels excludes every shorter word. A change of transition domain or observation invalidates this argument unless those comparisons remain valid. This minimizes length for the given pair and alphabet, without assigning a cost to a shared proof system.",
+    "pages": "2321",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-176~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-176~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The first distinguishing depth gives the shortest length with the same version and observations.",
+    "challenge": "If observations already differ, the empty word is the shortest witness. A nonempty requirement would be incorrect."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-185": {
+  "unit": "AtlasBecoming/section-33-185",
+  "current": "ea236506a8165a6051d2cba6e57fcb33826f3fb9fb1f727f455bbcd045728fe9",
+  "previous": "ea236506a8165a6051d2cba6e57fcb33826f3fb9fb1f727f455bbcd045728fe9",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2327",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+  "challenge": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut.",
+  "premises": {
+   "AtlasBecoming/section-33-179": {
+    "result": "Adequate support preserves acceptance under agreement on the support. A26B remains valid with its complete impact set. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B.",
+    "application": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+    "challenge": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-182": {
+    "result": "Off the impact set, ρ_v and ρ_{v′} agree on every dependency, including indirect imports. Thus the checker on a fixed accepted claim still accepts. A26B compares each complete transitive support with the set of changed keys.",
+    "application": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+    "challenge": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-174": {
+    "result": "The constructive witness and shortest-word extension are valid for the finite deterministic model. They go beyond the question left open in the supplied live model. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "application": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+    "challenge": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "AtlasBecoming/section-33-185~1": {
+    "body": "33.185 Versioned support and revalidation",
+    "pages": "2327",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-185~1"
+    ],
+    "reference": "graph/source-judgments.json",
+    "decisions": [
+     "T06-07-156"
+    ],
+    "route": "no_inference",
+    "analysis": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+    "challenge": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut."
+   },
+   "AtlasBecoming/section-33-185~2": {
+    "body": "The support of a composite proof can include the union of the supports of its premises and the rules used to combine them. Repeated references to the same versioned premise may share a node. This sufficient support need not be minimal.",
+    "pages": "2327",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-185~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-185~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+    "challenge": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut."
+   },
+   "AtlasBecoming/section-33-185~3": {
+    "body": "For unchanged states and observations, a previous quotient remains coarsest if all within-block pairs still satisfy stability and each pair of distinct blocks still has a distinguishing continuation. Stability prevents splitting and the continuations prevent merging.",
+    "pages": "2327",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-185~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-185~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+    "challenge": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut."
+   },
+   "AtlasBecoming/section-33-185~4": {
+    "body": "Check source and target types after migration before evaluating any translated proof.",
+    "pages": "2327",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-185~4"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-185~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+    "challenge": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut."
+   },
+   "AtlasBecoming/section-33-185~5": {
+    "body": "A revalidation record identifies the version path used. Comparing different paths requires comparison witnesses for their translations.",
+    "pages": "2327",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-185~5"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-185~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+    "challenge": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut."
+   },
+   "AtlasBecoming/section-33-185~6": {
+    "body": "The trust assumptions include the meaning of the rules and the checker. A solver may supply proof terms for separate checking.",
+    "pages": "2327",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-185~6"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-185~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Sufficient recursive support is closed under premise union and inclusion of the applied rule. Stable blocks plus distinguishing words certify equality to the coarsest refinement.",
+    "challenge": "Merging two previously distinguishable successors can preserve stability while destroying minimality. Version changes to the checker invalidate a support shortcut."
+   },
+   "AtlasBecoming/section-33-185~7": {
+    "body": "The principal achievement is not the trivial observation that changing a definition can invalidate a proof. It is the explicit separation between historical truth at a version, current check status, and a sound dependency-based criterion for skipping unnecessary rechecks. The model must be independently auditable and should never turn uncertainty into a false verdict.",
+    "pages": "2327",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-185~7"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-185~7",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Agreement on adequate support distinguishes safe reuse from an unexamined new claim. There is no theorem selecting an optimal trusted base here. Agreement on a larger support implies agreement on the adequate smaller set. The original acceptance then still transfers.",
+    "challenge": "An adequate but nonminimal support flags harmless edits. Conservatism remains compatible with the stated reuse result. An edit to a redundant import could prevent using the larger support for automatic reuse. Equal outcomes cannot prove support minimality."
+   },
+   "AtlasBecoming/section-33-185~8": {
+    "body": "Keep the old certificate and its source definitions. Do not ‘repair’ history by replacing an invalidated 〔AtlasBecoming#1247 v_0〕 certificate with a 〔AtlasBecoming#1248 v_1〕 certificate under the same ID. The replacement is a new mathematical event. If the checker or the meaning of an axiom changes, treat that as a dependency change even when the user-facing operation names do not.",
+    "pages": "2327",
+    "formulas": "AtlasBecoming#1247 AtlasBecoming#1248",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-185~8"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-185~8",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A new proof changes at least the evidence or version field. Separate event identity preserves the older certificate even when the theorem label persists.",
+    "challenge": "Storing a replacement under the old ID makes the retrieved historical evidence disagree with the original checker inputs. Keeping immutable versions prevents that ambiguity."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-166": {
+  "unit": "AtlasBecoming/section-33-166",
+  "current": "ff6329b2092a35b6b4b76517f3182329f3de818497394c07a635f65264b2f53c",
+  "previous": "ff6329b2092a35b6b4b76517f3182329f3de818497394c07a635f65264b2f53c",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2317",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+  "challenge": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two.",
+  "premises": {
+   "AtlasBecoming/section-33-159": {
+    "result": "Every finite suffix preserves enabledness and observed agreement under the stated congruence. Hidden-state and event identity need not coincide. Both clauses of A24A and the empty-word convention suffice by induction. The local diamond uses the actual two reached states after the shared prefix.",
+    "application": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+    "challenge": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-165": {
+    "result": "The positive count and negative failure both reproduce by independent arithmetic and historical notebook execution. The operations f,j are the two translations of §33.162. The negative t and all-word induction are separate controls on what the finite check establishes.",
+    "application": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+    "challenge": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-169": {
+    "result": "The finite bound counts strict splits, excluding a final equality check. Count the classes of the signature equivalence at each iteration.",
+    "application": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+    "challenge": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-171": {
+    "result": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+    "application": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+    "challenge": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-174": {
+    "result": "The constructive witness and shortest-word extension are valid for the finite deterministic model. They go beyond the question left open in the supplied live model. The signatures implement T from §33.168. The strict split bound supplies termination and A25C identifies the observable criterion.",
+    "application": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+    "challenge": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-179": {
+    "result": "Adequate support preserves acceptance under agreement on the support. A26B remains valid with its complete impact set. Both repaired primes distinguish the second interpretation or version in the existing dependency proof. Check them against the unchanged decision equality and A26B.",
+    "application": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+    "challenge": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "AtlasBecoming/section-33-166~1": {
+    "body": "33.166 The coarsest stable refinement",
+    "pages": "2317",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-166~1"
+    ],
+    "reference": "graph/source-judgments.json",
+    "decisions": [
+     "T06-07-154"
+    ],
+    "route": "no_inference",
+    "analysis": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+    "challenge": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two."
+   },
+   "AtlasBecoming/section-33-166~2": {
+    "body": "For finite deterministic partial operations, §§33.169–174 construct the coarsest stable refinement of the observation partition. Each strict refinement increases the block count. A stable refinement preserves enabledness and the next class for every label. By induction any stable refinement of the initial partition refines each successive partition. Thus the fixed partition is coarsest. In the six-state example the block counts are two, four, six and six.",
+    "pages": "2317",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-166~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-166~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Each strict refinement increases block count, and stable finer partitions refine every iterate. The fixed point is therefore coarsest.",
+    "challenge": "The six-state sequence 2,4,6,6 distinguishes stability from the first refinement. Merely counting output symbols would stop at two."
+   },
+   "AtlasBecoming/section-33-166~3": {
+    "body": "The quantifiers matter. “Agrees after this observed continuation” is not “agrees after every possible continuation.” Keep these obligations separate. A strong congruence is a sufficient condition, not a claim that it is the unique or weakest possible certificate for a particular pair of histories. Preserve all negative controls and the operation-set version; a small change in domain or alphabet can invalidate the proof.",
+    "pages": "2317",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-166~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-166~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "One word is a strictly weaker test than every word. Strong congruence suffices globally, while one particular pair may have the same futures even if a different pair breaks global congruence. A changed alphabet changes the quantified family.",
+    "challenge": "With t alone on the four states the odd states 1 and 3 are fixed and agree under every suffix, although the even pair violates strong congruence. Thus the global hypothesis is not necessary for that particular pair."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-167": {
+  "unit": "AtlasBecoming/section-33-167",
+  "current": "d1a9a05c6ec0fa08d60cbc55b88d06ba970be4d6ea53d9c03444a58f09a17d8b",
+  "previous": "d1a9a05c6ec0fa08d60cbc55b88d06ba970be4d6ea53d9c03444a58f09a17d8b",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2317 2318",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Coarseness is posed relative to the observation and the interpreted operations, without collapsing raw histories. The incompatible parity extension motivates distinguishing present output from agreement on all continuations.",
+  "challenge": "A future-sufficient state equivalence cannot automatically identify the actual path. The incompatible parity extension motivates distinguishing present output from agreement on all continuations.",
+  "premises": {
+   "AtlasBecoming/section-33-161": {
+    "result": "The two failures are logically separate. The text now explicitly rejects the three unsafe shortcuts in R024. Each control violates one of the necessary conditions established in A24B.",
+    "application": "Coarseness is posed relative to the observation and the interpreted operations, without collapsing raw histories. The incompatible parity extension motivates distinguishing present output from agreement on all continuations.",
+    "challenge": "A future-sufficient state equivalence cannot automatically identify the actual path. The incompatible parity extension motivates distinguishing present output from agreement on all continuations.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-165": {
+    "result": "The positive count and negative failure both reproduce by independent arithmetic and historical notebook execution. The operations f,j are the two translations of §33.162. The negative t and all-word induction are separate controls on what the finite check establishes.",
+    "application": "Coarseness is posed relative to the observation and the interpreted operations, without collapsing raw histories. The incompatible parity extension motivates distinguishing present output from agreement on all continuations.",
+    "challenge": "A future-sufficient state equivalence cannot automatically identify the actual path. The incompatible parity extension motivates distinguishing present output from agreement on all continuations.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "AtlasBecoming/section-33-167~1": {
+    "body": "33.167 The coarsest stable observation",
+    "pages": "2317",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-167~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-167~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This opens the finite deterministic refinement problem.",
+    "challenge": "Checked why coarseness must depend on the allowed alphabet."
+   },
+   "AtlasBecoming/section-33-167~2": {
+    "body": "What is the coarsest observation of a state that is sufficient to predict whether every future operation is enabled and what it will observably produce? This matters because the Atlas cannot declare two histories interchangeable simply because their current outputs look identical. Future transformations may expose a hidden difference. The mathematical account must preserve raw event histories even when we construct a mathematically sound quotient of their states.",
+    "pages": "2318",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-167~2"
+    ],
+    "reference": "graph/source-judgments.json",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "A state exposed to t can reveal a difference invisible at the initial parity test. A suitable quotient must therefore predict enabledness and observed results for the entire declared future alphabet. Different paths to the same state remain distinct records irrespective of the quotient. Coarseness is posed relative to the observation and the interpreted operations, without collapsing raw histories. The incompatible parity extension motivates distinguishing present output from agreement on all continuations.",
+    "challenge": "Two different words consisting of the same total identity action repeated once and twice end at the same state and have identical futures. They still give paths of different lengths. Conversely the same initial parity can conceal different one-letter futures, so taking all present fibres is unsafe. A future-sufficient state equivalence cannot automatically identify the actual path. The incompatible parity extension motivates distinguishing present output from agreement on all continuations."
+   }
+  }
+ },
+ "AtlasBecoming/section-33-183": {
+  "unit": "AtlasBecoming/section-33-183",
+  "current": "9f7b131dec17e4530e7d52c7d83850802ac0ba640b802e57dd6b2df3309ac1d6",
+  "previous": "9f7b131dec17e4530e7d52c7d83850802ac0ba640b802e57dd6b2df3309ac1d6",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "2326",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Derived objects need the interpretation in their hypotheses unless invariance follows separately. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres.",
+  "challenge": "A singleton admissibility change alters both future tests and recovery fibres without requiring any syntax change. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres.",
+  "premises": {
+   "AtlasBecoming/section-33-130": {
+    "result": "The bound is attained with encoder and decoder sharing the observation convention and dictionary. Counting applies to the class images in each fibre, not to all histories globally.",
+    "application": "Derived objects need the interpretation in their hypotheses unless invariance follows separately. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres.",
+    "challenge": "A singleton admissibility change alters both future tests and recovery fibres without requiring any syntax change. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-149": {
+    "result": "The two-composite test is a well-typed local diamond.",
+    "application": "Derived objects need the interpretation in their hypotheses unless invariance follows separately. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres.",
+    "challenge": "A singleton admissibility change alters both future tests and recovery fibres without requiring any syntax change. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-171": {
+    "result": "Matching all finite observations is exactly membership in R*. Use definedness and terminal q after every finite word, including length zero.",
+    "application": "Derived objects need the interpretation in their hypotheses unless invariance follows separately. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres.",
+    "challenge": "A singleton admissibility change alters both future tests and recovery fibres without requiring any syntax change. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres.",
+    "method": "same implication at both endpoints"
+   },
+   "AtlasBecoming/section-33-180": {
+    "result": "Set v=v₀ and v′=v₁. Both restrictions to i and {b,i} agree, preserving C2 and C4. Neither containing a agrees, so C1,C3 need the direct checks. The increment change tests Adequacy on two interpretations.",
+    "application": "Derived objects need the interpretation in their hypotheses unless invariance follows separately. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres.",
+    "challenge": "A singleton admissibility change alters both future tests and recovery fibres without requiring any syntax change. The exchange example changes admissibility, futures depend on the action table, and recovery bounds use the admitted fibres.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "AtlasBecoming/section-33-183~1": {
+    "body": "33.183 Dependence on the interpretation",
+    "pages": "2326",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-183~1"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-183~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The observation here concerns a common dependency shared by otherwise different constructions.",
+    "challenge": "The proposition is potential sensitivity, not necessary change in every derived fact."
+   },
+   "AtlasBecoming/section-33-183~2": {
+    "body": "Historical recovery depends on retained evidence, including the interpretation of each event. Compositional history records require stable edge definitions. Coherence proofs depend on their generating certificates, so a changed generator can affect an entire composite proof. The 〔AtlasBecoming#1245 v_0\\to v_1〕 counterexample changes an operation’s domain and thereby invalidates a previously admissible exchange. The observational quotient developed in Observational congruence and continuation can likewise change when an operation changes. Finally, the counting bounds in Information bounds for recovery depend on the admissible history set, which must be specified for each interpretation.",
+    "pages": "2326",
+    "formulas": "AtlasBecoming#1245",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-183~2"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-183~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "C1 supplies a changed generator of exchange. Future equivalence is a test of all words under the versioned actions, so changing even one domain can distinguish previously equivalent inputs. Counting side information requires the version-specific set of histories compatible with a retained readout.",
+    "challenge": "With constant q on two states, a letter enabled everywhere permits one class, but restricting it to 0 separates both states. With one allowed readout, adding a third admissible history raises a fixed-width side bound from one bit to two."
+   },
+   "AtlasBecoming/section-33-183~3": {
+    "body": "This reveals a design principle: every derived mathematical view is version-relative unless a theorem proves version invariance .",
+    "pages": "2326",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "AtlasBecoming/section-33-183~3"
+    ],
+    "reference": "reader04/proof/129.json#AtlasBecoming/section-33-183~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Retaining a version is a conservative rule. A separate invariance argument can show that some conclusions survive a particular edit.",
+    "challenge": "A renaming that leaves every interpreted operation unchanged preserves behavior by word induction. The version caveat permits this exception."
+   }
+  }
+ }
+}

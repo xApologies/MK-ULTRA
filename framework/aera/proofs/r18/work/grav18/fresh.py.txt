@@ -1,0 +1,85 @@
+"""Additional r18 finite countermodels and identities. These test stronger readings; they do not replace source proofs."""
+from watch import *
+import sympy as s
+if not __debug__:raise RuntimeError('Assertions required')
+M=s.Matrix; I=s.eye; R=s.Rational; Z=s.zeros; d=s.diag
+x,y,z,r,t,a,c=s.symbols('x y z r t a c',real=True)
+def zero(U):return U.applyfunc(s.simplify).is_zero_matrix
+results={}
+def record(k,says,limit): results[k]=dict(verified=says,limit=limit)
+# 1 independent of dyad coordinate choice: TT of symmetrized gradient.
+n=M([6,-6,7])/11
+assert (n.T*n)[0]==1
+T=I(3)-n*n.T
+v=M([x,y,z])
+H=n*v.T+v*n.T
+assert zero(T*H*T-T*(T*H).trace()/2)
+# A trace-free transverse dyad contrast not obtainable as such a gradient.
+e=M([1,1,0])/s.sqrt(2);f=n.cross(e)
+P=e*e.T-f*f.T
+assert zero(P*n)and zero(T*P*T-T*(T*P).trace()/2-P) and s.simplify((P*P).trace())==2
+# Two continuous weights passing a single test.
+rot=lambda k,u:M([[s.cos(k*u),s.sin(k*u)],[-s.sin(k*u),s.cos(k*u)]])
+assert zero(rot(2,s.pi/4)-rot(10,s.pi/4))and not zero(rot(2,s.pi/8)-rot(10,s.pi/8))
+record('spin','For k proportional to (6,−6,7), transverse trace subtraction of k⊗v+v⊗k vanishes for all v. The two-screen dyad contrast has squared norm 2 and survives.','Even a successful one-turn comparison cannot fix a continuous generator. Weights two and ten agree at π/4 and differ at π/8.')
+# 2 stronger no-go: shift invariance at a point vs on a neighborhood.
+X=M([x,y]);one=M([1,1]);law=x**2-y**2
+assert law.subs({x:t,y:t})==0 and s.hessian(law,X)*one==M([2,-2])
+A=M([[1,-1],[-1,1]]);B=s.diag(1,0)
+assert A*one==Z(2,1) and (A+B).is_positive_definite
+# Exact branch and speed units. The series coefficient for lambda² contains c_A^4.
+L=s.symbols('L',positive=True)
+assert s.series(4*s.asin(c*s.sqrt(L)/2)**2,L,0,3).removeO()==c**2*L+c**4*L**2/12
+record('bare','Square of the principal branch is c²λ+c⁴λ²/12+O(λ³). A two-site Laplacian kills the common shift. Pinning one point makes the operator positive definite.','x²−y² is constant on the shift orbit through zero but its Hessian sends (1,1) to (2,−2). An identity on one background cannot replace shift invariance on a neighborhood.')
+# 3 full row rank, no admissibility from algebraic inversion.
+A=M.hstack(I(4),s.ones(4,1));B=A.T*(A*A.T).inv()
+assert zero(A*B-I(4))
+G=d(-1,1,1,1)
+assert zero(A*B*G*B.T*A.T-G)
+# If all weights are nonnegative and A has nonnegative entries, negative (0,0) is impossible.
+assert (B*G*B.T)[0,0]<0
+v=M([-1,-1,-1,-1,1]);assert zero(A*v)
+# Omission of reference contrast can give exact metric round trip but wrong weights.
+U=s.ones(4)/10;J0=I(4)/5
+assert G+I(4)*(U-J0)*I(4)==G+(U-J0) and G+(U-J0)!=G+U
+record('packet','A 4×5 matrix [I|1] admits a right inverse B. A B G Bᵀ Aᵀ=G holds even for Lorentzian G.','With these nonnegative columns and an entrywise nonnegative weight requirement the negative 00 target cannot occur. Algebraic section does not imply weight admissibility. This is a hypothesis test on the isolated channel term, not a prohibition on signed channel differences.')
+# 4 explicit scalar FLRW balance with kinetic mixing and potential constant.
+H=s.symbols('H',real=True);q=M([x,y]);p=M(s.symbols('u v',real=True));acc=M(s.symbols('b d',real=True))
+g=1+y**2
+K=M([[3,a*y*g],[a*y*g,g]])
+pot=(x**2+c)/2+y**2+x*y
+Dt=lambda u:sum((s.diff(u,i)*k for i,k in zip((*q,*p),(*p,*acc))),s.S.Zero)
+kin=(p.T*K*p)[0]/2;rho=kin+pot;press=kin-pot
+L=press
+el=M([Dt(L.diff(i))+3*H*L.diff(i)-L.diff(j)for i,j in zip(p,q)])
+assert s.expand(Dt(rho)+3*H*(rho+press)-(p.T*el)[0])==0
+assert rho.diff(c)==R(1,2)and press.diff(c)==-R(1,2)and el.diff(c)==Z(2,1)
+assert s.simplify(K.det()-g*(3-a*a*y*y*g))==0
+record('stress','For a homogeneous phase and one active color with G=1+y², off-diagonal ayG, kinetic entry 3, the full velocity contraction of the reduced field variation equals dρ/dt+3H(ρ+p). det K=G(3−a²y²G).','A constant shift c in V adds c/2 to density and subtracts c/2 from pressure while leaving both scalar equations unchanged. Positive diagonal blocks alone do not imply positive kinetic energy.')
+# 5 signed external residue and failure of undeclared recoil/normalization.
+eta=d(-1,1,1,1)
+dot=lambda p,q:(p.T*eta*q)[0]
+k=M([5,3,4,0]);pol=M([0,4,-3,0])/5;f=M([0,0,0,1])
+eps=pol*pol.T-f*f.T
+assert zero(eps*k) and (eta*eps).trace()==0 and dot(k,k)==0
+legs=[M([-13,i*5,0,0])for i in (-1,1)]+[M([13,0,0,i*5])for i in (-1,1)]
+for p in legs:assert dot(p,p)==-144 and dot(p,k)!=0
+xi=M([2,1,-1,4])
+def gauge(leg):return dot(leg,xi)
+assert sum(map(gauge,legs))==0 and sum(map(gauge,legs[:3]))!=0
+assert sum((l for l in legs),Z(4,1))+t*k!=Z(4,1)
+assert s.limit(t*(s.exp(-t)/(1-s.exp(-t))),t,0,dir='+')==1
+record('soft','The massive signed hard limit with m=12 and null k=(5,3,4,0) has transverse traceless polarization, nonzero contractions and a vanishing summed gauge shift.','The sum fails when an external leg is omitted. These fixed momenta cannot balance finite soft tk, so a family with recoil is necessary, as in the separate m=4 calculation. A geometric tail still has scaled limit one.')
+# 6 frame transform at variable scale and invisible field information.
+# In two coordinates of flat space use E1=∂x, E2=exp(x²+y)∂y.
+b=s.exp(x*x+y);A=d(1,b);W=A.inv()
+Cx=W*A.diff(x);Cy=W*b*A.diff(y)
+raw=Cy.diff(x)-b*Cx.diff(y)+Cx*Cy-Cy*Cx
+assert not zero(raw)and zero(raw-2*x*Cy)
+assert zero((A*Cx-A.diff(x))*W)
+# Trace test: same scalar pullback on z=0, different normal derivative.
+f=x*z+y;v=f+z
+assert f.subs(z,0)==v.subs(z,0) and (v-f).diff(z)==1
+record('geometry','The flat variable frame ∂x, exp(x²+y)∂y has [E1,E2]=2x E2. Its connection commutator term 2x C2 cancels only with the bracket correction.','Pullback to a surface cannot recover normal data. xz+y and xz+y+z agree on z=0 and their normal derivatives differ by one. No horizon evolution or information law follows from restriction.')
+wr(D/'fresh.json',dict(tests=results,script=sha(Path(__file__)),sympy=s.__version__))
+print(len(results),'challenge families')

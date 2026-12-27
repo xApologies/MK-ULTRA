@@ -1,0 +1,2300 @@
+{
+ "FormalFoundations/section-12-356": {
+  "unit": "FormalFoundations/section-12-356",
+  "current": "171b8b91b70a7c2b0a4f0fa5367faf090a3ef5c48904ba231d218bcb387bc08d",
+  "previous": "171b8b91b70a7c2b0a4f0fa5367faf090a3ef5c48904ba231d218bcb387bc08d",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1256",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The two-sided unitary operator preserves every norm on that space.",
+  "challenge": "The two-sided test properly distinguishes a proper isometry from unitary evolution.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "FormalFoundations/section-12-356~1": {
+    "body": "12.356 Unitary preservation",
+    "pages": "1256",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-356~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-356~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Here the full-space assertion has stronger premises than a restricted isometry.",
+    "challenge": "The section changes to the full Hilbert-space case."
+   },
+   "FormalFoundations/section-12-356~2": {
+    "body": "Unitary evolution satisfies",
+    "pages": "1256",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-356~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-356~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "U† is the two-sided inverse for this class of evolution.",
+    "challenge": "The unilateral right shift S on ℓ² preserves norms."
+   },
+   "FormalFoundations/section-12-356~3": {
+    "body": "〔FormalFoundations#1383 U^{\\dagger}U=UU^{\\dagger}=I, \\qquad \\|U\\psi\\|=\\|\\psi\\|. \\tag{12.414}〕",
+    "pages": "1256",
+    "formulas": "FormalFoundations#1383",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-356~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-356~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Compute ||Uψ||²=〈ψ,U†Uψ〉=〈ψ,ψ〉 and take the nonnegative root. The second identity ensures surjectivity.",
+    "challenge": "S†S=I while SS† annihilates the first basis vector. Thus norm preservation cannot yield the second equality by itself."
+   },
+   "FormalFoundations/section-12-356~4": {
+    "body": "If an operator is only partially defined or an effective evolution is nonunitary, the difference must remain explicit. The constraint object stores the exact claim rather than upgrading an analogy to unitarity.",
+    "pages": "1256",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-356~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-356~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A partially defined map would still require an extension and a domain proof for this conclusion.",
+    "challenge": "The partial-sector caveat prevents applying this stronger label automatically."
+   }
+  }
+ },
+ "FormalFoundations/section-12-360": {
+  "unit": "FormalFoundations/section-12-360",
+  "current": "8504500fddb03b0e7312b5b9d835386bbae1e5c6a0de45ff1f0374dcea799cad",
+  "previous": "8504500fddb03b0e7312b5b9d835386bbae1e5c6a0de45ff1f0374dcea799cad",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1258",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "A directed path supports a traversal claim.",
+  "challenge": "The direction and each intermediate step are indispensable.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {
+   "FormalFoundations/section-12-361": {
+    "application": "A model needs an evolution-level verification. The constraint example and the path definition contrast invariant subsets with paths.",
+    "objection": "Well-typed displays do not show preservation. The constraint example and the path definition contrast invariant subsets with paths."
+   },
+   "FormalFoundations/section-12-454": {
+    "application": "A named traversal does not entail a derivation. The path witness and the proof log state different obligations.",
+    "objection": "Reachability does not discharge hypotheses. The path witness and the proof log state different obligations."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-360~1": {
+    "body": "12.360 Witnessed reachability",
+    "pages": "1258",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-360~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-360~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The witness records the route, beyond a yes/no indicator.",
+    "challenge": "An entry saying reachable without vertices is not a traversal witness."
+   },
+   "FormalFoundations/section-12-360~2": {
+    "body": "For a graph 〔FormalFoundations#1389 G=(V,E)〕 , a derived dependency from 〔FormalFoundations#1390 u〕 to 〔FormalFoundations#1391 v〕 requires a path witness",
+    "pages": "1258",
+    "formulas": "FormalFoundations#1389 FormalFoundations#1390 FormalFoundations#1391",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-360~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-360~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Fix vertices u,v and a graph with the given directions.",
+    "challenge": "In u→v←w, all three vertices are incident but no directed path leads from u to w."
+   },
+   "FormalFoundations/section-12-360~3": {
+    "body": "〔FormalFoundations#1392 u=v_0\\to v_1\\to\\cdots\\to v_n=v. \\tag{12.416}〕",
+    "pages": "1258",
+    "formulas": "FormalFoundations#1392",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-360~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-360~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For each step require the ordered pair (v_j,v_{j+1}) in E, with the recorded start and end. Concatenation at equal endpoints preserves the list.",
+    "challenge": "Reversing the second arrow by inspection would fail the ordered-pair test."
+   },
+   "FormalFoundations/section-12-360~4": {
+    "body": "A composed dependency preserves this witness as traversal provenance. It supports navigation but does not claim a single source-level derivation or conservation theorem.",
+    "pages": "1258",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-360~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-360~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Concatenating traversals supplies neither the premise discharge nor the conditions of an individual theorem.",
+    "challenge": "Even u→v→w with a valid path may link maps whose domains do not match, so no composite derivation is inferred."
+   }
+  }
+ },
+ "FormalFoundations/section-12-362": {
+  "unit": "FormalFoundations/section-12-362",
+  "current": "fde04be25d3ae74a24e200b1338e71216e286a1766e8d0f5c682b4d10d72db6c",
+  "previous": "fde04be25d3ae74a24e200b1338e71216e286a1766e8d0f5c682b4d10d72db6c",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1258",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "A common name supplies no conversion between energy roles.",
+  "challenge": "Comparable numerical values cannot be inferred from shared terminology.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {
+   "FormalFoundations/section-12-363": {
+    "application": "Hamiltonian flow obeys the chain rule in (12.417), with autonomous conservation illustrated on the unit circle. The roles introduced in §12.362 identify the content of the schematic comparison.",
+    "objection": "The Hamiltonian and sign choices reproduce the orbit. Explicit time dependence invalidates naive conservation. The roles introduced in §12.362 identify the content of the schematic comparison."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-362~1": {
+    "body": "12.362 Energy and its mathematical role",
+    "pages": "1258",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-362~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-362~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The heading introduces a classification of energy quantities.",
+    "challenge": "Test the distinction with a field in a finite box."
+   },
+   "FormalFoundations/section-12-362~2": {
+    "body": "An energy quantity belongs to a system, state space, time structure, symmetry and measurement convention. Its generator, density and flux roles must be distinguished before values or conservation claims can be compared.",
+    "pages": "1258",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-362~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-362~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A generator acts on observables, a density is a local field and flux measures transport through a surface. Integration or evolution laws are necessary to relate such unlike outputs.",
+    "challenge": "Doubling volume at fixed uniform density doubles the integrated energy while leaving local density unchanged. An energy reference alone could not choose which to compare."
+   }
+  }
+ },
+ "FormalFoundations/section-12-364": {
+  "unit": "FormalFoundations/section-12-364",
+  "current": "856c8ceb39119c98e0d2a0b33efbbbbace1911ed8bc82521e6c5647db847b68c",
+  "previous": "856c8ceb39119c98e0d2a0b33efbbbbace1911ed8bc82521e6c5647db847b68c",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1260",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The equation has a vector meaning for the stated differentiable evolution.",
+  "challenge": "The evolution postulate is essential even for bounded operators.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {
+   "FormalFoundations/section-12-365": {
+    "application": "A normalizable energy eigenstate requires point spectrum, while the example mean need not be spectral. The fixed-energy eigenvector yields an explicit strong solution of (12.418).",
+    "objection": "Normalizable eigenvectors need not exhaust spectral values. The fixed-energy eigenvector yields an explicit strong solution of (12.418)."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-364~1": {
+    "body": "12.364 Quantum evolution",
+    "pages": "1260",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-364~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-364~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The heading moves from classical Hamiltonian flow to a Hilbert-space law.",
+    "challenge": "The distinction is between the imposed law and generic time dependence."
+   },
+   "FormalFoundations/section-12-364~2": {
+    "body": "For Schrödinger evolution of a differentiable state vector in the domain of a self-adjoint Hamiltonian operator 〔FormalFoundations#1395 \\widehat H〕 ,",
+    "pages": "1260",
+    "formulas": "FormalFoundations#1395",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-364~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-364~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The amended lead fixes the dynamics. A solution vector must be in the operator domain at each evaluation and differentiable in the Hilbert space.",
+    "challenge": "A constant nonzero vector for H=I is differentiable and in domain but fails the equation. The revised scope excludes it."
+   },
+   "FormalFoundations/section-12-364~3": {
+    "body": "〔FormalFoundations#1396 i\\hbar\\frac{\\partial}{\\partial t}|\\psi(t)\\rangle =\\widehat H|\\psi(t)\\rangle. \\tag{12.418}〕",
+    "pages": "1260",
+    "formulas": "FormalFoundations#1396",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-364~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-364~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For constant self-adjoint H, the spectral factors exp(−itE/ℏ) have derivative −iE/ℏ times the factor. Square integrability of E against the state spectral norm on D(H) permits this strong derivative, giving (12.418).",
+    "challenge": "For ψ(t)=exp(−it/ℏ)ψ₀ the equation gives identical sides with sign +1, checking the phase convention."
+   },
+   "FormalFoundations/section-12-364~4": {
+    "body": "The Hamiltonian must be defined on a domain where the evolution problem is meaningful. Calling an upstream organizational quantity “energy” does not automatically make it this operator.",
+    "pages": "1260",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-364~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-364~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "No general existence result for time-dependent varying domains is asserted. A scalar quantity alone does not define an action on states.",
+    "challenge": "For diagonal H_n=n on ℓ² a normalized sequence proportional to 1/n is outside D(H), so its unitary orbit need not have the required strong derivative."
+   }
+  }
+ },
+ "FormalFoundations/section-12-373": {
+  "unit": "FormalFoundations/section-12-373",
+  "current": "e36610e18ac4f9ea88a67b3e83b05401dba3da185a1bfefd9c25bf96819f8b88",
+  "previous": "e36610e18ac4f9ea88a67b3e83b05401dba3da185a1bfefd9c25bf96819f8b88",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1265",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Tensor-sum additivity applies on a suitable joint domain.",
+  "challenge": "The product representation does not imply negligible interactions.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "FormalFoundations/section-12-373~1": {
+    "body": "12.373 Additive and interacting systems",
+    "pages": "1265",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-373~1"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-373~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The heading asks how subsystem generators enter the whole.",
+    "challenge": "Composition and interaction are logically separate choices."
+   },
+   "FormalFoundations/section-12-373~2": {
+    "body": "For independent subsystems one may have",
+    "pages": "1265",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-373~2"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-373~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Assume a tensor-product state space with factor operators defined on their respective domains.",
+    "challenge": "An entangled input is still in the tensor product and does not negate an independently specified tensor-sum Hamiltonian."
+   },
+   "FormalFoundations/section-12-373~3": {
+    "body": "〔FormalFoundations#1425 H_{AB}=H_A\\otimes I_B+I_A\\otimes H_B, \\tag{12.428}〕",
+    "pages": "1265",
+    "formulas": "FormalFoundations#1425",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-373~3"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-373~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "On elementary products x⊗y the sum gives H_Ax⊗y+x⊗H_By. For eigenvectors the joint value is E_A+E_B. This verifies the formula on the product span.",
+    "challenge": "With both H_A,H_B diagonal (0,1), the middle product eigenvalues coincide at 1 and the top value is 2."
+   },
+   "FormalFoundations/section-12-373~4": {
+    "body": "Whereas an interacting system adds a term 〔FormalFoundations#1426 H_{\\mathrm{int}}〕 . Additivity is therefore conditional. A derived whole cannot inherit the sum rule unless the interaction and composition structure support it.",
+    "pages": "1265",
+    "formulas": "FormalFoundations#1426",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-373~4"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-373~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "An interaction adds its own action on the common domain. Terms not separable into factor operators prevent identification with the uncorrected tensor sum.",
+    "challenge": "Adding a projector onto the double excitation shifts just the top value. This cannot follow from the two unchanged single-system generators."
+   }
+  }
+ },
+ "FormalFoundations/section-12-377": {
+  "unit": "FormalFoundations/section-12-377",
+  "current": "454bd1172dc214cbf47b1a72ce633d580ff297bec6522e3a727d00fafc8d43f9",
+  "previous": "454bd1172dc214cbf47b1a72ce633d580ff297bec6522e3a727d00fafc8d43f9",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1267",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The Q tuple organizes mathematical data and their provenance.",
+  "challenge": "A tuple alone does not determine the truth of its entries.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {
+   "FormalFoundations/section-12-378": {
+    "application": "The directed multigraph retains relation type and individual edges separately. Q records are the illustrated vertices, with the source and target carriers of witness maps.",
+    "objection": "The matrices agree with the arrows and preserve their two meanings. Q records are the illustrated vertices, with the source and target carriers of witness maps."
+   },
+   "FormalFoundations/section-12-379": {
+    "application": "The witness is distinct from incidence metadata. The map in (12.434) acts on carrier elements associated with the two records.",
+    "objection": "A witnessed map needs data beyond the two record names. The map in (12.434) acts on carrier elements associated with the two records."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-377~1": {
+    "body": "12.377 Mathematical-object interface",
+    "pages": "1267",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-377~1"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-377~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The unit names the interface of a record.",
+    "challenge": "An interface is being proposed, not a classification theorem."
+   },
+   "FormalFoundations/section-12-377~2": {
+    "body": "Represent a qualified mathematical object by",
+    "pages": "1267",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-377~2"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-377~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Represent means choose a description for a qualified object.",
+    "challenge": "Even the same object can have two source records."
+   },
+   "FormalFoundations/section-12-377~3": {
+    "body": "〔FormalFoundations#1439 Q_i=(X_i,\\mathcal S_i,\\mathcal E_i,\\mathcal P_i), \\tag{12.432}〕",
+    "pages": "1267",
+    "formulas": "FormalFoundations#1439",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-377~3"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-377~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The four slots distinguish a carrier, its structure, equations and provenance.",
+    "challenge": "Changing provenance alone changes the tuple without changing the equations."
+   },
+   "FormalFoundations/section-12-377~4": {
+    "body": "where 〔FormalFoundations#1440 X_i〕 is its state space, 〔FormalFoundations#1441 \\mathcal S_i〕 its structure, 〔FormalFoundations#1442 \\mathcal E_i〕 its equations, and 〔FormalFoundations#1443 \\mathcal P_i〕 its provenance. Equation (12.432) is an architectural schema.",
+    "pages": "1267",
+    "formulas": "FormalFoundations#1440 FormalFoundations#1441 FormalFoundations#1442 FormalFoundations#1443",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-377~4"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-377~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The explicit schema qualification imposes no theorem of completeness or uniqueness.",
+    "challenge": "This example fits the explicit schema qualification."
+   }
+  }
+ },
+ "FormalFoundations/section-12-369": {
+  "unit": "FormalFoundations/section-12-369",
+  "current": "20ba22359f5f3a365e9dab16b94d0576608410c9baff5822a43b42239411f792",
+  "previous": "20ba22359f5f3a365e9dab16b94d0576608410c9baff5822a43b42239411f792",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1263 1264",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "ρ is a scalar for fixed observer and varies with the observer in the displayed example. The stress decomposition in (2.122) uses the unit normal as a particular observer.",
+  "challenge": "The Lorentz normalization and signs hold for both velocity orientations. The stress decomposition in (2.122) uses the unit normal as a particular observer.",
+  "premises": {
+   "Gravity/section-2-38": {
+    "result": "The constraint and evolution signs and flat-slicing fixture agree. Propagation requires well-posed subsidiary equations. No full native gauge algebra follows.",
+    "application": "ρ is a scalar for fixed observer and varies with the observer in the displayed example. The stress decomposition in (2.122) uses the unit normal as a particular observer.",
+    "challenge": "The Lorentz normalization and signs hold for both velocity orientations. The stress decomposition in (2.122) uses the unit normal as a particular observer.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "FormalFoundations/section-12-370": {
+    "application": "This flux uses the spatial projection of the observer energy current. The observer and spatial direction are the orthogonal pair in Fig. 12.132.",
+    "objection": "The sign convention agrees with the observer example. The observer and spatial direction are the orthogonal pair in Fig. 12.132."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-369~1": {
+    "body": "12.369 Energy density measured by an observer",
+    "pages": "1263",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-369~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-369~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The measurement uses a unit timelike vector.",
+    "challenge": "The contraction requires a specified timelike observer."
+   },
+   "FormalFoundations/section-12-369~2": {
+    "body": "For an observer with unit timelike four-velocity 〔FormalFoundations#1416 u^\\mu〕 , the measured density is",
+    "pages": "1263",
+    "formulas": "FormalFoundations#1416",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-369~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-369~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "With signature −+++ the chosen normalization is u·u=−1.",
+    "challenge": "Rescaling u by two would scale the displayed number by four while destroying unit norm."
+   },
+   "FormalFoundations/section-12-369~3": {
+    "body": "〔FormalFoundations#1417 \\rho=T_{\\mu\\nu}u^\\mu u^\\nu. \\tag{12.424}〕",
+    "pages": "1263",
+    "formulas": "FormalFoundations#1417",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-369~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-369~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Each lower tensor index pairs with one velocity. In the observer rest frame u=(1,0,0,0), hence ρ=T00 there.",
+    "challenge": "For the same tensor, boosting all components coherently as a coordinate change leaves the contracted scalar fixed."
+   },
+   "FormalFoundations/section-12-369~4": {
+    "body": "The quantity depends on the observer and metric conventions. It is not an observer-independent universal scalar merely because it is called energy density.",
+    "pages": "1263",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-369~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-369~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Coordinate invariance for a fixed u differs from invariance under changing the physical observer.",
+    "challenge": "Changing only the observer instead can change the value. For T proportional to g the special independence is compatible with the general qualification."
+   },
+   "FormalFoundations/section-12-369~5": {
+    "body": "Figure 12.132. An observer changes the measured density and flux of the same tensor. Choose Minkowski signature (−+++), c=1 and the rest tensor 〔FormalFoundations#2028 T_{\\mu\\nu}=\\operatorname{diag}(1,0.25,0.25,0.25)〕 . Here γ=1/√(1−v²) is the Lorentz factor, distinct from the preceding interaction coefficient. Observers u=γ(1,v,0,0) and directions n=γ(v,1,0,0) satisfy u²=−1, n²=1 and u·n=0. Direct contraction gives ρ=γ²(1+0.25v²) and F=−1.25γ²v, as plotted. These are distinct observer-dependent contractions of one unchanged tensor. Reversing n reverses the flux convention; no observer-independent universal scalar density is inferred. Conditions: Fixed rest tensor and Minkowski metric; |v|<1 and the explicitly chosen spatial direction; Density and signed flux are separate contractions. Calculated Lorentzian observer contractions. §12.369",
+    "pages": "1264",
+    "formulas": "FormalFoundations#2028",
+    "figures": "AERA-V12-0185",
+    "originals": [
+     "FormalFoundations/section-12-369~5"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-369~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Fig. 12.132 uses γ=(1−v²)^−½, giving u²=−1, n²=1, u·n=γ²(−v+v)=0. Evaluating T(u,u) gives γ²(1+v²/4) and −T(u,n) gives −5γ²v/4. This reproduces the even density and odd flux curves.",
+    "challenge": "At v=0 the pair is (1,0). At v=±.6 direct evaluation gives ρ=1.703125 and F=∓1.171875. The divergence toward |v|=1 is outside the allowed unit timelike endpoints."
+   }
+  }
+ },
+ "FormalFoundations/section-12-372": {
+  "unit": "FormalFoundations/section-12-372",
+  "current": "ff09815f5b669906090cfa60da8f6f7b663161095f643ec30ab52ddde82803b4",
+  "previous": "ff09815f5b669906090cfa60da8f6f7b663161095f643ec30ab52ddde82803b4",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1265",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Kinetic or work units give the same energy dimension. The test uses the mechanical M,L,T basis of Fig.12.121.",
+  "challenge": "The dimensional statement survives changes of mechanical units. The test uses the mechanical M,L,T basis of Fig.12.121.",
+  "premises": {
+   "FormalFoundations/section-12-346": {
+    "result": "Dimensions must agree for a physical equality in a common system of units.",
+    "application": "Kinetic or work units give the same energy dimension. The test uses the mechanical M,L,T basis of Fig.12.121.",
+    "challenge": "The dimensional statement survives changes of mechanical units. The test uses the mechanical M,L,T basis of Fig.12.121.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "FormalFoundations/section-12-376": {
+    "application": "The summary retains separate conditions on conservation and calibration. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+    "objection": "Comparison data remain necessary even when multiple quantities are conserved. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-372~1": {
+    "body": "12.372 Dimensional typing",
+    "pages": "1265",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-372~1"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-372~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Dimensional typing compares outputs after restoring conventions.",
+    "challenge": "No absolute energy scale is implicit."
+   },
+   "FormalFoundations/section-12-372~2": {
+    "body": "An equation that equates energy quantities must preserve dimensions:",
+    "pages": "1265",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-372~2"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-372~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For work, force has dimension ML/T² and displacement L.",
+    "challenge": "An impulse has dimension ML/T and so lacks the extra speed needed to match energy."
+   },
+   "FormalFoundations/section-12-372~3": {
+    "body": "〔FormalFoundations#1424 [E]=M L^2 T^{-2}. \\tag{12.427}〕",
+    "pages": "1265",
+    "formulas": "FormalFoundations#1424",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-372~3"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-372~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Multiplication yields ML²T^−2 as does mv².",
+    "challenge": "A squared momentum divided by mass has the required vector (1,2,−2)."
+   },
+   "FormalFoundations/section-12-372~4": {
+    "body": "Equation (12.427) holds in mechanical units. Natural-unit conventions may set constants to one, but the convention must remain recoverable. Dimensional consistency is necessary and not sufficient for physical validity.",
+    "pages": "1265",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-372~4"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-372~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Setting c=1 can suppress an explicit conversion between mass and energy. Restoring it precedes cross-convention comparison.",
+    "challenge": "Both p²/m and p²/(2m) have that dimension. The exponent test cannot settle the numerical coefficient."
+   }
+  }
+ },
+ "FormalFoundations/section-12-363": {
+  "unit": "FormalFoundations/section-12-363",
+  "current": "587be6c8df75f0fc11ee9118b5cc119c652596c11dbf02f1eaa131a5da90ee25",
+  "previous": "587be6c8df75f0fc11ee9118b5cc119c652596c11dbf02f1eaa131a5da90ee25",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1258 1259 1260",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Hamiltonian flow obeys the chain rule in (12.417), with autonomous conservation illustrated on the unit circle. The roles introduced in §12.362 identify the content of the schematic comparison.",
+  "challenge": "The Hamiltonian and sign choices reproduce the orbit. Explicit time dependence invalidates naive conservation. The roles introduced in §12.362 identify the content of the schematic comparison.",
+  "premises": {
+   "FormalFoundations/section-12-362": {
+    "result": "A common name supplies no conversion between energy roles.",
+    "application": "Hamiltonian flow obeys the chain rule in (12.417), with autonomous conservation illustrated on the unit circle. The roles introduced in §12.362 identify the content of the schematic comparison.",
+    "challenge": "The Hamiltonian and sign choices reproduce the orbit. Explicit time dependence invalidates naive conservation. The roles introduced in §12.362 identify the content of the schematic comparison.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "FormalFoundations/section-12-366": {
+    "application": "Explicit time independence gives constant H along Hamiltonian trajectories. Eq. (12.417) is specialized to the energy generator.",
+    "objection": "The autonomous result is stable under changes preserving Hamiltonian flow. Eq. (12.417) is specialized to the energy generator."
+   },
+   "FormalFoundations/section-12-367": {
+    "application": "Energy-like labels belong to different typed constructions. The figures distinguish generator, spectral and conserved quantities before comparing them.",
+    "objection": "Transfer between roles needs a specified map. The figures distinguish generator, spectral and conserved quantities before comparing them."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-363~1": {
+    "body": "12.363 Energy as a generator",
+    "pages": "1258",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-363~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-363~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Generator here specifies the function driving the bracket evolution.",
+    "challenge": "A spectral label by itself cannot produce the displayed vector field."
+   },
+   "FormalFoundations/section-12-363~2": {
+    "body": "In Hamiltonian mechanics, the evolution of an observable 〔FormalFoundations#1393 F〕 is governed by",
+    "pages": "1258",
+    "formulas": "FormalFoundations#1393",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-363~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-363~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For a differentiable observable F(q,p,t), follow a Hamiltonian trajectory of the specified dynamics.",
+    "challenge": "Take a time-dependent observable F=t."
+   },
+   "FormalFoundations/section-12-363~3": {
+    "body": "〔FormalFoundations#1394 \\frac{dF}{dt}=\\{F,H\\}+\\frac{\\partial F}{\\partial t}. \\tag{12.417}〕",
+    "pages": "1258",
+    "formulas": "FormalFoundations#1394",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-363~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-363~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Substitute q̇=H_p and ṗ=−H_q into dF/dt=F_q q̇+F_p ṗ+F_t to obtain {F,H}+F_t. On a Poisson manifold the same directional derivative defines the Hamiltonian vector field.",
+    "challenge": "Its bracket vanishes yet dF/dt=1, requiring the explicit partial term."
+   },
+   "FormalFoundations/section-12-363~4": {
+    "body": "Energy conservation follows only under the appropriate time-independence and dynamical assumptions. A framework-specific energy object must identify its bracket, phase space, and Hamiltonian role before this formula can be attached substantively.",
+    "pages": "1258",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-363~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-363~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Putting F=H eliminates the bracket by antisymmetry. Along that flow dH/dt=∂tH.",
+    "challenge": "For H=p²/2+t the Hamiltonian flow has p constant but dH/dt=1, refuting a universal conservation inference."
+   },
+   "FormalFoundations/section-12-363~5": {
+    "body": "Figure 12.128. Energy labels become comparable through their mathematical roles. The source distinguishes energy as a generator, spectral label, state expectation, observer density, flux and integrated charge. This role map records the data needed for each construction. A Hamiltonian spectrum requires its operator domain; an expectation also needs a state; density and flux are different contractions of a full stress tensor; a charge requires an integration surface and current. Conservation additionally uses dynamics, symmetry and boundary conditions. A common name or an addressable relation between records does not identify these quantities or supply a shared unit calibration. Conditions: Conventional mathematical signatures are displayed without choosing a universal native generator; Each role retains its state, observer or integration context; No numerical conversion or global conservation claim is inferred. Source-based energy-role comparison. §12.363",
+    "pages": "1259",
+    "formulas": "",
+    "figures": "AERA-V12-0179",
+    "originals": [
+     "FormalFoundations/section-12-363~5"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-363~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Fig. 12.128 separates bracket action, spectrum, state expectation, density, flux and charge. The first maps F to a rate, the second assigns spectral values from a domain, the third averages with a state. The last three require observer contractions or integration data.",
+    "challenge": "For one tensor and opposite spatial directions the measured flux flips while the same observer density remains. Thus a common stress source does not identify two roles in Fig. 12.128."
+   },
+   "FormalFoundations/section-12-363~6": {
+    "body": "Figure 12.129. A Hamiltonian generates a flow tangent to its constant-energy contours. Choose canonical R² with {q,p}=1 and H=(q²+p²)/2. Hamilton’s equations yield q(t)=cos t, p(t)=−sin t for initial point (1,0), so H=1/2 throughout the orbit. The orange curve lies on the quadratic energy surface and the right panel shows the same phase trajectory. Conservation follows from this autonomous Hamiltonian and its bracket; it does not apply automatically to time-dependent backgrounds, open systems or an unrelated native energy object. Conditions: Canonical dimensionless phase space R²; Autonomous H and the displayed initial condition; Time and energy scales are chosen comparison conventions. Calculated harmonic-oscillator Hamiltonian flow. §12.363",
+    "pages": "1260",
+    "formulas": "",
+    "figures": "AERA-V12-0180",
+    "originals": [
+     "FormalFoundations/section-12-363~6"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-363~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Fig. 12.129 has q̇=p, ṗ=−q. Differentiating (cos t,−sin t) verifies these and the initial data. The trajectory runs down from (1,0) and H=(cos²t+sin²t)/2=.5 throughout, as shown in both panels.",
+    "challenge": "At (q,p)=(0,1) the vector field is (1,0), and at (1,0) it is (0,−1). Both arrows agree with Fig. 12.129. Reversing the sign of p(t) would fail the initial derivative."
+   }
+  }
+ },
+ "FormalFoundations/section-12-365": {
+  "unit": "FormalFoundations/section-12-365",
+  "current": "c344f9afffc9971e72abc73b95e9b045a6f46d5f61e443398e72c6a9429af1eb",
+  "previous": "c344f9afffc9971e72abc73b95e9b045a6f46d5f61e443398e72c6a9429af1eb",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1260 1261",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "A normalizable energy eigenstate requires point spectrum, while the example mean need not be spectral. The fixed-energy eigenvector yields an explicit strong solution of (12.418).",
+  "challenge": "Normalizable eigenvectors need not exhaust spectral values. The fixed-energy eigenvector yields an explicit strong solution of (12.418).",
+  "premises": {
+   "FormalFoundations/section-12-364": {
+    "result": "The equation has a vector meaning for the stated differentiable evolution.",
+    "application": "A normalizable energy eigenstate requires point spectrum, while the example mean need not be spectral. The fixed-energy eigenvector yields an explicit strong solution of (12.418).",
+    "challenge": "Normalizable eigenvectors need not exhaust spectral values. The fixed-energy eigenvector yields an explicit strong solution of (12.418).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "FormalFoundations/section-12-367": {
+    "application": "Energy-like labels belong to different typed constructions. The figures distinguish generator, spectral and conserved quantities before comparing them.",
+    "objection": "Transfer between roles needs a specified map. The figures distinguish generator, spectral and conserved quantities before comparing them."
+   },
+   "FormalFoundations/section-12-375": {
+    "application": "The spectral lower bound extends to normalized vectors of the form domain. Figure 12.130 illustrates the positive spectral mean. The general proof uses the spectral measure of a self-adjoint operator.",
+    "objection": "The added domain restriction removes a genuine undefined expectation case. Figure 12.130 illustrates the positive spectral mean. The general proof uses the spectral measure of a self-adjoint operator."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-365~1": {
+    "body": "12.365 Spectral energy",
+    "pages": "1260",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-365~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-365~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This use of energy names eigenvalues of a fixed Hamiltonian.",
+    "challenge": "The spectrum should not be identified solely with the indexed list."
+   },
+   "FormalFoundations/section-12-365~2": {
+    "body": "For a time-independent self-adjoint Hamiltonian, normalizable stationary energy eigenstates are nonzero domain vectors satisfying",
+    "pages": "1260",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-365~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-365~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Taking a nonzero domain vector rules out solving the equation trivially for every E.",
+    "challenge": "Multiplication by x on L²([0,1]) is bounded self-adjoint and has spectrum [0,1]."
+   },
+   "FormalFoundations/section-12-365~3": {
+    "body": "〔FormalFoundations#1397 \\widehat H|E_n\\rangle=E_n|E_n\\rangle. \\tag{12.419}〕",
+    "pages": "1260",
+    "formulas": "FormalFoundations#1397",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-365~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-365~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Self-adjointness makes the expectation real, hence E_n real. Multiplication by exp(−itE_n/ℏ) gives a time-dependent vector with the same ray and norm.",
+    "challenge": "The equation (x−E)ψ=0 requires support on a measure-zero set and hence gives no nonzero vector for any E."
+   },
+   "FormalFoundations/section-12-365~4": {
+    "body": "The spectrum depends on the operator, domain, boundary conditions, and inner product. Discrete, continuous, degenerate, and effective spectra remain distinct record types.",
+    "pages": "1260",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-365~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-365~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The same formal differential operator can have different spectral conditions for periodic or Dirichlet domains. Continuous spectral labels need not correspond to Hilbert eigenvectors.",
+    "challenge": "This separates continuous spectral values from the eigenvector equation. Degenerate eigenvalues in contrast can support multiple vectors."
+   },
+   "FormalFoundations/section-12-365~5": {
+    "body": "Figure 12.130. A normalized state averages spectral energies within their convex range. Choose C³ with self-adjoint H=diag(0,1,3) and a normalized state whose energy-basis probabilities are (0.2,0.5,0.3). Its expectation is 1.4, distinct from each eigenvalue. Positivity and normalization of the spectral weights place the expectation in the convex interval [0,3], hence above the ground bound E₀=0. The bound uses the declared operator and inner product; it is not imported into an unspecified native energy object. The displayed spectrum is finite and discrete by construction. Conditions: Chosen C³ and standard inner product; Selected three-level diagonal self-adjoint Hamiltonian; Local dimensionless energy convention. Calculated finite spectral mean. §12.365",
+    "pages": "1261",
+    "formulas": "",
+    "figures": "AERA-V12-0181",
+    "originals": [
+     "FormalFoundations/section-12-365~5"
+    ],
+    "reference": "graph/source-judgments.json",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "The probabilities .2,.5,.3 sum to one and give 0+.5+.9=1.4 in Fig. 12.130. The mean lies between 0 and 3 but matches none of 0,1,3, as the dot shows. A normalizable energy eigenstate requires point spectrum, while the example mean need not be spectral. The fixed-energy eigenvector yields an explicit strong solution of (12.418).",
+    "challenge": "Solving the three diagonal equations for E=1.4 forces every component to vanish, although the example state has mean 1.4. Its plotted weights are all positive. Normalizable eigenvectors need not exhaust spectral values. The fixed-energy eigenvector yields an explicit strong solution of (12.418)."
+   }
+  }
+ },
+ "FormalFoundations/section-12-378": {
+  "unit": "FormalFoundations/section-12-378",
+  "current": "bf5762c673ae1721e83ddb010ae38c7ff1ff7f4bc2f2eb76bf48dda3fcf03233",
+  "previous": "bf5762c673ae1721e83ddb010ae38c7ff1ff7f4bc2f2eb76bf48dda3fcf03233",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1267",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The directed multigraph retains relation type and individual edges separately. Q records are the illustrated vertices, with the source and target carriers of witness maps.",
+  "challenge": "The matrices agree with the arrows and preserve their two meanings. Q records are the illustrated vertices, with the source and target carriers of witness maps.",
+  "premises": {
+   "FormalFoundations/section-12-377": {
+    "result": "The Q tuple organizes mathematical data and their provenance.",
+    "application": "The directed multigraph retains relation type and individual edges separately. Q records are the illustrated vertices, with the source and target carriers of witness maps.",
+    "challenge": "The matrices agree with the arrows and preserve their two meanings. Q records are the illustrated vertices, with the source and target carriers of witness maps.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "FormalFoundations/section-12-379": {
+    "application": "The witness is distinct from incidence metadata. The map in (12.434) acts on carrier elements associated with the two records.",
+    "objection": "A witnessed map needs data beyond the two record names. The map in (12.434) acts on carrier elements associated with the two records."
+   },
+   "FormalFoundations/section-12-383": {
+    "application": "Binary adjacency preserves type presence rather than multiplicity. The matrix tests existence of each chosen relation type in the multigraph.",
+    "objection": "Typed presence and edge counts remain distinct. The matrix tests existence of each chosen relation type in the multigraph."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-378~1": {
+    "body": "12.378 Typed coupling graph",
+    "pages": "1267",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-378~1"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-378~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The heading introduces coupling architecture, not a Hamiltonian.",
+    "challenge": "A single untyped edge would lose the double role."
+   },
+   "FormalFoundations/section-12-378~2": {
+    "body": "Cross-object architecture is a typed directed multigraph",
+    "pages": "1267",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-378~2"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-378~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A directed multigraph permits parallel records even when endpoint pairs agree.",
+    "challenge": "Parallel edge identifiers can share the same ordered pair."
+   },
+   "FormalFoundations/section-12-378~3": {
+    "body": "〔FormalFoundations#1444 \\mathcal G=(V,E,s,t,\\tau), \\tag{12.433}〕",
+    "pages": "1267",
+    "formulas": "FormalFoundations#1444",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-378~3"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-378~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For each e∈E, s(e),t(e) lie in V and τ(e) names the relation.",
+    "challenge": "Taking E merely as a subset of V×V would lose multiplicity. The tuple gives E its own source and target maps."
+   },
+   "FormalFoundations/section-12-378~4": {
+    "body": "with source 〔FormalFoundations#1445 s〕 , target 〔FormalFoundations#1446 t〕 , and edge type 〔FormalFoundations#1447 \\tau〕 . Multiple relation types between the same objects must remain distinct.",
+    "pages": "1267",
+    "formulas": "FormalFoundations#1445 FormalFoundations#1446 FormalFoundations#1447",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-378~4"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-378~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Two different edges can have equal s,t but unequal τ, so keeping types matters.",
+    "challenge": "An undirected collapse would also create a fictitious 2→1 witness."
+   },
+   "FormalFoundations/section-12-378~5": {
+    "body": "Figure 12.134. Typed architecture keeps a witness map distinct from a recorded dependency. Four illustrative mathematical-object records are linked by witness-map edges and separately stored dependency records. Two adjacency matrices retain these relation types rather than merging their meanings. For the chosen witness edge from i to j, the interface I records its domain D, codomain C, map W and conditions K. A substantive map edge carries its admitted domain, codomain, witness and conditions. Composing 〔FormalFoundations#1978 W_{jk}〕 after 〔FormalFoundations#1979 W_{ij}〕 on all of 〔FormalFoundations#1980 D_{ij}〕 additionally requires 〔FormalFoundations#1981 W_{ij}(D_{ij})\\subseteq D_{jk}〕 . Reachability of the record graph alone does not prove this. The selected network illustrates a source schema and assigns no physical dynamics to its arrows. Conditions: Four illustrative Q records and explicitly separated relation types; Matrices use row=source and column=target; No physical coupling or proof follows from graphical reachability. Typed record-graph and adjacency schema. §12.378",
+    "pages": "1267",
+    "formulas": "FormalFoundations#1978 FormalFoundations#1979 FormalFoundations#1980 FormalFoundations#1981",
+    "figures": "AERA-V12-0192",
+    "originals": [
+     "FormalFoundations/section-12-378~5"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-378~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Fig. 12.134 shows witness edges 12,13,24,34 in row-to-column order, and dependency edges 12,23. The 12 pair occurs in both matrices. The map/condition legend and the image-in-domain requirement explain precisely why route membership does not guarantee composability.",
+    "challenge": "In Fig. 12.134 the dashed 2→3 contributes to dependency row 2 only. Witness row 2 has just target 4. Thus the apparent 1→2→3 chain does not compose two witness maps."
+   }
+  }
+ },
+ "FormalFoundations/section-12-370": {
+  "unit": "FormalFoundations/section-12-370",
+  "current": "76cec39d9ec776132e3208cf2504ccf115adba3cc61b73db69645eb21c166bb6",
+  "previous": "76cec39d9ec776132e3208cf2504ccf115adba3cc61b73db69645eb21c166bb6",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1264",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "This flux uses the spatial projection of the observer energy current. The observer and spatial direction are the orthogonal pair in Fig. 12.132.",
+  "challenge": "The sign convention agrees with the observer example. The observer and spatial direction are the orthogonal pair in Fig. 12.132.",
+  "premises": {
+   "FormalFoundations/section-12-369": {
+    "result": "ρ is a scalar for fixed observer and varies with the observer in the displayed example. The stress decomposition in (2.122) uses the unit normal as a particular observer.",
+    "application": "This flux uses the spatial projection of the observer energy current. The observer and spatial direction are the orthogonal pair in Fig. 12.132.",
+    "challenge": "The sign convention agrees with the observer example. The observer and spatial direction are the orthogonal pair in Fig. 12.132.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "FormalFoundations/section-12-370~1": {
+    "body": "12.370 Energy flux",
+    "pages": "1264",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-370~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-370~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A spatial component differs from the double time contraction.",
+    "challenge": "A flux is directional."
+   },
+   "FormalFoundations/section-12-370~2": {
+    "body": "Given a spatial unit vector 〔FormalFoundations#1418 n^\\mu〕 orthogonal to 〔FormalFoundations#1419 u^\\mu〕 , an associated flux component can be written",
+    "pages": "1264",
+    "formulas": "FormalFoundations#1418 FormalFoundations#1419",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-370~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-370~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Choose n in u⊥ with n·n=1.",
+    "challenge": "Replacing n by −n preserves orthogonality and spacelike unit norm."
+   },
+   "FormalFoundations/section-12-370~3": {
+    "body": "〔FormalFoundations#1420 \\mathcal{F}=-T_{\\mu\\nu}u^\\mu n^\\nu. \\tag{12.425}〕",
+    "pages": "1264",
+    "formulas": "FormalFoundations#1420",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-370~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-370~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For symmetric stress define the observer current j^μ=−T^{μν}u_ν. Its component j·n equals −T(u,n), fixing the convention.",
+    "challenge": "It flips F and leaves T(n,n) unchanged. In the rest frame of the diagonal example F=−T01=0."
+   },
+   "FormalFoundations/section-12-370~4": {
+    "body": "The exact convention belongs in the record. Density, flux, pressure, and total charge occupy different tensor contractions and must not be collapsed.",
+    "pages": "1264",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-370~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-370~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Pressure along n uses T(n,n), whereas a charge integrates a normal current component. These values need not agree.",
+    "challenge": "This test distinguishes signed transport from pressure even when the numerical values happen to coincide."
+   }
+  }
+ },
+ "FormalFoundations/section-12-359": {
+  "unit": "FormalFoundations/section-12-359",
+  "current": "b9eb7e17de9223e529cabdb44b90d1c93f409275ca6e3fc45c33dfd17b28eaa2",
+  "previous": "b9eb7e17de9223e529cabdb44b90d1c93f409275ca6e3fc45c33dfd17b28eaa2",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1257",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Projection idempotence and image admissibility are separately required. The image criterion uses the zero set in (12.409).",
+  "challenge": "Testing an inadmissible vector distinguishes idempotence from projection onto the correct image. The image criterion uses the zero set in (12.409).",
+  "premises": {
+   "FormalFoundations/section-12-351": {
+    "result": "The example supplies a regular circle and one preserving evolution. The abstract domain condition becomes the concrete common zero set.",
+    "application": "Projection idempotence and image admissibility are separately required. The image criterion uses the zero set in (12.409).",
+    "challenge": "Testing an inadmissible vector distinguishes idempotence from projection onto the correct image. The image criterion uses the zero set in (12.409).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "FormalFoundations/section-12-359~1": {
+    "body": "12.359 Constraint-preserving projection",
+    "pages": "1257",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-359~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-359~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This section tests preservation by a map instead of a flow.",
+    "challenge": "The term preserving is explicitly tested against C."
+   },
+   "FormalFoundations/section-12-359~2": {
+    "body": "For a projection 〔FormalFoundations#1387 P:X\\to X〕 onto an admissible subspace, a constraint-preserving construction satisfies",
+    "pages": "1257",
+    "formulas": "FormalFoundations#1387",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-359~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-359~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A common endocarrier permits iteration. Landing in the admitted subspace must be checked against its constraints.",
+    "challenge": "For P=I the codomain is the entire space, which can contain inadmissible vectors."
+   },
+   "FormalFoundations/section-12-359~3": {
+    "body": "〔FormalFoundations#1388 P^2=P, \\qquad C_a(Px)=0. \\tag{12.415}〕",
+    "pages": "1257",
+    "formulas": "FormalFoundations#1388",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-359~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-359~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "P²=P fixes every point already in the image. The second assertion is precisely im P⊆Σ_C.",
+    "challenge": "Thus P²=P holds while C(Px)=C(x) may be nonzero."
+   },
+   "FormalFoundations/section-12-359~4": {
+    "body": "The second condition is not implied by idempotence. A Time-Shell projection, gauge projection, or readable-state projection therefore needs its own domain, codomain, and constraint proof.",
+    "pages": "1257",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-359~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-359~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Any specific projection requires its own range verification since the first identity says nothing about the selected C.",
+    "challenge": "If the image were already proved admissible the second equality would follow from that proof, rather than from idempotence."
+   },
+   "FormalFoundations/section-12-359~5": {
+    "body": "Figure 12.127. Idempotence alone does not enforce a selected constraint. In R³ choose the constraint C(x,y,z)=z. P₁=diag(1,1,0) and P₂=diag(1,0,1) are both orthogonal idempotent projectors. P₁ always lands in C=0, whereas P₂ generally does not; at v=(0.75,0.6,0.85) its constraint value is 0.85. Thus P²=P does not imply the additional source condition Ca(Px)=0. A native projection needs its actual carrier, image and compatibility proof. Colors distinguish the two selected image planes and the shared input vector. Conditions: Euclidean R³ and C=z; Two explicitly displayed diagonal projectors; Image constraints are checked separately from idempotence. Calculated orthogonal-projection counterexample. §12.359",
+    "pages": "1257",
+    "formulas": "",
+    "figures": "AERA-V12-0177",
+    "originals": [
+     "FormalFoundations/section-12-359~5"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-359~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Both diagonal matrices of Fig. 12.127 square to themselves and are symmetric. Acting on v gives (.75,.6,0) versus (.75,0,.85), so only the first always lands in z=0. The revised vector moves the negation mark over the implication to agree with this counterexample.",
+    "challenge": "At v=(0,0,1), P₂v=v and C(P₂v)=1. The additional witness confirms the nonimplication in Fig. 12.127 without relying on the decimal coordinates."
+   }
+  }
+ },
+ "FormalFoundations/section-12-361": {
+  "unit": "FormalFoundations/section-12-361",
+  "current": "0517c2c39f0e4eed3de87cac4c0c68942c398328016843c1510ea697662fa5a6",
+  "previous": "0517c2c39f0e4eed3de87cac4c0c68942c398328016843c1510ea697662fa5a6",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1258",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "A model needs an evolution-level verification. The constraint example and the path definition contrast invariant subsets with paths.",
+  "challenge": "Well-typed displays do not show preservation. The constraint example and the path definition contrast invariant subsets with paths.",
+  "premises": {
+   "FormalFoundations/section-12-351": {
+    "result": "The example supplies a regular circle and one preserving evolution. The abstract domain condition becomes the concrete common zero set.",
+    "application": "A model needs an evolution-level verification. The constraint example and the path definition contrast invariant subsets with paths.",
+    "challenge": "Well-typed displays do not show preservation. The constraint example and the path definition contrast invariant subsets with paths.",
+    "method": "same implication at both endpoints"
+   },
+   "FormalFoundations/section-12-360": {
+    "result": "A directed path supports a traversal claim.",
+    "application": "A model needs an evolution-level verification. The constraint example and the path definition contrast invariant subsets with paths.",
+    "challenge": "Well-typed displays do not show preservation. The constraint example and the path definition contrast invariant subsets with paths.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "FormalFoundations/section-12-361~1": {
+    "body": "12.361 Constraints within a model",
+    "pages": "1258",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-361~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-361~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The heading localizes constraints in a specified system.",
+    "challenge": "A concrete evolution is the discriminating input."
+   },
+   "FormalFoundations/section-12-361~2": {
+    "body": "A conservation or constraint condition is applied only after its variables, domain and assumptions have been specified. A named constraint, a reachable dependency and an exact displayed equation are not interchangeable with a derivation that the model preserves the constraint. The latter requires the stated evolution and compatibility argument.",
+    "pages": "1258",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-361~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-361~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For Σ_C the relevant assertion is Φ_t(Σ_C)⊆Σ_C. In Fig. 12.123 this follows by explicit solution of the rotation flow, a step absent from a graph edge.",
+    "challenge": "Keep C₂=z−.4 and replace the tangent flow by vertical translation. The initial identity C₂=0 still holds and every formula for the set is unchanged, yet C₂ increases."
+   }
+  }
+ },
+ "FormalFoundations/section-12-366": {
+  "unit": "FormalFoundations/section-12-366",
+  "current": "9889120b92e3b3a471b8b9d726063eefa14321a6ae60f521df6e39f3abde4431",
+  "previous": "9889120b92e3b3a471b8b9d726063eefa14321a6ae60f521df6e39f3abde4431",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1261",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Explicit time independence gives constant H along Hamiltonian trajectories. Eq. (12.417) is specialized to the energy generator.",
+  "challenge": "The autonomous result is stable under changes preserving Hamiltonian flow. Eq. (12.417) is specialized to the energy generator.",
+  "premises": {
+   "FormalFoundations/section-12-363": {
+    "result": "Hamiltonian flow obeys the chain rule in (12.417), with autonomous conservation illustrated on the unit circle. The roles introduced in §12.362 identify the content of the schematic comparison.",
+    "application": "Explicit time independence gives constant H along Hamiltonian trajectories. Eq. (12.417) is specialized to the energy generator.",
+    "challenge": "The autonomous result is stable under changes preserving Hamiltonian flow. Eq. (12.417) is specialized to the energy generator.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "FormalFoundations/section-12-367": {
+    "application": "Energy-like labels belong to different typed constructions. The figures distinguish generator, spectral and conserved quantities before comparing them.",
+    "objection": "Transfer between roles needs a specified map. The figures distinguish generator, spectral and conserved quantities before comparing them."
+   },
+   "FormalFoundations/section-12-376": {
+    "application": "The summary retains separate conditions on conservation and calibration. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+    "objection": "Comparison data remain necessary even when multiple quantities are conserved. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-366~1": {
+    "body": "12.366 Conserved energy",
+    "pages": "1261",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-366~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-366~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The conserved quantity is the generator along its own flow.",
+    "challenge": "The issue is constancy along trajectories rather than stationarity of the state."
+   },
+   "FormalFoundations/section-12-366~2": {
+    "body": "If a Hamiltonian has no explicit time dependence, then along Hamiltonian flow",
+    "pages": "1261",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-366~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-366~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Hypothesize ∂tH=0, holding the phase-space point fixed.",
+    "challenge": "For the oscillator the coordinates vary even though ∂tH vanishes."
+   },
+   "FormalFoundations/section-12-366~3": {
+    "body": "〔FormalFoundations#1398 \\frac{dH}{dt}=\\{H,H\\}+\\frac{\\partial H}{\\partial t}=0. \\tag{12.420}〕",
+    "pages": "1261",
+    "formulas": "FormalFoundations#1398",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-366~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-366~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Antisymmetry gives {H,H}=−{H,H}=0 in the real Poisson algebra. Adding ∂tH yields the claimed total derivative.",
+    "challenge": "The direct derivative q p+p(−q)=0 confirms the bracket identity."
+   },
+   "FormalFoundations/section-12-366~4": {
+    "body": "The result is conditional, not a license to treat every energy-like quantity as globally conserved. Open systems, time-dependent backgrounds, boundary fluxes, and effective descriptions can require balance laws instead.",
+    "pages": "1261",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-366~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-366~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The conclusion concerns the complete specified flow, so it cannot be passed to a subsystem that exchanges energy.",
+    "challenge": "Adding drag −λp to ṗ changes dH/dt to −λp² even though the same scalar formula has no explicit t. Such dynamics are outside the chosen Hamiltonian premise."
+   }
+  }
+ },
+ "FormalFoundations/section-12-375": {
+  "unit": "FormalFoundations/section-12-375",
+  "current": "cda72a316a6535d869a52cf314a32b0c9133ac30297a705021a4cce1fd50c0b9",
+  "previous": "cda72a316a6535d869a52cf314a32b0c9133ac30297a705021a4cce1fd50c0b9",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1266",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The spectral lower bound extends to normalized vectors of the form domain. Figure 12.130 illustrates the positive spectral mean. The general proof uses the spectral measure of a self-adjoint operator.",
+  "challenge": "The added domain restriction removes a genuine undefined expectation case. Figure 12.130 illustrates the positive spectral mean. The general proof uses the spectral measure of a self-adjoint operator.",
+  "premises": {
+   "FormalFoundations/section-12-365": {
+    "result": "A normalizable energy eigenstate requires point spectrum, while the example mean need not be spectral. The fixed-energy eigenvector yields an explicit strong solution of (12.418).",
+    "application": "The spectral lower bound extends to normalized vectors of the form domain. Figure 12.130 illustrates the positive spectral mean. The general proof uses the spectral measure of a self-adjoint operator.",
+    "challenge": "The added domain restriction removes a genuine undefined expectation case. Figure 12.130 illustrates the positive spectral mean. The general proof uses the spectral measure of a self-adjoint operator.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "FormalFoundations/section-12-375~1": {
+    "body": "12.375 Energy inequalities",
+    "pages": "1266",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-375~1"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-375~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The assertion is an inequality, with no ground-state existence hypothesis.",
+    "challenge": "A lower bound can exist without a minimizing vector."
+   },
+   "FormalFoundations/section-12-375~2": {
+    "body": "For a self-adjoint Hamiltonian bounded below, a normalized vector in its quadratic form domain satisfies the following bound, with the expectation understood in the form sense.",
+    "pages": "1266",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-375~2"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-375~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For H bounded below by E₀ the form domain is D((H−E₀I)^½). The corrected scope makes the energy finite.",
+    "challenge": "For H=diag(n) on ℓ², normalized components proportional to 1/n have divergent ∑n|ψ_n|². They are outside the form domain despite finite norm."
+   },
+   "FormalFoundations/section-12-375~3": {
+    "body": "〔FormalFoundations#1437 \\langle\\psi|\\widehat H|\\psi\\rangle\\ge E_0. \\tag{12.431}〕",
+    "pages": "1266",
+    "formulas": "FormalFoundations#1437",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-375~3"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-375~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The form expectation equals E₀||ψ||²+||(H−E₀I)^½ψ||². With unit norm the inequality follows immediately.",
+    "challenge": "Components proportional to n^(−5/4) give a finite form mean but are outside D(H), so the explicit form interpretation matters."
+   },
+   "FormalFoundations/section-12-375~4": {
+    "body": "Equation (12.431) bounds the energy expectation from below. Here 〔FormalFoundations#1438 E_0〕 is the lower spectral bound. The hypotheses matter: positivity or boundedness cannot be imported into a framework-specific energy object without evidence.",
+    "pages": "1266",
+    "formulas": "FormalFoundations#1438",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-375~4"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-375~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "E₀ need not be positive or an eigenvalue. Reaching the bound would require the second term to vanish.",
+    "challenge": "Multiplication by x on L²([0,1]) has lower bound zero without a normalized zero-energy eigenvector. The inequality is unaffected."
+   }
+  }
+ },
+ "FormalFoundations/section-12-367": {
+  "unit": "FormalFoundations/section-12-367",
+  "current": "3a9da890c0c65d95df1cf4700e91e21ead5069a159211a02e8743941a297b221",
+  "previous": "3a9da890c0c65d95df1cf4700e91e21ead5069a159211a02e8743941a297b221",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1261",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Energy-like labels belong to different typed constructions. The figures distinguish generator, spectral and conserved quantities before comparing them.",
+  "challenge": "Transfer between roles needs a specified map. The figures distinguish generator, spectral and conserved quantities before comparing them.",
+  "premises": {
+   "FormalFoundations/section-12-363": {
+    "result": "Hamiltonian flow obeys the chain rule in (12.417), with autonomous conservation illustrated on the unit circle. The roles introduced in §12.362 identify the content of the schematic comparison.",
+    "application": "Energy-like labels belong to different typed constructions. The figures distinguish generator, spectral and conserved quantities before comparing them.",
+    "challenge": "Transfer between roles needs a specified map. The figures distinguish generator, spectral and conserved quantities before comparing them.",
+    "method": "same implication at both endpoints"
+   },
+   "FormalFoundations/section-12-365": {
+    "result": "A normalizable energy eigenstate requires point spectrum, while the example mean need not be spectral. The fixed-energy eigenvector yields an explicit strong solution of (12.418).",
+    "application": "Energy-like labels belong to different typed constructions. The figures distinguish generator, spectral and conserved quantities before comparing them.",
+    "challenge": "Transfer between roles needs a specified map. The figures distinguish generator, spectral and conserved quantities before comparing them.",
+    "method": "same implication at both endpoints"
+   },
+   "FormalFoundations/section-12-366": {
+    "result": "Explicit time independence gives constant H along Hamiltonian trajectories. Eq. (12.417) is specialized to the energy generator.",
+    "application": "Energy-like labels belong to different typed constructions. The figures distinguish generator, spectral and conserved quantities before comparing them.",
+    "challenge": "Transfer between roles needs a specified map. The figures distinguish generator, spectral and conserved quantities before comparing them.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "FormalFoundations/section-12-367~1": {
+    "body": "12.367 Distinct energy quantities",
+    "pages": "1261",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-367~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-367~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This title summarizes roles rather than specifying a new energy.",
+    "challenge": "A reference energy may be selected independently of the dynamics."
+   },
+   "FormalFoundations/section-12-367~2": {
+    "body": "A generator, conserved charge, local density, flux, spectral label and reference scale are different quantities. In particular, a spectral label, a local density and a conserved total are not interchangeable without a specified relation.",
+    "pages": "1261",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-367~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-367~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For instance, the spectral list (0,1,3) is input to a state average 1.4 and supplies no spatial density until a local realization is given. A global charge additionally needs integration data.",
+    "challenge": "Adding a constant to a classical generator shifts the spectral or reference value in analogous conventions but leaves its bracket vector field unchanged. The generator action does not fix an absolute charge."
+   }
+  }
+ },
+ "FormalFoundations/section-12-355": {
+  "unit": "FormalFoundations/section-12-355",
+  "current": "677c1bcddd8a7ed40b439d9b99c618805344679c3779ca94a0328b2cd64a35ab",
+  "previous": "677c1bcddd8a7ed40b439d9b99c618805344679c3779ca94a0328b2cd64a35ab",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1255 1256",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "For S on the initial sector with S*S=I, the inner product of Sψ with itself equals ⟨ψ,ψ⟩. Restricted recovery is by the adjoint on the image as in §§3.312 and 3.314. A unitary orbit is a specific normalization-preserving case. The optional Hilbert-space contracts preserve norm and encoded trace on their respective initial sectors.",
+  "challenge": "For a normalized state orthogonal to the initial sector a partial isometry may output zero. Unitarity on the whole carrier cannot be inferred from a norm test on admitted data. The projector condition restricts both norm preservation and the trace conclusion.",
+  "premises": {
+   "Graviton/section-1-31": {
+    "result": "With T*T equal to the initial projector on the matched Hilbert domain, its restriction S obeys S*S=I. This preserves norms and supplies the adjoint inverse on the closed image. The separate classical constraint and the physical response test in §1.20 do not replace this premise. The image is the domain of the inverse. The adopted update relation supplies missing norm information on a specified sector. U†U=P is the initial projection condition for a partial isometry. The projection fixes every admitted state by definition of its range. Moving U across the inner product and substituting Pψ=ψ gives the squared norm equality. An isometry is injective on the sector. It can have a proper range. The projection acts on native inputs before applying the readable map. The factorization in (1.141) does not imply the second equality without the supplied norm contract. The physical sector is the space on which the family projector acts as identity. Write V for the restriction. Polarization of the norm equality gives V†V=I on its Hilbert domain. For y=Vx one has V†y=x and VV†y=y, proving bijectivity onto the range. Injectivity makes the recovered vector unique, so the inverse equals the restricted adjoint. VV† is self-adjoint and its square reduces by V†V=I. A converging image sequence pulls back to a Cauchy sequence whose limit maps back to the given limit. Readable action transports a native operation between corresponding domains. Preser",
+    "application": "For S on the initial sector with S*S=I, the inner product of Sψ with itself equals ⟨ψ,ψ⟩. Restricted recovery is by the adjoint on the image as in §§3.312 and 3.314. A unitary orbit is a specific normalization-preserving case. The optional Hilbert-space contracts preserve norm and encoded trace on their respective initial sectors.",
+    "challenge": "For a normalized state orthogonal to the initial sector a partial isometry may output zero. Unitarity on the whole carrier cannot be inferred from a norm test on admitted data. The projector condition restricts both norm preservation and the trace conclusion.",
+    "method": "same implication at both endpoints"
+   },
+   "Quantum/section-3-101": {
+    "result": "The two revised claims correctly separate state spaces from reversibility, and norm preservation on the domain from readability after trace-out. The finite channel characterization supplies the Kraus criterion. The native representation adds sector-restricted initial projections.",
+    "application": "For S on the initial sector with S*S=I, the inner product of Sψ with itself equals ⟨ψ,ψ⟩. Restricted recovery is by the adjoint on the image as in §§3.312 and 3.314. A unitary orbit is a specific normalization-preserving case. The optional Hilbert-space contracts preserve norm and encoded trace on their respective initial sectors.",
+    "challenge": "For a normalized state orthogonal to the initial sector a partial isometry may output zero. Unitarity on the whole carrier cannot be inferred from a norm test on admitted data. The projector condition restricts both norm preservation and the trace conclusion.",
+    "method": "same implication at both endpoints"
+   },
+   "Quantum/section-3-312": {
+    "result": "The domain projection acts as identity on the physical sector. For S the restriction in (3.435), ⟨Sx,Sy⟩=⟨x,Py⟩=⟨x,y⟩ on the initial Hilbert sector. Its range is closed by completeness and SS* is self-adjoint and idempotent with that range. Figure 3.87 uses columns with squared lengths 2/2 and 6/6 and zero inner product. Acting on those columns with S diag(.8,.2) S* gives eigenvalues .8,.2, while it vanishes on the orthogonal line. See canonical 63174–63259.",
+    "application": "For S on the initial sector with S*S=I, the inner product of Sψ with itself equals ⟨ψ,ψ⟩. Restricted recovery is by the adjoint on the image as in §§3.312 and 3.314. A unitary orbit is a specific normalization-preserving case.",
+    "challenge": "For a normalized state orthogonal to the initial sector a partial isometry may output zero. Unitarity on the whole carrier cannot be inferred from a norm test on admitted data.",
+    "method": "same implication at both endpoints"
+   },
+   "Quantum/section-3-314": {
+    "result": "Partial trace erases the discarded factor. Adjoint recovery uses the represented isometric image, not all states sharing the same marginal. For V isometric the decoder V* recovers the encoded image. On states, V*(VρV*)V=ρ, whereas the reverse composition compresses to VV*. The information theorem is therefore restricted to the represented sector.",
+    "application": "For S on the initial sector with S*S=I, the inner product of Sψ with itself equals ⟨ψ,ψ⟩. Restricted recovery is by the adjoint on the image as in §§3.312 and 3.314. A unitary orbit is a specific normalization-preserving case.",
+    "challenge": "For a normalized state orthogonal to the initial sector a partial isometry may output zero. Unitarity on the whole carrier cannot be inferred from a norm test on admitted data.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "FormalFoundations/section-12-355~1": {
+    "body": "12.355 Probability normalization",
+    "pages": "1255",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-355~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-355~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The section fixes the norm convention before discussing dynamics.",
+    "challenge": "A norm statement depends on which inner product is used."
+   },
+   "FormalFoundations/section-12-355~2": {
+    "body": "For a normalized state 〔FormalFoundations#1381 \\psi〕 in a Hilbert space,",
+    "pages": "1255",
+    "formulas": "FormalFoundations#1381",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-355~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-355~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The state belongs to a Hilbert space with its positive definite product.",
+    "challenge": "The zero vector cannot be normalized under this positive product."
+   },
+   "FormalFoundations/section-12-355~3": {
+    "body": "〔FormalFoundations#1382 \\langle\\psi,\\psi\\rangle=1. \\tag{12.413}〕",
+    "pages": "1255",
+    "formulas": "FormalFoundations#1382",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-355~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-355~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Normalization means the square of that norm is one.",
+    "challenge": "A vector (1,1) in standard C² needs a factor 1/√2, verifying that Eq. 12.413 is a condition."
+   },
+   "FormalFoundations/section-12-355~4": {
+    "body": "A probability-preservation claim needs a state space, inner product, evolution law, and specified domain. Naming a probability endpoint does not recover those structures automatically.",
+    "pages": "1255",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-355~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-355~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Preservation over time asks whether the update has this property on the admitted states.",
+    "challenge": "The evolution ψ↦2ψ violates preservation despite a valid initial norm."
+   },
+   "FormalFoundations/section-12-355~5": {
+    "body": "The current native optional quantum representation supplies such a contract: admitted Helicon evolution preserves norm when its adjoint product is the admitted-sector projector, and the gravitational image map obeys the corresponding projector identity. Chapter 3 derives the resulting norm and trace statements. This existing result is distinct from an unrestricted microscopic probability law or a proof of all quantum measurement claims.",
+    "pages": "1255",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-355~5"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-355~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For U†U=P, ||Uψ||²=〈ψ,Pψ〉=||ψ||² when Pψ=ψ. For a density supported there, decompose it into orthogonal positive eigenvectors. Their images are orthonormal by the same identity, so the nonzero eigenvalues and trace survive. Apply separately to the Helicon and gravitational projectors.",
+    "challenge": "Take U=P=diag(1,0). Its adjoint product is P, yet a pure state on the second coordinate has image trace zero. The hypotheses Pψ=ψ and supported density in §3.101 exclude exactly this failure."
+   },
+   "FormalFoundations/section-12-355~6": {
+    "body": "Figure 12.126. Norm preservation follows from the operator on its admitted state space. Choose C² with its standard inner product, H=diag(−1/2,1/2), ℏ=1, and ψ₀=(√0.7,√0.3). The exact diagonal evolution U(t)=exp(−iHt) is unitary; the plotted Bloch orbit has constant z=0.4 and unit radius, while both basis probabilities and the norm remain fixed. A partial isometry can instead preserve norm only on its declared initial subspace. The source native Helicon/gravitational image projector contracts already establish their scoped norm and trace results; this illustration does not erase those results or extend them to unrestricted quantum claims. Conditions: Chosen C² Hilbert space and self-adjoint diagonal Hamiltonian; Dimensionless ℏ=1 convention is local to this example; The Bloch sphere is parameter geometry, not physical space. Calculated finite unitary state orbit. §12.355",
+    "pages": "1256",
+    "formulas": "",
+    "figures": "AERA-V12-0176",
+    "originals": [
+     "FormalFoundations/section-12-355~6"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-355~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "In Fig. 12.126 the phases e^(it/2) and e^(−it/2) preserve weights .7,.3. Thus z=.4 and x²+y²=4(.7)(.3)=.84, giving unit Bloch norm. This diagonal C² example is independent of the source projector assumption.",
+    "challenge": "The Bloch orbit has transverse radius √.84, less than one, and its points have total radius one as stated. Replacing the diagonal generator by a noncommuting unitary could vary the two probabilities even with norm preserved."
+   }
+  }
+ },
+ "FormalFoundations/section-12-357": {
+  "unit": "FormalFoundations/section-12-357",
+  "current": "484be9f1d1b213d2f4541251a9202f62e627871c87373d042b7cb42c32b14582",
+  "previous": "484be9f1d1b213d2f4541251a9202f62e627871c87373d042b7cb42c32b14582",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1256",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Levi-Civita curvature yields the divergence identity without imposing a matter equation. The geometric relation is the same contracted identity as (12.162).",
+  "challenge": "Divergence-free geometry imposes no vacuum equation by itself. The geometric relation is the same contracted identity as (12.162).",
+  "premises": {
+   "FormalFoundations/section-12-98": {
+    "result": "The divergence identity follows off shell for the full mixed scalar action. Vanishing stress divergence alone is weaker than the eight scalar equations. The geometric identity is (12.100). The scalar coefficients, aliases and residual convention are (2.27)–(2.33).",
+    "application": "Levi-Civita curvature yields the divergence identity without imposing a matter equation. The geometric relation is the same contracted identity as (12.162).",
+    "challenge": "Divergence-free geometry imposes no vacuum equation by itself. The geometric relation is the same contracted identity as (12.162).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [
+   "FormalFoundations/section-12-53",
+   "FormalFoundations/section-12-54"
+  ],
+  "consumer_tests": {
+   "FormalFoundations/section-12-358": {
+    "application": "Constant nonzero coupling forces source conservation, and the complete phase–chromatic stress satisfies the stated sector identity. The Bianchi result is used for the geometric implication. The separate sector test uses the action and residuals (2.27)–(2.33), also (12.164).",
+    "objection": "No converse or transfer to an unspecified extra action follows. The Bianchi result is used for the geometric implication. The separate sector test uses the action and residuals (2.27)–(2.33), also (12.164)."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-357~1": {
+    "body": "12.357 Geometric identities",
+    "pages": "1256",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-357~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-357~1",
+    "decisions": [],
+    "route": "no_inference",
+    "analysis": "The heading distinguishes a geometrical consequence from dynamics.",
+    "challenge": "A geometric identity should be testable off shell."
+   },
+   "FormalFoundations/section-12-357~2": {
+    "body": "For the Einstein tensor of the torsion-free metric-compatible Levi-Civita connection, the contracted Bianchi identity gives",
+    "pages": "1256",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-357~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-357~2",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Contract the differential Bianchi relation on a smooth metric connection with zero torsion to obtain ∇μR^μν=(1/2)∇^νR.",
+    "challenge": "Adding arbitrary torsion changes the differential identity, outside this explicitly Levi-Civita formulation."
+   },
+   "FormalFoundations/section-12-357~3": {
+    "body": "〔FormalFoundations#1384 \\nabla_\\mu G^{\\mu\\nu}=0.〕",
+    "pages": "1256",
+    "formulas": "FormalFoundations#1384",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-357~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-357~3",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Metric compatibility converts the right hand side to ∇μ(g^μνR/2). Subtracting gives zero for the divergence of G.",
+    "challenge": "On a round sphere of dimension at least three the Einstein tensor is a nonzero constant multiple of the metric and divergence-free."
+   },
+   "FormalFoundations/section-12-357~4": {
+    "body": "The same relation is displayed in equation (12.162).",
+    "pages": "1256",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-357~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-357~4",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Both terms combine with the same sign convention as the Einstein tensor in (12.162).",
+    "challenge": "This is consistent with (12.162), which gives no value for the tensor itself."
+   },
+   "FormalFoundations/section-12-357~5": {
+    "body": "Its role is geometric identity, not independent equation of motion. Geometric identities, field equations, boundary conditions and derived conservation statements have different logical roles.",
+    "pages": "1256",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-357~5"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-357~5",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "No source entered either contraction, so this supplies a consistency condition for any later field equation.",
+    "challenge": "The nonzero example rules out deriving G=0 merely from the identity."
+   }
+  }
+ },
+ "FormalFoundations/section-12-371": {
+  "unit": "FormalFoundations/section-12-371",
+  "current": "f93b9d0b5caa16436526c39ff679218dec88f0a3241f2bb43e6fc283194a2038",
+  "previous": "f93b9d0b5caa16436526c39ff679218dec88f0a3241f2bb43e6fc283194a2038",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1264",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Charge uses an oriented surface and is independent of homologous slices under conserved current and compatible boundary data. The periodic energy example gives compatible slices and zero net lateral contribution.",
+  "challenge": "The reversal and boundary qualifications prevent a spurious global invariant. The periodic energy example gives compatible slices and zero net lateral contribution.",
+  "premises": {
+   "FormalFoundations/section-12-354": {
+    "result": "A local variational symmetry gives on-shell conservation, and periodicity gives equality of the example charges. (12.161) distinguishes the Euler–Lagrange condition from the variational divergence premise.",
+    "application": "Charge uses an oriented surface and is independent of homologous slices under conserved current and compatible boundary data. The periodic energy example gives compatible slices and zero net lateral contribution.",
+    "challenge": "The reversal and boundary qualifications prevent a spurious global invariant. The periodic energy example gives compatible slices and zero net lateral contribution.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [
+   "FormalFoundations/section-12-53",
+   "FormalFoundations/section-12-54"
+  ],
+  "consumer_tests": {
+   "FormalFoundations/section-12-376": {
+    "application": "The summary retains separate conditions on conservation and calibration. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+    "objection": "Comparison data remain necessary even when multiple quantities are conserved. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-371~1": {
+    "body": "12.371 Symmetry and Noether charge",
+    "pages": "1264",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-371~1"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-371~1",
+    "decisions": [],
+    "route": "no_inference",
+    "analysis": "This passage treats the integral of a current.",
+    "challenge": "A local divergence law by itself cannot make every regional charge equal."
+   },
+   "FormalFoundations/section-12-371~2": {
+    "body": "Here 〔FormalFoundations#1828 n_\\mu〕 is the chosen normal covector to 〔FormalFoundations#1829 \\Sigma〕 and 〔FormalFoundations#1830 d\\Sigma〕 its induced measure. Reversing the normal reverses the charge sign. This normal need not be the spatial direction used in the flux measurement.",
+    "pages": "1264",
+    "formulas": "FormalFoundations#1828 FormalFoundations#1829 FormalFoundations#1830",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-371~2"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-371~2",
+    "decisions": [],
+    "route": "definition",
+    "analysis": "Use the chosen normal and its induced positive measure. Changing the orientation reverses only the contraction sign.",
+    "challenge": "Normal reversal flips Q, while reversing a separately selected spatial measurement need not."
+   },
+   "FormalFoundations/section-12-371~3": {
+    "body": "For a conserved current 〔FormalFoundations#1421 J^\\mu〕 , a charge on a suitable hypersurface 〔FormalFoundations#1422 \\Sigma〕 is",
+    "pages": "1264",
+    "formulas": "FormalFoundations#1421 FormalFoundations#1422",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-371~3"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-371~3",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Require a hypersurface and current for which the integral is defined.",
+    "challenge": "For an infinite flat slice with constant nonzero normal density the integral diverges, outside a suitable integration domain."
+   },
+   "FormalFoundations/section-12-371~4": {
+    "body": "〔FormalFoundations#1423 Q[\\Sigma]=\\int_{\\Sigma}J^\\mu n_\\mu\\,d\\Sigma. \\tag{12.426}〕",
+    "pages": "1264",
+    "formulas": "FormalFoundations#1423",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-371~4"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-371~4",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Q[Σ] integrates a scalar normal component with the surface volume element. The normal here can be timelike.",
+    "challenge": "The contraction has one upper and one lower index and the induced measure supplies the remaining integration factor."
+   },
+   "FormalFoundations/section-12-371~5": {
+    "body": "Hypersurface independence requires the conservation law and appropriate boundary behavior. A named “universal” charge must state the symmetry and integration domain that support it.",
+    "pages": "1264",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-371~5"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-371~5",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Applying the divergence theorem to a slab bounded by two compatible slices gives the charge difference plus outward lateral flux equal to the integrated divergence. Both terms on the right of the resulting balance vanish under the stated conditions.",
+    "challenge": "A traveling pulse through a fixed finite interval satisfies local continuity but exchanges charge through its ends. Vanishing lateral flux is an extra requirement in the slab proof."
+   }
+  }
+ },
+ "FormalFoundations/section-12-358": {
+  "unit": "FormalFoundations/section-12-358",
+  "current": "57a65289f30758c8fd307f17493033d1546d7d3e39b5338915011f33d71bfddb",
+  "previous": "57a65289f30758c8fd307f17493033d1546d7d3e39b5338915011f33d71bfddb",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1257",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Constant nonzero coupling forces source conservation, and the complete phase–chromatic stress satisfies the stated sector identity. The Bianchi result is used for the geometric implication. The separate sector test uses the action and residuals (2.27)–(2.33), also (12.164).",
+  "challenge": "No converse or transfer to an unspecified extra action follows. The Bianchi result is used for the geometric implication. The separate sector test uses the action and residuals (2.27)–(2.33), also (12.164).",
+  "premises": {
+   "FormalFoundations/section-12-357": {
+    "result": "Levi-Civita curvature yields the divergence identity without imposing a matter equation. The geometric relation is the same contracted identity as (12.162).",
+    "application": "Constant nonzero coupling forces source conservation, and the complete phase–chromatic stress satisfies the stated sector identity. The Bianchi result is used for the geometric implication. The separate sector test uses the action and residuals (2.27)–(2.33), also (12.164).",
+    "challenge": "No converse or transfer to an unspecified extra action follows. The Bianchi result is used for the geometric implication. The separate sector test uses the action and residuals (2.27)–(2.33), also (12.164).",
+    "method": "same implication at both endpoints"
+   },
+   "FormalFoundations/section-12-98": {
+    "result": "The divergence identity follows off shell for the full mixed scalar action. Vanishing stress divergence alone is weaker than the eight scalar equations. The geometric identity is (12.100). The scalar coefficients, aliases and residual convention are (2.27)–(2.33).",
+    "application": "Constant nonzero coupling forces source conservation, and the complete phase–chromatic stress satisfies the stated sector identity. The Bianchi result is used for the geometric implication. The separate sector test uses the action and residuals (2.27)–(2.33), also (12.164).",
+    "challenge": "No converse or transfer to an unspecified extra action follows. The Bianchi result is used for the geometric implication. The separate sector test uses the action and residuals (2.27)–(2.33), also (12.164).",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-10": {
+    "result": "The coupled scalar equations and conservation identity follow with derivative and boundary conditions retained. The positive kinetic region is local. §2.9 fixes the Hilbert convention and phase normalization. The alias in §1.28 is a matching use, not a premise for the independently defined coefficient here.",
+    "application": "Constant nonzero coupling forces source conservation, and the complete phase–chromatic stress satisfies the stated sector identity. The Bianchi result is used for the geometric implication. The separate sector test uses the action and residuals (2.27)–(2.33), also (12.164).",
+    "challenge": "No converse or transfer to an unspecified extra action follows. The Bianchi result is used for the geometric implication. The separate sector test uses the action and residuals (2.27)–(2.33), also (12.164).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [
+   "FormalFoundations/section-12-53",
+   "FormalFoundations/section-12-54"
+  ],
+  "consumer_tests": {
+   "FormalFoundations/section-12-368": {
+    "application": "The Hilbert variation with symmetric inverse metric gives the plus volume term and both mixed products, matching all four displayed tensors. (2.27)–(2.33) supply the coupled action and residual identity. (2.121)–(2.122) distinguish coordinate from normal density.",
+    "objection": "The metric sign and normal-frame qualifications survive both a potential-only control and a full numerical variation. (2.27)–(2.33) supply the coupled action and residual identity. (2.121)–(2.122) distinguish coordinate from normal density."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-358~1": {
+    "body": "12.358 Source consistency",
+    "pages": "1257",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-358~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-358~1",
+    "decisions": [],
+    "route": "no_inference",
+    "analysis": "The issue is whether an independently defined source satisfies the geometric requirement.",
+    "challenge": "Testing the source separately excludes circular definition through G."
+   },
+   "FormalFoundations/section-12-358~2": {
+    "body": "If a field equation equates the Einstein tensor to a source tensor times a nonzero constant coupling, consistency requires",
+    "pages": "1257",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-358~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-358~2",
+    "decisions": [],
+    "route": "conditional",
+    "analysis": "Apply ∇μ to G^μν=κT^μν with ∂κ=0 and κ≠0.",
+    "challenge": "If κ varies, differentiating introduces (∂μκ)T^μν. If κ=0 the equation places no requirement on T."
+   },
+   "FormalFoundations/section-12-358~3": {
+    "body": "〔FormalFoundations#1385 \\nabla_\\mu T^{\\mu\\nu}=0.〕",
+    "pages": "1257",
+    "formulas": "FormalFoundations#1385",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-358~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-358~3",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Because ∇μG^μν=0 one can divide κ∇μT^μν=0 by κ.",
+    "challenge": "Both potential failures are excluded explicitly."
+   },
+   "FormalFoundations/section-12-358~4": {
+    "body": "The same relation is displayed in equation (12.163).",
+    "pages": "1257",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-358~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-358~4",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "This is precisely the implication at (12.163).",
+    "challenge": "The (12.163) source is the tensor in the full assumed field equation, not every summand in an interacting decomposition."
+   },
+   "FormalFoundations/section-12-358~5": {
+    "body": "Equation (12.163) holds under the stated assumptions. A framework-specific source must still be typed and shown to satisfy the condition; the geometric identity alone does not validate a proposed source model.",
+    "pages": "1257",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-358~5"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-358~5",
+    "decisions": [],
+    "route": "conditional",
+    "analysis": "Conservation is necessary and alone cannot supply T or solve the metric equation.",
+    "challenge": "A prescribed tensor f(x)g^μν with nonconstant f has divergence ∂^νf and fails the geometric consistency condition."
+   },
+   "FormalFoundations/section-12-358~6": {
+    "body": "The supplied phase–chromatic sector already has the off-shell identity 〔FormalFoundations#1386 \\nabla^\\mu T^{s}_{\\mu\\nu}=\\mathcal E_\\tau\\partial_\\nu\\tau+\\sum_c\\mathcal E_{\\chi_c}\\partial_\\nu\\mathrm{ChromField}_c〕 . Consequently its complete scalar equations imply sector conservation. This uses the interaction stress and the same action normalization as its residuals, as derived in Chapter 2. This identity concerns the displayed scalar sector alone. Any additional ER action requires its own stress and residuals. The matter tensor is not defined by solving the Einstein equation for it.",
+    "pages": "1257",
+    "formulas": "FormalFoundations#1386",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-358~6"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-358~6",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Write K for the full symmetric scalar kinetic matrix and V for its potential. Differentiating K_IJ∂μϕⁱ∂νϕʲ+gμνL gives ∇^μ(K_IJ∂μϕⁱ)∂νϕʲ plus a scalar Hessian term canceled by the differentiated kinetic contraction in L. The remaining coefficient is −(∂J K_IL)∂ϕⁱ·∂ϕᴸ/2−∂J V. Together these are exactly the residuals times gradients, including the cross block. No additional ER action occurs in that calculation.",
+    "challenge": "For fields constant at a noncritical potential value, stress is constant times the metric and the gradients vanish even though potential derivatives yield nonzero residuals. This tests the missing converse. Omitting the mixed stress would also break the cross-derivative cancellation when coupling and gradients are nonzero."
+   }
+  }
+ },
+ "FormalFoundations/section-12-374": {
+  "unit": "FormalFoundations/section-12-374",
+  "current": "128f80b40df3f375bf8a47243c26e6c628479473e5e18bf429752087e7685c7f",
+  "previous": "128f80b40df3f375bf8a47243c26e6c628479473e5e18bf429752087e7685c7f",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1265 1266",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Endpoint differences telescope in the fixed scalar convention. Lock and shell identities require their respective admitted histories. The scalar total and positive unit come from (6.4) and §6.1. Full mass, core and signed shell follow (6.19), with the lock and vacuum conditions of (6.98)–(6.100).",
+  "challenge": "The sign, vacuum normalization and admissibility qualifications separate arithmetic tests from a native trajectory. The scalar total and positive unit come from (6.4) and §6.1. Full mass, core and signed shell follow (6.19), with the lock and vacuum conditions of (6.98)–(6.100).",
+  "premises": {
+   "Mass/section-6-1": {
+    "result": "The two commuting diagrams and the series are typed, with summability and the least unit assumed.",
+    "application": "Endpoint differences telescope in the fixed scalar convention. Lock and shell identities require their respective admitted histories. The scalar total and positive unit come from (6.4) and §6.1. Full mass, core and signed shell follow (6.19), with the lock and vacuum conditions of (6.98)–(6.100).",
+    "challenge": "The sign, vacuum normalization and admissibility qualifications separate arithmetic tests from a native trajectory. The scalar total and positive unit come from (6.4) and §6.1. Full mass, core and signed shell follow (6.19), with the lock and vacuum conditions of (6.98)–(6.100).",
+    "method": "same implication at both endpoints"
+   },
+   "Mass/section-6-5": {
+    "result": "Equations (6.16)–(6.20) apply to the declared persistent shell formations and admissible composites. The glossary lead must be read with its persistence qualification immediately following. Mass P8–9, D10–12, A12–15. Uses the class scalar, fixed knot and persistence premise. The retained-sector restriction is clarified by Nature §N.10.",
+    "application": "Endpoint differences telescope in the fixed scalar convention. Lock and shell identities require their respective admitted histories. The scalar total and positive unit come from (6.4) and §6.1. Full mass, core and signed shell follow (6.19), with the lock and vacuum conditions of (6.98)–(6.100).",
+    "challenge": "The sign, vacuum normalization and admissibility qualifications separate arithmetic tests from a native trajectory. The scalar total and positive unit come from (6.4) and §6.1. Full mass, core and signed shell follow (6.19), with the lock and vacuum conditions of (6.98)–(6.100).",
+    "method": "same implication at both endpoints"
+   },
+   "Mass/section-6-71": {
+    "result": "The two history identities hold on their stated domains and do not identify full changes, locked changes or physical stress with one another. Use the finite selector (6.13), class-invariant Persistence, fixed knot and retained core of (6.19), and the separate stress and regional readout contracts.",
+    "application": "Endpoint differences telescope in the fixed scalar convention. Lock and shell identities require their respective admitted histories. The scalar total and positive unit come from (6.4) and §6.1. Full mass, core and signed shell follow (6.19), with the lock and vacuum conditions of (6.98)–(6.100).",
+    "challenge": "The sign, vacuum normalization and admissibility qualifications separate arithmetic tests from a native trajectory. The scalar total and positive unit come from (6.4) and §6.1. Full mass, core and signed shell follow (6.19), with the lock and vacuum conditions of (6.98)–(6.100).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Transduction/section-10-109": {
+    "application": "HistClose needs a typed input, output and actual closure test before its predicate can be evaluated.",
+    "objection": "An arbitrary endomorphism need not be idempotent. The name supplies no such law."
+   },
+   "Transduction/section-10-117": {
+    "application": "At fixed history, propagation of an admitted locked core, redistribution of its result and closure of that redistribution give the admitted Form5 value. Core recoverability, distinct bounded shell and full recovery are required. The mass increment telescopes relative to the same vacuum.",
+    "objection": "One core with two different admitted histories can produce different shells. No inference from a T-label alone to all three predicates of (10.192) follows. The historical T4 wording does not revoke the current lock."
+   },
+   "FormalFoundations/section-12-376": {
+    "application": "The summary retains separate conditions on conservation and calibration. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+    "objection": "Comparison data remain necessary even when multiple quantities are conserved. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-374~1": {
+    "body": "12.374 Native energy and mass correspondence",
+    "pages": "1265",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-374~1"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-374~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The topic concerns a source-defined conversion between native quantities.",
+    "challenge": "No claim about absolute inertial calibration is needed for the equalities."
+   },
+   "FormalFoundations/section-12-374~2": {
+    "body": "Write 〔FormalFoundations#1707 \\operatorname{PersLevel}〕 for scalar Persistence on classes, the total PersTotal in (6.4). A state argument abbreviates evaluation on its class. The depth profile of (6.4) records more than this scalar.",
+    "pages": "1265",
+    "formulas": "FormalFoundations#1707",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-374~2"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-374~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Summing the nonnegative depth profile gives the scalar PersTotal represented here as PersLevel. The scalar does not recover the profile.",
+    "challenge": "Profiles (1,0,…) and (0,1,…) have the same sum. The scalar alias cannot identify their depth profiles."
+   },
+   "FormalFoundations/section-12-374~3": {
+    "body": "The selected native version-3 energy–mass accounting provides a different, explicitly scoped comparison. Write 〔FormalFoundations#1427 P_4^{\\mathrm{lock}}〕 for the admitted T4 lock operation, 〔FormalFoundations#1428 0_E〕 for the selected vacuum, and 〔FormalFoundations#1429 \\mathrm{MinPers}〕 for the source’s positive persistence normalization assumed in §6.1. Use the admitted finite domains of (6.98)–(6.100). The definitions are",
+    "pages": "1265",
+    "formulas": "FormalFoundations#1427 FormalFoundations#1428 FormalFoundations#1429",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-374~3"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-374~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Take finite class readings, the specified lock selector and fixed vacuum reference, and a common strictly positive unit. The selected source assumes this unit.",
+    "challenge": "If admissible differences included every 1/n there would be no smallest positive unit. The text uses the inherited normalization explicitly."
+   },
+   "FormalFoundations/section-12-374~4": {
+    "body": "〔FormalFoundations#1430 \\mathrm{LockMass}(X)=\\operatorname{PersLevel}([P_4^{\\mathrm{lock}}X]) -\\operatorname{PersLevel}([0_E]), \\qquad \\mathrm{HistIncrement}(X\\to Y) =\\frac{\\operatorname{PersLevel}(Y)-\\operatorname{PersLevel}(X)}{\\mathrm{MinPers}}, \\tag{12.429}〕",
+    "pages": "1265",
+    "formulas": "FormalFoundations#1430",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-374~4"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-374~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "LockMass subtracts the vacuum after selection. HistIncrement uses both actual endpoints, with no application of the lock selector.",
+    "challenge": "Two states with the same selected lock but different full Persistence give nonzero HistIncrement and zero lock difference."
+   },
+   "FormalFoundations/section-12-374~5": {
+    "body": "〔FormalFoundations#1431 E_{\\mathrm{lock}}(X\\to Y) =\\frac{\\operatorname{PersLevel}(P_4^{\\mathrm{lock}}Y) -\\operatorname{PersLevel}(P_4^{\\mathrm{lock}}X)}{\\mathrm{MinPers}}, \\qquad \\Delta \\mathrm{LockMass}=\\mathrm{MinPers} E_{\\mathrm{lock}}. \\tag{12.430}〕",
+    "pages": "1265",
+    "formulas": "FormalFoundations#1431",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-374~5"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-374~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Subtracting the two LockMass readings removes the common vacuum. The remainder is exactly the numerator of E_lock, proving the multiplication identity.",
+    "challenge": "Without a shared vacuum, ΔLockMass would contain the difference of vacuum references. Division by zero would also invalidate E_lock."
+   },
+   "FormalFoundations/section-12-374~6": {
+    "body": "The last identity follows by subtracting the two mass definitions: their common vacuum subtraction cancels. Along an admitted composable history 〔FormalFoundations#1432 X_0\\to\\cdots\\to X_N〕 , summing the increments cancels every intermediate scalar and gives 〔FormalFoundations#1433 \\sum_j\\mathrm{HistIncrement}(X_j\\to X_{j+1})=[\\operatorname{PersLevel}(X_N)-\\operatorname{PersLevel}(X_0)]/\\mathrm{MinPers}〕 . This telescoping scalar does not erase the actual Rainbow Road word, admitted generator actions or chirality transport. For an admitted vacuum-to-lock history with the vacuum fixed by the lock operation, 〔FormalFoundations#1434 E_{\\mathrm{formation}}=\\mathrm{LockMass}/\\mathrm{MinPers}〕 ; for an admitted T4-core-preserving formation 〔FormalFoundations#1435 K\\to Y=\\operatorname{Form}_5(K)〕 , 〔FormalFoundations#1436 \\mathrm{MinPers}\\,\\mathrm{HistIncrement}(K\\to Y)=\\mathrm{FullMass}(Y)-\\mathrm{LockMass}(K)=\\Delta\\mathrm{ShellDiff}_{\\mathrm{shell}}(Y)〕 .",
+    "pages": "1265",
+    "formulas": "FormalFoundations#1432 FormalFoundations#1433 FormalFoundations#1434 FormalFoundations#1435 FormalFoundations#1436",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-374~6"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-374~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For j=0,…,N−1 each interior value has coefficients +1 and −1 over the same unit. The vacuum fixed by the selector gives the locked formation identity. A retained T4 core K has P₄K in its class, so FullMass(Y)−LockMass(K)=PersLevel(Y)−PersLevel(K) equals the signed shell difference by (6.19). The scalar contains no reconstruction of the intervening generator word.",
+    "challenge": "If the vacuum is not fixed the locked numerator starts at the wrong baseline. Likewise a changed core would contribute an extra core difference. The revised vacuum and retained-core conditions prevent both mistakes."
+   },
+   "FormalFoundations/section-12-374~7": {
+    "body": "These identities use the selected source’s normalization. They do not numerically determine an absolute energy unit or the speed of light. Rest-energy correspondence requires the source/target units and scale to be supplied consistently. Native scalar Mass is not the complete stress tensor, and a historical resolver title is not its construction.",
+    "pages": "1265",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-374~7"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-374~7",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "PersLevel differences and LockMass have persistence units, HistIncrement and E_lock are ratios. No measured numerical energy factor occurs.",
+    "challenge": "Changing the persistence unit rescales the ratio without selecting a number of joules per unit."
+   },
+   "FormalFoundations/section-12-374~8": {
+    "body": "Figure 12.133. Native energy increments telescope while the admitted history remains recorded. The native definitions 〔FormalFoundations#1711 \\mathrm{HistIncrement}(X\\to Y)=[\\operatorname{PersLevel}(Y)-\\operatorname{PersLevel}(X)]/\\mathrm{MinPers}〕 telescope along an admitted composable history. The axis label PersLevel denotes the scalar Persistence values 〔FormalFoundations#1747 \\operatorname{PersLevel}(X_j)〕 used in the increment. Here 〔FormalFoundations#1748 (0.3,1.5,0.8,2.4)〕 and the divisor 〔FormalFoundations#1749 \\mathrm{MinPers}=2〕 are chosen arithmetic inputs, giving increments (0.6,−0.35,0.8) and total 1.05. They are not derived native state values. The short labels P, Ehist, M₄ and εP here stand for PersLevel, HistIncrement, LockMass and MinPers. In the separate locked-state definition, the common vacuum subtraction cancels and yields ΔM₄=εP Elock. Neither identity erases the admitted generator word, chirality transport or retained-core formation record; absolute energy calibration and full stress remain separate constructions. Conditions: A composable admitted history is a hypothesis of the source identity; The values and 〔FormalFoundations#1750 \\mathrm{MinPers}〕 are selected arithmetic inputs; No absolute unit, physical time, native path or tensor is reconstructed. Source-exact telescoping identity with illustrative scalar values. §12.374",
+    "pages": "1266",
+    "formulas": "FormalFoundations#1711 FormalFoundations#1747 FormalFoundations#1748 FormalFoundations#1749 FormalFoundations#1750",
+    "figures": "AERA-V12-0189",
+    "originals": [
+     "FormalFoundations/section-12-374~8"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-374~8",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "In Fig. 12.133 the differences 1.2,−.7,1.6 divided by 2 yield .6,−.35,.8. Their sum 1.05 also equals (2.4−.3)/2. P in this illustration denotes the scalar, distinct from the T4 selector. These are arithmetic test values only.",
+    "challenge": "In the plotted example a positive difference 1.2 is smaller than the divisor 2. Thus the chosen numbers cannot certify least-step native admissibility. The caption explicitly limits them to arithmetic inputs and draws no native-path conclusion."
+   }
+  }
+ },
+ "FormalFoundations/section-12-368": {
+  "unit": "FormalFoundations/section-12-368",
+  "current": "c0c5bd52f6023f8405c987b6193ee30e6bc8f0e0026430603ef09d959a2e4c9a",
+  "previous": "c0c5bd52f6023f8405c987b6193ee30e6bc8f0e0026430603ef09d959a2e4c9a",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1261 1262 1263",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The Hilbert variation with symmetric inverse metric gives the plus volume term and both mixed products, matching all four displayed tensors. (2.27)–(2.33) supply the coupled action and residual identity. (2.121)–(2.122) distinguish coordinate from normal density.",
+  "challenge": "The metric sign and normal-frame qualifications survive both a potential-only control and a full numerical variation. (2.27)–(2.33) supply the coupled action and residual identity. (2.121)–(2.122) distinguish coordinate from normal density.",
+  "premises": {
+   "FormalFoundations/section-12-358": {
+    "result": "Constant nonzero coupling forces source conservation, and the complete phase–chromatic stress satisfies the stated sector identity. The Bianchi result is used for the geometric implication. The separate sector test uses the action and residuals (2.27)–(2.33), also (12.164).",
+    "application": "The Hilbert variation with symmetric inverse metric gives the plus volume term and both mixed products, matching all four displayed tensors. (2.27)–(2.33) supply the coupled action and residual identity. (2.121)–(2.122) distinguish coordinate from normal density.",
+    "challenge": "The metric sign and normal-frame qualifications survive both a potential-only control and a full numerical variation. (2.27)–(2.33) supply the coupled action and residual identity. (2.121)–(2.122) distinguish coordinate from normal density.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-10": {
+    "result": "The coupled scalar equations and conservation identity follow with derivative and boundary conditions retained. The positive kinetic region is local. §2.9 fixes the Hilbert convention and phase normalization. The alias in §1.28 is a matching use, not a premise for the independently defined coefficient here.",
+    "application": "The Hilbert variation with symmetric inverse metric gives the plus volume term and both mixed products, matching all four displayed tensors. (2.27)–(2.33) supply the coupled action and residual identity. (2.121)–(2.122) distinguish coordinate from normal density.",
+    "challenge": "The metric sign and normal-frame qualifications survive both a potential-only control and a full numerical variation. (2.27)–(2.33) supply the coupled action and residual identity. (2.121)–(2.122) distinguish coordinate from normal density.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-38": {
+    "result": "The constraint and evolution signs and flat-slicing fixture agree. Propagation requires well-posed subsidiary equations. No full native gauge algebra follows.",
+    "application": "The Hilbert variation with symmetric inverse metric gives the plus volume term and both mixed products, matching all four displayed tensors. (2.27)–(2.33) supply the coupled action and residual identity. (2.121)–(2.122) distinguish coordinate from normal density.",
+    "challenge": "The metric sign and normal-frame qualifications survive both a potential-only control and a full numerical variation. (2.27)–(2.33) supply the coupled action and residual identity. (2.121)–(2.122) distinguish coordinate from normal density.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [
+   "FormalFoundations/section-12-53",
+   "FormalFoundations/section-12-54"
+  ],
+  "consumer_tests": {
+   "FormalFoundations/section-12-399": {
+    "application": "The round trip on the mote, Hilbert stress and SLD decomposition have different domains. (12.153), (12.422) and (2.200)–(2.203) give three independent corrections.",
+    "objection": "Three different failure tests discriminate the corrections. (12.153), (12.422) and (2.200)–(2.203) give three independent corrections."
+   },
+   "FormalFoundations/section-12-475": {
+    "application": "Metric variation fixes the Hilbert sign and includes the complete mixed stress once. Compares the isolated chromatic convention with the independent-metric interaction in (2.27–28).",
+    "objection": "The mixed stress and additive potential both survive an independent inverse-metric variation. Compares the isolated chromatic convention with the independent-metric interaction in (2.27–28)."
+   }
+  },
+  "passages": {
+   "FormalFoundations/section-12-368~1": {
+    "body": "12.368 Field energy and stress-energy",
+    "pages": "1261",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~1"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~1",
+    "decisions": [],
+    "route": "no_inference",
+    "analysis": "The calculation is sector-specific and compares a rank-two tensor with one density.",
+    "challenge": "Testing only one scalar value could conceal a wrong off-diagonal component."
+   },
+   "FormalFoundations/section-12-368~2": {
+    "body": "In relativistic field theory, energy and momentum are organized by a stress-energy tensor whose covariant conservation condition is",
+    "pages": "1261",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~2"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~2",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "T^{μν} is a tensor on the readable metric whose divergence has one free contravariant index.",
+    "challenge": "Symmetry leaves ten independent components in four dimensions."
+   },
+   "FormalFoundations/section-12-368~3": {
+    "body": "〔FormalFoundations#1399 \\nabla_\\mu T^{\\mu\\nu}=0.〕",
+    "pages": "1261",
+    "formulas": "FormalFoundations#1399",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~3"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~3",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Taking the covariant divergence gives the stated consistency condition for the appropriate total.",
+    "challenge": "In curved space constant coordinate components generally have nonzero connection terms. The printed condition uses the covariant derivative."
+   },
+   "FormalFoundations/section-12-368~4": {
+    "body": "The same relation is displayed in equation (12.163).",
+    "pages": "1261",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~4"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~4",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "This copies (12.163) with both indices raised using the same metric.",
+    "challenge": "The divergence of the total in (12.163) does not imply a vanishing divergence for an arbitrarily selected summand."
+   },
+   "FormalFoundations/section-12-368~5": {
+    "body": "Equation (12.163) holds under the relevant geometric and dynamical assumptions. A proposed aera source tensor must still be typed, normalized, and shown to satisfy the condition.",
+    "pages": "1262",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~5"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~5",
+    "decisions": [],
+    "route": "conditional",
+    "analysis": "The inhomogeneous case must be checked with the actual action. Conservation need not hold for a single exchanging sector.",
+    "challenge": "An externally prescribed position-dependent multiple of g would have a gradient divergence, illustrating why typing alone is insufficient."
+   },
+   "FormalFoundations/section-12-368~6": {
+    "body": "The current source construction is sector-based. A scalar energy value cannot determine all components of a stress tensor. In this chromatic sector, 〔FormalFoundations#2022 \\chi〕 denotes the seven-component field vector with entries 〔FormalFoundations#2023 \\chi_a=\\mathrm{ChromField}_a〕 . A dot denotes a time derivative, so 〔FormalFoundations#2024 \\dot\\chi_a=\\partial_t\\mathrm{ChromField}_a〕 . The label 〔FormalFoundations#2025 \\chi〕 on the action, Lagrangian and stress tensor identifies the sector. With signature 〔FormalFoundations#1400 (-+++)〕 and symmetric coefficients 〔FormalFoundations#1401 \\mathrm{ChromMetric}^{ab}(\\chi)〕 , the action is specified by",
+    "pages": "1262",
+    "formulas": "FormalFoundations#2022 FormalFoundations#2023 FormalFoundations#2024 FormalFoundations#2025 FormalFoundations#1400 FormalFoundations#1401",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~6"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~6",
+    "decisions": [],
+    "route": "negative",
+    "analysis": "χ indexes the seven fields. ChromMetric contracts field labels, while g contracts spacetime components. Symmetry in the field labels implies K_{μν}=K_{νμ}.",
+    "challenge": "Changing spatial pressure while fixing T00 leaves a single normal reading unchanged, defeating full reconstruction."
+   },
+   "FormalFoundations/section-12-368~7": {
+    "body": "〔FormalFoundations#1402 \\mathcal L_\\chi=-\\tfrac12g^{\\mu\\nu}\\mathrm{ChromMetric}^{ab}(\\chi) \\partial_\\mu\\mathrm{ChromField}_a\\partial_\\nu\\mathrm{ChromField}_b-U(\\chi), \\qquad S_\\chi=\\int\\sqrt{-g}\\,\\mathcal L_\\chi\\,d^4x. \\tag{12.421}〕",
+    "pages": "1262",
+    "formulas": "FormalFoundations#1402",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~7"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~7",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "The density is √(−g)[−g^{μν}K_{μν}/2−U]. At fixed fields neither U nor K depends on the inverse metric.",
+    "challenge": "For zero field gradients and positive U, L=−U gives a pure volume term even without kinetic energy."
+   },
+   "FormalFoundations/section-12-368~8": {
+    "body": "Holding the fields fixed in metric variation, define 〔FormalFoundations#1403 K_{\\mu\\nu}=\\mathrm{ChromMetric}^{ab}\\partial_\\mu\\mathrm{ChromField}_a\\partial_\\nu\\mathrm{ChromField}_b〕 . Then 〔FormalFoundations#1404 \\delta\\mathcal L_\\chi=-\\tfrac12K_{\\mu\\nu}\\delta g^{\\mu\\nu}〕 and 〔FormalFoundations#1405 \\delta\\sqrt{-g}=-\\tfrac12\\sqrt{-g}g_{\\mu\\nu}\\delta g^{\\mu\\nu}〕 , so",
+    "pages": "1262",
+    "formulas": "FormalFoundations#1403 FormalFoundations#1404 FormalFoundations#1405",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~8"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~8",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Using δln|det g|=−g_{μν}δg^{μν} gives δS=−∫√(−g)(K_{μν}+g_{μν}L)δg^{μν}/2.",
+    "challenge": "If coefficients depended explicitly on the spacetime metric, the fixed-field argument would miss their variation. This is expressly excluded."
+   },
+   "FormalFoundations/section-12-368~9": {
+    "body": "〔FormalFoundations#1406 T^{(\\chi)}_{\\mu\\nu} =-\\frac{2}{\\sqrt{-g}}\\frac{\\delta S_\\chi}{\\delta g^{\\mu\\nu}} =K_{\\mu\\nu}+g_{\\mu\\nu}\\mathcal L_\\chi. \\tag{12.422}〕",
+    "pages": "1262",
+    "formulas": "FormalFoundations#1406",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~9"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~9",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Multiplication by −2/√(−g) therefore yields (12.422), including the plus before gL.",
+    "challenge": "With pure potential the plus convention gives T=−Ug and T00=U. A minus in front of gL would produce negative density."
+   },
+   "FormalFoundations/section-12-368~10": {
+    "body": "This is the authorized action-derived plus sign. For a spatially homogeneous field with unit lapse and zero shift as in the normal frame of (2.121), 〔FormalFoundations#1407 \\mathcal L_\\chi=\\tfrac12\\mathrm{ChromMetric}^{ab}\\dot\\chi_a\\dot\\chi_b-U〕 , and hence 〔FormalFoundations#1408 T^{(\\chi)}_{00}=\\tfrac12\\mathrm{ChromMetric}^{ab}\\dot\\chi_a\\dot\\chi_b+U〕 , agreeing with the supplied energy density. The action, fields and metric supply a full tensor in this sector. The normal energy density is the contraction in (2.122). With a nonzero shift it may differ from the coordinate time component stated here. Other sectors and interactions retain their own supplied constructions and must not be reconstructed from this density alone.",
+    "pages": "1262",
+    "formulas": "FormalFoundations#1407 FormalFoundations#1408",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~10"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~10",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "With zero spatial gradients and normal time vector, L=K00/2−U and T00=K00−L=K00/2+U. In (2.121) the spatial shift adds cross and spatial contractions to the coordinate component if present.",
+    "challenge": "A nonzero shift β in normal coordinates with lapse one changes the coordinate vector to n+β. Even for pure potential T00 becomes U(1−||β||²), different from the normal value U."
+   },
+   "FormalFoundations/section-12-368~11": {
+    "body": "The supplied interaction stress is separate from (12.422). In this calculation and Figure 12.131, β denotes PhaseKin and γ denotes PhaseMix in (2.27). The figure uses G for ChromMetric, with the same field indices. Set 〔FormalFoundations#1409 u_\\mu=\\partial_\\mu\\tau〕 , 〔FormalFoundations#1410 v_{a\\mu}=\\partial_\\mu\\mathrm{ChromField}_a〕 , and 〔FormalFoundations#1411 b^a=\\mathrm{ChromMetric}^{ab}(\\chi)\\mathrm{ChromField}_b〕 . For 〔FormalFoundations#1412 \\mathcal L_{\\mathrm{mix}}=-\\gamma b^a u\\cdot v_a〕 , inverse-metric variation and the volume variation give",
+    "pages": "1262",
+    "formulas": "FormalFoundations#1409 FormalFoundations#1410 FormalFoundations#1411 FormalFoundations#1412",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~11"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~11",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "The mixed term is linear in g^{μν}, and the fixed field coefficient b contracts the field index of v. The aliases identify the phase and interaction coefficients and the field matrix in the figure.",
+    "challenge": "Mixing coefficient zero, or b=0, kills the interaction stress while leaving the individual field blocks intact."
+   },
+   "FormalFoundations/section-12-368~12": {
+    "body": "〔FormalFoundations#1413 T^{\\mathrm{mix}}_{\\mu\\nu} =\\gamma b^a\\left(u_\\mu v_{a\\nu}+u_\\nu v_{a\\mu} -g_{\\mu\\nu}u\\cdot v_a\\right). \\tag{12.423}〕",
+    "pages": "1262",
+    "formulas": "FormalFoundations#1413",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~12"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~12",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Symmetric variation gives −γbᵃ(uμv_aν+uνv_aμ)/2, and the volume variation contributes gμνLmix in the stress. This yields (12.423) exactly.",
+    "challenge": "Perturbing only one nonsymmetric off-diagonal slot at the test point produces unequal mixed derivatives reflected in .9144 and .9480 for the two total slots. Their symmetric mean .9312 is required by variation of a metric."
+   },
+   "FormalFoundations/section-12-368~13": {
+    "body": "Here 〔FormalFoundations#1414 b^a〕 is a field-space contraction, not Bandwidth, and the coefficients have no additional metric dependence. Adding the phase tensor with its declared physical potential 〔FormalFoundations#1415 W_\\tau=\\zeta V〕 gives the complete contribution of this displayed real scalar sector. The sum is conserved when its coupled equations hold; its isolated components generally exchange energy. Chapter 2 supplies the full variation and off-shell identity. Additional explicitly supplied sectors must contribute their own stress; scalar energy accounting cannot substitute for them.",
+    "pages": "1262",
+    "formulas": "FormalFoundations#1414 FormalFoundations#1415",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-368~13"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~13",
+    "decisions": [],
+    "route": "definition",
+    "analysis": "Summing phase, chromatic and mixed terms restores the full kinetic matrix and potential Wτ+U, so (12.164) applies on all sector equations. No Born or GR source inference is required.",
+    "challenge": "At constant fields with incomplete potential stationarity, divergence still vanishes. Thus no converse from conservation to every residual is available."
+   },
+   "FormalFoundations/section-12-368~14": {
+    "body": "Figure 12.131. The action fixes the complete scalar-sector stress, including interaction. The source Hilbert convention gives 〔FormalFoundations#2026 T^{(\\chi)}_{\\mu\\nu}=K_{\\mu\\nu}+g_{\\mu\\nu}\\mathcal L_\\chi〕 , with the action-derived plus sign, and supplies an additional mixed stress. For a declared local fixture in Minkowski signature (−+++), choose ChromMetric =I₇, only χ₁ active, β=2, γ=0.4, χ₁=0.7, U=0.3, 〔FormalFoundations#2027 W_\\tau=0.2〕 , u=(0.3,0.5,0,0) and v₁=(0.6,0.8,0,0). The four matrices show phase, chromatic, interaction and their total stress. A directional finite variation of the full inverse-metric action density independently checks the total. This is the complete displayed scalar sector for the fixture, not an Einstein solution or a claim that additional sectors are absent. Conditions: Fields and field-space coefficients held fixed under inverse-metric variation; Seven-field ChromMetric =I₇ with one active chromatic gradient at a point; Dimensionless numerical fixture; no field equation or Einstein solution imposed. Calculated local example of supplied action-derived stress. §12.368",
+    "pages": "1263",
+    "formulas": "FormalFoundations#2026 FormalFoundations#2027",
+    "figures": "AERA-V12-0184",
+    "originals": [
+     "FormalFoundations/section-12-368~14"
+    ],
+    "reference": "reader04/proof/064.json#FormalFoundations/section-12-368~14",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "In Fig. 12.131 u²=.16, v²=.28, u·v=.22, γb=.28. L values −.36,−.44,−.0616 give (T00,T01,T11,T22=T33) of (.54,.30,.14,−.36), (.80,.48,.20,−.44), (.1624,.1512,.1624,−.0616). Their sum (1.5024,.9312,.5024,−.8616) agrees with the plotted two-decimal values.",
+    "challenge": "I recomputed −2 times the derivative of √(−det g)L at the Minkowski point by ±10⁻⁵ central differences in each symmetric inverse-metric direction, using half entries at paired off-diagonals. This gives the symmetric 00,01,11,22,33 entries 1.5024,.9312,.5024,−.8616,−.8616 and zeros elsewhere, independent of the plot."
+   }
+  }
+ },
+ "FormalFoundations/section-12-376": {
+  "unit": "FormalFoundations/section-12-376",
+  "current": "58c707d828f5ee4f45fc47d06a790491343ce43a6b2ba404bdc084faf95021f2",
+  "previous": "58c707d828f5ee4f45fc47d06a790491343ce43a6b2ba404bdc084faf95021f2",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1266",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The summary retains separate conditions on conservation and calibration. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+  "challenge": "Comparison data remain necessary even when multiple quantities are conserved. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+  "premises": {
+   "FormalFoundations/section-12-366": {
+    "result": "Explicit time independence gives constant H along Hamiltonian trajectories. Eq. (12.417) is specialized to the energy generator.",
+    "application": "The summary retains separate conditions on conservation and calibration. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+    "challenge": "Comparison data remain necessary even when multiple quantities are conserved. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+    "method": "same implication at both endpoints"
+   },
+   "FormalFoundations/section-12-371": {
+    "result": "Charge uses an oriented surface and is independent of homologous slices under conserved current and compatible boundary data. The periodic energy example gives compatible slices and zero net lateral contribution.",
+    "application": "The summary retains separate conditions on conservation and calibration. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+    "challenge": "Comparison data remain necessary even when multiple quantities are conserved. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+    "method": "same implication at both endpoints"
+   },
+   "FormalFoundations/section-12-372": {
+    "result": "Kinetic or work units give the same energy dimension. The test uses the mechanical M,L,T basis of Fig.12.121.",
+    "application": "The summary retains separate conditions on conservation and calibration. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+    "challenge": "Comparison data remain necessary even when multiple quantities are conserved. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+    "method": "same implication at both endpoints"
+   },
+   "FormalFoundations/section-12-374": {
+    "result": "Endpoint differences telescope in the fixed scalar convention. Lock and shell identities require their respective admitted histories. The scalar total and positive unit come from (6.4) and §6.1. Full mass, core and signed shell follow (6.19), with the lock and vacuum conditions of (6.98)–(6.100).",
+    "application": "The summary retains separate conditions on conservation and calibration. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+    "challenge": "Comparison data remain necessary even when multiple quantities are conserved. The comparison draws together Hamiltonian evolution, integrated charge, mechanical units and the native normalization.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [
+   "FormalFoundations/section-12-53",
+   "FormalFoundations/section-12-54"
+  ],
+  "consumer_tests": {},
+  "passages": {
+   "FormalFoundations/section-12-376~1": {
+    "body": "12.376 Comparing energy constructions",
+    "pages": "1266",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-376~1"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-376~1",
+    "decisions": [],
+    "route": "no_inference",
+    "analysis": "The section compares constructions across scopes.",
+    "challenge": "A native ratio and a physical charge can have different units."
+   },
+   "FormalFoundations/section-12-376~2": {
+    "body": "Energy constructions can be compared only after their state spaces, generator roles, units and normalization have been declared. Addressability across domains does not establish a universal physical generator or conservation law. Conservation follows from the applicable action, symmetry, dynamics and boundary conditions, not from using a common energy label.",
+    "pages": "1266",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "FormalFoundations/section-12-376~2"
+    ],
+    "reference": "reader04/proof/065.json#FormalFoundations/section-12-376~2",
+    "decisions": [],
+    "route": "negative",
+    "analysis": "An autonomous flow gives the derivative test for H. A conserved local current gives slice charge equality only with the appropriate boundary behavior. A native persistence ratio requires its own unit map even when endpoint differences telescope.",
+    "challenge": "A closed admitted history can end at its starting scalar while advancing its stored word. Zero total increment supplies neither a Hamiltonian nor a conserved stress source."
+   }
+  }
+ }
+}

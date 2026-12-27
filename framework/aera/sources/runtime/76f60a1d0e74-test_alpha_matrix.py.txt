@@ -1,0 +1,74 @@
+import copy, hashlib, json, pathlib, shutil, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
+import pytest
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+BRANE=pathlib.Path('original-inputs/brane21_check/MK43_BRANE_v2_1/src')
+if BRANE.exists(): sys.path.insert(0,str(BRANE))
+from mk43_api1b import API5Module
+from mk43_api1b.module import _Snapshot
+from mk43_brane.models import TraversalDirection, RecoveryIntent, CoverageMode, TraversalNode, CanonicalGraph, EdgeRecord
+
+def I(direction=TraversalDirection.BOTH, **policy):
+ p={'max_depth':2,'edge_budget':5000,'node_budget':5000};p.update(policy)
+ return RecoveryIntent('generate_report','gravity','@gravity','en','markdown','bounded',direction,CoverageMode.ANNOTATED,'Gravity',p)
+@pytest.fixture(scope='module')
+def api(): return API5Module()
+
+def test_t01_load_unmodified(api): assert api.healthcheck()
+def test_t02_detect_tamper(api):
+ with tempfile.TemporaryDirectory() as td:
+  td=pathlib.Path(td); shutil.copytree(ROOT/'CANON_4_3_PRESERVED',td/'CANON_4_3_PRESERVED'); shutil.copy(ROOT/'CANON_BASELINE.json',td/'CANON_BASELINE.json')
+  q=td/'CANON_4_3_PRESERVED'/'ALIAS_REGISTRY.json'; q.write_bytes(q.read_bytes()+b' ')
+  b=API5Module(_snapshot=_Snapshot(td/'CANON_4_3_PRESERVED',api.canonical_fingerprint()))
+  assert b.integrity_report()['status']=='FAIL'
+def test_t03_dimensions(api): assert api.dimension_model()=={'identity':True,'dependency':True,'chirality':True,'recursion':True,'provenance':True}
+def test_t04_context_isolation(api):
+ a,b=api.fork_request_context(),api.fork_request_context(); assert a is not b and a._request_id!=b._request_id
+def test_t05_exact_handle(api): assert api.resolve('@gravity')=='@gravity'
+def test_t06_registered_alias(api): assert api.resolve('@lorentzian_spacetime')=='@lorentzian_manifold'
+def test_t07_unknown(api):
+ with pytest.raises(Exception):api.resolve('this does not exist xyz')
+def test_t08_normalized_resolution(api): assert api.resolve('time shell')=='@time_shell'
+def test_t09_outgoing(api): assert all(e.source=='@gravity' for e in api.neighbors('@gravity',TraversalDirection.DOWNSTREAM))
+def test_t10_incoming(api): assert all(e.source=='@gravity' and e.relation.startswith('INVERSE:') for e in api.neighbors('@gravity',TraversalDirection.UPSTREAM))
+def test_t11_no_composed_direct(api):
+ es=api.neighbors('@gravity',TraversalDirection.DOWNSTREAM); assert all(e.source=='@gravity' for e in es)
+def test_t12_depth_budget(api):
+ g=api.recover_closure('@gravity',I(max_depth=0)); assert g.nodes=={'@gravity'}
+def test_t13_edge_budget(api): assert len(api.recover_closure('@gravity',I(edge_budget=1)).edges)<=1
+def test_t14_determinism(api):
+ a=api.recover_closure('@gravity',I(max_depth=1)); b=api.recover_closure('@gravity',I(max_depth=1)); assert [(e.source,e.relation,e.target) for e in a.edges]==[(e.source,e.relation,e.target) for e in b.edges]
+def test_t15_equation_text_order(api): assert api.recover_equations('@lorentzian_manifold')==api.recover_equations('@lorentzian_manifold')
+def test_t16_object_provenance(api): assert api.recover_provenance('@gravity')!=api.recover_provenance('@time_shell')
+def test_t17_missing_provenance(api):
+ n=TraversalNode('@gravity',0,None,None,0,path=('@gravity',)); assert not api.admissible(n,I(),'S0:ROOT',())
+def test_t18_chirality_deterministic(api):
+ n=TraversalNode('@gravity',1,'@time_shell','REALIZES',1,path=('@time_shell','@gravity'),relation_path=('REALIZES',)); assert api.resolve_chirality(n,I(),('p',))==api.resolve_chirality(n,I(),('p',))
+def test_t19_chirality_conflict(api):
+ n=TraversalNode('@gravity',1,'@time_shell','REALIZES',1); assert api.resolve_chirality(n,I(),('CHIRALITY_CONTRADICTION',))=='CHI:UNRESOLVED'
+def test_t20_fabricated_edge(api):
+ g=CanonicalGraph('@gravity',{'@gravity','@time_shell'},[EdgeRecord('@gravity','FAKE','@time_shell','x')]);
+ with pytest.raises(Exception):api.validate_graph(g)
+def test_t21_malformed_edge(api):
+ g=CanonicalGraph('@gravity',{'@gravity'},[EdgeRecord('@gravity','','@gravity','x')]);
+ with pytest.raises(Exception):api.validate_graph(g)
+def test_t22_noncanonical_node(api):
+ g=CanonicalGraph('@gravity',{'@gravity','@fake'},[EdgeRecord('@gravity','FAKE','@fake','x')]);
+ with pytest.raises(Exception):api.validate_graph(g)
+def test_t23_fingerprint_stable(api):
+ f=api.canonical_fingerprint(); [api.resolve('gravity') for _ in range(1000)]; assert api.canonical_fingerprint()==f
+def test_t24_concurrent_contexts(api):
+ def one(_):
+  c=api.fork_request_context(); return c.resolve('gravity'),c.canonical_fingerprint(),c._request_id
+ with ThreadPoolExecutor(max_workers=8) as ex:r=list(ex.map(one,range(32)))
+ assert len({x[2] for x in r})==32 and len({x[1] for x in r})==1
+def test_t25_integrity_report(api): assert api.integrity_report()['checked']==59
+def test_t26_protocol_surface(api):
+ for n in ('resolve','neighbors','recover_closure','recover_equations','recover_provenance','resolve_chirality','admissible','probe_subject','validate_graph','dimension_model','fork_request_context','canonical_fingerprint','healthcheck'): assert callable(getattr(api,n))
+def test_t27_selected_recoveries(api):
+ for h in ('@gravity','@time_shell','@genesis_field'): assert api.resolve(h)==h and api.recover_provenance(h)
+def test_t28_baseline_hashes(api): assert api.integrity_report()['status']=='PASS'
+def test_t29_equal_requests(api):
+ a=api.recover_closure('@gravity',I(max_depth=1));b=api.recover_closure('@gravity',I(max_depth=1));assert repr(a.edges)==repr(b.edges)
+def test_t30_no_writes(api):
+ before=api.canonical_fingerprint(); api.recover_closure('@gravity',I(max_depth=1)); assert api.canonical_fingerprint()==before and api.integrity_report()['status']=='PASS'

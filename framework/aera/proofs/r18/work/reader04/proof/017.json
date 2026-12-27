@@ -1,0 +1,2317 @@
+{
+ "Gravity/section-2-99": {
+  "unit": "Gravity/section-2-99",
+  "current": "d1616a681f19951704820a1fa60d142cb5d0a7222146e25c4b77843f959a02ef",
+  "previous": "d1616a681f19951704820a1fa60d142cb5d0a7222146e25c4b77843f959a02ef",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "284 285",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The heading introduces a stability criterion to test, not an established global result. A positive energy functional is sought for a specified linearized generator and its solution domain. Equation (2.245) bounds propagated energy by the initial energy times an allowed exponential factor. At t=0 a nonzero test requires C≥1. Uniform two-sided norm equivalence applied to differences gives the estimate in SG15-G1509, forcing uniqueness and continuous dependence on finite intervals. No solution is constructed by the bound.",
+  "challenge": "The p. 283 heading and the p. 284 continuation must be read together to recover the domain restrictions. The symbol A in the evolution is not automatically a semigroup generator. No existence assertion is licensed by its notation. For u̇=u and E=u², C=1 and α=2 give equality even though all nonzero solutions grow. The weighted rotation family of check15.py preserves energy while taking arbitrarily small Euclidean input to unit output. The p. 284 uniform upper bound rules this out.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-99~1": {
+    "body": "2.99 Stability test",
+    "pages": "284",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-99~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-99~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The heading introduces a stability criterion to test, not an established global result.",
+    "challenge": "The p. 283 heading and the p. 284 continuation must be read together to recover the domain restrictions."
+   },
+   "Gravity/section-2-99~2": {
+    "body": "For a linearized evolution 〔Gravity#1008 \\dot u=\\mathcal Au〕 , a positive energy estimate should take the form",
+    "pages": "284",
+    "formulas": "Gravity#1008",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-99~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-99~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A positive energy functional is sought for a specified linearized generator and its solution domain.",
+    "challenge": "The symbol A in the evolution is not automatically a semigroup generator. No existence assertion is licensed by its notation."
+   },
+   "Gravity/section-2-99~3": {
+    "body": "〔Gravity#1009 E[u](t) \\le C e^{\\alpha t}E[u](0) \\tag{2.245}〕",
+    "pages": "284",
+    "formulas": "Gravity#1009",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-99~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-99~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Equation (2.245) bounds propagated energy by the initial energy times an allowed exponential factor. At t=0 a nonzero test requires C≥1.",
+    "challenge": "For u̇=u and E=u², C=1 and α=2 give equality even though all nonzero solutions grow."
+   },
+   "Gravity/section-2-99~4": {
+    "body": "on the declared interval and function space. If the energy is uniformly equivalent to the square of the chosen norm and this estimate holds for differences of solutions with uniform constants, it yields uniqueness and continuous dependence there. Existence needs a separate argument. A positive growth exponent still permits exponential growth. A spectral mode calculation alone does not prove nonlinear stability.",
+    "pages": "285",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-99~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-99~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Uniform two-sided norm equivalence applied to differences gives the estimate in SG15-G1509, forcing uniqueness and continuous dependence on finite intervals. No solution is constructed by the bound.",
+    "challenge": "The weighted rotation family of check15.py preserves energy while taking arbitrarily small Euclidean input to unit output. The p. 284 uniform upper bound rules this out."
+   }
+  }
+ },
+ "Gravity/section-2-100": {
+  "unit": "Gravity/section-2-100",
+  "current": "0accda7fd69850f54138bbcf0d78a6188a33d16534665ef810b83d220b13f104",
+  "previous": "0accda7fd69850f54138bbcf0d78a6188a33d16534665ef810b83d220b13f104",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "285",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "A weighted residual is defined for matched data, without a validation claim.",
+  "challenge": "A model can supply no measurements yet still define residuals. If an entry is duplicated the covariance may be singular. A covariance with a null direction has no displayed inverse. A Gaussian fit with variable determinant also needs the normalizer. Choosing the model after inspection removes the stated primary test.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Gravity/section-2-101": {
+    "application": "The title distinguishes fitting parameters from evaluating a model’s evidence. ModelPrior is the conditional density over parameter space for a fixed model. Use a Gaussian residual law with fixed data dimension and the positive covariance stated below. Whitening gives exp(−χ²/2) times the Gaussian normalizer. Integrating the full density against the conditional prior gives the marginal data density Z. For varying covariance, retain det(C)⁻¹ᐟ² and its derivative. For model comparison, retain all model-dependent factors in the common observation measure and a proper prior. ",
+    "objection": "The p. 284 display contains both a likelihood and its prior integral. Neither is a measured result. A prior over model labels instead would not integrate against the printed parameter differential. A singular covariance would invalidate the ordinary inverse and full-dimensional density, so that case is outside (2.247). The proportionality symbol is correct within the fixed covariance likelihood. The evidence integral uses the actual likelihood, not an arbitrary rescaling. At residual zero doubling a one-dimensional width halves the peak. A determinant-one anisotropic covariance still changes the quadratic term. Both checks agree with the p. 284 caveats. "
+   }
+  },
+  "passages": {
+   "Gravity/section-2-100~1": {
+    "body": "2.100 Observational residuals",
+    "pages": "285",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-100~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-100~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The title opens the inference test rather than an observational claim.",
+    "challenge": "A model can supply no measurements yet still define residuals."
+   },
+   "Gravity/section-2-100~2": {
+    "body": "For predicted observables 〔Gravity#1010 m_i(\\vartheta)〕 , data 〔Gravity#1011 d_i〕 , and covariance 〔Gravity#1012 C〕 ,",
+    "pages": "285",
+    "formulas": "Gravity#1010 Gravity#1011 Gravity#1012",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-100~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-100~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "All entries must share a calibrated observation space. C is the covariance on that space.",
+    "challenge": "If an entry is duplicated the covariance may be singular."
+   },
+   "Gravity/section-2-100~3": {
+    "body": "〔Gravity#1013 \\chi^2(\\vartheta) =\\big(d-m(\\vartheta)\\big)^{\\mathsf T} C^{-1} \\big(d-m(\\vartheta)\\big). \\tag{2.246}〕",
+    "pages": "285",
+    "formulas": "Gravity#1013",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-100~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-100~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For positive definite C the expression in (2.246) is the squared Euclidean norm of C⁻¹ᐟ²(d−m), dimensionless after consistent calibration.",
+    "challenge": "A covariance with a null direction has no displayed inverse. A Gaussian fit with variable determinant also needs the normalizer."
+   },
+   "Gravity/section-2-100~4": {
+    "body": "A proposed experiment becomes a validation only after data, calibration, uncertainties, and an acceptance criterion are supplied.",
+    "pages": "285",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-100~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-100~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "An acceptance rule and calibration are needed to assess the fit on data.",
+    "challenge": "Choosing the model after inspection removes the stated primary test."
+   }
+  }
+ },
+ "Gravity/section-2-110": {
+  "unit": "Gravity/section-2-110",
+  "current": "1d69aae416a2b12024ef576218c86f923384628e42e46b707ca236569f79224f",
+  "previous": "1d69aae416a2b12024ef576218c86f923384628e42e46b707ca236569f79224f",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "287",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The isolated kinetic term is the contraction of a symmetric gradient product.",
+  "challenge": "Seven labels need not mean seven independent gauge charges. The metric may depend on field values without depending on the spacetime metric. An antisymmetric internal perturbation would vanish against the symmetric contracted gradients. A gauge coupling would require a connection not supplied in this density.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Gravity/section-2-111": {
+    "application": "The positive gL term gives density K+U and pressure K−U. The isolated null contraction is nonnegative for a positive semidefinite internal metric. Use (2.256) with the chapter signature and Hilbert normalization.",
+    "objection": "Do not transfer positivity to a different sector. Metric-dependent coefficients would contribute additional variational terms. Vary a pure constant potential to isolate the determinant sign. Using the covariant-metric convention without index conversion changes the sign. A constant field gives −U g, as required. A negative field-space eigenvalue can reverse the null inequality along that component, so symmetry alone does not suffice. The velocities are a state evaluation. They cannot certify an evolution or the stability of mixed kinetic terms."
+   },
+   "Mass/section-6-22": {
+    "application": "The local action form and eight-entry historical comparison are properly delimited. The source examples use the Hilbert convention (1.363), sector tensors (1.376)–(1.379) and isolated chromatic density (2.256).",
+    "objection": "Historical counts are scoped, and the c-dependent source factor passes a variation test. The source examples use the Hilbert convention (1.363), sector tensors (1.376)–(1.379) and isolated chromatic density (2.256)."
+   }
+  },
+  "passages": {
+   "Gravity/section-2-110~1": {
+    "body": "2.110 Multi-component chromatic field",
+    "pages": "287",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-110~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-110~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The sector is multi-component.",
+    "challenge": "Seven labels need not mean seven independent gauge charges."
+   },
+   "Gravity/section-2-110~2": {
+    "body": "The field 〔Gravity#1636 \\boldsymbol\\chi=\\mathrm{ChromField}〕 has seven components 〔Gravity#1044 \\mathrm{ChromField}_a〕 . For the symmetric field-space metric 〔Gravity#1045 \\mathrm{ChromMetric}^{ab}(\\boldsymbol\\chi)〕 and potential 〔Gravity#1046 U〕 , the isolated density 〔Gravity#1637 \\mathcal L_\\chi=\\mathrm{ChromLag}〕 of (2.24) is",
+    "pages": "287",
+    "formulas": "Gravity#1636 Gravity#1044 Gravity#1045 Gravity#1046 Gravity#1637",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-110~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-110~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Field and spacetime indices belong to different spaces.",
+    "challenge": "The metric may depend on field values without depending on the spacetime metric."
+   },
+   "Gravity/section-2-110~3": {
+    "body": "〔Gravity#1047 \\mathcal L_\\chi=-\\frac12\\mathrm{ChromMetric}^{ab}(\\boldsymbol\\chi)g^{\\mu\\nu}\\partial_\\mu\\mathrm{ChromField}_a\\partial_\\nu\\mathrm{ChromField}_b-U(\\boldsymbol\\chi). \\tag{2.256}〕",
+    "pages": "287",
+    "formulas": "Gravity#1047",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-110~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-110~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The product contracts two internal slots and two spacetime slots to give a scalar with potential subtracted.",
+    "challenge": "An antisymmetric internal perturbation would vanish against the symmetric contracted gradients."
+   },
+   "Gravity/section-2-110~4": {
+    "body": "This supersedes the historical unspecified covariant-derivative model. No gauge connection is added from the name chromatic. The field-space metric and potential are inputs of each numerical instance.",
+    "pages": "287",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-110~4"
+    ],
+    "reference": "graph/source-judgments.json",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "The notation does not introduce gauge transport. The isolated kinetic term is the contraction of a symmetric gradient product.",
+    "challenge": "A gauge coupling would require a connection not supplied in this density. Seven labels need not mean seven independent gauge charges. The metric may depend on field values without depending on the spacetime metric. An antisymmetric internal perturbation would vanish against the symmetric contracted gradients. A gauge coupling would require a connection not supplied in this density."
+   }
+  }
+ },
+ "Gravity/section-2-101": {
+  "unit": "Gravity/section-2-101",
+  "current": "3ad446ae1a1eb60653e4e352df92af915af91e68d38d5bedd5a4d392ea2b2c92",
+  "previous": "3ad446ae1a1eb60653e4e352df92af915af91e68d38d5bedd5a4d392ea2b2c92",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "285",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The title distinguishes fitting parameters from evaluating a model’s evidence. ModelPrior is the conditional density over parameter space for a fixed model. Use a Gaussian residual law with fixed data dimension and the positive covariance stated below. Whitening gives exp(−χ²/2) times the Gaussian normalizer. Integrating the full density against the conditional prior gives the marginal data density Z. For varying covariance, retain det(C)⁻¹ᐟ² and its derivative. For model comparison, retain all model-dependent factors in the common observation measure and a proper prior. ",
+  "challenge": "The p. 284 display contains both a likelihood and its prior integral. Neither is a measured result. A prior over model labels instead would not integrate against the printed parameter differential. A singular covariance would invalidate the ordinary inverse and full-dimensional density, so that case is outside (2.247). The proportionality symbol is correct within the fixed covariance likelihood. The evidence integral uses the actual likelihood, not an arbitrary rescaling. At residual zero doubling a one-dimensional width halves the peak. A determinant-one anisotropic covariance still changes the quadratic term. Both checks agree with the p. 284 caveats. ",
+  "premises": {
+   "Gravity/section-2-100": {
+    "result": "A weighted residual is defined for matched data, without a validation claim.",
+    "application": "The title distinguishes fitting parameters from evaluating a model’s evidence. ModelPrior is the conditional density over parameter space for a fixed model. Use a Gaussian residual law with fixed data dimension and the positive covariance stated below. Whitening gives exp(−χ²/2) times the Gaussian normalizer. Integrating the full density against the conditional prior gives the marginal data density Z. For varying covariance, retain det(C)⁻¹ᐟ² and its derivative. For model comparison, retain all model-dependent factors in the common observation measure and a proper prior. ",
+    "challenge": "The p. 284 display contains both a likelihood and its prior integral. Neither is a measured result. A prior over model labels instead would not integrate against the printed parameter differential. A singular covariance would invalidate the ordinary inverse and full-dimensional density, so that case is outside (2.247). The proportionality symbol is correct within the fixed covariance likelihood. The evidence integral uses the actual likelihood, not an arbitrary rescaling. At residual zero doubling a one-dimensional width halves the peak. A determinant-one anisotropic covariance still changes the quadratic term. Both checks agree with the p. 284 caveats. ",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-101~1": {
+    "body": "2.101 Likelihood and model comparison",
+    "pages": "285",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-101~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-101~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The title distinguishes fitting parameters from evaluating a model’s evidence.",
+    "challenge": "The p. 284 display contains both a likelihood and its prior integral. Neither is a measured result."
+   },
+   "Gravity/section-2-101~2": {
+    "body": "ModelPrior gives the prior density of the parameters conditional on the chosen model.",
+    "pages": "285",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-101~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-101~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "ModelPrior is the conditional density over parameter space for a fixed model.",
+    "challenge": "A prior over model labels instead would not integrate against the printed parameter differential."
+   },
+   "Gravity/section-2-101~3": {
+    "body": "For Gaussian residuals,",
+    "pages": "285",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-101~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-101~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Use a Gaussian residual law with fixed data dimension and the positive covariance stated below.",
+    "challenge": "A singular covariance would invalidate the ordinary inverse and full-dimensional density, so that case is outside (2.247)."
+   },
+   "Gravity/section-2-101~4": {
+    "body": "〔Gravity#1014 \\mathcal L(d\\mid\\vartheta,\\mathcal M) \\propto \\exp\\!\\left[-\\frac12\\chi^2(\\vartheta)\\right], \\qquad Z_{\\mathcal M} =\\int\\mathcal L\\,\\mathrm{ModelPrior}(\\vartheta\\mid\\mathcal M)\\,d\\vartheta. \\tag{2.247}〕",
+    "pages": "285",
+    "formulas": "Gravity#1014",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-101~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-101~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Whitening gives exp(−χ²/2) times the Gaussian normalizer. Integrating the full density against the conditional prior gives the marginal data density Z.",
+    "challenge": "The proportionality symbol is correct within the fixed covariance likelihood. The evidence integral uses the actual likelihood, not an arbitrary rescaling."
+   },
+   "Gravity/section-2-101~5": {
+    "body": "Equation (2.247) assumes a Gaussian model and parameter-independent positive-definite covariance. If 〔Gravity#1015 C=C(\\vartheta)〕 , retain the normalization 〔Gravity#1016 \\mathcal L\\propto[\\det C(\\vartheta)]^{-1/2}\\exp[-\\chi^2/2]〕 as well as its derivatives. For evidence use a proper prior and the fully normalized likelihood on a common data space, with a finite integral. Even a parameter-independent factor must be kept if it varies across models. For example, at zero residual a one-dimensional Gaussian of twice the standard deviation has half the density.",
+    "pages": "285",
+    "formulas": "Gravity#1015 Gravity#1016",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-101~5"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-101~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For varying covariance, retain det(C)⁻¹ᐟ² and its derivative. For model comparison, retain all model-dependent factors in the common observation measure and a proper prior.",
+    "challenge": "At residual zero doubling a one-dimensional width halves the peak. A determinant-one anisotropic covariance still changes the quadratic term. Both checks agree with the p. 284 caveats."
+   }
+  }
+ },
+ "Gravity/section-2-111": {
+  "unit": "Gravity/section-2-111",
+  "current": "610ef59f2c46280662123fedc85241e6fc37ca8b44cbb8f5ccda92cdd5082531",
+  "previous": "610ef59f2c46280662123fedc85241e6fc37ca8b44cbb8f5ccda92cdd5082531",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "287 288",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The positive gL term gives density K+U and pressure K−U. The isolated null contraction is nonnegative for a positive semidefinite internal metric. Use (2.256) with the chapter signature and Hilbert normalization.",
+  "challenge": "Do not transfer positivity to a different sector. Metric-dependent coefficients would contribute additional variational terms. Vary a pure constant potential to isolate the determinant sign. Using the covariant-metric convention without index conversion changes the sign. A constant field gives −U g, as required. A negative field-space eigenvalue can reverse the null inequality along that component, so symmetry alone does not suffice. The velocities are a state evaluation. They cannot certify an evolution or the stability of mixed kinetic terms.",
+  "premises": {
+   "Gravity/section-2-110": {
+    "result": "The isolated kinetic term is the contraction of a symmetric gradient product.",
+    "application": "The positive gL term gives density K+U and pressure K−U. The isolated null contraction is nonnegative for a positive semidefinite internal metric. Use (2.256) with the chapter signature and Hilbert normalization.",
+    "challenge": "Do not transfer positivity to a different sector. Metric-dependent coefficients would contribute additional variational terms. Vary a pure constant potential to isolate the determinant sign. Using the covariant-metric convention without index conversion changes the sign. A constant field gives −U g, as required. A negative field-space eigenvalue can reverse the null inequality along that component, so symmetry alone does not suffice. The velocities are a state evaluation. They cannot certify an evolution or the stability of mixed kinetic terms.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Chirality/section-7-22": {
+    "application": "The field-density contraction and the kinetic, gradient and potential decomposition agree over the declared observer family. The covariant tensor in (2.258) is exactly (7.24) and the illustrative event and gradients come from Figure 7.13.",
+    "objection": "The page-702 components, independent contraction and boost asymmetry are consistent. Positivity requires the stated potential bound. The covariant tensor in (2.258) is exactly (7.24) and the illustrative event and gradients come from Figure 7.13."
+   },
+   "Chirality/section-7-23": {
+    "application": "The signs of balance and exchange follow from the action. Positivity and physical predictions are separate. Compared (2.30), (2.32), (2.34), (2.258) and their contractions.",
+    "objection": "It does not give transfer functions. Different background choices can modify the decomposition. No averaging rule makes the remainder automatically mean zero. With a nontrivial lapse the stated time equation needs proper-time conversion. For one canonical free homogeneous scalar in flat space this gives F=φ̈. A wrong potential sign would turn a positive mass into an inverted oscillator. At constant scale the volume term vanishes while kinetic-derivative terms need not. A time-independent configuration at a noncritical potential point can satisfy the energy identity without the field equation. The converse fails. Dropping the field derivative of K gives an extra half cubic, exposed for a scalar with K=1+φ². A nonzero coupling parameter does not imply a nonzero energy transfer at every instant. Setting γ=0 or all χ̇c=0 gives zero transfer. Mere τ̇=0 at one instant is insufficient if τ̈ is nonzero. A singular kinetic matrix may still obey this contraction without defining unique evolution. Two observer choices for the same tensor need not produce the same perturbation. No observable spectrum follows from the split."
+   }
+  },
+  "passages": {
+   "Gravity/section-2-111~1": {
+    "body": "2.111 Chromatic stress-energy output",
+    "pages": "287",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-111~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-111~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The stress is a variational output.",
+    "challenge": "Do not transfer positivity to a different sector."
+   },
+   "Gravity/section-2-111~2": {
+    "body": "Keep 〔Gravity#1638 \\boldsymbol\\chi〕 fixed. Assume 〔Gravity#1639 \\mathrm{ChromMetric}^{ab}(\\boldsymbol\\chi)〕 and 〔Gravity#1640 U(\\boldsymbol\\chi)〕 are independent of the spacetime metric. The 〔Gravity#1048 \\chi〕 on 〔Gravity#1049 S_\\chi〕 and 〔Gravity#1050 T^{(\\chi)}_{\\mu\\nu}〕 labels this sector. Varying the determinant and kinetic contraction gives",
+    "pages": "287",
+    "formulas": "Gravity#1638 Gravity#1639 Gravity#1640 Gravity#1048 Gravity#1049 Gravity#1050",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-111~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-111~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Holding fields fixed removes variations of their ordinary partials.",
+    "challenge": "Metric-dependent coefficients would contribute additional variational terms."
+   },
+   "Gravity/section-2-111~3": {
+    "body": "〔Gravity#1051 \\delta S_\\chi=-\\tfrac12\\int\\sqrt{-g}\\,[\\mathrm{ChromMetric}^{ab}\\partial_\\mu\\mathrm{ChromField}_a\\partial_\\nu\\mathrm{ChromField}_b+g_{\\mu\\nu}\\mathrm{ChromLag}]\\delta g^{\\mu\\nu}\\,d^4x. \\tag{2.257}〕",
+    "pages": "287",
+    "formulas": "Gravity#1051",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-111~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-111~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "δ√−g=−√−g gμν δg^μν/2 combines with the explicit kinetic variation to give (2.257).",
+    "challenge": "Vary a pure constant potential to isolate the determinant sign."
+   },
+   "Gravity/section-2-111~4": {
+    "body": "Therefore the authorized current source is",
+    "pages": "287",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-111~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-111~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Multiply the density coefficient by minus two over the volume factor.",
+    "challenge": "Using the covariant-metric convention without index conversion changes the sign."
+   },
+   "Gravity/section-2-111~5": {
+    "body": "〔Gravity#1052 T^{(\\chi)}_{\\mu\\nu}=\\mathrm{ChromMetric}^{ab}\\partial_\\mu\\mathrm{ChromField}_a\\partial_\\nu\\mathrm{ChromField}_b+g_{\\mu\\nu}\\mathrm{ChromLag}. \\tag{2.258}〕",
+    "pages": "287",
+    "formulas": "Gravity#1052",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-111~5"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-111~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The free slots are symmetric by exchange of the internal dummy pair.",
+    "challenge": "A constant field gives −U g, as required."
+   },
+   "Gravity/section-2-111~6": {
+    "body": "The plus sign supersedes the historical minus sign. On a homogeneous background it yields 〔Gravity#1053 \\rho_\\chi=\\frac12\\mathrm{ChromMetric}^{ab}\\dot{\\mathrm{ChromField}}_a\\dot{\\mathrm{ChromField}}_b+U〕 and 〔Gravity#1054 p_\\chi=\\frac12\\mathrm{ChromMetric}^{ab}\\dot{\\mathrm{ChromField}}_a\\dot{\\mathrm{ChromField}}_b-U〕 . Positive-semidefinite 〔Gravity#1055 \\mathrm{ChromMetric}〕 implies the null-energy inequality for this isolated minimally coupled sector; it does not certify every interacting sector.",
+    "pages": "287",
+    "formulas": "Gravity#1053 Gravity#1054 Gravity#1055",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-111~6"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-111~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "In a rest frame T00=2K−(K−U), while the spatial diagonal is K−U. A null contraction leaves the quadratic form in directional derivatives.",
+    "challenge": "A negative field-space eigenvalue can reverse the null inequality along that component, so symmetry alone does not suffice."
+   },
+   "Gravity/section-2-111~7": {
+    "body": "Figure 2.41. Scalar kinetic and potential terms give different pressures. For the ordinary minimally coupled scalar, the supplied Lagrangian −½(grad φ)²-V gives the Hilbert tensor in equation 2.253. The operative phase action is separately L τ =-β(grad τ)²/2-W τ with W τ =ζ V, retaining ζ=1/2 for the displayed Module 4 branch and ζ=1 for its separately supplied branch. The seven-component chromatic action uses its own symmetric field-space G and potential U; no gauge connection is inferred from its name. Its authorized tensor contains +g μν L χ . On a homogeneous background, K=½ G ab 〔Gravity#1557 \\dot\\chi^a\\dot\\chi^b〕 yields ρ=K+U and p=K-U. The left plot fixes U=1 while varying K. The right declared fixture uses diagonal G =(1,0.8,1.2,0.7,1.1,0.9,1.3) and velocities (0.8,0.5,0.3,-0.4,0.2,-0.6,0.1), showing all seven kinetic contributions. These are algebraic evaluations at a field state, not dynamical solutions. Positive G establishes the isolated minimally coupled sector's null contraction, not stability or every interacting sector. Conditions: Homogeneous scalar evaluation; U=1 for the left graph; Seven positive diagonal G entries and seven velocities explicitly declared; no six-basin assignment; Actual phase branches retained; isolated tensor is distinct from complete mixed action. Calculated action-compatible scalar examples. §2.111",
+    "pages": "288",
+    "formulas": "Gravity#1557",
+    "figures": "AERA-V02-0078",
+    "originals": [
+     "Gravity/section-2-111~7"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-111~7",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The seven weighted half-squares are 0.32, 0.10, 0.054, 0.056, 0.022, 0.162 and 0.0065, totaling 0.7205. At U=1 the plotted left curves have intercepts +1 and −1.",
+    "challenge": "The velocities are a state evaluation. They cannot certify an evolution or the stability of mixed kinetic terms."
+   }
+  }
+ },
+ "Gravity/section-2-107": {
+  "unit": "Gravity/section-2-107",
+  "current": "04c354746f29cfd91264e7027df2eefb622f69dbc2c8849072670151e422104b",
+  "previous": "04c354746f29cfd91264e7027df2eefb622f69dbc2c8849072670151e422104b",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "286",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The scalar stress follows from the specific action and preserves both the kinetic coefficient and potential sign. Apply Hilbert variation (2.22) with the indicated minimally coupled scalar density.",
+  "challenge": "The minimal scalar passes the static-potential and homogeneous-kinetic sign tests. Apply Hilbert variation (2.22) with the indicated minimally coupled scalar density.",
+  "premises": {
+   "Gravity/section-2-9": {
+    "result": "The source must carry tensor components. Hilbert variation requires the sector action and admissible fields. Linearity of variation gives the stress sum for additive actions. A metric-dependent interaction contributes a further derivative. β multiplies phase kinetic energy while V has its own normalization. The prefactor −1/2 multiplies both terms in (2.23). Field-space metric symmetry ensures a symmetric gradient product after contracting internal indices. The kinetic contraction contains one inverse spacetime metric. U enters with weight −1. The determinant derivative is negative when varying the inverse metric. Applying −2 to the kinetic derivative yields the positive gradient dyad. The volume derivative contributes +gL in both sectors. At unit lapse and zero shift the normal kinetic contribution K minus L=K/2−U yields density K/2+U. The isolated phase potential is V/2. Adding couplings requires varying the entire action. Independent matter and ER actions must produce the proposed stress before testing Einstein correspondence. The branch requires Einstein balance, total conservation and vanishing correction. Constant coupling and Λ also relate the first two by Bianchi. A metric candidate does not evaluate the source-specific correction. ",
+    "application": "The scalar stress follows from the specific action and preserves both the kinetic coefficient and potential sign. Apply Hilbert variation (2.22) with the indicated minimally coupled scalar density.",
+    "challenge": "The minimal scalar passes the static-potential and homogeneous-kinetic sign tests. Apply Hilbert variation (2.22) with the indicated minimally coupled scalar density.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-107~1": {
+    "body": "2.107 Scalar-field tensor",
+    "pages": "286",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-107~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-107~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The field is a conventional real scalar.",
+    "challenge": "There is no claim of a free scalar gravity instance here."
+   },
+   "Gravity/section-2-107~2": {
+    "body": "For a real scalar field with",
+    "pages": "286",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-107~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-107~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Hold φ fixed during metric differentiation.",
+    "challenge": "Complex scalar conventions would require different field counting."
+   },
+   "Gravity/section-2-107~3": {
+    "body": "〔Gravity#1030 \\mathcal L_\\phi =-\\frac12g^{\\mu\\nu}\\partial_\\mu\\phi\\partial_\\nu\\phi -V(\\phi), \\tag{2.252}〕",
+    "pages": "286",
+    "formulas": "Gravity#1030",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-107~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-107~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The inverse metric enters the Lagrangian once through its symmetric gradient contraction. V has no explicit metric dependence.",
+    "challenge": "A curvature coupling would vary with derivatives of the metric and is absent from (2.252)."
+   },
+   "Gravity/section-2-107~4": {
+    "body": "The stress tensor is",
+    "pages": "286",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-107~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-107~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The action includes √−g in the adopted convention.",
+    "challenge": "Replacing the Hilbert derivative by partial differentiation of ℒ alone would miss the measure term."
+   },
+   "Gravity/section-2-107~5": {
+    "body": "〔Gravity#1031 T^{(\\phi)}_{\\mu\\nu} =\\partial_\\mu\\phi\\partial_\\nu\\phi -g_{\\mu\\nu} \\left(\\frac12\\partial_\\alpha\\phi\\partial^\\alpha\\phi+V(\\phi)\\right). \\tag{2.253}〕",
+    "pages": "286",
+    "formulas": "Gravity#1031",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-107~5"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-107~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Multiplication by −2 converts −∂μφ∂νφ/2 to the positive term. Varying the determinant adds gμνℒφ yielding (2.253).",
+    "challenge": "With constant field T₀₀=V; with homogeneous varying field the kinetic addition is φ̇²/2 and the pressure subtracts V."
+   },
+   "Gravity/section-2-107~6": {
+    "body": "They illustrate that a field definition, Lagrangian, and tensor output must be supplied together.",
+    "pages": "286",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-107~6"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-107~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The mapping is action dependent; this example supplies no kinetic coefficient for another field.",
+    "challenge": "Changing the potential changes stress even at fixed derivatives, confirming the dependence on the action."
+   }
+  }
+ },
+ "Gravity/section-2-88": {
+  "unit": "Gravity/section-2-88",
+  "current": "244b96293ede91c40ff2e28bc4e64aab4c56ad45e2e81ea033cd654bf61dce55",
+  "previous": "244b96293ede91c40ff2e28bc4e64aab4c56ad45e2e81ea033cd654bf61dce55",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "281",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The scalar is twice sectional curvature on the round two-sphere. Use the two-dimensional sectional curvature computed after (2.138).",
+  "challenge": "The sign and factor two agree with the sphere fixture. Use the two-dimensional sectional curvature computed after (2.138).",
+  "premises": {
+   "Gravity/section-2-42": {
+    "result": "Frame curvature, Bianchi symmetry, hypersurface signs, sectional curvature and the octant transport check all agree for the admitted geometry. The sign of R and metric-compatible torsion-free connection come from §§2.8, 2.25. Compare (2.137) to the extrinsic-curvature convention of §2.38.",
+    "application": "The scalar is twice sectional curvature on the round two-sphere. Use the two-dimensional sectional curvature computed after (2.138).",
+    "challenge": "The sign and factor two agree with the sphere fixture. Use the two-dimensional sectional curvature computed after (2.138).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-88~1": {
+    "body": "2.88 Round-sphere geometry",
+    "pages": "281",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-88~1"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-88~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This is an intrinsic round-sphere comparison.",
+    "challenge": "This is a two-dimensional surface, not the ambient flat three-space."
+   },
+   "Gravity/section-2-88~2": {
+    "body": "For a round two-sphere of radius 〔Gravity#944 a〕 ,",
+    "pages": "281",
+    "formulas": "Gravity#944",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-88~2"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-88~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Radius a is positive and polar coordinates are used off the poles.",
+    "challenge": "Scaling a by two should quarter the intrinsic curvature."
+   },
+   "Gravity/section-2-88~3": {
+    "body": "〔Gravity#945 ds^2=a^2\\left(d\\theta^2+\\sin^2\\theta\\,d\\phi^2\\right), \\qquad R=\\frac{2}{a^2}. \\tag{2.234}〕",
+    "pages": "281",
+    "formulas": "Gravity#945",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-88~3"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-88~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The determinant is a⁴sin²θ. The two independent-order contractions of Rθφθφ=a²sin²θ each give 1/a². Thus scalar curvature is 2/a².",
+    "challenge": "For a=1 the integral of R over the area 4π is 8π, twice the Gaussian curvature integral. This distinguishes scalar from sectional curvature."
+   },
+   "Gravity/section-2-88~4": {
+    "body": "The standard sphere formula supplies context but is not claimed as an exact native equation.",
+    "pages": "281",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-88~4"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-88~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The metric here concerns an explicitly specified comparison surface, not an assumed sphere within a native model.",
+    "challenge": "No quantity in (2.234) is a source-selection law."
+   }
+  }
+ },
+ "Gravity/section-2-109": {
+  "unit": "Gravity/section-2-109",
+  "current": "d9ee420c1239934c4545e824644796713fb2c9ee0fc916ec3fd4bd0c9b5e6b37",
+  "previous": "d9ee420c1239934c4545e824644796713fb2c9ee0fc916ec3fd4bd0c9b5e6b37",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "287",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The generic phase example is distinct from the native branch selection and coupled dynamics. Compare the selected phase branch in (2.27), complete residuals (2.29)–(2.33) and (1.378) for the Hilbert stress.",
+  "challenge": "The potential branches retain their distinct coefficients, and the operative interacting residuals remain identifiable. Compare the selected phase branch in (2.27), complete residuals (2.29)–(2.33) and (1.378) for the Hilbert stress.",
+  "premises": {
+   "Graviton/section-1-253": {
+    "result": "Chromatic stress, phase branch and coupled conservation agree with the action. The ER summand still needs its own action. The full scalar density fixes the uncoupled and mixed terms and the definition of residuals. §2.10 also supplies the fixed-gain and smoothness assumptions.",
+    "application": "The generic phase example is distinct from the native branch selection and coupled dynamics. Compare the selected phase branch in (2.27), complete residuals (2.29)–(2.33) and (1.378) for the Hilbert stress.",
+    "challenge": "The potential branches retain their distinct coefficients, and the operative interacting residuals remain identifiable. Compare the selected phase branch in (2.27), complete residuals (2.29)–(2.33) and (1.378) for the Hilbert stress.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-10": {
+    "result": "The coupled scalar equations and conservation identity follow with derivative and boundary conditions retained. The positive kinetic region is local. §2.9 fixes the Hilbert convention and phase normalization. The alias in §1.28 is a matching use, not a premise for the independently defined coefficient here.",
+    "application": "The generic phase example is distinct from the native branch selection and coupled dynamics. Compare the selected phase branch in (2.27), complete residuals (2.29)–(2.33) and (1.378) for the Hilbert stress.",
+    "challenge": "The potential branches retain their distinct coefficients, and the operative interacting residuals remain identifiable. Compare the selected phase branch in (2.27), complete residuals (2.29)–(2.33) and (1.378) for the Hilbert stress.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-109~1": {
+    "body": "2.109 Phase-field sector",
+    "pages": "287",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-109~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-109~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The two uses of phase are partitioned by action.",
+    "challenge": "The generic θ need not be identical to native τ."
+   },
+   "Gravity/section-2-109~2": {
+    "body": "For a phase variable 〔Gravity#1034 \\theta〕 , a generic effective action may be written",
+    "pages": "287",
+    "formulas": "Gravity#1034",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-109~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-109~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "θ is an example variable with an unspecified coefficient and potential.",
+    "challenge": "No periodicity or compact target follows solely from a variable named phase."
+   },
+   "Gravity/section-2-109~3": {
+    "body": "〔Gravity#1035 S_\\theta =\\int_M \\left[-\\frac{f^2}{2} g^{\\mu\\nu}\\partial_\\mu\\theta\\partial_\\nu\\theta -U(\\theta)\\right] \\sqrt{-g}\\,d^4x. \\tag{2.255}〕",
+    "pages": "287",
+    "formulas": "Gravity#1035",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-109~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-109~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For constant f, variation of (2.255) would give f²□θ−U′=0; its algebraic shape alone does not fix any coefficients.",
+    "challenge": "With f=0 this template loses its kinetic derivative. It cannot define a general healthy phase theory without further conditions."
+   },
+   "Gravity/section-2-109~4": {
+    "body": "Equation (2.255) is an effective-field schema. The recovered metadata do not fix 〔Gravity#1036 f〕 , 〔Gravity#1037 U〕 , or the physical domain of 〔Gravity#1038 \\theta〕 .",
+    "pages": "287",
+    "formulas": "Gravity#1036 Gravity#1037 Gravity#1038",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-109~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-109~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The caution correctly withholds a numerical f, potential and physical domain from the illustrative action.",
+    "challenge": "Identical field notation can support several choices of U and f. The text deliberately distinguishes them."
+   },
+   "Gravity/section-2-109~5": {
+    "body": "The operative native phase action is 〔Gravity#1039 \\mathcal L_\\tau=-\\beta(\\partial\\tau)^2/2-W_\\tau〕 , with 〔Gravity#1040 W_\\tau=\\zeta V〕 . The displayed Module 4 action selects 〔Gravity#1041 \\zeta=1/2〕 ; the separately supplied 〔Gravity#1042 -V〕 branch selects 〔Gravity#1043 \\zeta=1〕 . Its stress is (1.378), and its coupled evolution uses equations (2.29)–(2.33). The old reduced printed equations are superseded for this action, rather than retained as an unresolved operative alternative. Neither branch changes the authorized chromatic plus sign.",
+    "pages": "287",
+    "formulas": "Gravity#1039 Gravity#1040 Gravity#1041 Gravity#1042 Gravity#1043",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-109~5"
+    ],
+    "reference": "graph/source-judgments.json",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Using Wτ=ζV gives τ residual β□τ−ζV′ plus the coupling divergence. The pure τ stress βdτ⊗dτ+gℒτ is exactly (1.378). The special choice ζ=1/2 changes the potential contribution, not the chromatic measure sign. The generic phase example is distinct from the native branch selection and coupled dynamics. Compare the selected phase branch in (2.27), complete residuals (2.29)–(2.33) and (1.378) for the Hilbert stress.",
+    "challenge": "For V=τ², ζ=1/2 yields W′=τ while ζ=1 gives W′=2τ. This tests the factor of two against both branches without changing the chromatic Hilbert variation. The potential branches retain their distinct coefficients, and the operative interacting residuals remain identifiable. Compare the selected phase branch in (2.27), complete residuals (2.29)–(2.33) and (1.378) for the Hilbert stress."
+   }
+  }
+ },
+ "Gravity/section-2-105": {
+  "unit": "Gravity/section-2-105",
+  "current": "0e354645949f17f38021e1eb27ffce6ec7bb13cb368ed57cb187c81d3ae7ef04",
+  "previous": "0e354645949f17f38021e1eb27ffce6ec7bb13cb368ed57cb187c81d3ae7ef04",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "286",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The contraction and sign recover density and spatial flux relative to u. The observer rest-frame projections specialize the h and q aliases now explicit in §2.41.",
+  "challenge": "The signs recover j of (2.122) when u=n. The observer rest-frame projections specialize the h and q aliases now explicit in §2.41.",
+  "premises": {
+   "Gravity/section-2-41": {
+    "result": "Pressure and anisotropy are the scalar and trace-free spatial parts. The exchange sum is equivalent to conservation only for a complete split. Use the metric projector and spatial stress projections (2.121)–(2.122) in the local frame of u, the Hilbert normalization (2.22) and applied scalar action (2.27)–(2.30).",
+    "application": "The contraction and sign recover density and spatial flux relative to u. The observer rest-frame projections specialize the h and q aliases now explicit in §2.41.",
+    "challenge": "The signs recover j of (2.122) when u=n. The observer rest-frame projections specialize the h and q aliases now explicit in §2.41.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Gravity/section-2-106": {
+    "application": "The decomposition has ten independent real components for symmetric stress in four dimensions. Equations (2.250) and (2.131) supply u,h,ρ,q and the trace subtraction.",
+    "objection": "Trace and observer contractions recover the original local fields. Equations (2.250) and (2.131) supply u,h,ρ,q and the trace subtraction."
+   },
+   "Gravity/section-2-118": {
+    "application": "The arrows distinguish information required at each step. They do not determine a unique metric solution. Use Hilbert stress from the specified action and its observer split in (2.250)–(2.251).",
+    "objection": "The display is an input contract, not an autonomous solution operator. Use Hilbert stress from the specified action and its observer split in (2.250)–(2.251)."
+   }
+  },
+  "passages": {
+   "Gravity/section-2-105~1": {
+    "body": "2.105 Observer decomposition",
+    "pages": "286",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-105~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-105~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The observer determines a frame-dependent split.",
+    "challenge": "Different observers need not measure the same flux."
+   },
+   "Gravity/section-2-105~2": {
+    "body": "Relative to a unit timelike field 〔Gravity#1023 u^\\mu〕 , define",
+    "pages": "286",
+    "formulas": "Gravity#1023",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-105~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-105~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "u²=−1 with c=1, so h is the positive spatial restriction.",
+    "challenge": "If u were null, h would not be this rest projector."
+   },
+   "Gravity/section-2-105~3": {
+    "body": "〔Gravity#1024 \\rho=T_{\\mu\\nu}u^\\mu u^\\nu, \\qquad q_\\alpha=-h_\\alpha{}^\\mu T_{\\mu\\nu}u^\\nu, \\qquad h_{\\mu\\nu}=g_{\\mu\\nu}+u_\\mu u_\\nu. \\tag{2.250}〕",
+    "pages": "286",
+    "formulas": "Gravity#1024",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-105~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-105~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "By h(u)=0 the displayed q is orthogonal to u. Contracting the tensor twice with u removes all mixed terms.",
+    "challenge": "In the rest frame h00=0 and q_i=−T_i0, giving the illustrated (2.131) convention."
+   },
+   "Gravity/section-2-105~4": {
+    "body": "Energy density 〔Gravity#1025 \\rho〕 , spatial energy flux 〔Gravity#1026 q_\\alpha〕 , and the full tensor have different information content.",
+    "pages": "286",
+    "formulas": "Gravity#1025 Gravity#1026",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-105~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-105~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "In an adapted orthonormal frame T₀₀ and T₀ᵢ determine these four quantities. The six independent spatial entries remain.",
+    "challenge": "Adding trace-free spatial stress leaves both ρ and q unchanged."
+   }
+  }
+ },
+ "Gravity/section-2-108": {
+  "unit": "Gravity/section-2-108",
+  "current": "92e10a31a1af9a56ac785d647c5e1abc61a7f81973ed6edba0fd56899cef5530",
+  "previous": "92e10a31a1af9a56ac785d647c5e1abc61a7f81973ed6edba0fd56899cef5530",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "286 287",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The electromagnetic stress retains the stated action normalization without being imported into chromatic dynamics. Use (2.164) with the conventional −F²/4 normalization indicated earlier.",
+  "challenge": "The conventional comparison inherits its action and does not force a chromatic Yang–Mills identification. Use (2.164) with the conventional −F²/4 normalization indicated earlier.",
+  "premises": {
+   "Gravity/section-2-50": {
+    "result": "The trace and normalization follow from metric variation. The projected-current example disproves any automatic conservation implication. Use the Hilbert convention and keep the specific native interacting scalar action of §2.10 separate from the Maxwell example.",
+    "application": "The electromagnetic stress retains the stated action normalization without being imported into chromatic dynamics. Use (2.164) with the conventional −F²/4 normalization indicated earlier.",
+    "challenge": "The conventional comparison inherits its action and does not force a chromatic Yang–Mills identification. Use (2.164) with the conventional −F²/4 normalization indicated earlier.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-108~1": {
+    "body": "2.108 Gauge-field energy",
+    "pages": "286",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-108~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-108~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The example concerns the electromagnetic type.",
+    "challenge": "The phrase gauge-field energy does not determine the model."
+   },
+   "Gravity/section-2-108~2": {
+    "body": "For an electromagnetic-type field strength 〔Gravity#1032 F_{\\mu\\nu}〕 ,",
+    "pages": "286",
+    "formulas": "Gravity#1032",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-108~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-108~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Read F as the specified antisymmetric tensor of §2.50, varied at fixed lower indices.",
+    "challenge": "A nonlinear electromagnetic action would have different prefactors; §2.50 states which is used."
+   },
+   "Gravity/section-2-108~3": {
+    "body": "〔Gravity#1033 T^{(F)}_{\\mu\\nu} =F_{\\mu\\alpha}F_\\nu{}^\\alpha -\\frac14g_{\\mu\\nu}F_{\\alpha\\beta}F^{\\alpha\\beta}. \\tag{2.254}〕",
+    "pages": "286",
+    "formulas": "Gravity#1033",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-108~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-108~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Variation of both raised indices produces the contracted first term and the measure contributes −gμνF²/4, in agreement with (2.164). The corrected Fig. 2.28 keeps the trace-free condition on the Maxwell side distinct from the barred implication on the projector side. With the plotted example F²=2(.49−1)=−1.02, and T₀₀=1−.255=.745 from this formula. The sign in (2.254) therefore agrees with both panels’ intended roles.",
+    "challenge": "Trace contraction gives F²−4F²/4=0, checking the sign in four dimensions. Now set E=0 and B≠0. The first term of T₀₀ vanishes, leaving B²/2, so no term from the adjacent projection demonstration or the graphics change can be read into this normalization."
+   },
+   "Gravity/section-2-108~4": {
+    "body": "A “chromatic field” cannot inherit this tensor solely by analogy; its representation, curvature, action, and normalization must be recovered or defined.",
+    "pages": "287",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-108~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-108~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A name suggesting color carries no Lie bracket, connection or metric variation. The independent chromatic action determines its own tensor.",
+    "challenge": "The seven chromatic scalar variables in the next passage have a kinetic metric rather than a supplied connection curvature."
+   }
+  }
+ },
+ "Gravity/section-2-89": {
+  "unit": "Gravity/section-2-89",
+  "current": "0d290d0643c03731588010abd6b9165f5d00015e22e9daef515c0131173fe89c",
+  "previous": "0d290d0643c03731588010abd6b9165f5d00015e22e9daef515c0131173fe89c",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "281",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The Einstein-sector dimensional check holds in the earlier component convention. Equation (2.182) supplies length coordinates, dimensionless metric and the stress-unit convention.",
+  "challenge": "The dimensional factors match the earlier fixed coordinate convention. Equation (2.182) supplies length coordinates, dimensionless metric and the stress-unit convention.",
+  "premises": {
+   "Gravity/section-2-59": {
+    "result": "These are validation criteria. The control estimates do not by themselves supply nonlinear well-posedness, a parameter limit or a native calibration. Use the conditional chart Taylor bound (2.172), full covariant residual of §2.32, exact represented correspondence §2.11 and finite-mode invariant of §2.3. The characteristic test is conventional on nonzero cotangent vectors.",
+    "application": "The Einstein-sector dimensional check holds in the earlier component convention. Equation (2.182) supplies length coordinates, dimensionless metric and the stress-unit convention.",
+    "challenge": "The dimensional factors match the earlier fixed coordinate convention. Equation (2.182) supplies length coordinates, dimensionless metric and the stress-unit convention.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-89~1": {
+    "body": "2.89 Dimensional consistency",
+    "pages": "281",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-89~1"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-89~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This is a dimensional test on proposed sources.",
+    "challenge": "Unit comparison alone cannot certify a dynamical equation."
+   },
+   "Gravity/section-2-89~2": {
+    "body": "In a four-dimensional Einstein sector,",
+    "pages": "281",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-89~2"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-89~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Use the four-dimensional length-coordinate frame of §2.59.",
+    "challenge": "Substituting time coordinates rather than length-valued x⁰ changes component units by powers of c."
+   },
+   "Gravity/section-2-89~3": {
+    "body": "〔Gravity#946 [R_{\\mu\\nu}]=[G_{\\mu\\nu}]=L^{-2}, \\qquad \\left[\\frac{8\\pi G}{c^4}T_{\\mu\\nu}\\right]=L^{-2}. \\tag{2.235}〕",
+    "pages": "281",
+    "formulas": "Gravity#946",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-89~3"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-89~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Two derivatives contribute L⁻². Newton's constant times stress has dimensions L²T⁻⁴; dividing by c⁴ gives L⁻². This reproduces the coefficient units of (2.182).",
+    "challenge": "Replacing energy density by raw mass density would leave a c² deficit. This checks the units on T."
+   },
+   "Gravity/section-2-89~4": {
+    "body": "Every proposed native term added to the field equation must have the same tensor type and physical dimensions, with conversion factors declared rather than inferred.",
+    "pages": "281",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-89~4"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-89~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Adding a term requires the correct covariant rank, symmetry and dimensions simultaneously.",
+    "challenge": "A scalar of dimension L⁻² cannot be added directly to a rank-two equation."
+   }
+  }
+ },
+ "Gravity/section-2-90": {
+  "unit": "Gravity/section-2-90",
+  "current": "7c4bfb8df4df6bbdc4b0145b4ac2964fbfbe2108ac0bbeb011e5efca2e411fe4",
+  "previous": "7c4bfb8df4df6bbdc4b0145b4ac2964fbfbe2108ac0bbeb011e5efca2e411fe4",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "281",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The Einstein operator is natural; arbitrary additional terms require independent evidence. (2.183) is naturality of a field operator. §2.25 supplies uniqueness of the compatible torsion-free connection.",
+  "challenge": "The argument proves the naturality of the Einstein expression but leaves extra terms to be tested. (2.183) is naturality of a field operator. §2.25 supplies uniqueness of the compatible torsion-free connection.",
+  "premises": {
+   "Gravity/section-2-25": {
+    "result": "The displayed Koszul formula follows from compatibility and vanishing torsion in this smooth branch. The smooth admissible geometry of §2.1 and bracket-preserving frame in (2.35)–(2.39) supply the operators.",
+    "application": "The Einstein operator is natural; arbitrary additional terms require independent evidence. (2.183) is naturality of a field operator. §2.25 supplies uniqueness of the compatible torsion-free connection.",
+    "challenge": "The argument proves the naturality of the Einstein expression but leaves extra terms to be tested. (2.183) is naturality of a field operator. §2.25 supplies uniqueness of the compatible torsion-free connection.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-59": {
+    "result": "These are validation criteria. The control estimates do not by themselves supply nonlinear well-posedness, a parameter limit or a native calibration. Use the conditional chart Taylor bound (2.172), full covariant residual of §2.32, exact represented correspondence §2.11 and finite-mode invariant of §2.3. The characteristic test is conventional on nonzero cotangent vectors.",
+    "application": "The Einstein operator is natural; arbitrary additional terms require independent evidence. (2.183) is naturality of a field operator. §2.25 supplies uniqueness of the compatible torsion-free connection.",
+    "challenge": "The argument proves the naturality of the Einstein expression but leaves extra terms to be tested. (2.183) is naturality of a field operator. §2.25 supplies uniqueness of the compatible torsion-free connection.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Gravity/section-2-92": {
+    "application": "Metric gauge variation is a Lie derivative of G. In matter backgrounds it is the corresponding variation of the whole matched residual that vanishes on shell. Differentiate the operator naturality just checked, with the complete residual and on-shell restriction of §2.32.",
+    "objection": "The full residual identity survives the nonzero-Λ test where the metric part alone does not vanish. Differentiate the operator naturality just checked, with the complete residual and on-shell restriction of §2.32."
+   }
+  },
+  "passages": {
+   "Gravity/section-2-90~1": {
+    "body": "2.90 Covariance test",
+    "pages": "281",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-90~1"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-90~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The criterion tests whole-field pullback rather than one array.",
+    "challenge": "Covariance differs from invariance with fixed numerical components."
+   },
+   "Gravity/section-2-90~2": {
+    "body": "For any admitted diffeomorphism 〔Gravity#947 \\varphi:M\\to M〕 , a covariant field operator satisfies 〔Gravity#948 \\mathcal E[\\varphi^*g,\\varphi^*\\psi]=\\varphi^*\\mathcal E[g,\\psi]〕 . For the Einstein operator it follows because pullback preserves the defining metric and torsion conditions of the Levi–Civita connection; uniqueness identifies the pulled-back connection with that of the pulled-back metric, after which curvature and contractions commute with the same pullback. Additional matter/native terms must retain their own covariant construction. This is the identity numbered (2.183).",
+    "pages": "281",
+    "formulas": "Gravity#947 Gravity#948",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-90~2"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-90~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Pull the connection back using dφ and its inverse. Torsion and the metric derivative pull back to zero. Uniqueness gives the connection of φ*g. The commutator and contractions then pull back, including the Einstein scalar trace term.",
+    "challenge": "A term using a fixed coordinate vector field without pulling it back can fail even under a rotation interchanging axes. The proof uses all transformed inputs."
+   },
+   "Gravity/section-2-90~3": {
+    "body": "Equation (2.183) is a covariance criterion. A component formula in one coordinate system is not yet a generally covariant law.",
+    "pages": "281",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-90~3"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-90~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A chart formula alone does not establish this commutation for other operators.",
+    "challenge": "Vanishing Christoffel symbols at one point in one chart would not make a coordinate derivative a tensor."
+   }
+  }
+ },
+ "Gravity/section-2-95": {
+  "unit": "Gravity/section-2-95",
+  "current": "38276fa8594447d0a9b6c3fa1ff5b2972a3749647d0c4cf2a408185f53808a1f",
+  "previous": "38276fa8594447d0a9b6c3fa1ff5b2972a3749647d0c4cf2a408185f53808a1f",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "284",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The first-order formula uses only little-o under joint differentiability. Homogeneous perturbations of solutions require the base solution. Use the distinction between first and second differentiability after (2.172) and the background residual condition preceding (2.185).",
+  "challenge": "The o(ε) conclusion survives the C¹ but non-C² test. Use the distinction between first and second differentiability after (2.172) and the background residual condition preceding (2.185).",
+  "premises": {
+   "Gravity/section-2-54": {
+    "result": "(2.172) and (2.173) follow on their stated domains. No descent of an unspecified native map or equivalence of finite metrics is asserted. The Taylor and quotient arguments are direct. The final contrast uses §2.11 inverse on the represented image and §2.13's distinction from recovering native history. No first-variation theorem from §2.31 is assumed.",
+    "application": "The first-order formula uses only little-o under joint differentiability. Homogeneous perturbations of solutions require the base solution. Use the distinction between first and second differentiability after (2.172) and the background residual condition preceding (2.185).",
+    "challenge": "The o(ε) conclusion survives the C¹ but non-C² test. Use the distinction between first and second differentiability after (2.172) and the background residual condition preceding (2.185).",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-59": {
+    "result": "These are validation criteria. The control estimates do not by themselves supply nonlinear well-posedness, a parameter limit or a native calibration. Use the conditional chart Taylor bound (2.172), full covariant residual of §2.32, exact represented correspondence §2.11 and finite-mode invariant of §2.3. The characteristic test is conventional on nonzero cotangent vectors.",
+    "application": "The first-order formula uses only little-o under joint differentiability. Homogeneous perturbations of solutions require the base solution. Use the distinction between first and second differentiability after (2.172) and the background residual condition preceding (2.185).",
+    "challenge": "The o(ε) conclusion survives the C¹ but non-C² test. Use the distinction between first and second differentiability after (2.172) and the background residual condition preceding (2.185).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-95~1": {
+    "body": "2.95 Background and perturbative limit",
+    "pages": "284",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-95~1"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-95~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This test concerns perturbation around an admitted base point.",
+    "challenge": "A perturbative limit need not be an exact linear law."
+   },
+   "Gravity/section-2-95~2": {
+    "body": "A nonlinear native metric equation 〔Gravity#1002 \\mathcal F[g,\\Psi]=0〕 must admit a controlled expansion,",
+    "pages": "284",
+    "formulas": "Gravity#1002",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-95~2"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-95~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The claimed first-order calculation requires a product chart and differentiable residual on compatible metric and matter inputs.",
+    "challenge": "F(x)=|x| at zero has no two-sided linearization, so an arbitrary nonlinear formula alone does not meet this test."
+   },
+   "Gravity/section-2-95~3": {
+    "body": "〔Gravity#1003 \\mathcal F[\\bar g+\\varepsilon h,\\bar\\Psi+\\varepsilon\\delta\\Psi] =\\mathcal F[\\bar g,\\bar\\Psi] +\\varepsilon\\,D\\mathcal F_{(\\bar g,\\bar\\Psi)}[h,\\delta\\Psi] +o(\\varepsilon). \\tag{2.241}〕",
+    "pages": "284",
+    "formulas": "Gravity#1003",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-95~3"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-95~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The Fréchet error divided by the norm of the joint increment tends to zero. Along fixed direction (h,δΨ) this implies o(ε) without a Hessian estimate.",
+    "challenge": "F(x)=|x|^{3/2} at zero has a remainder smaller than |ε| but not generally bounded by Cε². The printed order is the justified one."
+   },
+   "Gravity/section-2-95~4": {
+    "body": "The background must solve the zeroth-order equation before the linearized sector can be interpreted consistently.",
+    "pages": "284",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-95~4"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-95~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For a differentiable family of exact solutions, continuity gives F(base)=0. Differentiation then gives the homogeneous derivative equation. Off-shell residual evaluation remains possible separately.",
+    "challenge": "F(x)=1+x² at zero has zero derivative yet admits no real solution. A homogeneous derivative at a nonsolution would misidentify the linearized sector."
+   }
+  }
+ },
+ "Gravity/section-2-91": {
+  "unit": "Gravity/section-2-91",
+  "current": "d55cd3b671ec046e313aa744a25b4fab1bac3abfbf8a3b2df8ddfaf84babdcf7",
+  "previous": "d55cd3b671ec046e313aa744a25b4fab1bac3abfbf8a3b2df8ddfaf84babdcf7",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "281",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The scalar residual identity is valid off shell and reduces to conservation on shell. The converse is not justified. Use the complete scalar identity (2.33) and the conservation conditions in §§2.29 and 2.56 for matched constant couplings.",
+  "challenge": "The complete-source restriction and one-way implication survive a stationary-gradient countertest. Use the complete scalar identity (2.33) and the conservation conditions in §§2.29 and 2.56 for matched constant couplings.",
+  "premises": {
+   "Gravity/section-2-10": {
+    "result": "The coupled scalar equations and conservation identity follow with derivative and boundary conditions retained. The positive kinetic region is local. §2.9 fixes the Hilbert convention and phase normalization. The alias in §1.28 is a matching use, not a premise for the independently defined coefficient here.",
+    "application": "The scalar residual identity is valid off shell and reduces to conservation on shell. The converse is not justified. Use the complete scalar identity (2.33) and the conservation conditions in §§2.29 and 2.56 for matched constant couplings.",
+    "challenge": "The complete-source restriction and one-way implication survive a stationary-gradient countertest. Use the complete scalar identity (2.33) and the conservation conditions in §§2.29 and 2.56 for matched constant couplings.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-29": {
+    "result": "The product rule yields the printed variable-coupling law and constant-coupling conservation under the stated field equation. Use the torsion-free compatible branch with residual (2.41) and lower-index source convention of §2.28.",
+    "application": "The scalar residual identity is valid off shell and reduces to conservation on shell. The converse is not justified. Use the complete scalar identity (2.33) and the conservation conditions in §§2.29 and 2.56 for matched constant couplings.",
+    "challenge": "The complete-source restriction and one-way implication survive a stationary-gradient countertest. Use the complete scalar identity (2.33) and the conservation conditions in §§2.29 and 2.56 for matched constant couplings.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-56": {
+    "result": "Total covariant conservation follows from invariance and matter equations on the declared domain. The last line in Fig. 2.31 returns to an on-shell split. Use the Hilbert stress sign from (2.22), complete exchange sum (2.133) and separate off-shell scalar identity (2.33). This derivation is independent of the Einstein field equation.",
+    "application": "The scalar residual identity is valid off shell and reduces to conservation on shell. The converse is not justified. Use the complete scalar identity (2.33) and the conservation conditions in §§2.29 and 2.56 for matched constant couplings.",
+    "challenge": "The complete-source restriction and one-way implication survive a stationary-gradient countertest. Use the complete scalar identity (2.33) and the conservation conditions in §§2.29 and 2.56 for matched constant couplings.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-91~1": {
+    "body": "2.91 Differential identity test",
+    "pages": "281",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-91~1"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-91~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The test is compatibility of geometry and total source.",
+    "challenge": "The differential identity is distinct from a scalar equation of motion."
+   },
+   "Gravity/section-2-91~2": {
+    "body": "A viable geometric equation 〔Gravity#949 \\mathcal E_{\\mu\\nu}=\\kappa T_{\\mu\\nu}〕 must obey a compatible identity,",
+    "pages": "281",
+    "formulas": "Gravity#949",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-91~2"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-91~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The matched source obeys the on-shell matter equations. The constant gravitational coupling connects its divergence to the geometric side.",
+    "challenge": "If κ varies, ∇(κT) includes an additional gradient term. The local match uses the fixed coefficient."
+   },
+   "Gravity/section-2-91~3": {
+    "body": "〔Gravity#950 \\nabla^\\mu\\mathcal E_{\\mu\\nu}=0, \\qquad \\nabla^\\mu T_{\\mu\\nu}=0. \\tag{2.236}〕",
+    "pages": "281",
+    "formulas": "Gravity#950",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-91~3"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-91~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Taking the divergence of the matched equation yields ∇ℰ=κ∇T. For the divergence-free geometric sector both vanish as required on shell.",
+    "challenge": "The two divergences need not vanish for each interacting part separately. Nonzero exchanges can cancel."
+   },
+   "Gravity/section-2-91~4": {
+    "body": "Equation (2.236) is the on-shell conservation compatibility condition for the complete matched source. Off shell, the known scalar contribution instead obeys 〔Gravity#951 \\nabla^\\mu T^s_{\\mu\\nu}=\\mathrm{EL}_I\\partial_\\nu\\phi^I〕 , so for 〔Gravity#952 E_{\\mu\\nu}=G_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}-\\kappa T^s_{\\mu\\nu}〕 , 〔Gravity#953 \\nabla^\\mu E_{\\mu\\nu}=-\\kappa\\mathrm{EL}_I\\partial_\\nu\\phi^I〕 . Additional sectors contribute their own residual identities. Divergence alone is not a derivation of all scalar equations.",
+    "pages": "281",
+    "formulas": "Gravity#951 Gravity#952 Gravity#953",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-91~4"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-91~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Insert (2.33) into G+Λg−κT^s with constant couplings. Only −κEL_I dφ^I remains. Vanishing of this contraction supplies at most four scalar combinations of eight derivatives.",
+    "challenge": "A constant scalar away from an extremum has EL=−V′≠0 and dφ=0. Then ∇T=0 despite the failed Euler equation. This refutes converse recovery even with a single scalar."
+   }
+  }
+ },
+ "Gravity/section-2-104": {
+  "unit": "Gravity/section-2-104",
+  "current": "88715deebf424513a7931798846e6d207cb2d3cebfb32bd29e5e162a1308e21e",
+  "previous": "88715deebf424513a7931798846e6d207cb2d3cebfb32bd29e5e162a1308e21e",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "286",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "On-shell diffeomorphism invariance gives total conservation, with exchange currents for nonclosed sectors. The integration-by-parts proof is (2.178). The concrete scalar balance follows (2.33).",
+  "challenge": "The conservation condition passes with complete equations and fails if the separate phase sector is used in isolation. The integration-by-parts proof is (2.178). The concrete scalar balance follows (2.33).",
+  "premises": {
+   "Gravity/section-2-10": {
+    "result": "The coupled scalar equations and conservation identity follow with derivative and boundary conditions retained. The positive kinetic region is local. §2.9 fixes the Hilbert convention and phase normalization. The alias in §1.28 is a matching use, not a premise for the independently defined coefficient here.",
+    "application": "On-shell diffeomorphism invariance gives total conservation, with exchange currents for nonclosed sectors. The integration-by-parts proof is (2.178). The concrete scalar balance follows (2.33).",
+    "challenge": "The conservation condition passes with complete equations and fails if the separate phase sector is used in isolation. The integration-by-parts proof is (2.178). The concrete scalar balance follows (2.33).",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-56": {
+    "result": "Total covariant conservation follows from invariance and matter equations on the declared domain. The last line in Fig. 2.31 returns to an on-shell split. Use the Hilbert stress sign from (2.22), complete exchange sum (2.133) and separate off-shell scalar identity (2.33). This derivation is independent of the Einstein field equation.",
+    "application": "On-shell diffeomorphism invariance gives total conservation, with exchange currents for nonclosed sectors. The integration-by-parts proof is (2.178). The concrete scalar balance follows (2.33).",
+    "challenge": "The conservation condition passes with complete equations and fails if the separate phase sector is used in isolation. The integration-by-parts proof is (2.178). The concrete scalar balance follows (2.33).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-104~1": {
+    "body": "2.104 Covariant balance",
+    "pages": "286",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-104~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-104~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Balance here is a local divergence law.",
+    "challenge": "Covariant conservation means the covariant divergence vanishes."
+   },
+   "Gravity/section-2-104~2": {
+    "body": "For diffeomorphism-invariant matter satisfying its field equations,",
+    "pages": "286",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-104~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-104~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Use a complete matter action with all dynamical matter equations imposed and no additional external variation omitted.",
+    "challenge": "A fixed nonconstant potential external to the varied fields would add an external variation. This is excluded by requiring the complete invariant matter system."
+   },
+   "Gravity/section-2-104~3": {
+    "body": "〔Gravity#1022 \\nabla^\\mu T_{\\mu\\nu}=0. \\tag{2.249}〕",
+    "pages": "286",
+    "formulas": "Gravity#1022",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-104~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-104~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Invariance for arbitrary compact vector variations leaves ∫(∇T)·ξ=0 after the boundary term vanishes. The distributional fundamental lemma gives (2.249).",
+    "challenge": "A scalar φ=x² in flat space with V=0 has divergence 4x in the x component. It is off shell, outside (2.249)."
+   },
+   "Gravity/section-2-104~4": {
+    "body": "Equation (2.249) holds under the stated hypotheses. A proposed chromatic or phase sector must satisfy the same balance or explicitly state its exchange current with other sectors.",
+    "pages": "286",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-104~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-104~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For a summand with exchange the divergence is its current. Cancellation applies to the complete sum under the on-shell condition.",
+    "challenge": "One nonzero Q matched by −Q is consistent with the test, so individual conservation is not forced."
+   }
+  }
+ },
+ "Gravity/section-2-106": {
+  "unit": "Gravity/section-2-106",
+  "current": "5332100aee722c611bb89e2d85617a62ac10a4a1fbb8675ba6a07bbbcf0c2791",
+  "previous": "5332100aee722c611bb89e2d85617a62ac10a4a1fbb8675ba6a07bbbcf0c2791",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "286",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The decomposition has ten independent real components for symmetric stress in four dimensions. Equations (2.250) and (2.131) supply u,h,ρ,q and the trace subtraction.",
+  "challenge": "Trace and observer contractions recover the original local fields. Equations (2.250) and (2.131) supply u,h,ρ,q and the trace subtraction.",
+  "premises": {
+   "Gravity/section-2-105": {
+    "result": "The contraction and sign recover density and spatial flux relative to u. The observer rest-frame projections specialize the h and q aliases now explicit in §2.41.",
+    "application": "The decomposition has ten independent real components for symmetric stress in four dimensions. Equations (2.250) and (2.131) supply u,h,ρ,q and the trace subtraction.",
+    "challenge": "Trace and observer contractions recover the original local fields. Equations (2.250) and (2.131) supply u,h,ρ,q and the trace subtraction.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-41": {
+    "result": "Pressure and anisotropy are the scalar and trace-free spatial parts. The exchange sum is equivalent to conservation only for a complete split. Use the metric projector and spatial stress projections (2.121)–(2.122) in the local frame of u, the Hilbert normalization (2.22) and applied scalar action (2.27)–(2.30).",
+    "application": "The decomposition has ten independent real components for symmetric stress in four dimensions. Equations (2.250) and (2.131) supply u,h,ρ,q and the trace subtraction.",
+    "challenge": "Trace and observer contractions recover the original local fields. Equations (2.250) and (2.131) supply u,h,ρ,q and the trace subtraction.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Gravity/section-2-118": {
+    "application": "The arrows distinguish information required at each step. They do not determine a unique metric solution. Use Hilbert stress from the specified action and its observer split in (2.250)–(2.251).",
+    "objection": "The display is an input contract, not an autonomous solution operator. Use Hilbert stress from the specified action and its observer split in (2.250)–(2.251)."
+   }
+  },
+  "passages": {
+   "Gravity/section-2-106~1": {
+    "body": "2.106 Pressure and anisotropic stress",
+    "pages": "286",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-106~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-106~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The decomposition applies to the symmetric spatial stress.",
+    "challenge": "A perfect fluid is a restricted instance of this split."
+   },
+   "Gravity/section-2-106~2": {
+    "body": "The spatial stress decomposes as",
+    "pages": "286",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-106~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-106~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Write σ=hTh in projected slots and p=(h:σ)/3.",
+    "challenge": "An antisymmetric tensor would need additional components. The source is symmetric Hilbert stress."
+   },
+   "Gravity/section-2-106~3": {
+    "body": "〔Gravity#1027 T_{\\mu\\nu} =\\rho u_\\mu u_\\nu +2u_{(\\mu}q_{\\nu)} +p h_{\\mu\\nu} +\\pi_{\\mu\\nu}, \\tag{2.251}〕",
+    "pages": "286",
+    "formulas": "Gravity#1027",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-106~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-106~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Insert the two copies of I=h−u⊗u♭ and replace σ by p h+π. The factor two in the mixed symmetrization gives one term per slot.",
+    "challenge": "Contract with u on both indices: all terms except density vanish. A single spatial-normal contraction yields −q."
+   },
+   "Gravity/section-2-106~4": {
+    "body": "where 〔Gravity#1028 \\pi_{\\mu\\nu}u^\\nu=0〕 and 〔Gravity#1029 \\pi^\\mu{}_{\\mu}=0〕 . A scalar “field energy” does not determine pressure, flux, or anisotropic stress.",
+    "pages": "286",
+    "formulas": "Gravity#1028 Gravity#1029",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-106~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-106~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "π is spatial in both slots and h:π=0, hence its spacetime trace also vanishes. At fixed ρ the three flux components and six spatial entries are unconstrained by that scalar alone.",
+    "challenge": "A rest dust and isotropic radiation state may have equal density and different pressures. A density assignment alone cannot distinguish them."
+   }
+  }
+ },
+ "Gravity/section-2-93": {
+  "unit": "Gravity/section-2-93",
+  "current": "5106ea4e1e09020916438f541123006b6481669cf254bc3330b64400cf3218f4",
+  "previous": "5106ea4e1e09020916438f541123006b6481669cf254bc3330b64400cf3218f4",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "282 283",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The scalar null cone and the real-s Sobolev IVP theorem hold on different, precisely delimited hypotheses. Use the square-symbol criterion in §2.59, the §2.10 Euler equations and Schur test, and the fixed-background Hessian calculation of §2.199.",
+  "challenge": "The degeneracy tests separate invertibility, energy positivity, well-posedness, decay and the absent full-system inference. Use the square-symbol criterion in §2.59, the §2.10 Euler equations and Schur test, and the fixed-background Hessian calculation of §2.199.",
+  "premises": {
+   "Gravity/section-2-10": {
+    "result": "The coupled scalar equations and conservation identity follow with derivative and boundary conditions retained. The positive kinetic region is local. §2.9 fixes the Hilbert convention and phase normalization. The alias in §1.28 is a matching use, not a premise for the independently defined coefficient here.",
+    "application": "The scalar null cone and the real-s Sobolev IVP theorem hold on different, precisely delimited hypotheses. Use the square-symbol criterion in §2.59, the §2.10 Euler equations and Schur test, and the fixed-background Hessian calculation of §2.199.",
+    "challenge": "The degeneracy tests separate invertibility, energy positivity, well-posedness, decay and the absent full-system inference. Use the square-symbol criterion in §2.59, the §2.10 Euler equations and Schur test, and the fixed-background Hessian calculation of §2.199.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-199": {
+    "result": "The adopted branch yields eight normal coordinates at stationary constant background, not a two-coordinate mass determination. The column Φ is the illustrative pair from §2.198. Actual K and P are the §2.10 coefficients. §2.93 uses the resulting Hessian, not conversely.",
+    "application": "The scalar null cone and the real-s Sobolev IVP theorem hold on different, precisely delimited hypotheses. Use the square-symbol criterion in §2.59, the §2.10 Euler equations and Schur test, and the fixed-background Hessian calculation of §2.199.",
+    "challenge": "The degeneracy tests separate invertibility, energy positivity, well-posedness, decay and the absent full-system inference. Use the square-symbol criterion in §2.59, the §2.10 Euler equations and Schur test, and the fixed-background Hessian calculation of §2.199.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-59": {
+    "result": "These are validation criteria. The control estimates do not by themselves supply nonlinear well-posedness, a parameter limit or a native calibration. Use the conditional chart Taylor bound (2.172), full covariant residual of §2.32, exact represented correspondence §2.11 and finite-mode invariant of §2.3. The characteristic test is conventional on nonzero cotangent vectors.",
+    "application": "The scalar null cone and the real-s Sobolev IVP theorem hold on different, precisely delimited hypotheses. Use the square-symbol criterion in §2.59, the §2.10 Euler equations and Schur test, and the fixed-background Hessian calculation of §2.199.",
+    "challenge": "The degeneracy tests separate invertibility, energy positivity, well-posedness, decay and the absent full-system inference. Use the square-symbol criterion in §2.59, the §2.10 Euler equations and Schur test, and the fixed-background Hessian calculation of §2.199.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Gravity/section-2-206": {
+    "application": "The scalar action gives (2.28)–(2.31) on its stated coupled domain. The finite autonomous stability test follows from exponential factors times Jordan polynomials. Any nonnegative-real-part eigenvalue gives a nondecaying eigenmode.",
+    "objection": "Positive kinetic coefficient with negative quadratic potential curvature permits exponential growth. Kinetic positivity cannot substitute for a spectral or nonlinear stability proof."
+   },
+   "Gravity/section-2-216": {
+    "application": "The local test uses all eight fields and the full positive kinetic matrix. Neither coercivity at infinity nor global gravity stability is inferred. The adopted K and W branch, normalized Hessian and restricted constant-background mode equation are (2.32), (2.342c) and (2.239b).",
+    "objection": "The local normal-mode verdict survives mixing and kinetic counterexamples, not a claim of global coercivity. The adopted K and W branch, normalized Hessian and restricted constant-background mode equation are (2.32), (2.342c) and (2.239b)."
+   }
+  },
+  "passages": {
+   "Gravity/section-2-93~1": {
+    "body": "2.93 Hyperbolicity test",
+    "pages": "282",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~1"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The test first locates characteristics, then proves the narrower IVP theorem.",
+    "challenge": "Real characteristic speeds for a defective first-order Jordan block would allow |k|t growth. Locating the cone alone is insufficient."
+   },
+   "Gravity/section-2-93~2": {
+    "body": "For a gauge-fixed differential operator with square principal symbol 〔Gravity#958 P(k)〕 , characteristic covectors satisfy",
+    "pages": "282",
+    "formulas": "Gravity#958",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~2"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A square principal symbol on the reduced equations permits the determinant test. Gauge fixing alone need not make a system square.",
+    "challenge": "A tall two-by-one system can be injective with no determinant. The corrected square restriction excludes it."
+   },
+   "Gravity/section-2-93~3": {
+    "body": "〔Gravity#959 \\det P(k)=0. \\tag{2.239}〕",
+    "pages": "282",
+    "formulas": "Gravity#959",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~3"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For nonzero covectors a kernel of a square symbol is equivalent to vanishing determinant. This is a necessary diagnostic for characteristic propagation.",
+    "challenge": "The zero covector also annihilates a homogeneous symbol but supplies no characteristic direction. The following nonzero qualifier prevents use of that trivial root."
+   },
+   "Gravity/section-2-93~4": {
+    "body": "For the adopted eight-component phase–chromatic action, differentiating the Euler–Lagrange residual (2.32) shows that its second-derivative part is 〔Gravity#960 K_{IJ}g^{\\mu\\nu}\\partial_\\mu\\partial_\\nu\\phi^J〕 . All derivatives of 〔Gravity#961 K〕 multiply only first derivatives of the fields. At a field point where 〔Gravity#962 K〕 is invertible, a consistent principal-symbol convention therefore gives",
+    "pages": "282",
+    "formulas": "Gravity#960 Gravity#961 Gravity#962",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~4"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Expanding ∇μ(K∇^μφ) gives K times the wave operator plus products of first derivatives. Variation of K outside the divergence also gives no new second derivative.",
+    "challenge": "A coefficient depending on ∂φ could contribute new principal terms. K here depends only on φ, so that counterexample is outside the action."
+   },
+   "Gravity/section-2-93~5": {
+    "body": "〔Gravity#963 (P_s(k))_{IJ}=K_{IJ}g^{\\mu\\nu}k_\\mu k_\\nu,\\qquad \\det P_s(k)=\\det K\\,(g^{\\mu\\nu}k_\\mu k_\\nu)^8. \\tag{2.239a}〕",
+    "pages": "282",
+    "formulas": "Gravity#963",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~5"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Each of the eight rows contributes one factor g(k,k) to the determinant. Changing the overall sign of the symbol would contribute (−1)^8=1.",
+    "challenge": "Set k=(1,1,0,0) in Minkowski units. P vanishes for every component, unlike k=(1,0,0,0) with det P=det K."
+   },
+   "Gravity/section-2-93~6": {
+    "body": "Its nonzero characteristic covectors are precisely null for the prescribed Lorentzian metric. Kinetic admissibility is stronger than invertibility: it is the already derived 〔Gravity#964 G\\succ0〕 , 〔Gravity#965 \\beta-\\gamma^2b^{\\mathsf T}G^{-1}b>0〕 . These statements concern this specified scalar subsystem, not an unspecified full ER source or an ungauged Einstein system.",
+    "pages": "282",
+    "formulas": "Gravity#964 Gravity#965",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~6"
+    ],
+    "reference": "graph/source-judgments.json",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "Invertibility eliminates det K=0. Completing the kinetic square in the seven chromatic velocities leaves β−γ² bᵀG⁻¹b in the phase direction, yielding the stronger no-ghost test. The scalar null cone and the real-s Sobolev IVP theorem hold on different, precisely delimited hypotheses. Use the square-symbol criterion in §2.59, the §2.10 Euler equations and Schur test, and the fixed-background Hessian calculation of §2.199.",
+    "challenge": "K=diag(−1,1,…,1) still has the null characteristic set but negative kinetic energy. The argument never infers positivity from the cone. The degeneracy tests separate invertibility, energy positivity, well-posedness, decay and the absent full-system inference. Use the square-symbol criterion in §2.59, the §2.10 Euler equations and Schur test, and the fixed-background Hessian calculation of §2.199."
+   },
+   "Gravity/section-2-93~7": {
+    "body": "A complete constant-background initial-value theorem can be proved for its existing stationary linearization. Assume a constant stationary field point 〔Gravity#966 \\phi_*〕 , a fixed Minkowski metric in the action’s 〔Gravity#967 c=1〕 units, 〔Gravity#968 K_*\\succ0〕 , and a symmetric potential Hessian 〔Gravity#969 M_*〕 with 〔Gravity#970 K_*^{-1/2}M_*K_*^{-1/2}\\succeq0〕 . These are the same local hypotheses used in the potential test, not inferred physical background data. Write 〔Gravity#1655 \\phi=\\phi_*+\\varepsilon\\eta〕 as in §2.199. Here 〔Gravity#1656 \\varepsilon〕 is a real expansion parameter and 〔Gravity#1657 \\eta〕 is the eight-component field perturbation in the order of (2.32), with the phase component followed by the seven chromatic components. Put 〔Gravity#971 \\xi=K_*^{1/2}\\eta〕 and choose an orthogonal field-space matrix 〔Gravity#972 O〕 diagonalizing the constant real symmetric 〔Gravity#1690 8\\times8〕 normalized Hessian 〔Gravity#973 \\mathrm{NormMatrix}_*=K_*^{-1/2}M_*K_*^{-1/2}〕 . This is the matrix 〔Gravity#1691 \\mathcal M_*〕 in (2.342c). The variables 〔Gravity#974 z=O^{\\mathsf T}\\xi〕 obey",
+    "pages": "282",
+    "formulas": "Gravity#966 Gravity#967 Gravity#968 Gravity#969 Gravity#970 Gravity#1655 Gravity#1656 Gravity#1657 Gravity#971 Gravity#972 Gravity#1690 Gravity#973 Gravity#1691 Gravity#974",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~7"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~7",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Stationarity removes the linear potential and constant background removes gradient mixing beyond K_*. The real symmetric normalized Hessian admits orthogonal O even for repeated eigenvalues.",
+    "challenge": "A varying eigenbasis O(x) would insert connection terms through differentiation. The stationary constant-field, flat-background hypotheses preclude this."
+   },
+   "Gravity/section-2-93~8": {
+    "body": "〔Gravity#975 \\partial_t^2z_j-\\Delta z_j+\\mu_j^2z_j=0, \\qquad \\mu_j^2\\geq0,\\qquad j=1,\\ldots,8. \\tag{2.239b}〕",
+    "pages": "282",
+    "formulas": "Gravity#975",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~8"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~8",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "With (−+++) and unit light speed, multiplying the Euler equation by minus one gives the positive mass-square term shown after diagonalization.",
+    "challenge": "Negative normalized curvature gives an exponentially growing homogeneous mode and an imaginary Ω at small k. It is explicitly excluded."
+   },
+   "Gravity/section-2-93~9": {
+    "body": "On 〔Gravity#976 \\mathbb R^3〕 , or on an explicitly periodic spatial domain, take initial data in 〔Gravity#977 H^s\\times H^{s-1}〕 , for any real 〔Gravity#978 s〕 . The asserted solution class is 〔Gravity#979 C(\\mathbb R;H^s)\\cap C^1(\\mathbb R;H^{s-1})\\cap C^2(\\mathbb R;H^{s-2})〕 , with the equation understood distributionally. Spatial Fourier transformation gives the unique solution",
+    "pages": "282",
+    "formulas": "Gravity#976 Gravity#977 Gravity#978 Gravity#979",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~9"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~9",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The Sobolev class accounts for one lost spatial order per time derivative. Plane or periodic Fourier decomposition diagonalizes the spatial Laplacian.",
+    "challenge": "For s<0 the initial field may have no point values. Distributional evolution and Fourier multipliers avoid a false classical claim."
+   },
+   "Gravity/section-2-93~10": {
+    "body": "〔Gravity#980 \\widehat z_j(t,k)=\\cos(t\\Omega_j(k))\\widehat z_{j,0}(k) +\\frac{\\sin(t\\Omega_j(k))}{\\Omega_j(k)}\\widehat z_{j,1}(k), \\quad \\Omega_j(k)=\\sqrt{|k|^2+\\mu_j^2}, \\tag{2.239c}〕",
+    "pages": "282",
+    "formulas": "Gravity#980",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~10"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~10",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Each mode solves the oscillator ODE with Ω²=|k|²+μ². The cosine takes unit displacement and zero velocity at zero, the sine quotient takes the complementary initial data.",
+    "challenge": "With μ=0 and k=0 literal division is undefined. The specified continuous value gives z₀+t z₁ and recovers both initial values."
+   },
+   "Gravity/section-2-93~11": {
+    "body": "where the quotient equals 〔Gravity#981 t〕 when 〔Gravity#982 \\Omega_j=0〕 . Direct differentiation verifies the equation and both initial values. The multiplier bounds 〔Gravity#983 |\\cos(t\\Omega)|\\leq1〕 , 〔Gravity#984 |\\sin(t\\Omega)|/\\Omega\\leq\\min(|t|,1/\\Omega)〕 , with the stated zero-frequency limit, and 〔Gravity#985 \\Omega_j(k)\\leq C(1+|k|^2)^{1/2}〕 give the estimate below. In particular, splitting 〔Gravity#986 |k|\\leq1〕 and 〔Gravity#987 |k|\\geq1〕 proves 〔Gravity#988 \\langle k\\rangle|\\sin(t\\Omega_j(k))|/\\Omega_j(k)\\leq\\sqrt2\\max(T,1)〕 for 〔Gravity#989 |t|\\leq T〕 , including massless low modes; here 〔Gravity#990 \\langle k\\rangle=(1+|k|^2)^{1/2}〕 .",
+    "pages": "282",
+    "formulas": "Gravity#981 Gravity#982 Gravity#983 Gravity#984 Gravity#985 Gravity#986 Gravity#987 Gravity#988 Gravity#989 Gravity#990",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~11"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~11",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "At Ω=0 the quotient is t. On |k|≤1 multiply |t| by at most √2 and on |k|≥1 use Ω≥|k| to get the displayed bound.",
+    "challenge": "At arbitrarily low nonzero frequency the bound 1/Ω alone diverges. The |t| alternative is uniform. At large |k| the bound by |t| alone would lose a derivative."
+   },
+   "Gravity/section-2-93~12": {
+    "body": "〔Gravity#991 \\sup_{|t|\\leq T}\\bigl(\\|z(t)\\|_{H^s}+\\|\\partial_tz(t)\\|_{H^{s-1}}\\bigr) \\leq C_T\\bigl(\\|z_0\\|_{H^s}+\\|z_1\\|_{H^{s-1}}\\bigr). \\tag{2.239d}〕",
+    "pages": "283",
+    "formulas": "Gravity#991",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~12"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~12",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The velocity multiplier on displacement is −Ω sin(tΩ), bounded by C⟨k⟩. Together with the previous bound and bounded cosine, weighted Plancherel gives (2.239d) for all real s.",
+    "challenge": "High-frequency unit velocity data v_k of size ⟨k⟩^(1−s) give at most order-one displacement norm because the quotient is O(1/|k|). No hidden loss of regularity."
+   },
+   "Gravity/section-2-93~13": {
+    "body": "The constants depend on 〔Gravity#992 T〕 and the fixed matrices, not the data. Applying the formula first to finite Fourier sums or smooth rapidly decreasing data, and passing to their Sobolev limits by this bound, proves existence and continuous dependence. The equation supplies the second time derivative in 〔Gravity#993 H^{s-2}〕 . For uniqueness at any real 〔Gravity#994 s〕 , apply a bounded spatial Fourier cutoff to the difference of two solutions with the same data. It commutes with this constant-coefficient equation and puts the difference in the finite-energy class. The energy identity below makes its time derivative zero, and its zero initial displacement makes the cutoff solution zero. Increasing the cutoff to the identity proves that the original difference vanishes, including when 〔Gravity#995 s〕 is negative. For 〔Gravity#996 H^1\\times L^2〕 data, integration by parts (or the same Fourier formula) gives the conserved quadratic energy",
+    "pages": "283",
+    "formulas": "Gravity#992 Gravity#993 Gravity#994 Gravity#995 Gravity#996",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~13"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~13",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Smooth data are dense in the given spaces. Uniform convergence on finite intervals yields the first derivative, and Δ−μ² maps H^s continuously to H^(s−2). Spatial cutoff sends even negative-s data to every finite Sobolev order and commutes with the evolution.",
+    "challenge": "Zero energy for massless modes need not force the displacement to vanish. Uniqueness uses the initial displacement too. Passing the cutoff to identity in the asserted Sobolev class then removes all frequencies."
+   },
+   "Gravity/section-2-93~14": {
+    "body": "〔Gravity#997 E(t)=\\frac12\\sum_j\\int\\bigl(|\\partial_tz_j|^2+|\\nabla z_j|^2+\\mu_j^2|z_j|^2\\bigr)\\,d^3x=E(0). \\tag{2.239e}〕",
+    "pages": "283",
+    "formulas": "Gravity#997",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~14"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~14",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Differentiating E and integrating the gradient term by parts gives the wave residual paired with ∂tz. For the cutoff difference zero energy makes ∂tz vanish, and zero initial displacement fixes the remaining constant.",
+    "challenge": "On a finite nonperiodic interval an endpoint flux could alter E. Such a boundary is absent in the domains asserted."
+   },
+   "Gravity/section-2-93~15": {
+    "body": "There is no boundary flux on the periodic domain; on 〔Gravity#998 \\mathbb R^3〕 the identity follows by finite-energy approximation. A zero-mass spatially constant periodic mode can grow linearly when its initial velocity is nonzero. The energy does not control its displacement; the finite-interval Sobolev estimate does. Thus this theorem is neither a decay theorem nor global nonlinear stability. A coupled gravitational or nonconstant-background claim additionally needs the specified full source, gauge reduction, constraint propagation and its own well-posedness argument. No conclusion for that larger native system is inferred from the scalar subsystem theorem.",
+    "pages": "283",
+    "formulas": "Gravity#998",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-93~15"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~15",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Periodic face terms cancel. In free space pass the smooth energy equality by the H¹ estimate. The periodic massless homogeneous mode grows as a+bt while its kinetic energy remains constant.",
+    "challenge": "On the torus put z=t in one zero-mass component. E is the volume divided by two despite unbounded displacement. The claimed estimate has finite T and is consistent."
+   },
+   "Gravity/section-2-93~16": {
+    "body": "Figure 2.40. A characteristic cone is one part of evolution control. The covector-space cone is the scalar wave principal-symbol zero set -ω²+kx²+ky²=0, displayed as a conventional gauge-reduced comparison fixture. The separate one-dimensional periodic solution u(t,x)=cos x cos t has energy E=one-half integral(u t ²+u x ²)dx=π/2, split into the two plotted nonnegative contributions. This supplies an actual linear energy equality for a declared equation, domain and boundary condition. A characteristic determinant alone does not establish strong hyperbolicity or well-posedness of a constrained or overdetermined native system. Likewise, a bound C exp(α t) permits growth when α>0 and is not a decay theorem; neither this linear fixture nor a mode calculation proves global nonlinear stability. Conditions: Scalar linear wave with speed 1; periodic interval 0..2π; prescribed smooth solution; Principal symbol is a comparison fixture; no native PDE or nonlinear stability inferred. Calculated conventional wave example. §2.93",
+    "pages": "283",
+    "formulas": "",
+    "figures": "AERA-V02-0070",
+    "originals": [
+     "Gravity/section-2-93~16"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-93~16",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The scalar characteristic surface shown in two spatial coordinates solves −ω²+kx²+ky²=0. For the separate periodic solution u=cos x cos t, u_tt=u_xx=−u. Integrating squares of sine and cosine on [0,2π] gives kinetic and gradient parts πsin²t/2 and πcos²t/2. Each is nonnegative with isolated zeros, and their sum is the constant π/2. The corrected figure wording now includes both equality cases.",
+    "challenge": "At t=0 the kinetic contribution is exactly zero, while at t=π/2 the spatial-gradient contribution vanishes. At t=π/4 both equal π/4. Thus nonnegative is exact for the full plotted interval. The constant total is compatible with no decay, and no characteristic-cone argument here establishes the constrained equations."
+   }
+  }
+ },
+ "Gravity/section-2-97": {
+  "unit": "Gravity/section-2-97",
+  "current": "028190268ebafd45fd5eed5be5b92525d62de96ddddbde300f8652f8e92a6dee",
+  "previous": "028190268ebafd45fd5eed5be5b92525d62de96ddddbde300f8652f8e92a6dee",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "284",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "This is a test of a source-to-metric reduction. The stationary approximation leaves the spatial Laplacian with T₀₀ dominant. Spatial decay and Λ=0 specify the branch. Expanding the weak temporal metric through c⁻² gives (2.243) with an O(c⁻⁴) next-order target. The leading source is the mass density in (2.102). Matching the metric ansatz without its calibrated source equation cannot establish the Newtonian limit. ",
+  "challenge": "p. 283 presents a necessary comparison. It does not certify a particular native model. A nonzero Λ produces a quadratic comparison potential incompatible with global decay even if negligible near a compact source. A rescaled coupling in the Poisson equation would still leave g₀₀ dimensionless. Both the normalization and sign must be checked, as printed. For fixed observed mass, replacing G by 2G doubles acceleration. The last sentence correctly rejects a form-only comparison. ",
+  "premises": {
+   "Gravity/section-2-33": {
+    "result": "Trace reversal, gauge reduction and Newtonian normalization follow in the matched flat and slow-source sector. The source coupling is an input. New link to the ordered Ricci and scalar variations in §2.31 (2.96) is indispensable to (2.99). Retain active gauge sign from §2.32 and normalization and signature from §2.1.",
+    "application": "This is a test of a source-to-metric reduction. The stationary approximation leaves the spatial Laplacian with T₀₀ dominant. Spatial decay and Λ=0 specify the branch. Expanding the weak temporal metric through c⁻² gives (2.243) with an O(c⁻⁴) next-order target. The leading source is the mass density in (2.102). Matching the metric ansatz without its calibrated source equation cannot establish the Newtonian limit. ",
+    "challenge": "p. 283 presents a necessary comparison. It does not certify a particular native model. A nonzero Λ produces a quadratic comparison potential incompatible with global decay even if negligible near a compact source. A rescaled coupling in the Poisson equation would still leave g₀₀ dimensionless. Both the normalization and sign must be checked, as printed. For fixed observed mass, replacing G by 2G doubles acceleration. The last sentence correctly rejects a form-only comparison. ",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-97~1": {
+    "body": "2.97 Newtonian-limit test",
+    "pages": "284",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-97~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-97~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This is a test of a source-to-metric reduction.",
+    "challenge": "p. 283 presents a necessary comparison. It does not certify a particular native model."
+   },
+   "Gravity/section-2-97~2": {
+    "body": "The weak, stationary, slow-motion sector with negligible pressure, vanishing cosmological term and decay at spatial infinity must recover",
+    "pages": "284",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-97~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-97~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The stationary approximation leaves the spatial Laplacian with T₀₀ dominant. Spatial decay and Λ=0 specify the branch.",
+    "challenge": "A nonzero Λ produces a quadratic comparison potential incompatible with global decay even if negligible near a compact source."
+   },
+   "Gravity/section-2-97~3": {
+    "body": "〔Gravity#1005 g_{00}=-1-\\frac{2\\Phi}{c^2}+O(c^{-4}), \\qquad \\nabla^2\\Phi=4\\pi G\\rho. \\tag{2.243}〕",
+    "pages": "284",
+    "formulas": "Gravity#1005",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-97~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-97~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Expanding the weak temporal metric through c⁻² gives (2.243) with an O(c⁻⁴) next-order target. The leading source is the mass density in (2.102).",
+    "challenge": "A rescaled coupling in the Poisson equation would still leave g₀₀ dimensionless. Both the normalization and sign must be checked, as printed."
+   },
+   "Gravity/section-2-97~4": {
+    "body": "Matching only the form of 〔Gravity#1006 g_{00}〕 is insufficient if the source equation or coupling constant does not reduce correctly.",
+    "pages": "284",
+    "formulas": "Gravity#1006",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-97~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-97~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Matching the metric ansatz without its calibrated source equation cannot establish the Newtonian limit.",
+    "challenge": "For fixed observed mass, replacing G by 2G doubles acceleration. The last sentence correctly rejects a form-only comparison."
+   }
+  }
+ },
+ "Gravity/section-2-92": {
+  "unit": "Gravity/section-2-92",
+  "current": "067325d20ace8c832b814ad509ae3d4cf67999debab6e44c435207c64570a2e6",
+  "previous": "067325d20ace8c832b814ad509ae3d4cf67999debab6e44c435207c64570a2e6",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "281 282",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Metric gauge variation is a Lie derivative of G. In matter backgrounds it is the corresponding variation of the whole matched residual that vanishes on shell. Differentiate the operator naturality just checked, with the complete residual and on-shell restriction of §2.32.",
+  "challenge": "The full residual identity survives the nonzero-Λ test where the metric part alone does not vanish. Differentiate the operator naturality just checked, with the complete residual and on-shell restriction of §2.32.",
+  "premises": {
+   "Gravity/section-2-32": {
+    "result": "Only the full matched residual has the general on-shell gauge cancellation.",
+    "application": "Metric gauge variation is a Lie derivative of G. In matter backgrounds it is the corresponding variation of the whole matched residual that vanishes on shell. Differentiate the operator naturality just checked, with the complete residual and on-shell restriction of §2.32.",
+    "challenge": "The full residual identity survives the nonzero-Λ test where the metric part alone does not vanish. Differentiate the operator naturality just checked, with the complete residual and on-shell restriction of §2.32.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-90": {
+    "result": "The Einstein operator is natural; arbitrary additional terms require independent evidence. (2.183) is naturality of a field operator. §2.25 supplies uniqueness of the compatible torsion-free connection.",
+    "application": "Metric gauge variation is a Lie derivative of G. In matter backgrounds it is the corresponding variation of the whole matched residual that vanishes on shell. Differentiate the operator naturality just checked, with the complete residual and on-shell restriction of §2.32.",
+    "challenge": "The full residual identity survives the nonzero-Λ test where the metric part alone does not vanish. Differentiate the operator naturality just checked, with the complete residual and on-shell restriction of §2.32.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-92~1": {
+    "body": "2.92 Gauge invariance test",
+    "pages": "281",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-92~1"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-92~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The test concerns infinitesimal covariance around a solution.",
+    "challenge": "A gauge identity cannot be tested by one preferred chart."
+   },
+   "Gravity/section-2-92~2": {
+    "body": "On a background satisfying the relevant field equation, the linearized Einstein operator obeys",
+    "pages": "281",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-92~2"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-92~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The on-shell assumption concerns the later zero, while full Einstein covariance is stronger.",
+    "challenge": "The first equality also holds off shell. The background restriction is sufficient, and the text does not demand necessity."
+   },
+   "Gravity/section-2-92~3": {
+    "body": "〔Gravity#954 \\delta G_{\\mu\\nu}\\!\\left[\\mathcal L_\\xi\\bar g\\right]=\\mathcal L_\\xi G_{\\mu\\nu}[\\bar g]. \\tag{2.237}〕",
+    "pages": "281",
+    "formulas": "Gravity#954",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-92~3"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-92~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For a local flow with velocity ξ, differentiating G[Φ_t*g]=Φ_t*G[g] at zero gives (2.237).",
+    "challenge": "At ξ Killing, the variation of g is zero. Naturality also forces its Einstein tensor to be invariant, giving the required zero."
+   },
+   "Gravity/section-2-92~4": {
+    "body": "Equation (2.237) holds under the stated on-shell background condition. A candidate linearized native operator requires its own gauge identity or a proof of explicit gauge breaking.",
+    "pages": "281",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-92~4"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-92~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Nothing in the diffeomorphism identity for G supplies a native symmetry unless its own action is specified.",
+    "challenge": "An operator depending explicitly on fixed coordinates would fail the same pullback test."
+   },
+   "Gravity/section-2-92~5": {
+    "body": "For a vacuum background with 〔Gravity#955 G[\\bar g]=0〕 , its right-hand side vanishes. On a matter or nonzero-cosmological-constant background the correct on-shell gauge identity belongs to the full residual 〔Gravity#956 E=G+\\Lambda g-\\kappa T〕 :",
+    "pages": "282",
+    "formulas": "Gravity#955 Gravity#956",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-92~5"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-92~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For Ricci-flat vacuum the Lie derivative of zero is zero. If G balances a source or Λ instead, that substitution is unjustified.",
+    "challenge": "On an Einstein background G=−Λg, the right side is −Λℒξg and generically nonzero."
+   },
+   "Gravity/section-2-92~6": {
+    "body": "〔Gravity#957 DE_{(\\bar g,\\bar\\Phi)}[\\mathcal L_\\xi\\bar g,\\mathcal L_\\xi\\bar\\Phi]=\\mathcal L_\\xi E[\\bar g,\\bar\\Phi]=0. \\tag{2.238}〕",
+    "pages": "282",
+    "formulas": "Gravity#957",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-92~6"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-92~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "With the field varied as well, differentiate E[Φ_t*g,Φ_t*ψ]=Φ_t*E[g,ψ]. The background solution makes the resulting Lie derivative vanish.",
+    "challenge": "The +Λ variation cancels this term in vacuum with Λ. Omitting it would falsely signal gauge breaking."
+   },
+   "Gravity/section-2-92~7": {
+    "body": "Transforming only the metric while holding an interacting background source fixed does not establish this identity.",
+    "pages": "282",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-92~7"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-92~7",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The omitted matter contribution for a metric-only variation would be −κ D_ΦT[ℒ_ξΦ], which need not vanish.",
+    "challenge": "For a scalar with nonzero gradient, ℒξφ=ξ·dφ is generally nonzero. Freezing that scalar loses a genuine variation."
+   }
+  }
+ },
+ "Gravity/section-2-94": {
+  "unit": "Gravity/section-2-94",
+  "current": "7c4c4a2831b44e25aab46a4f5d48596a6dcea56a6a0502111cd59dd037f3223e",
+  "previous": "7c4c4a2831b44e25aab46a4f5d48596a6dcea56a6a0502111cd59dd037f3223e",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "284",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The expression states the first-class closure test for a declared constraint algebra. The bracket schema (2.180) is repeated. The ADM structure functions in (2.227)–(2.229) furnish a restricted conventional example.",
+  "challenge": "The stated regular-coefficient closure excludes a simple second-class pair. The bracket schema (2.180) is repeated. The ADM structure functions in (2.227)–(2.229) furnish a restricted conventional example.",
+  "premises": {
+   "Gravity/section-2-57": {
+    "result": "The connection and conventional first-class example are typed independently. No native Poisson generators are inferred. The metric connection and curvature sign follow §§2.8 and 2.25. The finite response and metric inverse refer to §§2.5 and 2.7. The conventional bracket source is (2.126).",
+    "application": "The expression states the first-class closure test for a declared constraint algebra. The bracket schema (2.180) is repeated. The ADM structure functions in (2.227)–(2.229) furnish a restricted conventional example.",
+    "challenge": "The stated regular-coefficient closure excludes a simple second-class pair. The bracket schema (2.180) is repeated. The ADM structure functions in (2.227)–(2.229) furnish a restricted conventional example.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-82": {
+    "result": "The D,D bracket is the conventional tangential generator with Lie-bracket shift. The three bracket formulas use the conventional ADM algebra in (2.126) on its admitted boundary domain. §2.57 distinguishes this from generic first-class closure.",
+    "application": "The expression states the first-class closure test for a declared constraint algebra. The bracket schema (2.180) is repeated. The ADM structure functions in (2.227)–(2.229) furnish a restricted conventional example.",
+    "challenge": "The stated regular-coefficient closure excludes a simple second-class pair. The bracket schema (2.180) is repeated. The ADM structure functions in (2.227)–(2.229) furnish a restricted conventional example.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-83": {
+    "result": "The mixed bracket closes on the Hamiltonian with differentiated scalar smearing. Use the local smearings and sign ordering of §§2.82 and 2.38.",
+    "application": "The expression states the first-class closure test for a declared constraint algebra. The bracket schema (2.180) is repeated. The ADM structure functions in (2.227)–(2.229) furnish a restricted conventional example.",
+    "challenge": "The stated regular-coefficient closure excludes a simple second-class pair. The bracket schema (2.180) is repeated. The ADM structure functions in (2.227)–(2.229) furnish a restricted conventional example.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-84": {
+    "result": "The coefficient is antisymmetric in the lapses and depends on the inverse spatial metric. The displayed one-dimensional fixture computes it exactly. The normal-normal bracket is the third conventional relation in (2.126), using the smeared generators of §2.82.",
+    "application": "The expression states the first-class closure test for a declared constraint algebra. The bracket schema (2.180) is repeated. The ADM structure functions in (2.227)–(2.229) furnish a restricted conventional example.",
+    "challenge": "The stated regular-coefficient closure excludes a simple second-class pair. The bracket schema (2.180) is repeated. The ADM structure functions in (2.227)–(2.229) furnish a restricted conventional example.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-94~1": {
+    "body": "2.94 Constraint-closure test",
+    "pages": "284",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-94~1"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-94~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The test is algebraic closure, not propagation in time.",
+    "challenge": "A catalogue of constraint names cannot determine bracket values."
+   },
+   "Gravity/section-2-94~2": {
+    "body": "If 〔Gravity#999 \\mathcal C_A〕 are constraints, first-class closure requires",
+    "pages": "284",
+    "formulas": "Gravity#999",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-94~2"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-94~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Assume a common phase space with a specified bracket and a complete constraint family.",
+    "challenge": "Without a Poisson structure, the displayed expression is undefined."
+   },
+   "Gravity/section-2-94~3": {
+    "body": "〔Gravity#1000 \\{\\mathcal C_A,\\mathcal C_B\\} =f_{AB}{}^C\\,\\mathcal C_C, \\tag{2.240}〕",
+    "pages": "284",
+    "formulas": "Gravity#1000",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-94~3"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-94~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Where defined with regular coefficients f, the bracket is a combination of constraints and hence vanishes on their zero set. The display is the ordinary generated-ideal closure requirement.",
+    "challenge": "If {x,p}=1 and x=p=0 are both imposed, the bracket cannot equal a regular linear combination there. Singular formal division by x is not an admissible f."
+   },
+   "Gravity/section-2-94~4": {
+    "body": "with structure functions or coefficients 〔Gravity#1001 f_{AB}{}^C〕 defined on the phase space. Naming a native constraint closure does not replace calculation of these brackets.",
+    "pages": "284",
+    "formulas": "Gravity#1001",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-94~4"
+    ],
+    "reference": "reader04/proof/012.json#Gravity/section-2-94~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Metric dependence in (2.229) illustrates why regular structure functions need not be numerical constants.",
+    "challenge": "A position-dependent structure coefficient can still close the algebra; constancy is not required."
+   }
+  }
+ },
+ "Gravity/section-2-96": {
+  "unit": "Gravity/section-2-96",
+  "current": "221f4d6c569e63e6e2a012643559ce8693db03c42ee5f6e50fa28de50a77d3cd",
+  "previous": "221f4d6c569e63e6e2a012643559ce8693db03c42ee5f6e50fa28de50a77d3cd",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "284",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The displayed residual limit is an explicit criterion for the parameter route. Exact domain comparison and limiting recovery are separated by §§2.59 and 2.86.",
+  "challenge": "A parameter-free equality and nonconvergent branches of limiting equations both test the boundary of the revised wording. Exact domain comparison and limiting recovery are separated by §§2.59 and 2.86.",
+  "premises": {
+   "Gravity/section-2-59": {
+    "result": "These are validation criteria. The control estimates do not by themselves supply nonlinear well-posedness, a parameter limit or a native calibration. Use the conditional chart Taylor bound (2.172), full covariant residual of §2.32, exact represented correspondence §2.11 and finite-mode invariant of §2.3. The characteristic test is conventional on nonzero cotangent vectors.",
+    "application": "The displayed residual limit is an explicit criterion for the parameter route. Exact domain comparison and limiting recovery are separated by §§2.59 and 2.86.",
+    "challenge": "A parameter-free equality and nonconvergent branches of limiting equations both test the boundary of the revised wording. Exact domain comparison and limiting recovery are separated by §§2.59 and 2.86.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-86": {
+    "result": "Packet uniqueness and stationarity reflection are conditional results on different inputs. No microscopic injectivity or universal action equivalence follows. The live scalar action reference is §2.10. Retain §2.6, §2.13, §2.24 and §2.38 from prior evidence for readout, encoded image, variational domain and propagation. Add §2.10 for the action, §2.11 for residual transport and Graviton §1.212 (1.334) for the missing variable-context differential feeding ~12.",
+    "application": "The displayed residual limit is an explicit criterion for the parameter route. Exact domain comparison and limiting recovery are separated by §§2.59 and 2.86.",
+    "challenge": "A parameter-free equality and nonconvergent branches of limiting equations both test the boundary of the revised wording. Exact domain comparison and limiting recovery are separated by §§2.59 and 2.86.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-96~1": {
+    "body": "2.96 Einstein-limit test",
+    "pages": "284",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-96~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-96~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This test concerns the Einstein residual, before any convergence claim for its solutions.",
+    "challenge": "An exact represented correspondence has no parameter to send to a limit. It still qualifies independently of this test."
+   },
+   "Gravity/section-2-96~2": {
+    "body": "A proposed recovery of general relativity by a parameter limit must specify that limit explicitly,",
+    "pages": "284",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-96~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-96~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A free parameter must have an identified GR endpoint if recovery is alleged by taking its limit.",
+    "challenge": "Without specifying a parameter path a two-parameter residual such as x²/(x²+y²) has incompatible axial limits."
+   },
+   "Gravity/section-2-96~3": {
+    "body": "〔Gravity#1004 \\lim_{\\mathrm{RecovParam}\\to\\mathrm{RecovParam}_{\\mathrm{GR}}} \\mathcal F_{\\mu\\nu}[g,\\Psi;\\mathrm{RecovParam}] =G_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}-\\kappa T_{\\mu\\nu}. \\tag{2.242}〕",
+    "pages": "284",
+    "formulas": "Gravity#1004",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-96~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-96~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Moving κT left gives G+Λg−κT at the target. Equality is tensor-valued on a shared domain with sources and couplings fixed as declared.",
+    "challenge": "Pointwise convergence of Fε(u)=u−εu² to u allows zeros u=1/ε escaping to infinity. A limiting residual alone cannot certify convergence of solution branches."
+   },
+   "Gravity/section-2-96~4": {
+    "body": "Equation (2.242) is a limit criterion, not a recovered aera equation. The limiting parameter, topology of convergence, and domain of validity must be specified.",
+    "pages": "284",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-96~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-96~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Identifying the endpoint, convergence notion and admissible backgrounds is necessary to make that comparison. No values or convergence proof are provided here.",
+    "challenge": "A topology controlling g but no derivatives need not control G. The text requires that missing convergence specification before using this route."
+   }
+  }
+ },
+ "Gravity/section-2-103": {
+  "unit": "Gravity/section-2-103",
+  "current": "23ae5c70fff058b9c61f2af8d840b572ae34b02f7fd175e18bb0b7bbe9744032",
+  "previous": "23ae5c70fff058b9c61f2af8d840b572ae34b02f7fd175e18bb0b7bbe9744032",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "285 286",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Hilbert normalization differs by c between the declared conventions. Physical normalization explicitly refers to (1.362).",
+  "challenge": "It need not equal an arbitrary canonical tensor without improvement. Varying on a path that also changes fields can add a distinct matter variation. Changing to covariant variations gives a plus sign from variation of the inverse. Keeping the same minus sign there would fail. An isotropic pressure term changes spatial variations while preserving the same rest energy. Using the geometric Einstein coefficient with a physical source still normalized as c=1 would mis-scale the coupling.",
+  "premises": {
+   "Graviton/section-1-241": {
+    "result": "The sign fixes the linear coupling once field normalization and units are chosen. Matter variation with fixed fields is defined in this passage, independently of any computed metric.",
+    "application": "Hilbert normalization differs by c between the declared conventions. Physical normalization explicitly refers to (1.362).",
+    "challenge": "It need not equal an arbitrary canonical tensor without improvement. Varying on a path that also changes fields can add a distinct matter variation. Changing to covariant variations gives a plus sign from variation of the inverse. Keeping the same minus sign there would fail. An isotropic pressure term changes spatial variations while preserving the same rest energy. Using the geometric Einstein coefficient with a physical source still normalized as c=1 would mis-scale the coupling.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Quantum/section-3-54": {
+    "application": "Hermitian free field and the conserved-source variation hold in the stipulated convention only. Relies on the readable helicities of §1.29 and the c=1 metric response §2.103.",
+    "objection": "It cannot provide the full interacting S matrix from a pole. Before constraint elimination the symmetric field has more components than those two. For circular polarization omitting the conjugate fails the adjoint test. An arbitrary rescaling of polarization changes field normalization unless the other factors compensate. Using a Lebesgue delta for a weighted measure without a reciprocal density gives an extra factor. A classical graph eigenbasis also admits commuting amplitudes so cannot imply the CCR. Holding h fixed and changing only the metric sign would flip the vertex. A curved background would require a density and covariant conservation instead of the bare flat formula. A conserved source with nonzero boundary flux need not decouple a nonvanishing boundary gauge transformation. Replacing it with the opposite-sign scalar while retaining the same prescription is not a convention-neutral step. A polarization that projects to zero may have no pole in that contracted observable. An added self-energy can move the denominator zero unless identities constrain it. At θ=π/4 plus maps to cross, and at π it returns. The displayed distortion amplitude is neither the field normalization nor a measured strain."
+   },
+   "Transduction/section-10-20": {
+    "application": "10.20 Source boundaries carried into later constructions ← Gravity/section-2-119. The chapter boundary keeps the matched scalar stress on its original action domain. It uses neither a new metric variation nor an unrestricted identification of arbitrary organizational data with stress. This boundary neither proves nor revokes sector results.",
+    "objection": "Dropping a mixed kinetic contraction changes the metric derivative. Generic gluing or quotient arguments cannot justify that deletion. No unconditional physical identification was extracted."
+   },
+   "Transduction/section-10-49": {
+    "application": "Conservation requires the applicable symmetry, boundary and exchange hypotheses. Use the actual sector stress definition for the stress reference. The local balances start from separately declared regular currents.",
+    "objection": "The tests distinguish change in a region from violation of balance. Use the actual sector stress definition for the stress reference. The local balances start from separately declared regular currents."
+   },
+   "Transduction/section-10-53": {
+    "application": "Dependency inclusion is different from a function between the corresponding mathematical objects. The sector stress and orbit criteria illustrate why the actual premises must be recorded.",
+    "objection": "The clarified descent statement survives an orbit with inequivalent function values. The sector stress and orbit criteria illustrate why the actual premises must be recorded."
+   }
+  },
+  "passages": {
+   "Gravity/section-2-103~1": {
+    "body": "2.103 Metric definition of stress-energy",
+    "pages": "285",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-103~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-103~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The stress here is defined variationally.",
+    "challenge": "It need not equal an arbitrary canonical tensor without improvement."
+   },
+   "Gravity/section-2-103~2": {
+    "body": "For a matter action 〔Gravity#1017 S_{\\mathrm m}[g,\\psi]〕 , the Hilbert stress-energy tensor is",
+    "pages": "285",
+    "formulas": "Gravity#1017",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-103~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-103~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Metric variation is at fixed matter fields and admitted boundary data.",
+    "challenge": "Varying on a path that also changes fields can add a distinct matter variation."
+   },
+   "Gravity/section-2-103~3": {
+    "body": "〔Gravity#1018 T_{\\mu\\nu} =-\\frac{2}{\\sqrt{-g}} \\frac{\\delta S_{\\mathrm m}}{\\delta g^{\\mu\\nu}}. \\tag{2.248}〕",
+    "pages": "285",
+    "formulas": "Gravity#1018",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-103~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-103~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Pairing minus one half the volume density times T with inverse-metric variation gives the functional derivative and hence the stated formula.",
+    "challenge": "Changing to covariant variations gives a plus sign from variation of the inverse. Keeping the same minus sign there would fail."
+   },
+   "Gravity/section-2-103~4": {
+    "body": "Equation (2.248) holds for the displayed sign convention. It ties stress-energy to metric response and prevents an energy-density label from standing in for a complete tensor.",
+    "pages": "285",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-103~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-103~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A metric response probes every symmetric metric direction, not just the observer energy component.",
+    "challenge": "An isotropic pressure term changes spatial variations while preserving the same rest energy."
+   },
+   "Gravity/section-2-103~5": {
+    "body": "These action conventions use 〔Gravity#1019 c=1〕 ; physical action at 〔Gravity#1020 x^0=ct〕 uses the factor in (1.362). Inserting physical 〔Gravity#1021 c〕 in a gravitational equation also requires this source normalization.",
+    "pages": "286",
+    "formulas": "Gravity#1019 Gravity#1020 Gravity#1021",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-103~5"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-103~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For physical action at x0=ct the integral convention includes 1/c. The tensor therefore recovers the factor −2c in (1.362).",
+    "challenge": "Using the geometric Einstein coefficient with a physical source still normalized as c=1 would mis-scale the coupling."
+   }
+  }
+ },
+ "Gravity/section-2-102": {
+  "unit": "Gravity/section-2-102",
+  "current": "afceb47b38d367a18bfaa9a595cdd52b4783c619d0ad50b173f1d17ae01e0e5c",
+  "previous": "afceb47b38d367a18bfaa9a595cdd52b4783c619d0ad50b173f1d17ae01e0e5c",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "285",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Represented and restricted conclusions remain distinct from microscopic realization. The explicit helicity and native-action qualifications are those of §§1.29 and 1.42.",
+  "challenge": "It cannot confer evidential status on a proposal. A hidden kernel summand can transform differently while leaving screen data fixed. A faithful represented inverse cannot recover such a discarded sector. A vector field −x+x cubed is locally attracting at zero yet large positive trajectories escape. The text correctly withholds global and observational conclusions.",
+  "premises": {
+   "Graviton/section-1-29": {
+    "result": "The count concerns the physical radiative quotient in the stated flat sector. An infinitesimal gauge shift needs a sign convention. The flat metric Lie derivative is the symmetrized derivative with the two indicated terms. Changing ξ to its negative reverses both terms. Contraction gives twice the divergence. Subtracting half the trace change times η produces the last term of (1.123). Commuting flat partial derivatives cancels the divergence-gradient pair. The remaining wave equation permits a homogeneous residual solution. A complex coefficient packages both real quadratures of a monochromatic disturbance. Taking the real part restores the physical perturbation after linear differentiation. For a nonzero real null covector k₀ cannot vanish. In the original amplitude choose ξ₀=−H₀₀/(2ik₀), then ξᵢ=−(H₀ᵢ+ikᵢξ₀)/(ik₀). Lorenz with ν=0 forces trace zero, leaving a trace-free symmetric two-dimensional screen. The projector gives an independent description of that screen. On symmetric h, Λh=PhP−P tr(Ph)/2 with P=I−nnᵀ. Every term has a free-index P factor, so contraction with n vanishes. Trace cyclicity and P²=P reduce the first trace to tr(Ph). The second equals its negative. Λ fixes its transverse trace-free image and hence squares to itself. Longitudinal and isotropic inputs are in its kernel. Choose a real orthonormal basis in the plane perpendicular to propagation. The difference of the diagonal dyads and the symmetric mixed d",
+    "application": "Represented and restricted conclusions remain distinct from microscopic realization. The explicit helicity and native-action qualifications are those of §§1.29 and 1.42.",
+    "challenge": "It cannot confer evidential status on a proposal. A hidden kernel summand can transform differently while leaving screen data fixed. A faithful represented inverse cannot recover such a discarded sector. A vector field −x+x cubed is locally attracting at zero yet large positive trajectories escape. The text correctly withholds global and observational conclusions.",
+    "method": "same implication at both endpoints"
+   },
+   "Graviton/section-1-42": {
+    "result": "From the specified representation one obtains radiative weights ±2. An invariant isometric image transports the action, while the optional oscillator model needs its own frequency, algebra and representation. These statements apply on the chosen §1.20 domain. The title announces a synthesis of what earlier constructions establish. It makes no independent existence assertion. The recurrence diagonalizes only on the chosen spectral realization. The gravity readout follows the fixed-point response. A C² nondegenerate readable metric permits inversion, Levi-Civita connection and curvature. The sector conditions are admissibility tests. SG15-quotient reduces the allowed nonzero null vacuum perturbation to the two-dimensional symmetric trace-free screen. Its two circular components have weights ∓2. (1.81–83) choose the native sector. V*UV is a transport only on an invariant range. To compare an independent action R, require VR=UV. Let H=U(π/4). On the fixed screen H²=−I, so a linear H-invariant image is stable under every I cos(2ψ)+H sin(2ψ). Insert VV* on that image for the product law. V*V=I forces uniqueness. SG15-G15X1 proves both directions by differentiating at zero and then differentiating U(−ψ)VR(ψ). The finite admitted image avoids an unbounded-generator domain interchange. On the initial sector V*V=I preserves norms and compatible operator products. Bosonic number levels require separately specified canonical variables and",
+    "application": "Represented and restricted conclusions remain distinct from microscopic realization. The explicit helicity and native-action qualifications are those of §§1.29 and 1.42.",
+    "challenge": "It cannot confer evidential status on a proposal. A hidden kernel summand can transform differently while leaving screen data fixed. A faithful represented inverse cannot recover such a discarded sector. A vector field −x+x cubed is locally attracting at zero yet large positive trajectories escape. The text correctly withholds global and observational conclusions.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-102~1": {
+    "body": "2.102 Established constructions and remaining physical conditions",
+    "pages": "285",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-102~1"
+    ],
+    "reference": "graph/source-judgments.json",
+    "decisions": [],
+    "route": "no_inference",
+    "analysis": "The heading announces a distinction between achievements and physical premises. Represented and restricted conclusions remain distinct from microscopic realization. The explicit helicity and native-action qualifications are those of §§1.29 and 1.42.",
+    "challenge": "It cannot confer evidential status on a proposal. It cannot confer evidential status on a proposal. A hidden kernel summand can transform differently while leaving screen data fixed. A faithful represented inverse cannot recover such a discarded sector. A vector field −x+x cubed is locally attracting at zero yet large positive trajectories escape. The text correctly withholds global and observational conclusions."
+   },
+   "Gravity/section-2-102~2": {
+    "body": "The native spin-two sector is adopted under the conditions in §1.42. The readable helicity laws follow from (1.131). The protected recurrence, sector-based Hilbert stress, exact metric-to-curvature reconstruction, unique smooth representation attachment and typed operation correspondence retain their separate hypotheses. Their stated domains remain essential. They do not determine arbitrary microscopic projectors, clocks, source fields or full native-image coverage.",
+    "pages": "285",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-102~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-102~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The screen components in (1.131) rotate by opposite double angles. Lifting that statement to the microscopic sector needs an action and compatibility with the projection. The other operations act only on admitted tuples.",
+    "challenge": "A hidden kernel summand can transform differently while leaving screen data fixed. A faithful represented inverse cannot recover such a discarded sector."
+   },
+   "Gravity/section-2-102~3": {
+    "body": "A local kinetic or contraction condition is not a proof of global stability. Correction identities conditional on preserving the gravitational sector are not an all-orders loop calculation. A proposed ultraviolet completion is not by itself an evaluated physical pole and residue, horizon state count or evaporation information curve. Particular solutions still need their source and boundary data, calibration and independent observational tests.",
+    "pages": "285",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-102~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-102~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Pointwise positivity or a fixed contraction estimate gives neither a global evolution bound nor all-orders correction control. A count requires the actual state space and accessible spectrum.",
+    "challenge": "A vector field −x+x cubed is locally attracting at zero yet large positive trajectories escape. The text correctly withholds global and observational conclusions."
+   }
+  }
+ },
+ "Gravity/section-2-98": {
+  "unit": "Gravity/section-2-98",
+  "current": "7d8f8c8e9f3fab9084569ebcb544864a276c5b4c619c27cd38fa03f6723b80f9",
+  "previous": "7d8f8c8e9f3fab9084569ebcb544864a276c5b4c619c27cd38fa03f6723b80f9",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "284",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The two transverse modes and null characteristic apply to the GR radiation limit. They do not fix a microscopic rotation action. The four-dimensional massless GR radiation test follows the flat wave equation (2.101), TT screen (2.103) and restricted helicity analysis.",
+  "challenge": "The massless-limit test is correct in the adopted four-dimensional context. The four-dimensional massless GR radiation test follows the flat wave equation (2.101), TT screen (2.103) and restricted helicity analysis.",
+  "premises": {
+   "Graviton/section-1-42": {
+    "result": "From the specified representation one obtains radiative weights ±2. An invariant isometric image transports the action, while the optional oscillator model needs its own frequency, algebra and representation. These statements apply on the chosen §1.20 domain. The title announces a synthesis of what earlier constructions establish. It makes no independent existence assertion. The recurrence diagonalizes only on the chosen spectral realization. The gravity readout follows the fixed-point response. A C² nondegenerate readable metric permits inversion, Levi-Civita connection and curvature. The sector conditions are admissibility tests. SG15-quotient reduces the allowed nonzero null vacuum perturbation to the two-dimensional symmetric trace-free screen. Its two circular components have weights ∓2. (1.81–83) choose the native sector. V*UV is a transport only on an invariant range. To compare an independent action R, require VR=UV. Let H=U(π/4). On the fixed screen H²=−I, so a linear H-invariant image is stable under every I cos(2ψ)+H sin(2ψ). Insert VV* on that image for the product law. V*V=I forces uniqueness. SG15-G15X1 proves both directions by differentiating at zero and then differentiating U(−ψ)VR(ψ). The finite admitted image avoids an unbounded-generator domain interchange. On the initial sector V*V=I preserves norms and compatible operator products. Bosonic number levels require separately specified canonical variables and",
+    "application": "The two transverse modes and null characteristic apply to the GR radiation limit. They do not fix a microscopic rotation action. The four-dimensional massless GR radiation test follows the flat wave equation (2.101), TT screen (2.103) and restricted helicity analysis.",
+    "challenge": "The massless-limit test is correct in the adopted four-dimensional context. The four-dimensional massless GR radiation test follows the flat wave equation (2.101), TT screen (2.103) and restricted helicity analysis.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-33": {
+    "result": "Trace reversal, gauge reduction and Newtonian normalization follow in the matched flat and slow-source sector. The source coupling is an input. New link to the ordered Ricci and scalar variations in §2.31 (2.96) is indispensable to (2.99). Retain active gauge sign from §2.32 and normalization and signature from §2.1.",
+    "application": "The two transverse modes and null characteristic apply to the GR radiation limit. They do not fix a microscopic rotation action. The four-dimensional massless GR radiation test follows the flat wave equation (2.101), TT screen (2.103) and restricted helicity analysis.",
+    "challenge": "The massless-limit test is correct in the adopted four-dimensional context. The four-dimensional massless GR radiation test follows the flat wave equation (2.101), TT screen (2.103) and restricted helicity analysis.",
+    "method": "same implication at both endpoints"
+   },
+   "Gravity/section-2-34": {
+    "result": "The TT projector and two passive phases are exact on the radiative screen. The native comparison needs an action. §2.33 supplies the wave equation. §§1.29 and 1.42 distinguish the screen action from the native test.",
+    "application": "The two transverse modes and null characteristic apply to the GR radiation limit. They do not fix a microscopic rotation action. The four-dimensional massless GR radiation test follows the flat wave equation (2.101), TT screen (2.103) and restricted helicity analysis.",
+    "challenge": "The massless-limit test is correct in the adopted four-dimensional context. The four-dimensional massless GR radiation test follows the flat wave equation (2.101), TT screen (2.103) and restricted helicity analysis.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Gravity/section-2-98~1": {
+    "body": "2.98 Radiative-limit test",
+    "pages": "284",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-98~1"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-98~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The section states a matched-limit test.",
+    "challenge": "The section is not a nonperturbative dispersion theorem."
+   },
+   "Gravity/section-2-98~2": {
+    "body": "For a massless tensor sector in the general-relativistic limit,",
+    "pages": "284",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-98~2"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-98~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Use a radiative nonzero mode on the four-dimensional GR branch.",
+    "challenge": "A nonpropagating zero mode carries no distinguished propagation direction and does not supply the two-dimensional screen."
+   },
+   "Gravity/section-2-98~3": {
+    "body": "〔Gravity#1007 k^\\mu k_\\mu=0, \\qquad N_{\\mathrm{physical\\ polarizations}}=2. \\tag{2.244}〕",
+    "pages": "284",
+    "formulas": "Gravity#1007",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-98~3"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-98~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The vacuum harmonic Fourier operator gives k²=0. A symmetric tensor on the two-dimensional transverse plane has three entries and trace removal leaves two, e⁺ and e×.",
+    "challenge": "Changing the spacetime dimension changes the size of the screen. For five spacetime dimensions the symmetric three-screen trace-free count is five. The chapter fixes four."
+   },
+   "Gravity/section-2-98~4": {
+    "body": "Any additional dispersion, mass, birefringence, or polarization must be derived and confronted with observation.",
+    "pages": "284",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Gravity/section-2-98~4"
+    ],
+    "reference": "reader04/proof/013.json#Gravity/section-2-98~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The displayed requirements provide no mass, dispersion or observed signature beyond the GR benchmark.",
+    "challenge": "Nothing in the two-polarization count rules out all corrections in a different microscopic theory."
+   }
+  }
+ }
+}

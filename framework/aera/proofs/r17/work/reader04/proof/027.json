@@ -1,0 +1,3270 @@
+{
+ "Quantum/section-3-256": {
+  "unit": "Quantum/section-3-256",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "517",
+  "input_hash": "ea529b515982ce0e00adac951a95dea430c3c8432af2f8d3b6333a7555f7d6d3",
+  "current": "f9288bf8886ce9fccd14099dd48ff1c2d75868c51ee24acd3e2ed1bd05a98500",
+  "graph": "fc83a1e3500c85bdd3c285b09077198b30d3ec1dce0b86f5c0344143eba55016",
+  "conclusion": "Pullback differentiates along tangent vectors. For a tangent vector represented by a curve y(s), differentiate τ(x(y(s))) at s=0 to obtain dτ(dx y′). Figure 3.81 sets r=1, so the added 0.65(r²−1) vanishes and leaves both angular and axial derivatives unchanged. At r=1 differentiation in r adds 1.30. See canonical 4176–4191.",
+  "stress_test": "Adding a smooth normal coordinate leaves the trace fixed while changing the normal derivative. On a null hypersurface the metric normal may also be tangent. The undetermined derivative here is transverse, in a defining coordinate. The cylinder uses an ordinary radial normal. The example gives no statement that the derivative along a null generator is lost.",
+  "archive": {
+   "analysis": "r16/6a4d028b0dd1ac2b8575c0461d4d057aba5e60d1033271dde94b0e8c9c3fc177.json",
+   "challenge": "r16/7d80abee77edde81c40bbcb5c3807fc2d8fbfad68bb6b3d37377f8e525df3f37.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [
+   "Quantum/section-3-242",
+   "Quantum/section-3-259"
+  ],
+  "transfer": null,
+  "notes": {
+   "matter/extra-reviews.json": {
+    "reason": "Pullback differentiates along tangent vectors.",
+    "challenge": "Adding a smooth normal coordinate leaves the trace fixed while changing the normal derivative."
+   },
+   "grav/extra_units.json": {
+    "reason": "For a tangent vector represented by a curve y(s), differentiate τ(x(y(s))) at s=0 to obtain dτ(dx y′). Figure 3.81 sets r=1, so the added 0.65(r²−1) vanishes and leaves both angular and axial derivatives unchanged. At r=1 differentiation in r adds 1.30. See canonical 4176–4191.",
+    "challenge": "On a null hypersurface the metric normal may also be tangent. The undetermined derivative here is transverse, in a defining coordinate. The cylinder uses an ordinary radial normal. The example gives no statement that the derivative along a null generator is lost."
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "Quantum/section-3-256~1": {
+    "body": "3.256 Phase data on the horizon",
+    "page": "517",
+    "body_sha256": "c9483eb161b4a81c0f5b510ce1de14d8dbe65fcf49541c9c5be8ca6eed327712",
+    "originals": [
+     "Quantum/section-3-256~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "Pullback differentiates along tangent vectors. For a tangent vector represented by a curve y(s), differentiate τ(x(y(s))) at s=0 to obtain dτ(dx y′). Figure 3.81 sets r=1, so the added 0.65(r²−1) vanishes and leaves both angular and axial derivatives unchanged. At r=1 differentiation in r adds 1.30. See canonical 4176–4191.",
+    "challenge": "Adding a smooth normal coordinate leaves the trace fixed while changing the normal derivative. On a null hypersurface the metric normal may also be tangent. The undetermined derivative here is transverse, in a defining coordinate. The cylinder uses an ordinary radial normal. The example gives no statement that the derivative along a null generator is lost.",
+    "route": "no_inference"
+   },
+   "Quantum/section-3-256~2": {
+    "body": "Current GR/QMO Module 15 supplies the horizon-restricted phase:",
+    "page": "517",
+    "body_sha256": "e710ed188b676e125730e4d64aa8025216ce98b10b636bcc8ae6f3b651004f39",
+    "originals": [
+     "Quantum/section-3-256~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "Module 15 line 4181 gives τ_H(y)=τ(x(y)), independent of any quantum measurement convention.",
+    "challenge": "Module 15 provides a horizon-restricted phase even though the object index can label its source occurrence unlinked.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   },
+   "Quantum/section-3-256~3": {
+    "body": "〔Quantum#1349 \\mathrm{HorPhase}(y)=\\tau(x(y)),\\qquad x:\\mathcal H\\to M. \\tag{3.384}〕",
+    "page": "517",
+    "body_sha256": "e3143545f51089706241c07b97f953b7dd664bbb5e3c16e50499ba20cce02968",
+    "originals": [
+     "Quantum/section-3-256~3"
+    ],
+    "formulas": "Quantum#1349",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "Equation (3.384) renames the restricted scalar HorPhase. The composed arguments place y on the horizon and x(y) on M.",
+    "challenge": "Reversing x and tau would attempt to feed a scalar into the embedding. The composition on p512 has the correct order.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   },
+   "Quantum/section-3-256~4": {
+    "body": "For a tangent vector 〔Quantum#1350 v\\in T_y\\mathcal H〕 , the chain rule gives 〔Quantum#1351 d\\,\\mathrm{HorPhase}|_y(v)=d\\tau|_{x(y)}(dx_yv)〕 . Thus the boundary differential is the pullback 〔Quantum#1352 x^*(d\\tau)〕 . This is an explicit native field restriction, not a quantum channel. Values away from the horizon and derivatives transverse to it are not determined by the restriction alone. The source’s bulk–horizon correspondence also names chromatic and ER data; constructing their decoder requires the respective map and admissible domain. For example, adding a local defining coordinate that vanishes on a smooth hypersurface preserves the restriction and changes a transverse derivative.",
+    "page": "517",
+    "body_sha256": "5ea708f8e94874aa48f1d3f3e717b19c6e376c46180489dd658112e92bd6a3bc",
+    "originals": [
+     "Quantum/section-3-256~4"
+    ],
+    "formulas": "Quantum#1350 Quantum#1351 Quantum#1352",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "Pullback differentiates along tangent vectors. For a tangent vector represented by a curve y(s), differentiate τ(x(y(s))) at s=0 to obtain dτ(dx y′). Figure 3.81 sets r=1, so the added 0.65(r²−1) vanishes and leaves both angular and axial derivatives unchanged. At r=1 differentiation in r adds 1.30. See canonical 4176–4191.",
+    "challenge": "Adding a smooth normal coordinate leaves the trace fixed while changing the normal derivative. On a null hypersurface the metric normal may also be tangent. The undetermined derivative here is transverse, in a defining coordinate. The cylinder uses an ordinary radial normal. The example gives no statement that the derivative along a null generator is lost.",
+    "route": "proved"
+   },
+   "Quantum/section-3-256~5": {
+    "body": "Figure 3.81. A boundary phase fixes tangential derivatives. The source horizon phase is the scalar restriction HorPhase =τ composed with the embedding, and its differential is the pullback of d τ. This declared Euclidean visualization uses ι(u,v)=(cos u,sin u,v), τ 1 =x+0.4z and τ 2 =τ 1 +0.65(x²+y²-1). Both restrictions equal cos u+0.4v, and their tangential derivatives agree. Along a normal radial path their derivatives differ by 1.30 at radius 1. Thus the boundary value does not determine the discarded normal derivative or the off-boundary extension. The cylinder only makes the chain rule visible; it is not a metric solution or a declaration that a native horizon is cylindrical. This field restriction is not itself a quantum channel or a complete recoverable phase encoding. Conditions: Explicit Euclidean cylinder and two scalar extensions; tangent and normal directions distinguished. Calculated illustrative restriction geometry. §3.256",
+    "page": "517",
+    "body_sha256": "165ace58c8fa402224030405ea3137135e80e0753e111a030cd4cdb2627d12d2",
+    "originals": [
+     "Quantum/section-3-256~5"
+    ],
+    "formulas": "",
+    "figures": "AERA-V03-0152",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "The cylinder satisfies x²+y²=1. Restricting either extension gives cos u+.4v, derivatives −sin u and .4. Along a radial path the difference is .65(r²−1), derivative 1.3 at r=1, matching p512 Fig. 3.81.",
+    "challenge": "At fixed u=0 and v=0 radial paths give r and r+.65(r²−1). They meet at r=1 with slopes 1 and 2.30. The p512 plot crosses there with the steeper second branch, and the caption disclaims a cylindrical physical horizon.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   }
+  }
+ },
+ "Quantum/section-3-246": {
+  "unit": "Quantum/section-3-246",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "515",
+  "input_hash": "de791cffbd694c46264f76d0aa167ccdf0328de74a42e5e0a62d9f471a9ab73f",
+  "current": "de791cffbd694c46264f76d0aa167ccdf0328de74a42e5e0a62d9f471a9ab73f",
+  "graph": "52addd9088fb9ff3485791577cda637434e8001add25b4a1e16db2cb70a115a3",
+  "conclusion": "The new explanation of Ω₁₀₁ restores its source role as a set of outstanding specifications and proof obligations. The original displayed tuple stays intact.",
+  "stress_test": "The recovered requirements resolve the unlabeled last coordinate without assuming those tasks have solutions. The amended paragraph still needs the fresh reader binding.",
+  "archive": {
+   "analysis": "r16/946d98c9fde594b46428d970e73479e1d2cdf1b5b4fb4b08720e3894480cfb9d.json",
+   "challenge": "r16/88301fc2e71b7476fb264a16fb3243a738e255a846c7c9b49a854ddd519e8a8c.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-246~1": {
+    "body": "3.246 Boundary-data record",
+    "page": "515",
+    "body_sha256": "7e80bdaf28ff85f25e1d567224fd956bbd98d542fd1b1e03e290cf917cf81824",
+    "originals": [
+     "Quantum/section-3-246~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Boundary data here denotes a compound specification, not a pure boundary state.",
+    "challenge": "A single phase value would neither identify the density operator nor specify a code. The heading covers more than phase data.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-246~2": {
+    "body": "A boundary information model must keep geometry, state, phase, encoding and entropy distinct. In (3.374) the last entry records what a realization must specify or demonstrate. It covers boundary factorization, phase-state type, entropy functional, shell current, constitutive law, encoding map, code alphabet, decoder, noise model, capacity bound, area relation, conservation proof and operational validation.",
+    "page": "515",
+    "body_sha256": "31b35b783b2c83c523766a17da5be48eaadcb4939c6859544b04bdc13e2277c4",
+    "originals": [
+     "Quantum/section-3-246~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "I counted thirteen entries from (101.20), in order from factorization through operational validation, now all explained in idx04. The new sentence expresses required work rather than accomplished validation.",
+    "challenge": "I tested the likely conflations: noise is not decoder, capacity is not area, and conservation proof is separate from validation. Each is retained independently.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-246~3": {
+    "body": "〔Quantum#1335 \\mathfrak B=(\\partial M,\\mathcal H_{\\partial},\\rho_{\\partial}, \\phi,\\mathcal E_{\\phi},J_S,S,\\Omega_{101}). \\tag{3.374}〕",
+    "page": "515",
+    "body_sha256": "46c74912e8af74b5c9ae474e503ec78f75d95d1303ceb8e960cc60c301b3de09",
+    "originals": [
+     "Quantum/section-3-246~3"
+    ],
+    "formulas": "Quantum#1335",
+    "figures": "",
+    "applied": [],
+    "analysis": "(3.374) preserves geometry, Hilbert space, state, phase, encoder, current, entropy and the obligation set as distinct tuple coordinates, consistent with (101.1).",
+    "challenge": "The subscript 101 is inherited from the source chapter. It is neither the dimension of a Hilbert space nor a measured parameter. The eight-slot tuple matches the earlier rendering.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-246~4": {
+    "body": "The boundary components require their stated geometrical and information-theoretic interpretation.",
+    "page": "515",
+    "body_sha256": "f2d0a133306f940c4b9df2a0226c1c57845fdb4683649061dcd39bbf7a7b3e36",
+    "originals": [
+     "Quantum/section-3-246~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Geometric and information meanings have to be supplied by a realization. Listing a Hilbert space does not prove existence of the requisite factorization.",
+    "challenge": "In a theory without a bulk/boundary tensor split the boundary trace may fail. The next subsection explicitly imposes that prerequisite rather than deriving it from the tuple.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-249": {
+  "unit": "Quantum/section-3-249",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "516",
+  "input_hash": "021eb15b4a9c1d41e612b999bb12e76b25f5cda7d73b22fab7cd58186b6cc62b",
+  "current": "021eb15b4a9c1d41e612b999bb12e76b25f5cda7d73b22fab7cd58186b6cc62b",
+  "graph": "57115eecedfc5ec9e8fa47a5e84e274258612aa39dffb7c055c7c7e9b09f5139",
+  "conclusion": "The natural-unit area term matches the earlier expression. The general surface entropy and its renormalization assumption are in (3.170).",
+  "stress_test": "The unit conversion agrees with the renormalized area formula. The general surface entropy and its renormalization assumption are in (3.170).",
+  "archive": {
+   "analysis": "r16/d3849b7bd276b3657670d6dbbb8d62984e9dd6879ca57808cf231f17464ea448.json",
+   "challenge": "r16/f058626e81a37e287852923428773977f0fa63397c6bb2e6fd5696a35980d8f4.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-57"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-57": {
+    "original": "b92a1d693cf80d6f771a750e64ab905bb53e6145a4c8d6b9bc44f90981d67868",
+    "current": "b92a1d693cf80d6f771a750e64ab905bb53e6145a4c8d6b9bc44f90981d67868",
+    "signature": "4dea1fad571faf72f3ef83047908116d9298c0d2958dceb53578d95814398ba9",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-249~1": {
+    "body": "3.249 Generalized entropy",
+    "page": "516",
+    "body_sha256": "c65ba6d84c15bb5e5337fed8398fcc14327a0e62b81c9b2602fa0556bb1bc622",
+    "originals": [
+     "Quantum/section-3-249~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The supplied expression concerns semiclassical generalized entropy.",
+    "challenge": "A bare microscopic count would require more than an area variable.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-249~2": {
+    "body": "A standard semiclassical boundary quantity has the form",
+    "page": "516",
+    "body_sha256": "40e925ec1906b29931cfcfa6d1408a998a15adea771fa50a7e71c1352096044f",
+    "originals": [
+     "Quantum/section-3-249~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The model must fix a surface and the relevant renormalized exterior state.",
+    "challenge": "The stated standard form does not determine either the surface or state for an implementation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-249~3": {
+    "body": "〔Quantum#1338 S_{\\mathrm{gen}}=\\frac{A}{4G\\hbar}+S_{\\mathrm{out}}. \\tag{3.377}〕",
+    "page": "516",
+    "body_sha256": "bee74cc00e85e9af2c9826cb1c5b59473d4fcd0cac2b2a5686941d6d344d447a",
+    "originals": [
+     "Quantum/section-3-249~3"
+    ],
+    "formulas": "Quantum#1338",
+    "figures": "",
+    "applied": [],
+    "analysis": "With ell_P²=Gℏ/c³ and c=k_B=1 the first term of (3.170) reduces to A/(4Gℏ). Choosing the outside entropy as the bulk contribution gives (3.377).",
+    "challenge": "Restoring c gives A c³/(4Gℏ) before the Boltzmann factor. Retaining physical units while treating the same ratio as geometric entropy would be inconsistent.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-249~4": {
+    "body": "Equation (3.377) holds in units 〔Quantum#1339 c=k_B=1〕 , with dimensionless entropy.",
+    "page": "516",
+    "body_sha256": "566d5c3f8925f714782c638deda7b736c5be3cc07ef045dcf220c6eb2022dc8e",
+    "originals": [
+     "Quantum/section-3-249~4"
+    ],
+    "formulas": "Quantum#1339",
+    "figures": "",
+    "applied": [],
+    "analysis": "Both terms are dimensionless in these conventions, so a separate physical Boltzmann factor is not inserted into the logarithm.",
+    "challenge": "The p510 sentence explicitly sets c and k_B equal to one. That addresses the apparent discrepancy with the physical formula at (3.170).",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-237": {
+  "unit": "Quantum/section-3-237",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "513",
+  "input_hash": "0a7b31e13a14acb0bc9fedc8c9f4d114708a1f3daaef6240ef64df34b8cd6472",
+  "current": "0a7b31e13a14acb0bc9fedc8c9f4d114708a1f3daaef6240ef64df34b8cd6472",
+  "graph": "8d8f816e8481a69ff217c11ce5dcacdd95096c9cbeb5efd6675d6d570020acd7",
+  "conclusion": "(3.366) preserves inner products and gives a logical embedding. This is the one-Kraus case of the trace-preserving normalization.",
+  "stress_test": "An embedding need not have a right inverse on the full boundary. This is the one-Kraus case of the trace-preserving normalization.",
+  "archive": {
+   "analysis": "r16/e481cfde04e4681d0e1dbe423ae1b9120b078f5d1b6017ca4847cb8f452f3f39.json",
+   "challenge": "r16/435edf8cc22b4fde1c1cb1c10326aa45533bdbd76cdce3396391c2f7a220c374.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-38"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-38": {
+    "original": "675227050ad91d83c809758c7f69cdf3e6ceff73f1cb6bf57fbd2b1fb60acff3",
+    "current": "675227050ad91d83c809758c7f69cdf3e6ceff73f1cb6bf57fbd2b1fb60acff3",
+    "signature": "af24deb351616c0a777e2c725a45d15337d9ddd793d4cd2e7161dcc592688311",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-238"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-237~1": {
+    "body": "3.237 Isometric encoding",
+    "page": "513",
+    "body_sha256": "7d7904e75fcdcea818eca3f648bbcfe1ed5bbb02864df414e8a5570488de440f",
+    "originals": [
+     "Quantum/section-3-237~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The source and boundary Hilbert spaces need not coincide.",
+    "challenge": "Do not interpret the hook as an isomorphism.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-237~2": {
+    "body": "A code embedding may be written",
+    "page": "513",
+    "body_sha256": "b2dab5e6cb95576220e3b964a4518fb688a3592856fa066c089bb6c68cc7f27b",
+    "originals": [
+     "Quantum/section-3-237~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Choose an isometry into the boundary representation.",
+    "challenge": "Take the map (a,b)↦(a,b,0).",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-237~3": {
+    "body": "〔Quantum#1325 V:\\mathcal H_{\\mathrm{code}}\\hookrightarrow\\mathcal H_{\\partial}, \\qquad V^\\dagger V=I_{\\mathrm{code}}. \\tag{3.366}〕",
+    "page": "513",
+    "body_sha256": "26821a71b8bfa5c110c8525dbaaa801d645c0b7b59fc516dfb232d94493155f9",
+    "originals": [
+     "Quantum/section-3-237~3"
+    ],
+    "formulas": "Quantum#1325",
+    "figures": "",
+    "applied": [],
+    "analysis": "For logical vectors x,y, ⟨Vx,Vy⟩=⟨x,V†Vy⟩=⟨x,y⟩. Thus V has zero kernel and closed image by completeness of the logical space.",
+    "challenge": "Its columns are orthonormal, so V†V=I₂ while VV† has rank two in dimension three.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-237~4": {
+    "body": "It separates a logical state from the physical boundary representation.",
+    "page": "513",
+    "body_sha256": "8a6e5356f818ff5ff8d2808557bd135f5f4d985c535e45c0a2ee5ea72e72a459",
+    "originals": [
+     "Quantum/section-3-237~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Logical x and represented Vx are related by this map, not by identifying the whole boundary with the logical carrier.",
+    "challenge": "A third boundary basis vector has no logical preimage. This is consistent with an encoding into a larger physical representation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-247": {
+  "unit": "Quantum/section-3-247",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "515",
+  "input_hash": "45dd9803dc07652091737fe3a2ccdac728e771d5d38694d912ad86ecd216e3e2",
+  "current": "45dd9803dc07652091737fe3a2ccdac728e771d5d38694d912ad86ecd216e3e2",
+  "graph": "68fe88999b4f545a1070c082389fe05ebbf9ad1da20b27d27061b12c42e8b756",
+  "conclusion": "The reduced boundary state is conditional on an actual tensor factorization. Formula (3.84) gives precisely the reduction after identifying the bulk factor as the one traced over.",
+  "stress_test": "Tested erasure of inaccessible degrees of freedom and its dependence on the split. Formula (3.84) gives precisely the reduction after identifying the bulk factor as the one traced over.",
+  "archive": {
+   "analysis": "r16/76889f61bf0bbb9342069e20d5adae57fd0e0881fec23360e472931c0f37b51f.json",
+   "challenge": "r16/b55e4090ec7c02b78c341cd2d1445c9e1f1e4933c661f02f73e59830ff2f60f2.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-38"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-38": {
+    "original": "675227050ad91d83c809758c7f69cdf3e6ceff73f1cb6bf57fbd2b1fb60acff3",
+    "current": "675227050ad91d83c809758c7f69cdf3e6ceff73f1cb6bf57fbd2b1fb60acff3",
+    "signature": "af24deb351616c0a777e2c725a45d15337d9ddd793d4cd2e7161dcc592688311",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-248"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-247~1": {
+    "body": "3.247 Reduced boundary state",
+    "page": "515",
+    "body_sha256": "c7346b9d3ef8e20d45c5c5e826c8803a6929bbb68b77f7431f60299a0aca8d73",
+    "originals": [
+     "Quantum/section-3-247~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The boundary here denotes a subsystem of a quantum state.",
+    "challenge": "A surface label is insufficient as input to a partial trace.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-247~2": {
+    "body": "For a bipartite state, the boundary subsystem is described by",
+    "page": "515",
+    "body_sha256": "2b0626756b65ac256a5f1f4c2c79d35e2fd12b292681c7371a81977d8c42f84b",
+    "originals": [
+     "Quantum/section-3-247~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A bipartite density operator defines expectations for boundary observables tensored with the bulk identity.",
+    "challenge": "An abstract unpartitioned Hilbert space does not designate which modes to discard. The bipartite premise is material.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-247~3": {
+    "body": "〔Quantum#1336 \\rho_{\\partial}=\\operatorname{Tr}_{\\mathrm{bulk}}\\rho_{\\mathrm{bulk}\\partial}. \\tag{3.375}〕",
+    "page": "515",
+    "body_sha256": "5bf8fdcab60df93098858be6295e7de8fa003c0f68eaf312d63086c72f2b5b73",
+    "originals": [
+     "Quantum/section-3-247~3"
+    ],
+    "formulas": "Quantum#1336",
+    "figures": "",
+    "applied": [],
+    "analysis": "Taking the partial trace over the bulk gives the unique trace-class operator reproducing those boundary expectations, as written in (3.375).",
+    "challenge": "For a product bulk projector tensor sigma, the printed trace returns sigma. A trace over the opposite factor would give the bulk projector.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-247~4": {
+    "body": "The decomposition and trace operation must be justified by the model’s actual factorization.",
+    "page": "515",
+    "body_sha256": "f57a64e966210d83df488c4a8935b8aa7942744bb2abad25c7db68677a4b4769",
+    "originals": [
+     "Quantum/section-3-247~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A geometric boundary alone has not furnished a pair of Hilbert factors. The text retains that hypothesis.",
+    "challenge": "Two different bulk projectors in that test give the same boundary state, excluding recovery from the reduction alone.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-238": {
+  "unit": "Quantum/section-3-238",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "514",
+  "input_hash": "e1f980de8035578f3badb9242d120023c76f419fc41999c5b04b6576094558f4",
+  "current": "e1f980de8035578f3badb9242d120023c76f419fc41999c5b04b6576094558f4",
+  "graph": "5928e6a0373f5db60cbc0ab61ed4740bb675eb6413f5d3a5aeb22eec92fe575d",
+  "conclusion": "The boundary-space projector in (3.367) is orthogonal and has range im V. The inverse relation V†V=I is exactly (3.366).",
+  "stress_test": "A nonisometric injection would not in general give this projector formula. The inverse relation V†V=I is exactly (3.366).",
+  "archive": {
+   "analysis": "r16/820a09a3993f46e9fc39663c0abb1001333a4e493b7ef607a8ab54907f932eef.json",
+   "challenge": "r16/866246ece15ed159cd5d8168837ad834014dbde199d68853737f0bad907f0df1.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-237"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-237": {
+    "original": "0a7b31e13a14acb0bc9fedc8c9f4d114708a1f3daaef6240ef64df34b8cd6472",
+    "current": "0a7b31e13a14acb0bc9fedc8c9f4d114708a1f3daaef6240ef64df34b8cd6472",
+    "signature": "8d8f816e8481a69ff217c11ce5dcacdd95096c9cbeb5efd6675d6d570020acd7",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-239"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-238~1": {
+    "body": "3.238 Code-subspace projector",
+    "page": "514",
+    "body_sha256": "e9677028ef5b7f2b5d1879607f4042867bfdc996b7aedc5d97a690a76a6be281",
+    "originals": [
+     "Quantum/section-3-238~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This concerns encoded states in the boundary space.",
+    "challenge": "Select the physical image, not the original logical space.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-238~2": {
+    "body": "The encoded subspace is selected by",
+    "page": "514",
+    "body_sha256": "af581e8f017cd3c3d05565b5591777fa35cb86207459c1ad584192df2671b134",
+    "originals": [
+     "Quantum/section-3-238~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "For any x the image point Vx is fixed by VV†, and for every y the vector VV†y lies in the image.",
+    "challenge": "A boundary vector orthogonal to every Vx satisfies V†y=0 and is killed by the projector.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-238~3": {
+    "body": "〔Quantum#1326 P_{\\mathrm{code}}=VV^\\dagger, \\qquad P_{\\mathrm{code}}^2=P_{\\mathrm{code}}. \\tag{3.367}〕",
+    "page": "514",
+    "body_sha256": "5724ffd0783e547415c9ce7c84aa6e2d6b975094f2ad740e3f96a666f4ba8b4c",
+    "originals": [
+     "Quantum/section-3-238~3"
+    ],
+    "formulas": "Quantum#1326",
+    "figures": "",
+    "applied": [],
+    "analysis": "(VV†)²=V(V†V)V†=VV†, with (VV†)†=VV†. Orthogonality also follows from y−VV†y lying in ker V†.",
+    "challenge": "Replacing V by 2V yields 4P, whose square is 16P for nonzero P. This isolates the normalization needed from the previous display.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-248": {
+  "unit": "Quantum/section-3-248",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "515",
+  "input_hash": "bcc0ee2f4d6143dfa075584125fef4e7d82a2f9c602c0742fecf3205bf571f0c",
+  "current": "bcc0ee2f4d6143dfa075584125fef4e7d82a2f9c602c0742fecf3205bf571f0c",
+  "graph": "0887af52b6cd2524c4d45c5786a6af8c509ba07aa35d58387b43112ebf904824",
+  "conclusion": "The reduced entropy is defined for the chosen split. No phase-boundary equality is inferred. The boundary reduction and density entropy convention together give (3.376).",
+  "stress_test": "The reduced entropy is not silently turned into a complete entanglement or phase diagnostic. The boundary reduction and density entropy convention together give (3.376).",
+  "archive": {
+   "analysis": "r16/e5944761df5a776a0db6aa4b2c5d8ccfd345c0db6e46b72c3a154fc2e0267f7f.json",
+   "challenge": "r16/113a707f0e50e9d8279c08415b08e27a304a8e5c03235248b4d49e100007f460.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-247",
+   "Quantum/section-3-39"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-247": {
+    "original": "45dd9803dc07652091737fe3a2ccdac728e771d5d38694d912ad86ecd216e3e2",
+    "current": "45dd9803dc07652091737fe3a2ccdac728e771d5d38694d912ad86ecd216e3e2",
+    "signature": "68fe88999b4f545a1070c082389fe05ebbf9ad1da20b27d27061b12c42e8b756",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-39": {
+    "original": "43f1cc8aaf34757655b0e7738dd843047de5757e2cdf4653126a8676f7523f9e",
+    "current": "43f1cc8aaf34757655b0e7738dd843047de5757e2cdf4653126a8676f7523f9e",
+    "signature": "017ccddf33709eecbdb5be76ef86d5f51960f02a9523a82b274658468b3ce861",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-248~1": {
+    "body": "3.248 Entanglement entropy",
+    "page": "515",
+    "body_sha256": "d5d597a2d9a4e7e90ffe1be0a561e610d32f43ba89cc22410934f77d5bd8d569",
+    "originals": [
+     "Quantum/section-3-248~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading locates the entropy on a chosen reduced state.",
+    "challenge": "A diagonal classical correlation can produce the same local entropy as an entangled pair.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-248~2": {
+    "body": "The entropy of the reduced state is",
+    "page": "515",
+    "body_sha256": "4308c4d89a3ba9bc21194943c6584fd5a7d95a6f7a6b48ae9d9f7d1dfcf603ae",
+    "originals": [
+     "Quantum/section-3-248~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Here rho_∂ is the positive normalized trace-class reduction in (3.375).",
+    "challenge": "The argument of the entropy is explicitly the marginal rather than the global density.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-248~3": {
+    "body": "〔Quantum#1337 S_{\\mathrm{ent}}(\\partial)=-\\operatorname{Tr} (\\rho_{\\partial}\\log\\rho_{\\partial}). \\tag{3.376}〕",
+    "page": "515",
+    "body_sha256": "1683b7caa72a0dc63582cfae16af032f8e638660ce3eefd421e28ef72ccd3c75",
+    "originals": [
+     "Quantum/section-3-248~3"
+    ],
+    "formulas": "Quantum#1337",
+    "figures": "",
+    "applied": [],
+    "analysis": "Spectral expansion gives the negative sum of eigenvalues times their logarithms, with zero terms by continuity. If positive contributions diverge the entropy is extended.",
+    "challenge": "Taking eigenvalues 1,0 gives zero. Taking .5,.5 gives ln 2 with natural logarithms, preserving positivity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-248~4": {
+    "body": "A phase boundary is not automatically an entanglement cut; that identification requires a specified state space and partition.",
+    "page": "515",
+    "body_sha256": "3af0cab5296e83931ef7f9b5edcc76c06017509f28a19963e24a2999510f9f34",
+    "originals": [
+     "Quantum/section-3-248~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A phase locus may be defined without a tensor factorization, preventing automatic identification with the entanglement cut.",
+    "challenge": "A field phase discontinuity without a prescribed Hilbert partition cannot furnish this marginal. The p510 qualifier excludes that identification.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-240": {
+  "unit": "Quantum/section-3-240",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "514",
+  "input_hash": "e3f7fe72225f78cc8828de0650fe032c7b3d6b103eac1ca09f1232a33a0096cd",
+  "current": "e3f7fe72225f78cc8828de0650fe032c7b3d6b103eac1ca09f1232a33a0096cd",
+  "graph": "01cb8f29a61c0860b29eec6a5f348698cbbd210375cdab4abe80397289bae40f",
+  "conclusion": "A cycle pair can be compared by mutual information only after its subsystems and state are specified. The finite mutual-information expansion comes from (3.92), with relative entropy defined on the joint tensor product.",
+  "stress_test": "A correlation metric alone cannot supply causal transport between cycles. The finite mutual-information expansion comes from (3.92), with relative entropy defined on the joint tensor product.",
+  "archive": {
+   "analysis": "r16/b2c839c734c4b09c94ccc2c4a3108b7f011c35559eed916c19513f3fe9c375fd.json",
+   "challenge": "r16/7ccf2f9ed35e0f18c02f33ddec7c2c11de0a37b8674ee844e56fa31b36ae5790.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-39",
+   "Quantum/section-3-71"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-39": {
+    "original": "43f1cc8aaf34757655b0e7738dd843047de5757e2cdf4653126a8676f7523f9e",
+    "current": "43f1cc8aaf34757655b0e7738dd843047de5757e2cdf4653126a8676f7523f9e",
+    "signature": "017ccddf33709eecbdb5be76ef86d5f51960f02a9523a82b274658468b3ce861",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-71": {
+    "original": "74fb151bad402286c72e0ba6b465ac340454a2f7e7a1f5e5995d59b9d346c3d9",
+    "current": "74fb151bad402286c72e0ba6b465ac340454a2f7e7a1f5e5995d59b9d346c3d9",
+    "signature": "f057687a5accd4d56febcaf1c9740a254ec5a9bdc6ac2309007de3eb558f5c6f",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-240~1": {
+    "body": "3.240 Mutual information",
+    "page": "514",
+    "body_sha256": "27d7bd4a844b2c38c886ea47d7eaeb19c555d2dbe8842a8760d959a39d3dc0a5",
+    "originals": [
+     "Quantum/section-3-240~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The terminology of cycles selects a proposed application of a subsystem statistic.",
+    "challenge": "Two arbitrary cycles of a classical record are not inherently subsystems of a single tensor product.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-240~2": {
+    "body": "For the cycle subsystems with a specified tensor factorization and finite joint and marginal entropies, the relative entropy following (3.92) reduces to",
+    "page": "514",
+    "body_sha256": "b45dfcc32812ba82c8d32c95fea0cec0d081395444ddfb46d270dc962d955187",
+    "originals": [
+     "Quantum/section-3-240~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Two time labels do not themselves yield tensor factors. The text expressly assumes a factorization and finiteness before expanding.",
+    "challenge": "A common source can correlate two cycle registers without a direct memory handoff. The assumed joint state has no dynamical interpretation by itself.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-240~3": {
+    "body": "〔Quantum#1329 I(A:B)=S(\\rho_A)+S(\\rho_B)-S(\\rho_{AB}). \\tag{3.369}〕",
+    "page": "514",
+    "body_sha256": "950ab6887bf5287d6f516046d86aeb34a9b31c47bc3ead03444e87c962729e9b",
+    "originals": [
+     "Quantum/section-3-240~3"
+    ],
+    "formulas": "Quantum#1329",
+    "figures": "",
+    "applied": [],
+    "analysis": "In (3.369) the marginal terms are positive in the entropy sum and the joint entropy is subtracted, consistent with the product-log expansion.",
+    "challenge": "Two identical fair classical bits have entropies 1,1,1 and mutual information 1 bit. Independent fair bits have joint entropy 2 and result zero. Both agree with (3.369).",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-240~4": {
+    "body": "A cycle-to-cycle memory claim needs a specified partition, state, and channel before this quantity becomes operational.",
+    "page": "514",
+    "body_sha256": "b3376a5a5e323b8c620ea59322a2a8c80714715ad446da4a599cb42c03c0cf04",
+    "originals": [
+     "Quantum/section-3-240~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A joint state can specify correlations without describing their transport. Relating them to an accessible memory requires a channel and partition.",
+    "challenge": "Changing the channel from identity to erasure changes accessible correlations while leaving the pre-channel joint state unchanged. The required operational data are explicit.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-255": {
+  "unit": "Quantum/section-3-255",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "517",
+  "input_hash": "f11e12270f6ccbeafa1d81bedc8a09e5298a97087a68c15778f8b1088063e98b",
+  "current": "f11e12270f6ccbeafa1d81bedc8a09e5298a97087a68c15778f8b1088063e98b",
+  "graph": "4fe409da7ebff8f22138af88edb9651215698717114a42b5942274a0d7d8bd6e",
+  "conclusion": "The printed entropy difference is valid with both finite terms, and a phase communication claim needs an actual encoding. The classical-register channel argument for (3.199) supplies the bound with the discrete ensemble domain.",
+  "stress_test": "The accessible bound survives repeated codewords and orthogonal codewords. It cannot supply an encoder for an unspecified alphabet. The classical-register channel argument for (3.199) supplies the bound with the discrete ensemble domain.",
+  "archive": {
+   "analysis": "r16/20c7395bdd55e43c6d96c6544ce9ec0adca566cc6bc9eb41cd9b99af11de8d0b.json",
+   "challenge": "r16/58306fcf18ef5feb723e5977aa2eb395aa061b17e12d366ece2a322b76ac1513.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-71"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-71": {
+    "original": "74fb151bad402286c72e0ba6b465ac340454a2f7e7a1f5e5995d59b9d346c3d9",
+    "current": "74fb151bad402286c72e0ba6b465ac340454a2f7e7a1f5e5995d59b9d346c3d9",
+    "signature": "f057687a5accd4d56febcaf1c9740a254ec5a9bdc6ac2309007de3eb558f5c6f",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-255~1": {
+    "body": "3.255 Communication bound",
+    "page": "517",
+    "body_sha256": "791022016b2af50d7b6a1700a506dbeed9f77bb4514a4c1c722b69be6c826ccf",
+    "originals": [
+     "Quantum/section-3-255~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This is the accessible-information ceiling for an input ensemble.",
+    "challenge": "A ceiling on the information extracted from a given ensemble cannot prove a universal number of readable phase symbols.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-255~2": {
+    "body": "For a discrete ensemble 〔Quantum#1347 \\{p_x,\\rho_x\\}〕 , the bound uses the relative entropy in (3.199). When both entropy terms are finite it reads",
+    "page": "517",
+    "body_sha256": "40a3770ff966b1ae8506cef8e22fdfd2b014c70623a5a4f05ffc177122c0cdf7",
+    "originals": [
+     "Quantum/section-3-255~2"
+    ],
+    "formulas": "Quantum#1347",
+    "figures": "",
+    "applied": [],
+    "analysis": "On discrete blocks the positive prior cancels inside the relative logarithm, giving sum_x p_x D(rho_x||bar-rho). It remains meaningful even without a finite entropy difference.",
+    "challenge": "Duplicating a codeword while splitting its probability does not change either entropy term, even though the nominal label count increases.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-255~3": {
+    "body": "〔Quantum#1348 I_{\\mathrm{acc}}\\le \\chi_{\\mathrm{Hol}}=S\\!\\left(\\sum_xp_x\\rho_x\\right)-\\sum_xp_xS(\\rho_x). \\tag{3.383}〕",
+    "page": "517",
+    "body_sha256": "60e565417fd533a1680a4ca4f166bbbb744d38ed5a18ea91061dc1f566318a05",
+    "originals": [
+     "Quantum/section-3-255~3"
+    ],
+    "formulas": "Quantum#1348",
+    "figures": "",
+    "applied": [],
+    "analysis": "If both indicated terms are finite, expanding gives (3.383). Applying the measurement channel to the state factor bounds mutual information for every decoder and hence accessible information.",
+    "challenge": "Orthogonal equiprobable pure states saturate the log-dimension ceiling in their distinguishing basis. Identical inputs yield zero. The inequality points in the right direction on p511.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-255~4": {
+    "body": "A phase communication proposal must provide an ensemble, channel, decoder, and noise model.",
+    "page": "517",
+    "body_sha256": "81c628bf948000fac8190578b94b2915be6cc8109f4b3281183792f381022e41",
+    "originals": [
+     "Quantum/section-3-255~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The finite phase tuple alone has no prior, noisy transfer or output measurement. The extra data requested on p512 supply these roles.",
+    "challenge": "The continuing sentence on p512 explicitly requests a noise model. Removing it would risk interpreting the channel bound as a measured throughput.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-250": {
+  "unit": "Quantum/section-3-250",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "516",
+  "input_hash": "69464bb3c2978888b2050b3fdb93c80922cae814f31d9ef51e98b9515f20d3bc",
+  "current": "69464bb3c2978888b2050b3fdb93c80922cae814f31d9ef51e98b9515f20d3bc",
+  "graph": "c5172d4e8a309a3d581b3be66a78cb0f76e48e47a20e4c2d93879e175e9acb33",
+  "conclusion": "Nonnegative production is a model requirement. (3.201) and (3.201a) distinguish the local balance law from the independent sign constraint.",
+  "stress_test": "Counterexamples to automatic positive divergence fall outside the admissible constitutive domain. (3.201) and (3.201a) distinguish the local balance law from the independent sign constraint.",
+  "archive": {
+   "analysis": "r16/1d643f251338614cc5aa3dd6edf5a6933aeb890214e6cfa06dc5114d676f56e0.json",
+   "challenge": "r16/d7fe98bbb61aa5eb3a24702d702a11388b4a6e1bf8309bb87c8558dc05a98abc.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-72"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-72": {
+    "original": "de855c58adf634d059a6ee8654562028fad0c1bdc4ca792007ed0fe6af6fdecf",
+    "current": "de855c58adf634d059a6ee8654562028fad0c1bdc4ca792007ed0fe6af6fdecf",
+    "signature": "5c8bc2f368957f8860db071e0dc6a18d8095fe2860b01a40b141ab812cf031de",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-251"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-250~1": {
+    "body": "3.250 Entropy production",
+    "page": "516",
+    "body_sha256": "2c20df4e2aca8aa6f949f8be545d910cfb4c90489bcc8af22ca6095f31e149d8",
+    "originals": [
+     "Quantum/section-3-250~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This is a local production condition for irreversible thermodynamics.",
+    "challenge": "Production is not a synonym for divergence of an arbitrary vector with any sign.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-250~2": {
+    "body": "Local nonequilibrium bookkeeping introduces",
+    "page": "516",
+    "body_sha256": "8afc8a12023486cf4be9ebb7d8cbc10ccdfc8417b70711ad5c03404ce1736f1c",
+    "originals": [
+     "Quantum/section-3-250~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Local nonequilibrium accounting needs the flow, density and spatial transport.",
+    "challenge": "Without a choice of entropy and coarse graining the symbol is not a measured rate.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-250~3": {
+    "body": "〔Quantum#1340 \\sigma_S=\\nabla_\\mu J_S^\\mu\\ge0. \\tag{3.378}〕",
+    "page": "516",
+    "body_sha256": "0ef1eff9192ebf29d3702a1e6f0c74e3901c369c60ecbe2a9d919faaf6b7d678",
+    "originals": [
+     "Quantum/section-3-250~3"
+    ],
+    "formulas": "Quantum#1340",
+    "figures": "",
+    "applied": [],
+    "analysis": "The scalar divergence is net production per volume and time in adapted flat coordinates. The condition ≥0 restricts the solutions under consideration.",
+    "challenge": "A current with time component 1−t and no spatial component has negative flat divergence. The ≥0 sign is therefore a condition rather than an identity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-250~4": {
+    "body": "The current, metric, coarse-graining, and admissible irreversible processes must be specified.",
+    "page": "516",
+    "body_sha256": "2492abe658bf5f26713a693a35cc1e232a2601d20a6fdf945cf45ada019307a5",
+    "originals": [
+     "Quantum/section-3-250~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A metric is needed for the covariant volume and chosen irreversible admissibility must control sign. Both restrictions are stated.",
+    "challenge": "No constitutive flow has been chosen for an unspecified native state. The requirements are explicit.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-252": {
+  "unit": "Quantum/section-3-252",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "516",
+  "input_hash": "a2d40114ebe24bff0800d2872a5023c650e1d20d555686cf34484eb87259e954",
+  "current": "a2d40114ebe24bff0800d2872a5023c650e1d20d555686cf34484eb87259e954",
+  "graph": "23522b2bedf288996c8edbf42bda5ca8d628b4d7198330be87a45ae570e7fa01",
+  "conclusion": "The phase gradient is kinematic and only locally defined where the phase is regular. This is the local polar-coordinate piece of (3.200).",
+  "stress_test": "The local statement respects phase-chart ambiguity. This is the local polar-coordinate piece of (3.200).",
+  "archive": {
+   "analysis": "r16/92f53f4c080fc6349b8165fd7ea20fb0ce5dc7f4d3bb7583f5d2bcc91ca0f7d5.json",
+   "challenge": "r16/5bcca4800468c74675806e1fec7a8aa0a07bcbc7eb7d66735df35d3b0138d056.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-72"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-72": {
+    "original": "de855c58adf634d059a6ee8654562028fad0c1bdc4ca792007ed0fe6af6fdecf",
+    "current": "de855c58adf634d059a6ee8654562028fad0c1bdc4ca792007ed0fe6af6fdecf",
+    "signature": "5c8bc2f368957f8860db071e0dc6a18d8095fe2860b01a40b141ab812cf031de",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-253"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-252~1": {
+    "body": "3.252 Phase field",
+    "page": "516",
+    "body_sha256": "968add751ad31fab7aba867b032d2a3cdb9d425bfc91cafbb867319c23c085de",
+    "originals": [
+     "Quantum/section-3-252~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Phase field denotes local complex amplitude and phase data.",
+    "challenge": "A globally single-valued argument need not exist for a field with winding.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-252~2": {
+    "body": "A phase field may be represented locally by",
+    "page": "516",
+    "body_sha256": "2cce2f4086a38882a4e03eeedd28d133883e380a705fd2146d011ed34f191d10",
+    "originals": [
+     "Quantum/section-3-252~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The local qualifier allows a chosen phase chart away from zeros.",
+    "challenge": "At psi=0 the argument need not be defined. The local reading on regular phase patches is required as in Fig. 3.57.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-252~3": {
+    "body": "〔Quantum#1344 \\psi(x)=R(x)e^{i\\phi(x)}, \\qquad k_\\mu=\\partial_\\mu\\phi. \\tag{3.380}〕",
+    "page": "516",
+    "body_sha256": "d6f1fae6a01f9708cf94b6d23ac7c0076b0f1aed03a3e2df7443ae94a0b5df6b",
+    "originals": [
+     "Quantum/section-3-252~3"
+    ],
+    "formulas": "Quantum#1344",
+    "figures": "",
+    "applied": [],
+    "analysis": "On such a chart write psi=|psi| exp(iφ). Differentiation of its local phase gives k_μ, unchanged by a locally constant 2π shift.",
+    "challenge": "A constant shift by 2π leaves both the phasor and its regular derivative unchanged. The order of the derivative index matches the covector.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-252~4": {
+    "body": "It does not establish that native entropy is a phase-gradient flow.",
+    "page": "516",
+    "body_sha256": "f9d3b78ec39b60aba01f09ae2490637eeb5e38b8c133c9f74f96f3211100c2e5",
+    "originals": [
+     "Quantum/section-3-252~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A gradient alone does not choose a constitutive entropy current or its sign.",
+    "challenge": "Choosing a different entropy density at the same phase gradient would defeat an unconditional entropy interpretation. The text rules out that inference.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-239": {
+  "unit": "Quantum/section-3-239",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "514",
+  "input_hash": "2873fba3e61c674872956f5bbc9c0111d254237381d2c24756ba5e0cb791f147",
+  "current": "2873fba3e61c674872956f5bbc9c0111d254237381d2c24756ba5e0cb791f147",
+  "graph": "0427592eca618db9e9681cd736a1e9b1af4c77d46a7bc0c3942452bf3a5e8e8e",
+  "conclusion": "The compressed error products must be scalar on the admitted code. Use a common decoder and the projector of (3.367), as required in the finite setting of (3.191).",
+  "stress_test": "The scalar compression is necessary for a common decoder even if each Kraus direction separately has an inverse. Use a common decoder and the projector of (3.367), as required in the finite setting of (3.191).",
+  "archive": {
+   "analysis": "r16/2c0c2a14148712b108a1dd7f11d124ccef4a1448eb507ffa51548317935cf8d5.json",
+   "challenge": "r16/248592a707dccdc330858be32cdaf26771992bdeccd43e160468873a7ebb6e81.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-238",
+   "Quantum/section-3-68"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-238": {
+    "original": "e1f980de8035578f3badb9242d120023c76f419fc41999c5b04b6576094558f4",
+    "current": "e1f980de8035578f3badb9242d120023c76f419fc41999c5b04b6576094558f4",
+    "signature": "5928e6a0373f5db60cbc0ab61ed4740bb675eb6413f5d3a5aeb22eec92fe575d",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-68": {
+    "original": "6ddfdd6764ba2f2a9589a1367c1e1175e22cf6bbb532701bb36ed9a8e3238aac",
+    "current": "6ddfdd6764ba2f2a9589a1367c1e1175e22cf6bbb532701bb36ed9a8e3238aac",
+    "signature": "229a408293218fbed3bd9657ead806c25b20f4837201a184e9320f6bac7da8fa",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-239~1": {
+    "body": "3.239 Error-correction condition",
+    "page": "514",
+    "body_sha256": "92a5c57f0e395d96108c2120c38d3f4c7f169a80c4d5836872d6839d8d81fb9e",
+    "originals": [
+     "Quantum/section-3-239~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This is the necessity direction of the correction criterion.",
+    "challenge": "Correctability refers to the entire channel.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-239~2": {
+    "body": "For Kraus operators 〔Quantum#1327 E_a〕 of a trace-preserving channel in the finite-dimensional setting of §3.68, exact correctability on a nonzero code requires",
+    "page": "514",
+    "body_sha256": "41dc3fb83818960df947efea2e4a39dedc22dded1d68bb483219d3e301020233",
+    "originals": [
+     "Quantum/section-3-239~2"
+    ],
+    "formulas": "Quantum#1327",
+    "figures": "",
+    "applied": [],
+    "analysis": "Let R_j be Kraus operators of a single recovering channel. For each unit code vector v, the vectors R_jE_a v form a sum of rank-one densities equal to |v⟩⟨v|.",
+    "challenge": "For the qubit code I₂, take E₀=I/√2, E₁=Z/√2. The channel is trace preserving and each scaled unitary can be inverted when its index is given.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-239~3": {
+    "body": "〔Quantum#1328 P_{\\mathrm{code}}E_a^\\dagger E_bP_{\\mathrm{code}} =c_{ab}P_{\\mathrm{code}}. \\tag{3.368}〕",
+    "page": "514",
+    "body_sha256": "71da2648c1e56b04e00de64784ccd90638b8e6ba7a385ebb0eb8c72c2c826f85",
+    "originals": [
+     "Quantum/section-3-239~3"
+    ],
+    "formulas": "Quantum#1328",
+    "figures": "",
+    "applied": [],
+    "analysis": "Taking expectations perpendicular to v forces every R_jE_a v to be a scalar multiple of v. Applying this to sums of independent code vectors shows R_jE_aP=λ_jaP with constants independent of v. Inserting ΣR_j†R_j=I gives PE_a†E_bP=(Σ_j λ_ja*λ_jb)P.",
+    "challenge": "The mixed product Z/2 is nonscalar. The channel sends both |+⟩ and |−⟩ to I/2, preventing any single decoder from recovering both. This agrees with (3.368).",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-239~4": {
+    "body": "It is a criterion against which a proposed holographic code can be tested; it is not a recovered proof that the native code corrects any declared error set.",
+    "page": "514",
+    "body_sha256": "7dda04db4af092ae9b9e5346d25cff1062ddc3aee1ed5f650f16291a92440a0a",
+    "originals": [
+     "Quantum/section-3-239~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Thus one obtains the matrix condition for this whole error family, conditional on exact recovery. It is not a verification of an unspecified holographic noise model.",
+    "challenge": "On a one-dimensional code every compression is scalar and constant preparation of the only density gives a recovery. The distinction is in the code and error data.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-260": {
+  "unit": "Quantum/section-3-260",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "518",
+  "input_hash": "af13dce353bbfe7778d3b14434a4ae6cb504fb41d22e00633e7b2636f61809cf",
+  "current": "af13dce353bbfe7778d3b14434a4ae6cb504fb41d22e00633e7b2636f61809cf",
+  "graph": "7aab41c29ab4892ec8278536d7b60dd162a14ff22f6c80da94063318921095b5",
+  "conclusion": "(3.387) agrees with the shared-leg pairing. Equation (3.195) specifies which index is summed in an oriented tensor network.",
+  "stress_test": "A leg mismatch fails before forming any matrix product. Equation (3.195) specifies which index is summed in an oriented tensor network.",
+  "archive": {
+   "analysis": "r16/d6554309e8e8fad0a6086abde056135e9cc1f02558fca1f770155556682b9c82.json",
+   "challenge": "r16/725c99ae8fe5bfcb06e80269f7f2674e4421598c38716eb97b607fa2fd8244d9.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-69"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-69": {
+    "original": "54cdf82030e093206f500d03c27bbef570156e0f47bcc0d0e0902bed1dcc5f23",
+    "current": "54cdf82030e093206f500d03c27bbef570156e0f47bcc0d0e0902bed1dcc5f23",
+    "signature": "8beccbeed1ca9013618c4ee337949ea202e3e990960ad698f7b5870540ac510d",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-261",
+   "Quantum/section-3-269"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-260~1": {
+    "body": "3.260 Tensor contraction",
+    "page": "518",
+    "body_sha256": "5dc6de97b555cba93c7bab46f8079a873a6e9af6199bd75845525ca6acb51aa7",
+    "originals": [
+     "Quantum/section-3-260~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Elementary contraction, before any claim about an encoder.",
+    "challenge": "Read “contraction” carefully: it need not be a norm-decreasing map.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-260~2": {
+    "body": "For tensors sharing an index 〔Quantum#1364 a〕 , contraction is",
+    "page": "518",
+    "body_sha256": "f1bce0074a8c6fc55330b2b3d86deac154c13a76ab92e73fb51ffb61a7a6edc6",
+    "originals": [
+     "Quantum/section-3-260~2"
+    ],
+    "formulas": "Quantum#1364",
+    "figures": "",
+    "applied": [],
+    "analysis": "The index a must label dual or explicitly paired legs of equal dimension. i and j remain free.",
+    "challenge": "A 2×3 matrix and a 4×2 matrix cannot share that index merely by relabelling it a.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-260~3": {
+    "body": "〔Quantum#1365 C_{ij}=\\sum_a A_{ia}B_{aj}. \\tag{3.387}〕",
+    "page": "518",
+    "body_sha256": "790d6b041595cb910b43d4b37d9764b6dae0d8aa15f9e4039ada2b9b496f8148",
+    "originals": [
+     "Quantum/section-3-260~3"
+    ],
+    "formulas": "Quantum#1365",
+    "figures": "",
+    "applied": [],
+    "analysis": "Expand the pairing on basis vectors and duals. The Kronecker symbol identifies the two a labels and gives the sum of products, with no extra conjugation of the first matrix.",
+    "challenge": "Using Fig. 3.50, (1,2,−1)·(2,1,2)=2 and (0,1,2)·(−1,3,1)=5, matching diagonal entries.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-260~4": {
+    "body": "A network is fixed only after index orientation, dimensions, symmetries, and normalization are declared.",
+    "page": "518",
+    "body_sha256": "275d761358e175d44f7aef71f0d6c82318143d2303f6f57de43d125c5010afe2",
+    "originals": [
+     "Quantum/section-3-260~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "These are necessary declarations in addition to vertex data and wiring in §3.69. They do not determine amplitudes by themselves.",
+    "challenge": "Scalar leg multiplication by two changes the whole amplitude, testing why the normalization choice matters.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-263": {
+  "unit": "Quantum/section-3-263",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "519",
+  "input_hash": "8462f56f645699aee70d57afcb4d0e6c359ac02802459a6ab849d65aaf4cfac5",
+  "current": "8462f56f645699aee70d57afcb4d0e6c359ac02802459a6ab849d65aaf4cfac5",
+  "graph": "ac580a29f5f124813dfbd9c6ea93635831adefe2e810f6c89b23ac77ba7cf430",
+  "conclusion": "(3.390) is an input-side Gram identity. The local criterion is the isometry condition used in the directed composition in §3.69.",
+  "stress_test": "A proper embedding fails the reverse identity while satisfying the printed one. The local criterion is the isometry condition used in the directed composition in §3.69.",
+  "archive": {
+   "analysis": "r16/936da5a3c5ad647616f7e556e3b1bec9bdd03e16e8a55b900664887520e48480.json",
+   "challenge": "r16/aafe3e69d9a0f59a6b022058d7a395b184162c9010567d92e30489a5a4723a26.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-69"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-69": {
+    "original": "54cdf82030e093206f500d03c27bbef570156e0f47bcc0d0e0902bed1dcc5f23",
+    "current": "54cdf82030e093206f500d03c27bbef570156e0f47bcc0d0e0902bed1dcc5f23",
+    "signature": "8beccbeed1ca9013618c4ee337949ea202e3e990960ad698f7b5870540ac510d",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-264",
+   "Quantum/section-3-268"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-263~1": {
+    "body": "3.263 Isometric tensor",
+    "page": "519",
+    "body_sha256": "376e5414075e8c2e1257cd1ca27843249ad5623d0b24be0fff148fe92aed0c2b",
+    "originals": [
+     "Quantum/section-3-263~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The component is tested after its legs have been split.",
+    "challenge": "A tensor symmetry condition alone would not certify the legs.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-263~2": {
+    "body": "An isometric network component obeys",
+    "page": "519",
+    "body_sha256": "14f4bdeea4944529e1b335008c4fc140594c028488fb9c9fbc29b7477783dcb7",
+    "originals": [
+     "Quantum/section-3-263~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Flattening a tensor gives a matrix with one column per input basis vector.",
+    "challenge": "If the input dimension exceeds the output dimension the required columns cannot be orthonormal.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-263~3": {
+    "body": "〔Quantum#1373 W^\\dagger W=I_{\\mathrm{in}}, \\qquad W:\\mathcal H_{\\mathrm{in}}\\to\\mathcal H_{\\mathrm{out}}. \\tag{3.390}〕",
+    "page": "519",
+    "body_sha256": "9acc942b1ce473436755df291ef89c8ed8723a5dcfbf04ffe32ab78c3c8b0bc8",
+    "originals": [
+     "Quantum/section-3-263~3"
+    ],
+    "formulas": "Quantum#1373",
+    "figures": "",
+    "applied": [],
+    "analysis": "For all x,y the transformed inner product is ⟨x,W†Wy⟩, so preserving it is equivalent to the printed identity on the input.",
+    "challenge": "The column (1,0)ᵀ has W†W=1 yet WW†=diag(1,0), separating isometry from onto unitarity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-263~4": {
+    "body": "The domain, codomain, and chosen leg partition determine whether a tensor is isometric.",
+    "page": "519",
+    "body_sha256": "4eabc4aa378af3430d1f5639b510096982d76901f360cfbf32210d54a4db1f41",
+    "originals": [
+     "Quantum/section-3-263~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Repartitioning can change both the Gram matrix and the number of columns; neither the isometry nor its normalization is independent of the leg choice.",
+    "challenge": "Transpose the same column into a row: the new input Gram matrix has rank one instead of two.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-251": {
+  "unit": "Quantum/section-3-251",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "516",
+  "input_hash": "f0c1cf4056f9b727ab7ea32ad1a7805e1f898ed6cef643afd1680c8245898572",
+  "current": "f0c1cf4056f9b727ab7ea32ad1a7805e1f898ed6cef643afd1680c8245898572",
+  "graph": "33c7581dcbdfbcc95476f7eafb7fd0697a9de27b1b877772fb2b271a89aad979",
+  "conclusion": "The entropy balance agrees with the fixed-region integral law. The integrated law uses the fixed-region, outward orientation hypothesis in (3.201).",
+  "stress_test": "Fixed smooth regions with outward flux satisfy the stated integral identity. The integrated law uses the fixed-region, outward orientation hypothesis in (3.201).",
+  "archive": {
+   "analysis": "r16/8283b1a5edd36997ec5f1a65d5f6ecd5cf75c86514ba8617f32421392eec673c.json",
+   "challenge": "r16/aed3a47c2e6811a0ff19b5b0a22452953dabfe0e8e37a956f875aa8d9240ecb3.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-250",
+   "Quantum/section-3-72"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-250": {
+    "original": "69464bb3c2978888b2050b3fdb93c80922cae814f31d9ef51e98b9515f20d3bc",
+    "current": "69464bb3c2978888b2050b3fdb93c80922cae814f31d9ef51e98b9515f20d3bc",
+    "signature": "c5172d4e8a309a3d581b3be66a78cb0f76e48e47a20e4c2d93879e175e9acb33",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-72": {
+    "original": "de855c58adf634d059a6ee8654562028fad0c1bdc4ca792007ed0fe6af6fdecf",
+    "current": "de855c58adf634d059a6ee8654562028fad0c1bdc4ca792007ed0fe6af6fdecf",
+    "signature": "5c8bc2f368957f8860db071e0dc6a18d8095fe2860b01a40b141ab812cf031de",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-251~1": {
+    "body": "3.251 Boundary entropy balance",
+    "page": "516",
+    "body_sha256": "ec40ae127d84b5d92af676c83883751fa0f6a5ee07e10b720190ac2cb5a9530b",
+    "originals": [
+     "Quantum/section-3-251~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This is the spatial integral of the local balance.",
+    "challenge": "The sign in a boundary balance depends on the orientation convention.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-251~2": {
+    "body": "For a region 〔Quantum#1341 \\Sigma〕 with boundary 〔Quantum#1342 \\partial\\Sigma〕 ,",
+    "page": "516",
+    "body_sha256": "8bf6efc1cc3408adfba70300535a75a64bcb5269c255d6b0a175d91028234774",
+    "originals": [
+     "Quantum/section-3-251~2"
+    ],
+    "formulas": "Quantum#1341 Quantum#1342",
+    "figures": "",
+    "applied": [],
+    "analysis": "Σ denotes the fixed region in the balance derivation, with outward-oriented area element on its boundary.",
+    "challenge": "The region is a fixed spatial set as in (3.201). A moving front would require the relative flux.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-251~3": {
+    "body": "〔Quantum#1343 \\frac{dS_\\Sigma}{dt} =-\\int_{\\partial\\Sigma}\\mathbf J_S\\cdot d\\mathbf A +\\int_\\Sigma\\sigma_S\\,dV. \\tag{3.379}〕",
+    "page": "516",
+    "body_sha256": "9569b97d45a726ce8d7fe8bf1932da1b26f7df96f6f814f2761c6f69eaccc07e",
+    "originals": [
+     "Quantum/section-3-251~3"
+    ],
+    "formulas": "Quantum#1343",
+    "figures": "",
+    "applied": [],
+    "analysis": "For regular fields ∫Σ ∂t s = ∫Σ σ_S−∫Σ div J_S. Gauss then gives (3.379), with outward transport decreasing the content.",
+    "challenge": "With uniform s=.08t+1 and J=.12x in the p448 example, the formula returns .40−.24=.16, checking the p511 repetition.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-251~4": {
+    "body": "It separates transport across the boundary from internal production.",
+    "page": "516",
+    "body_sha256": "014c8e0539c9be11b143a2874686a60da481357ca473359aba395b4a154564c9",
+    "originals": [
+     "Quantum/section-3-251~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The production term may be positive even for constant total entropy if positive outward flux cancels it.",
+    "challenge": "A positive integrated production alone is not enough to ensure positive change in a leaky region. The separate transport term remains visible.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-253": {
+  "unit": "Quantum/section-3-253",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "516",
+  "input_hash": "b12a7a508970f8aafcd23ebab3ee5becb25a8e52e865420aa3ed2de75f757ce0",
+  "current": "b12a7a508970f8aafcd23ebab3ee5becb25a8e52e865420aa3ed2de75f757ce0",
+  "graph": "d974b097fe1f00dab59f632ec9e753f2639bcad71b0c08fcb4168aea6adcddee",
+  "conclusion": "The boundary code is a declared input-output template only. The finite phasor record of (3.200) uses local phases rather than an absolute unwrapped phase.",
+  "stress_test": "No implicit injectivity or decoder is supplied by the tuple. The finite phasor record of (3.200) uses local phases rather than an absolute unwrapped phase.",
+  "archive": {
+   "analysis": "r16/5e081d2e743473c6c05dd230760d17ce164c8c52a355c640fe45431513fd3df3.json",
+   "challenge": "r16/41254a68f0758aa99291f20e78368e4fdb5b381ce4ffed9395fcceb2b42c4f46.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-252",
+   "Quantum/section-3-72"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-252": {
+    "original": "a2d40114ebe24bff0800d2872a5023c650e1d20d555686cf34484eb87259e954",
+    "current": "a2d40114ebe24bff0800d2872a5023c650e1d20d555686cf34484eb87259e954",
+    "signature": "23522b2bedf288996c8edbf42bda5ca8d628b4d7198330be87a45ae570e7fa01",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-72": {
+    "original": "de855c58adf634d059a6ee8654562028fad0c1bdc4ca792007ed0fe6af6fdecf",
+    "current": "de855c58adf634d059a6ee8654562028fad0c1bdc4ca792007ed0fe6af6fdecf",
+    "signature": "5c8bc2f368957f8860db071e0dc6a18d8095fe2860b01a40b141ab812cf031de",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-254"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-253~1": {
+    "body": "3.253 Phase-data encoding",
+    "page": "516",
+    "body_sha256": "0e41c7714b389b2daf41ebecc0c1eea83c19db00a121f46e8f8276937f735ff7",
+    "originals": [
+     "Quantum/section-3-253~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The field data are sampled for a discrete record.",
+    "challenge": "A finite record length does not imply a finite alphabet of angles.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-253~2": {
+    "body": "A discrete boundary phase record can be written as",
+    "page": "516",
+    "body_sha256": "03a2873e267cb0e6b2d27209e41bbc61270b7208b07016246622afa6e8814755",
+    "originals": [
+     "Quantum/section-3-253~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The index order is part of the supplied record even when phasors repeat.",
+    "challenge": "Two entries may coincide, so observing one phasor cannot determine its sequence location.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-253~3": {
+    "body": "〔Quantum#1345 \\mathbf z=(e^{i\\phi_1},\\ldots,e^{i\\phi_N}), \\qquad \\mathcal E_\\phi:\\mathbf z\\mapsto c_{\\partial}. \\tag{3.381}〕",
+    "page": "516",
+    "body_sha256": "2d5d0d9348cd27c796ec17722fe8cc96a7702a01f08ae718ecc4c674dcd7c3b3",
+    "originals": [
+     "Quantum/section-3-253~3"
+    ],
+    "formulas": "Quantum#1345",
+    "figures": "",
+    "applied": [],
+    "analysis": "For each label take the complex unit value of its phase. Equation (3.381) names a prospective assignment to a boundary codeword, without specifying its values.",
+    "challenge": "Adding 2π to one phase preserves every element of z. The assignment cannot recover arbitrary unwrapped samples from those values alone.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-253~4": {
+    "body": "Equation (3.381) is an encoding template. The alphabet, redundancy, resolution, and recovery rule must be declared.",
+    "page": "516",
+    "body_sha256": "5a2ec455bd0c6a074a8aa076d413171b1ffc51c418a45dd038d60b548674ecac",
+    "originals": [
+     "Quantum/section-3-253~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A phase alphabet needs resolution and a decoding rule. Without those the expression does not define a recoverable coding channel.",
+    "challenge": "A constant map to a single codeword meets the arrow signature and loses all variation. The separate recovery requirement is necessary.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-241": {
+  "unit": "Quantum/section-3-241",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "514",
+  "input_hash": "3c9babcd248c8335021e282048f7e384e2d39b40916e145a76dfed3909c5f3ee",
+  "current": "b986fc112fccb031f7d4c21f08996af173548dc7a7f3d803353c7e468f599680",
+  "graph": "6503ce52bda1e9ff989566ab79723eb3195bb57f468fd42281e3370d86fa7177",
+  "conclusion": "Recovery of a distinction needs its output or an independent witness. If T is (3.370) and D any decoder, a required historical observable H recovered by D∘T must be constant on each fiber of T by substitution. Conversely an observable constant on each fiber can be read as the common value on that fiber, on the image. That latter set map need not be stable or physical.",
+  "stress_test": "Two records with equal surviving scalar but different ordered histories violate recovery from the scalar alone. Records (a,0) and (a,1) projected onto a cannot both have their bit recovered by a function of a. The scalar record could still survive unchanged. The criterion depends on exactly which information is required.",
+  "archive": {
+   "analysis": "r16/083a99dfc3ab158cd7bc7b4105bec12ae73060dde509a1c8259f5e740b819532.json",
+   "challenge": "r16/0190a8ad000710d1fc50c01bc3fc25ae03b1247e8cd682156363fab74079d1c8.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-73"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-73": {
+    "original": "4643dd66327affe71fd782acaf3700d292f65fe39434cab4f5242e6f813ae515",
+    "current": "4643dd66327affe71fd782acaf3700d292f65fe39434cab4f5242e6f813ae515",
+    "signature": "98f92b50136dd01b1f2679795853f65217c02d8d1e78736d10e65ed94dd67d52",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {
+   "matter/extra-reviews.json": {
+    "reason": "Recovery of a distinction needs its output or an independent witness.",
+    "challenge": "Two records with equal surviving scalar but different ordered histories violate recovery from the scalar alone."
+   },
+   "grav/extra_units.json": {
+    "reason": "If T is (3.370) and D any decoder, a required historical observable H recovered by D∘T must be constant on each fiber of T by substitution. Conversely an observable constant on each fiber can be read as the common value on that fiber, on the image. That latter set map need not be stable or physical.",
+    "challenge": "Records (a,0) and (a,1) projected onto a cannot both have their bit recovered by a function of a. The scalar record could still survive unchanged. The criterion depends on exactly which information is required."
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "Quantum/section-3-241~1": {
+    "body": "3.241 Information transfer between cycles",
+    "page": "514",
+    "body_sha256": "a4f34b406e1ee5a812bff718ae2c5638da382685d0025a9dfa308586ec23daa1",
+    "originals": [
+     "Quantum/section-3-241~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "Recovery of a distinction needs its output or an independent witness. If T is (3.370) and D any decoder, a required historical observable H recovered by D∘T must be constant on each fiber of T by substitution. Conversely an observable constant on each fiber can be read as the common value on that fiber, on the image. That latter set map need not be stable or physical.",
+    "challenge": "Two records with equal surviving scalar but different ordered histories violate recovery from the scalar alone. Records (a,0) and (a,1) projected onto a cannot both have their bit recovered by a function of a. The scalar record could still survive unchanged. The criterion depends on exactly which information is required.",
+    "route": "no_inference"
+   },
+   "Quantum/section-3-241~2": {
+    "body": "The historical cycle-memory entries suggest a map of the form",
+    "page": "514",
+    "body_sha256": "271819a19ac92d9ada6f544a996cc5ac2e4ef8b5383d510e158cc55a742b5ef6",
+    "originals": [
+     "Quantum/section-3-241~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "The two historical entries in V13_C01 motivate a map. They are not themselves two exhibited transfer processes.",
+    "challenge": "The amended “entries” avoids treating tentative objects as implemented channels.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   },
+   "Quantum/section-3-241~3": {
+    "body": "〔Quantum#1330 \\mathcal T_{n\\to n+1}:\\mathcal I_n\\longrightarrow\\mathcal I_{n+1}. \\tag{3.370}〕",
+    "page": "514",
+    "body_sha256": "c86f6b2e892e6d848cf9a4f1b420d909fae3b4c917c05bc71ea9dadeeaeef996",
+    "originals": [
+     "Quantum/section-3-241~3"
+    ],
+    "formulas": "Quantum#1330",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "T_{n→n+1} needs admitted inputs from one cycle and outputs of the next. The calligraphic I labels in (3.370) are placeholders for those carriers.",
+    "challenge": "Even with two binary carriers, identity and reset-to-zero fit the same arrow.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   },
+   "Quantum/section-3-241~4": {
+    "body": "A realization must specify both information spaces, the invariant and any allowed loss. If two records with different required histories yield the same output, no function of that output alone can recover both histories.",
+    "page": "514",
+    "body_sha256": "d0ee1a681c171d87f9e89928087ec3e73df09d355d13438581b52da64e7e4521",
+    "originals": [
+     "Quantum/section-3-241~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "Recovery of a distinction needs its output or an independent witness. If T is (3.370) and D any decoder, a required historical observable H recovered by D∘T must be constant on each fiber of T by substitution. Conversely an observable constant on each fiber can be read as the common value on that fiber, on the image. That latter set map need not be stable or physical.",
+    "challenge": "Two records with equal surviving scalar but different ordered histories violate recovery from the scalar alone. Records (a,0) and (a,1) projected onto a cannot both have their bit recovered by a function of a. The scalar record could still survive unchanged. The criterion depends on exactly which information is required.",
+    "route": "conditional"
+   }
+  }
+ },
+ "Quantum/section-3-242": {
+  "unit": "Quantum/section-3-242",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "514",
+  "input_hash": "ab2d4f2adfb7b1f8b19d55d24cc4ae176932aa438bda352ff33392c226540291",
+  "current": "2b7677d3cada3bdcad1aef31a647cc01ff453f9712283c2fe6fa77a08731a800",
+  "graph": "b9b2dfff6ecd3676d8f8968b664cc7f4e8f3203f070fea6dd95e7f58ead3f038",
+  "conclusion": "The restriction acts by evaluating a field on the horizon. The admitted isometry acts on its physical sector. In (3.371) a phase field restricts to the horizon by precomposition (canonical 4176–4191). The two gravitational equations have a separate domain (63174–63259). On the initial sector P acts as identity, so T*Tx=x. Applying T* to Tx therefore recovers that x. Appendix hypotheses are unnecessary for this algebra.",
+  "stress_test": "A field vanishing along the embedded horizon may be nonzero away from it. Adding a term that vanishes on the horizon changes off-horizon data without changing the restriction, as in Fig. 3.81. The isometry x↦(x,0) admits adjoint recovery on its image but misses (0,1). A two-way annotation cannot prove a decoder for arbitrary inputs.",
+  "archive": {
+   "analysis": "r16/c463db04f0659ae068a0390cfbf17a2a4d3ebf8ea20e001005c4279c77146102.json",
+   "challenge": "r16/9c0b025aac4faa58c3a5a0b50f04915236beff8ed232a3d7a7893d6d10296619.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-256",
+   "Quantum/section-3-312",
+   "Quantum/section-3-314",
+   "Quantum/section-3-73"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-256": {
+    "original": "ea529b515982ce0e00adac951a95dea430c3c8432af2f8d3b6333a7555f7d6d3",
+    "current": "f9288bf8886ce9fccd14099dd48ff1c2d75868c51ee24acd3e2ed1bd05a98500",
+    "signature": "fc83a1e3500c85bdd3c285b09077198b30d3ec1dce0b86f5c0344143eba55016",
+    "application": "direct change"
+   },
+   "Quantum/section-3-312": {
+    "original": "8efa801d53c8b2c955294e5408d31a09d00de99742408ea2c70750e21b8e6441",
+    "current": "ab171f45cda191bf533808231429d24357ab3507d26e16d3dd0ac0584042edc0",
+    "signature": "8b0d467ccd0ef2f663703e0d3caa7fd3f7351a2d0296af4b9a104208b4f77b41",
+    "application": "direct change"
+   },
+   "Quantum/section-3-314": {
+    "original": "f220bbf0393aa3b597ae3db8d1a26e394400145328778a1d43704652f51cce95",
+    "current": "5ad81f12a5cd24c816d7b83e12291822dce06d77e274c348a4d03102b89ac376",
+    "signature": "ce13e6b418b35112874bafb3d6347367afb724300cea8bb1c398905101b8ec21",
+    "application": "direct change"
+   },
+   "Quantum/section-3-73": {
+    "original": "4643dd66327affe71fd782acaf3700d292f65fe39434cab4f5242e6f813ae515",
+    "current": "4643dd66327affe71fd782acaf3700d292f65fe39434cab4f5242e6f813ae515",
+    "signature": "98f92b50136dd01b1f2679795853f65217c02d8d1e78736d10e65ed94dd67d52",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-244",
+   "Quantum/section-3-245"
+  ],
+  "transfer": null,
+  "notes": {
+   "matter/extra-reviews.json": {
+    "reason": "The restriction acts by evaluating a field on the horizon. The admitted isometry acts on its physical sector.",
+    "challenge": "A field vanishing along the embedded horizon may be nonzero away from it."
+   },
+   "grav/extra_units.json": {
+    "reason": "In (3.371) a phase field restricts to the horizon by precomposition (canonical 4176–4191). The two gravitational equations have a separate domain (63174–63259). On the initial sector P acts as identity, so T*Tx=x. Applying T* to Tx therefore recovers that x. Appendix hypotheses are unnecessary for this algebra.",
+    "challenge": "Adding a term that vanishes on the horizon changes off-horizon data without changing the restriction, as in Fig. 3.81. The isometry x↦(x,0) admits adjoint recovery on its image but misses (0,1). A two-way annotation cannot prove a decoder for arbitrary inputs."
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "Quantum/section-3-242~1": {
+    "body": "3.242 Horizon restriction and recovery on an image",
+    "page": "514",
+    "body_sha256": "90a4932c0332292ca777a8ef759dbbb94f0b9c6b73c23ee9ee60b2b2f7af5618",
+    "originals": [
+     "Quantum/section-3-242~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "The restriction acts by evaluating a field on the horizon. The admitted isometry acts on its physical sector. In (3.371) a phase field restricts to the horizon by precomposition (canonical 4176–4191). The two gravitational equations have a separate domain (63174–63259). On the initial sector P acts as identity, so T*Tx=x. Applying T* to Tx therefore recovers that x. Appendix hypotheses are unnecessary for this algebra.",
+    "challenge": "A field vanishing along the embedded horizon may be nonzero away from it. Adding a term that vanishes on the horizon changes off-horizon data without changing the restriction, as in Fig. 3.81. The isometry x↦(x,0) admits adjoint recovery on its image but misses (0,1). A two-way annotation cannot prove a decoder for arbitrary inputs.",
+    "route": "no_inference"
+   },
+   "Quantum/section-3-242~2": {
+    "body": "Horizon restriction and recovery on the gravitational image have different domains.",
+    "page": "514",
+    "body_sha256": "b01aed0b62d5db05229287408332edf4da0220dcfeb82b703bb988e6d750550d",
+    "originals": [
+     "Quantum/section-3-242~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "The restriction acts by evaluating a field on the horizon. The admitted isometry acts on its physical sector. In (3.371) a phase field restricts to the horizon by precomposition (canonical 4176–4191). The two gravitational equations have a separate domain (63174–63259). On the initial sector P acts as identity, so T*Tx=x. Applying T* to Tx therefore recovers that x. Appendix hypotheses are unnecessary for this algebra.",
+    "challenge": "A field vanishing along the embedded horizon may be nonzero away from it. Adding a term that vanishes on the horizon changes off-horizon data without changing the restriction, as in Fig. 3.81. The isometry x↦(x,0) admits adjoint recovery on its image but misses (0,1). A two-way annotation cannot prove a decoder for arbitrary inputs.",
+    "route": "technical"
+   },
+   "Quantum/section-3-242~3": {
+    "body": "〔Quantum#1331 \\mathrm{HorPhase}=\\tau\\circ x,\\qquad \\mathrm{GravTrans}=\\mathrm{MetricProj}_TP_{\\mathrm{TT}},\\qquad \\mathrm{GravTrans}^\\dagger\\mathrm{GravTrans}=\\mathrm{GravFamProj}. \\tag{3.371}〕",
+    "page": "514",
+    "body_sha256": "f9af196ffa030bfc1998be929551c35d35e33c0845048bf8899ed0504a25cf26",
+    "originals": [
+     "Quantum/section-3-242~3"
+    ],
+    "formulas": "Quantum#1331",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "For G=GravTrans with G†G=P_g, any v in im P_g satisfies G†Gv=v and ‖Gv‖²=‖v‖². The restricted adjoint returns the state on the represented image.",
+    "challenge": "For w∈ker P_g, ‖Gw‖²=0. The full map can discard all such w, so G† cannot be assumed its unrestricted inverse.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   },
+   "Quantum/section-3-242~4": {
+    "body": "The first equation is pullback along the declared horizon embedding 〔Quantum#1332 x:\\mathcal H\\to M〕 ; it need not be injective. The latter two equations concern the optional gravitational Hilbert representation. Restricting to the physical sector gives an isometry and an inverse on its image, as derived in Chapter 3. Neither constructs a universal holographic code for arbitrary bulk states. Current GR/QMO Module 15 records the bulk–horizon field correspondence, but its bidirectional notation does not itself supply a decoder or prove surjectivity. The source-state spaces, error model and recovery rule of a general holographic transfer law remain instance requirements.",
+    "page": "514",
+    "body_sha256": "84c3373b9f3c52aca8c87f32fde04847931bf0efb20b1c776379c529256599d3",
+    "originals": [
+     "Quantum/section-3-242~4"
+    ],
+    "formulas": "Quantum#1332",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "Pullback restricts τ to the embedded horizon. It can forget changes off that horizon. The displayed bidirectional tuple gives no decoder or class on which arbitrary bulk states would be reconstructed.",
+    "challenge": "A tuple with arrows both ways need not provide an inverse or a quantum channel. Module 15 specifies the restriction but includes no state reconstruction algorithm in those lines.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "negative"
+   }
+  }
+ },
+ "Quantum/section-3-243": {
+  "unit": "Quantum/section-3-243",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "515",
+  "input_hash": "2d4fb7e0a3e274f0c353015f8b40a35e7967ea9efa3d48e5f60fad203fa09ce8",
+  "current": "2d4fb7e0a3e274f0c353015f8b40a35e7967ea9efa3d48e5f60fad203fa09ce8",
+  "graph": "9e9dd05e918fc9756950379a2ff787c9aa65544ecd350d756e4ba256d5e25a6d",
+  "conclusion": "(3.372) is a signature for a possible higher-level encoding. Use the distinction between code families and state encodings retained in §3.73.",
+  "stress_test": "No higher-level transfer law follows from a family notation alone. Use the distinction between code families and state encodings retained in §3.73.",
+  "archive": {
+   "analysis": "r16/0f68935e78b28c326c3fd07d82c3007743421f433379868636908c3529e2afac.json",
+   "challenge": "r16/844cc0fe5d8f78e424baae42f7b5e55cb80fb4a0aa7a41b746388beffb61fa67.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-73"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-73": {
+    "original": "4643dd66327affe71fd782acaf3700d292f65fe39434cab4f5242e6f813ae515",
+    "current": "4643dd66327affe71fd782acaf3700d292f65fe39434cab4f5242e6f813ae515",
+    "signature": "98f92b50136dd01b1f2679795853f65217c02d8d1e78736d10e65ed94dd67d52",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-243~1": {
+    "body": "3.243 Meta-holographic layer",
+    "page": "515",
+    "body_sha256": "2f6c043d7fe4d8bd77e5bb3112cbdebc207e38581d2cfddbef39f56d4150625f",
+    "originals": [
+     "Quantum/section-3-243~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The scope is a family of represented objects.",
+    "challenge": "This is not the ordinary isometric encoding in (3.366).",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-243~2": {
+    "body": "A distinct higher-level encoding would require",
+    "page": "515",
+    "body_sha256": "779fd7b38390b4e147a6f7701000dfe517b51db496757d43c97518f68725b64a",
+    "originals": [
+     "Quantum/section-3-243~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A meta-encoding needs an explicit class of inputs and output space.",
+    "challenge": "Sending every family to one fixed label is a possible bare assignment.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-243~3": {
+    "body": "〔Quantum#1333 \\mathcal E_{\\mathrm{meta}}: \\{\\mathcal C_i\\}_{i\\in I}\\longrightarrow\\mathcal C_{\\mathrm{meta}}. \\tag{3.372}〕",
+    "page": "515",
+    "body_sha256": "de1d280a58c8c6f94823f55b2b0982df5ad4022eb954c3c61e20de0aaf365964",
+    "originals": [
+     "Quantum/section-3-243~3"
+    ],
+    "formulas": "Quantum#1333",
+    "figures": "",
+    "applied": [],
+    "analysis": "The indexed family is the source of the schematic arrow. Nothing in it specifies maps on states of each individual code.",
+    "challenge": "Such an assignment does not preserve component codes or histories. An arrow by itself establishes no such property.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-243~4": {
+    "body": "No native equation establishes whether it encodes codes, histories, cycles, or another object class.",
+    "page": "515",
+    "body_sha256": "6d20a45ba0a8fe388c6682f023e3e4a581405662425820545eac222bc3f7a9f3",
+    "originals": [
+     "Quantum/section-3-243~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "V13_C01 §100.13 leaves open whether the inputs are codes, histories or cycles. This unfilled type has not been used to infer a physical evolution.",
+    "challenge": "A candidate would need to state what family elements and structure it acts on before the correspondence is testable.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-261": {
+  "unit": "Quantum/section-3-261",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "519",
+  "input_hash": "41c5811dada7eada8fdd99ceedb438991a566bf5215bd166360e9f6b261a3d9e",
+  "current": "41c5811dada7eada8fdd99ceedb438991a566bf5215bd166360e9f6b261a3d9e",
+  "graph": "598592ad1f5a9a6856cc3c9277341c8c3e54f082ae3868f543b9f0552b0fd36d",
+  "conclusion": "The revised support and normalization clauses make (3.388) a periodic example. Periodic closure applies (3.387) successively, with the nonzero normalization condition from (3.195).",
+  "stress_test": "A zero network and a trace of an open chain are excluded by the revised setup. Periodic closure applies (3.387) successively, with the nonzero normalization condition from (3.195).",
+  "archive": {
+   "analysis": "r16/76eb7c177614dad959946bbcfd1fea0888045b72f1f70a9f207c94450ed8f978.json",
+   "challenge": "r16/9a838b2aef22fe14c99c9388e1d9ceaf109efa76e52b96f5a79acc7855198e2f.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-260",
+   "Quantum/section-3-69"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-260": {
+    "original": "af13dce353bbfe7778d3b14434a4ae6cb504fb41d22e00633e7b2636f61809cf",
+    "current": "af13dce353bbfe7778d3b14434a4ae6cb504fb41d22e00633e7b2636f61809cf",
+    "signature": "7aab41c29ab4892ec8278536d7b60dd162a14ff22f6c80da94063318921095b5",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-69": {
+    "original": "54cdf82030e093206f500d03c27bbef570156e0f47bcc0d0e0902bed1dcc5f23",
+    "current": "54cdf82030e093206f500d03c27bbef570156e0f47bcc0d0e0902bed1dcc5f23",
+    "signature": "8beccbeed1ca9013618c4ee337949ea202e3e990960ad698f7b5870540ac510d",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-262"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-261~1": {
+    "body": "3.261 Matrix-product state",
+    "page": "519",
+    "body_sha256": "0d51d81b06ba8aa6647559dd4f870daf79fb721531f7c31315e5c2d725ee9c53",
+    "originals": [
+     "Quantum/section-3-261~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This heading selects the trace version of the ansatz.",
+    "challenge": "A periodic formula need not include arbitrary endpoint vectors.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-261~2": {
+    "body": "For a matrix-product state with periodic contraction, take compatible bond dimensions and tensors giving a normalized vector. Then one has",
+    "page": "519",
+    "body_sha256": "3ff311a585087059ef61994fcac4f05c960d1eab9bb0a804f2d202196f863032",
+    "originals": [
+     "Quantum/section-3-261~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Take A_j of size D_{j−1} by D_j and D_N=D_0. Unit sum of squared trace amplitudes makes a state in the stated basis.",
+    "challenge": "All-zero local data give a zero trace state with no possible normalization, outside the amended premise.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-261~3": {
+    "body": "〔Quantum#1366 |\\Psi\\rangle= \\sum_{i_1\\cdots i_N} \\operatorname{Tr}(A^{i_1}_1\\cdots A^{i_N}_N) |i_1\\cdots i_N\\rangle. \\tag{3.388}〕",
+    "page": "519",
+    "body_sha256": "938c0eeb266052646bf76932960da4e8ae8f318f59c18ba9bec12539a7c45cbb",
+    "originals": [
+     "Quantum/section-3-261~3"
+    ],
+    "formulas": "Quantum#1366",
+    "figures": "",
+    "applied": [],
+    "analysis": "Multiply in site order and sum over a_N=a_0 to close the last edge. The result is exactly the trace coefficient of each physical multi-index, no external site sum inside that trace.",
+    "challenge": "Products of the two coordinate projectors in Fig. 3.51 have trace one on constant bit strings and zero otherwise. Scaling one site by 1/√2 gives total probability one.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-261~4": {
+    "body": "It is an illustrative architecture rather than a recovered aera holographic construction.",
+    "page": "519",
+    "body_sha256": "7b8ba96916b95b04762d2985f0cee636b4d011b93cd40ab7d199ca038a10746b",
+    "originals": [
+     "Quantum/section-3-261~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The finite example in Fig. 3.51 supplies periodic data. A separate map from native data would be needed to identify it with the physical model.",
+    "challenge": "Nothing in selecting these tensors recovers native boundary conditions.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-264": {
+  "unit": "Quantum/section-3-264",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "519",
+  "input_hash": "3dd8930b36dd7ba8ee4f085971099fb169bd81b95af01eb113fa7b4ec14664a4",
+  "current": "3dd8930b36dd7ba8ee4f085971099fb169bd81b95af01eb113fa7b4ec14664a4",
+  "graph": "df008935a15c3e344c383137b071989883a40f78ee82e831e960e183dace7870",
+  "conclusion": "An isometric encoder is possible on that wiring, not automatic for every contraction. Use directed, dimension-compatible composition from §3.69 and the local isometry test (3.390).",
+  "stress_test": "A trace loop obstructs the universal version. The passage only asserts possibility. Use directed, dimension-compatible composition from §3.69 and the local isometry test (3.390).",
+  "archive": {
+   "analysis": "r16/de5abcf2d076fdd199105430f3573ceb6fc2fae371fd1432412644b4d7642422.json",
+   "challenge": "r16/6625b42ba83a87e51044e5a10e403c7a412a850c3cd9f5a808decb63f330b7c3.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-263",
+   "Quantum/section-3-69"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-263": {
+    "original": "8462f56f645699aee70d57afcb4d0e6c359ac02802459a6ab849d65aaf4cfac5",
+    "current": "8462f56f645699aee70d57afcb4d0e6c359ac02802459a6ab849d65aaf4cfac5",
+    "signature": "ac580a29f5f124813dfbd9c6ea93635831adefe2e810f6c89b23ac77ba7cf430",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-69": {
+    "original": "54cdf82030e093206f500d03c27bbef570156e0f47bcc0d0e0902bed1dcc5f23",
+    "current": "54cdf82030e093206f500d03c27bbef570156e0f47bcc0d0e0902bed1dcc5f23",
+    "signature": "8beccbeed1ca9013618c4ee337949ea202e3e990960ad698f7b5870540ac510d",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-265",
+   "Quantum/section-3-269",
+   "Quantum/section-3-270"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-264~1": {
+    "body": "3.264 Network encoder",
+    "page": "519",
+    "body_sha256": "6247bcd84b243e898c4117814e44aa0c8e734cad9e4cc152ce8ab4b89b36e71e",
+    "originals": [
+     "Quantum/section-3-264~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Consider one map from the entire bulk space.",
+    "challenge": "An encoder need not be invertible on the whole boundary.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-264~2": {
+    "body": "Contracting a network of isometries may define",
+    "page": "519",
+    "body_sha256": "3e34af732bc1280b4b5c28577ee25bdfa8ab43339c38806b43c0fe5033edab0c",
+    "originals": [
+     "Quantum/section-3-264~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Compatible layer tensor products have Gram matrix the tensor product of the input identities. In serial composition the final layer cancels against its adjoint first.",
+    "challenge": "Closing a two-dimensional identity loop can multiply another isometry by two, destroying the Gram identity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-264~3": {
+    "body": "〔Quantum#1374 V_G:\\mathcal H_{\\mathrm{bulk}}\\hookrightarrow\\mathcal H_{\\partial}, \\qquad V_G^\\dagger V_G=I_{\\mathrm{bulk}}. \\tag{3.391}〕",
+    "page": "519",
+    "body_sha256": "6fa2ae49c4244a8524b21908a054529c196cccbbb4b34e3c4d5d52096d81e87f",
+    "originals": [
+     "Quantum/section-3-264~3"
+    ],
+    "formulas": "Quantum#1374",
+    "figures": "",
+    "applied": [],
+    "analysis": "Thus V_G†V_G=I_bulk. If V_Gx=0 then ‖x‖=0, establishing the injection symbol missing its escape in the historical equation.",
+    "challenge": "For the embedding (x,y)↦(x,y,0) the adjoint recovers every input and the image remains proper. The hook therefore has the correct direction.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-264~4": {
+    "body": "It formalizes a possible bulk-to-boundary code map without assigning that map to the native constructions.",
+    "page": "519",
+    "body_sha256": "688816fcaf38bbc84ad40e5a949fcc979799aa61bc144c755ac72ce7390c68dc",
+    "originals": [
+     "Quantum/section-3-264~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "No assignment of a particular circuit to native geometry follows from this constructive sufficient case.",
+    "challenge": "The statement adds no particular native bulk Hilbert space to accommodate that example.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-268": {
+  "unit": "Quantum/section-3-268",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "520",
+  "input_hash": "cbeb2ed0bb7d1cadf48418d84544a8bf4d615e487d1154e7d79f66cc99e614b2",
+  "current": "cbeb2ed0bb7d1cadf48418d84544a8bf4d615e487d1154e7d79f66cc99e614b2",
+  "graph": "8e22e1d32b5b4ecf2220c59a22ac82b439b0b27eac2a0a58183f3e56139d254d",
+  "conclusion": "(3.395) distinguishes the two norms and quantifies perfection over all admissible splits. Convert the map normalization of §102.10 into the normalized-state convention as in §3.69.",
+  "stress_test": "The factor and the every-partition requirement pass independent examples. Convert the map normalization of §102.10 into the normalized-state convention as in §3.69.",
+  "archive": {
+   "analysis": "r16/1622b1162e7dc39f4f12387e03dde1520574cac8c6eecdb268661cb1de2dff23.json",
+   "challenge": "r16/5e82ffcb5749843f75603c4bd24e1a24c963c4c525770052a2d4844b42964967.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-263",
+   "Quantum/section-3-69"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-263": {
+    "original": "8462f56f645699aee70d57afcb4d0e6c359ac02802459a6ab849d65aaf4cfac5",
+    "current": "8462f56f645699aee70d57afcb4d0e6c359ac02802459a6ab849d65aaf4cfac5",
+    "signature": "ac580a29f5f124813dfbd9c6ea93635831adefe2e810f6c89b23ac77ba7cf430",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-69": {
+    "original": "54cdf82030e093206f500d03c27bbef570156e0f47bcc0d0e0902bed1dcc5f23",
+    "current": "54cdf82030e093206f500d03c27bbef570156e0f47bcc0d0e0902bed1dcc5f23",
+    "signature": "8beccbeed1ca9013618c4ee337949ea202e3e990960ad698f7b5870540ac510d",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-269",
+   "Quantum/section-3-271"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-268~1": {
+    "body": "3.268 Perfect-tensor criterion",
+    "page": "520",
+    "body_sha256": "3fe4ee6b529443cfbbebc10bdab15305ced9011595a2507552fd9ac353955da1",
+    "originals": [
+     "Quantum/section-3-268~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The criterion concerns the whole partition family.",
+    "challenge": "One successful cut cannot certify the heading’s full property.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-268~2": {
+    "body": "For a normalized pure tensor with a maximally mixed reduction on a selected subsystem 〔Quantum#1379 A〕 ,",
+    "page": "520",
+    "body_sha256": "b89347f04dc35e8e9b869d5122642d30eb73cd13ba2065ab7bd97aae6745d40b",
+    "originals": [
+     "Quantum/section-3-268~2"
+    ],
+    "formulas": "Quantum#1379",
+    "figures": "",
+    "applied": [],
+    "analysis": "In fixed bases reshape amplitudes t_ab into T_ba. Tracing out the complement gives (ρ_A)_aa′=Σ_b t_ab t*_{a′b}.",
+    "challenge": "For a Bell pair the flattening is I_2/√2, whose diagonal Gram entries are 1/2.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-268~3": {
+    "body": "〔Quantum#1380 \\rho_A=\\frac{I_A}{d_A},\\qquad T_{A\\to A^c}^\\dagger T_{A\\to A^c} =\\frac{I_A}{d_A},\\qquad W=\\sqrt{d_A}\\,T_{A\\to A^c},\\quad W^\\dagger W=I_A. \\tag{3.395}〕",
+    "page": "520",
+    "body_sha256": "d217a5aa48d6537bffd77805bacc6e1bb851d255b57ca1c23977896ba8312ab0",
+    "originals": [
+     "Quantum/section-3-268~3"
+    ],
+    "formulas": "Quantum#1380",
+    "figures": "",
+    "applied": [],
+    "analysis": "T†T is the transpose of this reduction in that convention, unchanged for I/d_A. Multiplying each map entry by √d_A gives W†W=I as printed.",
+    "challenge": "Using 1/√d_A in place of √d_A would give I/4 for this example; (3.395) gives I. At d_A=1 both normalizations coincide.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-268~4": {
+    "body": "Here 〔Quantum#1381 d_A=\\dim\\mathcal H_A〕 , and the tensor-to-map reshaping uses the fixed basis convention. The reshaped unit-normalized state tensor is proportional to an isometry. Its squared Hilbert–Schmidt norm is one, whereas that of an isometry equals 〔Quantum#1382 d_A〕 . The two normalizations agree only for one-dimensional input. A perfect tensor requires the corresponding maximal-entanglement property for every allowed partition up to half of the legs, with compatible leg dimensions. One selected partition alone does not establish perfection. A native realization must additionally specify such a tensor and its complete partition family.",
+    "page": "520",
+    "body_sha256": "acd1cd940d3bf5ba70da82be8b871dbe8db7de514423c85ab2c7c2d5f3819788",
+    "originals": [
+     "Quantum/section-3-268~4"
+    ],
+    "formulas": "Quantum#1381 Quantum#1382",
+    "figures": "",
+    "applied": [],
+    "analysis": "The common sum of squared state amplitudes is 1, while tr W†W=d_A. A maximally mixed reduction has rank d_A and needs d_A≤d_Ac. Repeating the test on all permitted splits is a separate condition.",
+    "challenge": "Four-qubit GHZ has maximally mixed singles but only rank two for a 2|2 reduction that would require four. This failure is explicitly allowed by the one-partition test.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-254": {
+  "unit": "Quantum/section-3-254",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "516",
+  "input_hash": "900e0e93834f2e56905d0d53b6df2a89202c3363721176f6a99af08f0d93dcac",
+  "current": "900e0e93834f2e56905d0d53b6df2a89202c3363721176f6a99af08f0d93dcac",
+  "graph": "a5738b84f1f96b05fe7ed14016bc29db9286241a87544794c2dcfc558a3ee64f",
+  "conclusion": "The range is correct for nonempty finite records, with undefined mean angle at zero. The phasor record is the input of the order parameter already used in Fig. 3.58.",
+  "stress_test": "The range includes both zero and full coherence, without uniqueness of Φ at zero. The phasor record is the input of the order parameter already used in Fig. 3.58.",
+  "archive": {
+   "analysis": "r16/8f34a5543a668fedcfd0fadfd73f2f3b316af41d8496ddc8dbd812428a42d077.json",
+   "challenge": "r16/ed736d4d6f2de53b33ae493727b31e1a7f9199b810a5b937247c7363c96638b9.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-253",
+   "Quantum/section-3-72"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-253": {
+    "original": "b12a7a508970f8aafcd23ebab3ee5becb25a8e52e865420aa3ed2de75f757ce0",
+    "current": "b12a7a508970f8aafcd23ebab3ee5becb25a8e52e865420aa3ed2de75f757ce0",
+    "signature": "d974b097fe1f00dab59f632ec9e753f2639bcad71b0c08fcb4168aea6adcddee",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-72": {
+    "original": "de855c58adf634d059a6ee8654562028fad0c1bdc4ca792007ed0fe6af6fdecf",
+    "current": "de855c58adf634d059a6ee8654562028fad0c1bdc4ca792007ed0fe6af6fdecf",
+    "signature": "5c8bc2f368957f8860db071e0dc6a18d8095fe2860b01a40b141ab812cf031de",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-254~1": {
+    "body": "3.254 Phase alignment",
+    "page": "516",
+    "body_sha256": "d648b75e0ec540ba3795eaf0efac0c4d779dea5f8b4784109ff2d073c53b2b26",
+    "originals": [
+     "Quantum/section-3-254~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The order parameter measures concentration of phases in the first circular moment.",
+    "challenge": "The collective scalar is a summary, not the entire ordered list.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-254~2": {
+    "body": "A conventional coherence order parameter is",
+    "page": "516",
+    "body_sha256": "de48898d82b3a7d8ca28a2e94bc73f2105aa117fff858824f8f965fa6e2f93b2",
+    "originals": [
+     "Quantum/section-3-254~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Each entry has unit modulus and the mean is equally weighted.",
+    "challenge": "Weighting phases unequally would require a new normalization. The expression is explicitly the equally weighted mean.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-254~3": {
+    "body": "〔Quantum#1346 r e^{i\\Phi}=\\frac{1}{N}\\sum_{j=1}^{N}e^{i\\phi_j}, \\qquad 0\\le r\\le1. \\tag{3.382}〕",
+    "page": "516",
+    "body_sha256": "ffd463e096b6ff7e582a248a5f7f09300a83fd7fe380ac3932a9a21ee482de18",
+    "originals": [
+     "Quantum/section-3-254~3"
+    ],
+    "formulas": "Quantum#1346",
+    "figures": "",
+    "applied": [],
+    "analysis": "For N>0 the triangle inequality gives |sum z_j|/N≤1. The polar modulus is nonnegative. The angle need only be specified when this resultant is nonzero.",
+    "challenge": "A single phase gives one, a cancelling pair gives zero, and the undefined angle in the second case has no downstream use in this paragraph.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-254~4": {
+    "body": "The construction does not type entropy as a function of this order parameter.",
+    "page": "516",
+    "body_sha256": "d5a7aa8f5ab4cfc3847cad9ae41e6a48f473b49127717848e0993ede70952f36",
+    "originals": [
+     "Quantum/section-3-254~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Equal first moments allow different distributions. They cannot determine a general entropy functional.",
+    "challenge": "The p450 quadruples show that even knowing both r and the argument need not determine a distribution. A universal entropy formula from r would fail.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-244": {
+  "unit": "Quantum/section-3-244",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "515",
+  "input_hash": "6b8d19d423ffb268f9e797f1aafbf94445491190a613611f1a2c4e444c3758d2",
+  "current": "6b8d19d423ffb268f9e797f1aafbf94445491190a613611f1a2c4e444c3758d2",
+  "graph": "d90290bf1138386d12ef06a693b343018a15dce1a271d8c0cb494e0a4acfee4d",
+  "conclusion": "A statistic transferred exactly to the target gives one value on each encoding fiber by §3.313. The image inverse of §3.242 supplies this for the matched gravitational sector, without specifying the target and invariant of an arbitrary transfer. (3.373) is a necessary test for retaining the declared information, not an unrestricted recovery theorem.",
+  "stress_test": "A constant statistic survives an erasure map exactly even though the full state cannot be reconstructed. A single invariant equation is therefore not a universal recovery theorem. Preservation of a scalar test is weaker than recovery of the state.",
+  "archive": {
+   "analysis": "r16/1aa9431adcc57514b18513c2d6f500ee4bb5fe4b776a319717839cd626e56bb6.json",
+   "challenge": "r16/5dabf269abceb7a065a174b4f533a6eb4efbcea37031436a3e20cae05c4fdb4f.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-242",
+   "Quantum/section-3-313"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-242": {
+    "original": "ab2d4f2adfb7b1f8b19d55d24cc4ae176932aa438bda352ff33392c226540291",
+    "current": "2b7677d3cada3bdcad1aef31a647cc01ff453f9712283c2fe6fa77a08731a800",
+    "signature": "b9b2dfff6ecd3676d8f8968b664cc7f4e8f3203f070fea6dd95e7f58ead3f038",
+    "application": "direct change"
+   },
+   "Quantum/section-3-313": {
+    "original": "c59ca53e433943932dbfd8c70756caa706d192fbd31151a51fb82806ef67836b",
+    "current": "33f18d020175d4a847d46be3763203d466b122162c3faaaadac6cd97df0a37df",
+    "signature": "23aa6866bb425378e2a3d2e4992378ee19f9a75810de0b15494ffd4c0f758f66",
+    "application": "direct change"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-245"
+  ],
+  "transfer": {
+   "path": "grav/transfers.json",
+   "reason": "A statistic transferred exactly to the target gives one value on each encoding fiber by §3.313. The image inverse of §3.242 supplies this for the matched gravitational sector, without specifying the target and invariant of an arbitrary transfer.",
+   "challenge": "A constant statistic survives an erasure map exactly even though the full state cannot be reconstructed. A single invariant equation is therefore not a universal recovery theorem."
+  },
+  "notes": {},
+  "questions": {},
+  "method": "old proof with new direct premise review",
+  "passages": {
+   "Quantum/section-3-244~1": {
+    "body": "3.244 Conservation requirement",
+    "page": "515",
+    "body_sha256": "e9c358bf52ced2a9a9d5df424fad4bb5356a7b14f1b12f8a6aded162b4ba98fc",
+    "originals": [
+     "Quantum/section-3-244~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The proposed test is for an identified invariant.",
+    "challenge": "The criterion has a declared information scope.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "no_inference"
+   },
+   "Quantum/section-3-244~2": {
+    "body": "A lossless claim would require an invariant such as",
+    "page": "515",
+    "body_sha256": "4cbdeeb83ca009ce51bbacb4015bb30400b1c0070bfbb46824a834c030a34ee8",
+    "originals": [
+     "Quantum/section-3-244~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "One must give its input and output evaluations and the transfer domain.",
+    "challenge": "A constant invariant would pass every map.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "conditional"
+   },
+   "Quantum/section-3-244~3": {
+    "body": "〔Quantum#1334 \\mathcal I(\\mathcal T_{\\mathrm{hol}}(x))=\\mathcal I(x). \\tag{3.373}〕",
+    "page": "515",
+    "body_sha256": "b3cf626f6463ca3776f1b6866c36731ebb16180784f39453cffa63229752a0e4",
+    "originals": [
+     "Quantum/section-3-244~3"
+    ],
+    "formulas": "Quantum#1334",
+    "figures": "",
+    "applied": [],
+    "analysis": "Writing the evaluations on both sides with a common symbol means equality after the specified comparison. The value before transfer is the value after it for each admitted x.",
+    "challenge": "Projection (x,y)↦x conserves x exactly but loses y. Interpreting (3.373) as an inverse statement would fail this test.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   },
+   "Quantum/section-3-244~4": {
+    "body": "A general transfer claim still requires its invariant, admissible states, tolerance and proof. The narrower gravitational image inverse does not establish this claim for arbitrary states.",
+    "page": "515",
+    "body_sha256": "221c9fb87093a0afaf33d23984aa0a767a2879229e39db4632cb1db616d7981e",
+    "originals": [
+     "Quantum/section-3-244~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The gravitational isometry preserves its matched norm on the known sector. It does not thereby specify an invariant or a tolerance for other carriers.",
+    "challenge": "A norm-preserving transfer on the gravitational subspace offers no bound for unrelated bulk states and no universal noise tolerance.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "negative"
+   }
+  }
+ },
+ "Quantum/section-3-262": {
+  "unit": "Quantum/section-3-262",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "519",
+  "input_hash": "3f4cad5b7dc1174e2f1ffae4a50eb1300d319524767757040bca7389c0bb37d7",
+  "current": "3f4cad5b7dc1174e2f1ffae4a50eb1300d319524767757040bca7389c0bb37d7",
+  "graph": "1714479a1c52906908c29fd08c7396ced27e232c2c076b48ec9041dd30b30211",
+  "conclusion": "(3.389) is a ceiling sensitive to the specified cut. The Schmidt decomposition in (3.196) bounds entropy when the selected network bonds separate the physical factors.",
+  "stress_test": "An uncut correlated path invalidates the estimate, as excluded in the text. The Schmidt decomposition in (3.196) bounds entropy when the selected network bonds separate the physical factors.",
+  "archive": {
+   "analysis": "r16/c35172ed173980c0ea8c316a277000432d06772f71ba3915cbf387c8239a12a1.json",
+   "challenge": "r16/bf9207e4f52e415df29a732ded61003830d35c0f49c6e8f1b7fdb577950488f7.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-261",
+   "Quantum/section-3-69"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-261": {
+    "original": "41c5811dada7eada8fdd99ceedb438991a566bf5215bd166360e9f6b261a3d9e",
+    "current": "41c5811dada7eada8fdd99ceedb438991a566bf5215bd166360e9f6b261a3d9e",
+    "signature": "598592ad1f5a9a6856cc3c9277341c8c3e54f082ae3868f543b9f0552b0fd36d",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-69": {
+    "original": "54cdf82030e093206f500d03c27bbef570156e0f47bcc0d0e0902bed1dcc5f23",
+    "current": "54cdf82030e093206f500d03c27bbef570156e0f47bcc0d0e0902bed1dcc5f23",
+    "signature": "8beccbeed1ca9013618c4ee337949ea202e3e990960ad698f7b5870540ac510d",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-262~1": {
+    "body": "3.262 Bond-dimension bound",
+    "page": "519",
+    "body_sha256": "42ee16ee463aaa4c538adee371c084fc035f66ea37a050c4af5dd14357f793b4",
+    "originals": [
+     "Quantum/section-3-262~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Test is an upper bound, with no coefficient of gravitational area.",
+    "challenge": "A ceiling differs from an equality even at nonzero cut count.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-262~2": {
+    "body": "Across a cut intersecting 〔Quantum#1367 n_{\\mathrm{cut}}〕 bonds of dimension at most 〔Quantum#1368 \\chi〕 ,",
+    "page": "519",
+    "body_sha256": "2435107bc7a020910b7fcd390a4fcd62080a4ac87bf6b75790dca6bd41248ade",
+    "originals": [
+     "Quantum/section-3-262~2"
+    ],
+    "formulas": "Quantum#1367 Quantum#1368",
+    "figures": "",
+    "applied": [],
+    "analysis": "For finite positive bond dimensions d_e≤χ, the tuple of cut indices has ∏d_e possibilities.",
+    "challenge": "A zero-bond separating cut factors the pure state and gives entropy zero.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-262~3": {
+    "body": "〔Quantum#1369 S_{\\mathrm{cut}}\\le n_{\\mathrm{cut}}\\log\\chi. \\tag{3.389}〕",
+    "page": "519",
+    "body_sha256": "77aa42456b2ce2bc076510077e6bdb6224a7ff7790a8dfa8e974a3be0449cf0f",
+    "originals": [
+     "Quantum/section-3-262~3"
+    ],
+    "formulas": "Quantum#1369",
+    "figures": "",
+    "applied": [],
+    "analysis": "The product expansion has Schmidt rank r≤∏d_e, hence log r≤number of cut bonds times log χ.",
+    "challenge": "The two-bond GHZ example gives ln2<2ln2. The two Bell pairs of Fig. 3.52 can attain 2ln2; these bracket non-sharp and sharp instances.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-262~4": {
+    "body": "Equation (3.389) holds for a normalized pure network state and the specified bipartition. Cutting the indicated bonds expresses the state as a sum of at most 〔Quantum#1370 \\chi^{n_{\\mathrm{cut}}}〕 product terms, so its Schmidt rank 〔Quantum#1371 r〕 is bounded by that number. The entropy of its Schmidt probabilities obeys 〔Quantum#1372 S\\le\\log r\\le n_{\\mathrm{cut}}\\log\\chi〕 . The cut must separate the chosen physical partition; an arbitrary mixed state or unnormalized network is not covered by this argument.",
+    "page": "519",
+    "body_sha256": "db6faeca63f85753fbae83bc3ecc55665f409c94961e93257389e26dc89d4a97",
+    "originals": [
+     "Quantum/section-3-262~4"
+    ],
+    "formulas": "Quantum#1370 Quantum#1371 Quantum#1372",
+    "figures": "",
+    "applied": [],
+    "analysis": "For normalized pure input with Schmidt probabilities p_j, log r−S=Σp_j log(r p_j)≥0 by convexity. Physical separation is required to factor each summand across that very partition.",
+    "challenge": "A mixed product with maximally mixed first factor has positive reduced entropy at no crossing. This countertest explains both the purity requirement and why MI was not substituted.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-265": {
+  "unit": "Quantum/section-3-265",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "519",
+  "input_hash": "758d9993eff9fbfba8f3b045db349bd04ae1c969cffc7607918a741ad19dcb63",
+  "current": "758d9993eff9fbfba8f3b045db349bd04ae1c969cffc7607918a741ad19dcb63",
+  "graph": "28f46eced78910e4d0eada9e818323fa67688d98b70637a2b7b393dfa7f808e8",
+  "conclusion": "(3.392) is the orthogonal projector onto the encoded subspace. The calculation requires the preceding input identity V_G†V_G=I.",
+  "stress_test": "The test distinguishes image projection from recovery. The calculation requires the preceding input identity V_G†V_G=I.",
+  "archive": {
+   "analysis": "r16/2592c761779dd16247fb4a0d61ae8b7b82ef4e376be87117949d2d61cf67ee9a.json",
+   "challenge": "r16/4e1e5605bbf9845789bc9d990be369d914197ade29ea57c570ea4c5f279fca3b.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-264"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-264": {
+    "original": "3dd8930b36dd7ba8ee4f085971099fb169bd81b95af01eb113fa7b4ec14664a4",
+    "current": "3dd8930b36dd7ba8ee4f085971099fb169bd81b95af01eb113fa7b4ec14664a4",
+    "signature": "df008935a15c3e344c383137b071989883a40f78ee82e831e960e183dace7870",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-266",
+   "Quantum/section-3-267",
+   "Quantum/section-3-270"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-265~1": {
+    "body": "3.265 Code projector",
+    "page": "519",
+    "body_sha256": "764d4d3766396e521de9e886848f44ece30d7f1bb10d7cb719acbff2eb651b60",
+    "originals": [
+     "Quantum/section-3-265~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The projection acts on boundary vectors, including those outside the code.",
+    "challenge": "Checked which side of the encoder carries this operator.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-265~2": {
+    "body": "The encoded image is selected by",
+    "page": "519",
+    "body_sha256": "36974175b3ff729d05a4c7d89d8cb5903d24497feef5058b2cd3bb223c08108c",
+    "originals": [
+     "Quantum/section-3-265~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Every output of V_GV_G† belongs to im V_G, and the operator fixes V_Gx for every x.",
+    "challenge": "A third coordinate orthogonal to the preceding example’s image must be annihilated.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-265~3": {
+    "body": "〔Quantum#1375 P_{\\mathcal C}=V_GV_G^\\dagger, \\qquad P_{\\mathcal C}^2=P_{\\mathcal C}. \\tag{3.392}〕",
+    "page": "519",
+    "body_sha256": "12715e2dd6603f750572e7dd1173cc44d80b29920058137426a9521e815472d5",
+    "originals": [
+     "Quantum/section-3-265~3"
+    ],
+    "formulas": "Quantum#1375",
+    "figures": "",
+    "applied": [],
+    "analysis": "( VV† )†=VV† and (VV†)²=V(V†V)V†=VV†. Its kernel is the orthogonal complement of im V.",
+    "challenge": "The embedding C²→C³ gives diag(1,1,0). Replacing V by 2V would yield a matrix with eigenvalue four, no longer idempotent.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-265~4": {
+    "body": "A native code requires its logical subspace, physical carrier, and admissible errors.",
+    "page": "519",
+    "body_sha256": "31e312c095c3dbfd0fd112d35faaea5810c780250b0f5f0152801c5237f2656c",
+    "originals": [
+     "Quantum/section-3-265~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This determines a subspace once the isometry is given. It supplies no error process or admitted native realization.",
+    "challenge": "Even an identity code projector does not correct an arbitrary reset channel on a nontrivial logical space.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-245": {
+  "unit": "Quantum/section-3-245",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "515",
+  "input_hash": "336b8988c9cbc60ddca0fe625a664ff092b19656f60f007e8f1ddae849c65513",
+  "current": "336b8988c9cbc60ddca0fe625a664ff092b19656f60f007e8f1ddae849c65513",
+  "graph": "5a12869795ca0588666dfdb0d6ebb61a789d012fd7dc2178641bbe3169f34563",
+  "conclusion": "The horizon-field pullback of §3.242 supplies a restriction. A code would additionally require an encoding domain, noise process and decoder that agree on the retained information. No inference passes directly from pullback to recovery. The conventional tests are available. The universal native holographic claim remains an implementation target.",
+  "stress_test": "Two bulk extensions differing by a defining function restrict to the same boundary trace. A decoder of those traces could not choose both extensions. A viable narrower construction and an unresolved general implementation can coexist.",
+  "archive": {
+   "analysis": "r16/6c752620a8229cbd33b4cd7e5e3968032a3a74ccf5d7790a0fcbe054530c20a9.json",
+   "challenge": "r16/7f2ffebdc4acd2020a4545a4a52ac00426963ed7afb8bd81f6ebb20f41f389f7.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-221",
+   "Quantum/section-3-242",
+   "Quantum/section-3-244"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-221": {
+    "original": "b8885cfc73c863ab361116fa54e451122397740f1fb1ce265d6f60070d355de1",
+    "current": "b8885cfc73c863ab361116fa54e451122397740f1fb1ce265d6f60070d355de1",
+    "signature": "8e7ce951b3c2500c5e80b13c317c898a1d84b8c07b2a4e69c38fb487f453a663",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-242": {
+    "original": "ab2d4f2adfb7b1f8b19d55d24cc4ae176932aa438bda352ff33392c226540291",
+    "current": "2b7677d3cada3bdcad1aef31a647cc01ff453f9712283c2fe6fa77a08731a800",
+    "signature": "b9b2dfff6ecd3676d8f8968b664cc7f4e8f3203f070fea6dd95e7f58ead3f038",
+    "application": "direct change"
+   },
+   "Quantum/section-3-244": {
+    "original": "6b8d19d423ffb268f9e797f1aafbf94445491190a613611f1a2c4e444c3758d2",
+    "current": "6b8d19d423ffb268f9e797f1aafbf94445491190a613611f1a2c4e444c3758d2",
+    "signature": "d90290bf1138386d12ef06a693b343018a15dce1a271d8c0cb494e0a4acfee4d",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": {
+   "path": "grav/transfers.json",
+   "reason": "The horizon-field pullback of §3.242 supplies a restriction. A code would additionally require an encoding domain, noise process and decoder that agree on the retained information. No inference passes directly from pullback to recovery.",
+   "challenge": "Two bulk extensions differing by a defining function restrict to the same boundary trace. A decoder of those traces could not choose both extensions."
+  },
+  "notes": {},
+  "questions": {},
+  "method": "old proof with new direct premise review",
+  "passages": {
+   "Quantum/section-3-245~1": {
+    "body": "3.245 Interpretation and scope",
+    "page": "515",
+    "body_sha256": "4f4a90f3806f249b284d80badd1d20b6978e5194f569514a7cdb3e87bc4be4ab",
+    "originals": [
+     "Quantum/section-3-245~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This is the distinction between two restricted examples and a full code.",
+    "challenge": "This is a limitation on transfer beyond the sector.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "no_inference"
+   },
+   "Quantum/section-3-245~2": {
+    "body": "A holographic transfer law requires a source space, boundary encoding, noise channel and recovery map with stated domains. The horizon pullback and gravitational-sector image inverse in (3.371) are supplied narrower maps; they are not missing constructions. Neither alone gives a general native holographic code or its physical realization. Such a code must establish its own recovery theorem on the admitted states.",
+    "page": "515",
+    "body_sha256": "69f640c53c9f64746c341bc44bb32e5536c8907c28335053e86ec3adb2862ccc",
+    "originals": [
+     "Quantum/section-3-245~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The composed noisy encoding requires an inverse on admissible inputs. Scalar horizon restriction need not retain off-surface data, and the isometric gravitational return covers only its input sector. Neither specifies an arbitrary bulk carrier and noise channel.",
+    "challenge": "Composing an isometry with a channel that resets all outputs to one state destroys recoverability of any two distinct inputs. Even the established image inverse cannot recover such states after reset.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "conditional"
+   }
+  }
+ },
+ "Quantum/section-3-266": {
+  "unit": "Quantum/section-3-266",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "520",
+  "input_hash": "678a9bee6bdca068d06a7154709218d117c1d0cc12d580325388c46f58cf3fa5",
+  "current": "678a9bee6bdca068d06a7154709218d117c1d0cc12d580325388c46f58cf3fa5",
+  "graph": "12de046add1dcbabdcc37f68ee53a94ecb0a46fbf2cb94b89d9720349cc67972",
+  "conclusion": "Sufficiency in (3.393) has the correct code and channel hypotheses. Apply the syndrome construction (3.191)–(3.193) to (3.392).",
+  "stress_test": "Degenerate Kraus spectra and zero branches are covered. Apply the syndrome construction (3.191)–(3.193) to (3.392).",
+  "archive": {
+   "analysis": "r16/e52a88d6a94a9eb97a6e10c7d93542dd177e8d257200955f254950165b89b6aa.json",
+   "challenge": "r16/54ec8bcbf2d964becf944e6d5c8b8bfffeb1d5908a90aa830b3836f21453511c.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-265",
+   "Quantum/section-3-68"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-265": {
+    "original": "758d9993eff9fbfba8f3b045db349bd04ae1c969cffc7607918a741ad19dcb63",
+    "current": "758d9993eff9fbfba8f3b045db349bd04ae1c969cffc7607918a741ad19dcb63",
+    "signature": "28f46eced78910e4d0eada9e818323fa67688d98b70637a2b7b393dfa7f808e8",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-68": {
+    "original": "6ddfdd6764ba2f2a9589a1367c1e1175e22cf6bbb532701bb36ed9a8e3238aac",
+    "current": "6ddfdd6764ba2f2a9589a1367c1e1175e22cf6bbb532701bb36ed9a8e3238aac",
+    "signature": "229a408293218fbed3bd9657ead806c25b20f4837201a184e9320f6bac7da8fa",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-267",
+   "Quantum/section-3-270"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-266~1": {
+    "body": "3.266 Exact correction condition",
+    "page": "520",
+    "body_sha256": "fccc72e1c7cc7e4ba33e06ea4e34d3f725893d0cddd1ee5b34b1ed076a860e68",
+    "originals": [
+     "Quantum/section-3-266~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Here the target is exact recovery on the code.",
+    "challenge": "An exact channel criterion is stronger than good decoding on a basis alone.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-266~2": {
+    "body": "For a nonzero finite-dimensional code and a trace-preserving channel with Kraus operators 〔Quantum#1376 E_a〕 , the construction in §3.68 gives exact correction when",
+    "page": "520",
+    "body_sha256": "9403a62e4a7808757934f1fb5b00e332eff9e5776b30cc3ba477d307bea27682",
+    "originals": [
+     "Quantum/section-3-266~2"
+    ],
+    "formulas": "Quantum#1376",
+    "figures": "",
+    "applied": [],
+    "analysis": "Nonzero finite code provides unit test vectors; the trace-preserving channel gives ΣE_a†E_a=I, so tr c=1.",
+    "challenge": "Without trace preservation the map ρ↦ρ/2 obeys the compression but admits no deterministic trace-preserving inverse on density inputs.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-266~3": {
+    "body": "〔Quantum#1377 P_{\\mathcal C}E_a^\\dagger E_bP_{\\mathcal C} =c_{ab}P_{\\mathcal C}. \\tag{3.393}〕",
+    "page": "520",
+    "body_sha256": "cec036996b3ca8a4b6df9ef5078d4fca3ba2c055672670bc28827e02f3101216",
+    "originals": [
+     "Quantum/section-3-266~3"
+    ],
+    "formulas": "Quantum#1377",
+    "figures": "",
+    "applied": [],
+    "analysis": "Testing the compression on a unit code vector gives a Gram matrix. Rotate the Kraus labels to diagonalize it; a positive eigenvalue d_r gives W_r=F_rP/√d_r with orthogonal syndrome ranges. Zero branches vanish on code. Inverting these isometries conditionally returns Σd_rρ=ρ, and mapping unused support to a fixed code state completes the channel.",
+    "challenge": "Two Kraus operators I/√2 yield all c_ab=1/2, spectrum (1,0); recovery works. On the entire qubit, dephasing with E_0=|0⟩⟨0| instead has E_0†E_0 non-scalar and erases the ± distinction.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-266~4": {
+    "body": "A native code realization requires a specified encoder, error model and recovery map.",
+    "page": "520",
+    "body_sha256": "76ecae293e0c54878c9f844025bc3dea5197e29051292f652e6debcb3c7425ed",
+    "originals": [
+     "Quantum/section-3-266~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This argument is conditional on a specified noise model, with no native instantiation inferred from the historical handle.",
+    "challenge": "Neither success nor failure of these toy channels settles the native error set.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-267": {
+  "unit": "Quantum/section-3-267",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "520",
+  "input_hash": "dca3147a5d3533abbe301704b598b46020d01e8e1b2c19e322a58d2ed87f80b6",
+  "current": "dca3147a5d3533abbe301704b598b46020d01e8e1b2c19e322a58d2ed87f80b6",
+  "graph": "eff470f430a812f4c4f59c33ef67492c4cf0c9aef617d249667e8d5868e6c06c",
+  "conclusion": "(3.394) tests worst statewise trace-norm error. The projector defines the density-state set; exact recovery from §3.266 gives the zero-error case.",
+  "stress_test": "No factor or comparison-carrier conversion is missing for the stated norm. The projector defines the density-state set; exact recovery from §3.266 gives the zero-error case.",
+  "archive": {
+   "analysis": "r16/f7a726f1351cdf0f0bf4f6876a16835eda6fe1f7054eb5a6e7380103cff07f75.json",
+   "challenge": "r16/be6f9d4c96ba0c23d07d8a23e3e51cf1d2ba4108ef7f6e8d9a9ab2137dbe761f.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-265",
+   "Quantum/section-3-266"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-265": {
+    "original": "758d9993eff9fbfba8f3b045db349bd04ae1c969cffc7607918a741ad19dcb63",
+    "current": "758d9993eff9fbfba8f3b045db349bd04ae1c969cffc7607918a741ad19dcb63",
+    "signature": "28f46eced78910e4d0eada9e818323fa67688d98b70637a2b7b393dfa7f808e8",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-266": {
+    "original": "678a9bee6bdca068d06a7154709218d117c1d0cc12d580325388c46f58cf3fa5",
+    "current": "678a9bee6bdca068d06a7154709218d117c1d0cc12d580325388c46f58cf3fa5",
+    "signature": "12de046add1dcbabdcc37f68ee53a94ecb0a46fbf2cb94b89d9720349cc67972",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-271"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "Quantum/section-3-267~1": {
+    "body": "3.267 Approximate recovery",
+    "page": "520",
+    "body_sha256": "8bb537011a0c0012e9abeb39e498210f4af09150088d21f910e8e63570b28efc",
+    "originals": [
+     "Quantum/section-3-267~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The approximation question follows exact correction but uses a different criterion.",
+    "challenge": "Read the tolerance as additive error in a specified norm.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-267~2": {
+    "body": "An approximate code may be assessed by",
+    "page": "520",
+    "body_sha256": "4648090bc40723dfbf8994642acf18917aae03c8b372af826e6cced4c814aaae",
+    "originals": [
+     "Quantum/section-3-267~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Take states supported in the code, and an output of recovery on that same ambient carrier, re-encoding if needed.",
+    "challenge": "Logical dimension two compared directly to an encoded dimension eight would make the difference ill-typed; Fig. 3.49 describes the re-encoding.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-267~3": {
+    "body": "〔Quantum#1378 \\sup_{\\rho\\in\\mathcal S(\\mathcal C)} \\|\\mathcal R\\circ\\mathcal N(\\rho)-\\rho\\|_1\\le\\varepsilon. \\tag{3.394}〕",
+    "page": "520",
+    "body_sha256": "bad343ac80307c8e40637489540c082aecc3f7b8e138743cf1ed5d9d2c855d0c",
+    "originals": [
+     "Quantum/section-3-267~3"
+    ],
+    "formulas": "Quantum#1378",
+    "figures": "",
+    "applied": [],
+    "analysis": "The supremum bounds every positive trace-one input in the code. The printed norm has no factor 1/2. Zero tolerance forces equality for all such states by definiteness of the norm.",
+    "challenge": "An orthogonal reset produces norm 2 rather than 1. Thus ε=2 is vacuous and ε=0 demands exact correction.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "Quantum/section-3-267~4": {
+    "body": "The channel, recovery map, norm, and tolerance must be registered before a correction claim is quantitative.",
+    "page": "520",
+    "body_sha256": "6cdd92bd4a83b10dcd298c9a40bd597e158ce4d5de17b25be339ba22987ab134",
+    "originals": [
+     "Quantum/section-3-267~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A numerical tolerance says nothing without the fixed channel, decoder and chosen distance. No reference-system optimization is printed.",
+    "challenge": "No guarantee at an arbitrary ancillary dimension follows by simply reading this supremum as a diamond norm.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "Quantum/section-3-257": {
+  "unit": "Quantum/section-3-257",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "518",
+  "input_hash": "6754be2e3397abcd299cea0cb562cbe89c3603e43d24fd9b79766fac6e6c394a",
+  "current": "3c99c7e52e9b0a37c02655233dffe66435723796ca328840305b3956add5c4d9",
+  "graph": "d92b2d386a1f55d202cd1d667429174dbff18d660f57c97947adebeccbc210db",
+  "conclusion": "The product rule gives both gradient terms. The constitutive inequality must hold on the chosen solution. The two product rules applied to (3.385) retain the expansion s div u and ∂κ·∂τ in addition to transport and κ□τ. Canonical 4067–4079 states nonnegative production. Equation (2.29) with β=PhaseKin and γ=PhaseMix rearranges to β□τ=W′−γ div(b·∇χ) when the residual vanishes. It is division by β that requires nonzero β. The scalar Noether cancellation instead contracts all residuals with field derivatives.",
+  "stress_test": "Changing the entropy profile at fixed phase need not preserve the sign. On flat space with constant phase and rest velocity, s=s₀−t locally positive has divergence −1. Thus positivity is not algebraic even for constant κ. This is deliberately not an entropy-admitted flow. Holding the variational fields fixed leaves this constitutive choice free in the displayed equations.",
+  "archive": {
+   "analysis": "r16/467821ceb776fa63fdbb997f7cad713ea37a9eace7c1f6dfcceaf205a54f9008.json",
+   "challenge": "r16/a03c2841a5bdef3d0ccc753dee555e373aef18ae15f1d4e8f28f8a7694776240.json"
+  },
+  "premise_intersection": [
+   "FormalFoundations/section-12-476",
+   "Gravity/section-2-10",
+   "Quantum/section-3-72"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "FormalFoundations/section-12-476": {
+    "original": "3f82e7be0ad85945b7f6d5ea5e377368d0f40f07330b7ffaf9a105c7e42de42d",
+    "current": "3f82e7be0ad85945b7f6d5ea5e377368d0f40f07330b7ffaf9a105c7e42de42d",
+    "signature": "cd7534eacbe1a3995e0720e19140749090f682dda38f353d4cccaa88514e878d",
+    "application": "stable statement"
+   },
+   "Gravity/section-2-10": {
+    "original": "798977e335f957f22998ef2bdd817285fbe563e2729c75e223cc6d7ee6679465",
+    "current": "798977e335f957f22998ef2bdd817285fbe563e2729c75e223cc6d7ee6679465",
+    "signature": "66caf0773afa2e84c119c34f1d1eb33bf23b06925d7fcecdf29a5407a1440c5b",
+    "application": "stable statement"
+   },
+   "Quantum/section-3-72": {
+    "original": "de855c58adf634d059a6ee8654562028fad0c1bdc4ca792007ed0fe6af6fdecf",
+    "current": "de855c58adf634d059a6ee8654562028fad0c1bdc4ca792007ed0fe6af6fdecf",
+    "signature": "5c8bc2f368957f8860db071e0dc6a18d8095fe2860b01a40b141ab812cf031de",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-258",
+   "Quantum/section-3-259",
+   "Quantum/section-3-291"
+  ],
+  "transfer": null,
+  "notes": {
+   "matter/extra-reviews.json": {
+    "reason": "The product rule gives both gradient terms. The constitutive inequality must hold on the chosen solution.",
+    "challenge": "Changing the entropy profile at fixed phase need not preserve the sign."
+   },
+   "grav/extra_units.json": {
+    "reason": "The two product rules applied to (3.385) retain the expansion s div u and ∂κ·∂τ in addition to transport and κ□τ. Canonical 4067–4079 states nonnegative production. Equation (2.29) with β=PhaseKin and γ=PhaseMix rearranges to β□τ=W′−γ div(b·∇χ) when the residual vanishes. It is division by β that requires nonzero β. The scalar Noether cancellation instead contracts all residuals with field derivatives.",
+    "challenge": "On flat space with constant phase and rest velocity, s=s₀−t locally positive has divergence −1. Thus positivity is not algebraic even for constant κ. This is deliberately not an entropy-admitted flow. Holding the variational fields fixed leaves this constitutive choice free in the displayed equations."
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "Quantum/section-3-257~1": {
+    "body": "3.257 Entropy balance and the phase current",
+    "page": "518",
+    "body_sha256": "4cf0303450a5346b32e15797fcdae1eb424586feb72719586ae613245c6ae74e",
+    "originals": [
+     "Quantum/section-3-257~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "The product rule gives both gradient terms. The constitutive inequality must hold on the chosen solution. The two product rules applied to (3.385) retain the expansion s div u and ∂κ·∂τ in addition to transport and κ□τ. Canonical 4067–4079 states nonnegative production. Equation (2.29) with β=PhaseKin and γ=PhaseMix rearranges to β□τ=W′−γ div(b·∇χ) when the residual vanishes. It is division by β that requires nonzero β. The scalar Noether cancellation instead contracts all residuals with field derivatives.",
+    "challenge": "Changing the entropy profile at fixed phase need not preserve the sign. On flat space with constant phase and rest velocity, s=s₀−t locally positive has divergence −1. Thus positivity is not algebraic even for constant κ. This is deliberately not an entropy-admitted flow. Holding the variational fields fixed leaves this constitutive choice free in the displayed equations.",
+    "route": "no_inference"
+   },
+   "Quantum/section-3-257~2": {
+    "body": "The sub-Planck phase-thermodynamic model uses",
+    "page": "518",
+    "body_sha256": "667b2bbef20e073e369c6e32862bc7c36c95ea88edc4cff61584550ad35835eb",
+    "originals": [
+     "Quantum/section-3-257~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "The product rule gives both gradient terms. The constitutive inequality must hold on the chosen solution. The two product rules applied to (3.385) retain the expansion s div u and ∂κ·∂τ in addition to transport and κ□τ. Canonical 4067–4079 states nonnegative production. Equation (2.29) with β=PhaseKin and γ=PhaseMix rearranges to β□τ=W′−γ div(b·∇χ) when the residual vanishes. It is division by β that requires nonzero β. The scalar Noether cancellation instead contracts all residuals with field derivatives.",
+    "challenge": "Changing the entropy profile at fixed phase need not preserve the sign. On flat space with constant phase and rest velocity, s=s₀−t locally positive has divergence −1. Thus positivity is not algebraic even for constant κ. This is deliberately not an entropy-admitted flow. Holding the variational fields fixed leaves this constitutive choice free in the displayed equations.",
+    "route": "technical"
+   },
+   "Quantum/section-3-257~3": {
+    "body": "〔Quantum#1353 J_s^\\mu=su^\\mu+\\kappa\\nabla^\\mu\\tau,\\qquad \\nabla_\\mu J_s^\\mu=\\sigma\\ge0. \\tag{3.385}〕",
+    "page": "518",
+    "body_sha256": "3f3b575074aaf15aa331c5195cbe34af42d99f9b396ce6e8dca7e08a1b62f049",
+    "originals": [
+     "Quantum/section-3-257~3"
+    ],
+    "formulas": "Quantum#1353",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "In (3.385) the covariant divergence equals production. Its sign is explicitly imposed on the model as at canonical lines 4070–4078.",
+    "challenge": "At zero phase gradient a diverging advective term remains. Thus the current family cannot be identified solely with its second term.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   },
+   "Quantum/section-3-257~4": {
+    "body": "Here 〔Quantum#1354 s〕 , 〔Quantum#1355 u^\\mu〕 , 〔Quantum#1356 \\kappa〕 and 〔Quantum#1357 \\tau〕 require the model’s entropy density, velocity, transport coefficient and phase field. Expanding the divergence gives 〔Quantum#1358 \\sigma=u^\\mu\\nabla_\\mu s+s\\nabla_\\mu u^\\mu+ (\\nabla_\\mu\\kappa)\\nabla^\\mu\\tau+\\kappa\\Box\\tau〕 . The inequality is an admissibility condition on the model’s solutions; it is not an identity for arbitrary fields. This supplies a source-defined current family, but it does not identify every historical Time-Phase-Shell current construction with this family or establish a holographic encoding law. Such an identification still needs a source-specific shell realization.",
+    "page": "518",
+    "body_sha256": "10b4be45f329f97002239b92d669b48e505bda3ff1e2d3085cfec05b648d7bd3",
+    "originals": [
+     "Quantum/section-3-257~4"
+    ],
+    "formulas": "Quantum#1354 Quantum#1355 Quantum#1356 Quantum#1357 Quantum#1358",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "The scalar product rule gives u·ds+s div u+dκ·dτ+κ Box τ. Here u is the flow velocity rather than the gradient abbreviation in (2.27). No equation for the flow or encoding channel follows.",
+    "challenge": "The scalar case κ=x, τ=x in a flat spatial direction gives a nonvanishing coefficient derivative and zero wave operator. The explicit expansion retains the necessary term.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "definition"
+   },
+   "Quantum/section-3-257~5": {
+    "body": "Entropy admissibility is separate from variational stress conservation. For the adopted interacting phase–chromatic action, the off-shell identity is 〔Quantum#1359 \\nabla^\\mu T^{s}_{\\mu\\nu}=\\mathscr E_I\\partial_\\nu\\varphi^I〕 , and it vanishes when all scalar residuals vanish; it does not derive 〔Quantum#1360 \\sigma\\ge0〕 . In particular, the phase equation contains the coupling divergence as well as the potential derivative. Substituting 〔Quantum#1361 \\beta\\Box\\tau=W_\\tau'-\\gamma\\nabla_\\mu(b^a\\nabla^\\mu\\mathrm{ChromField}_a)〕 , where permitted by 〔Quantum#1362 \\beta\\ne0〕 , into the entropy-current formula does not make its sign definite. The constitutive data and irreversible admissible sector must enforce that inequality independently. The complete action convention and residuals are given in §2.10, equations (2.27)–(2.30), corresponding to the “Derivative interaction” section of “Gravity, Matter, and Field Coupling” and (12.514)–(12.517).",
+    "page": "518",
+    "body_sha256": "19137d3fcdc0ea0b11e5f4ec08920ed8442dbcbdf43108110b71ae3272065afb",
+    "originals": [
+     "Quantum/section-3-257~5"
+    ],
+    "formulas": "Quantum#1359 Quantum#1360 Quantum#1361 Quantum#1362",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "On divergencing the Hilbert stress, symmetry of FieldKin and commuting second scalar derivatives cancel the derivative-of-gradient term against the differentiated kinetic Lagrangian, leaving E_I∂νφ^I of (12.517). With β=PhaseKin and γ=PhaseMix, rearranging (2.29) yields β Box τ=W′−γ div(b·∇χ). Only for nonzero β can it replace Box τ. It leaves the velocity and entropy gradients unconstrained. Historical §78.13 supplies a derivative-coupling form only. The corrected locator points to the full interacting residuals.",
+    "challenge": "Fix any admitted smooth on-shell scalar configuration at a point and timelike u. Vary the derivative u·ds locally while preserving the entropy value there. Without an independent constitutive law the stress identity is unchanged and production can take either sign. At β=0 the algebraic substitution is invalid, excluded explicitly. The cited historical §78.13 has a generic mixed derivative only, so the full coefficients are checked at (2.27) and (12.514).",
+    "use": "Read with the current unit transfer and tests",
+    "route": "negative"
+   }
+  }
+ },
+ "Quantum/section-3-258": {
+  "unit": "Quantum/section-3-258",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "518",
+  "input_hash": "317554fd63d5dc6e76dcb24738d79af8e9e42192eb5b318896bbff37956dd014",
+  "current": "1c8a934f23340d58c343313ed785442eaaaaf67ccc5d9abe4702bee06b6c5208",
+  "graph": "510806cae106c194f1ae35c8358d9cb0e45774d50d45f05ad61c9ad52704c719",
+  "conclusion": "The proposed factorization requires constancy of the current on equal gradients. Equation (3.386) entails equality of currents at identical gradient inputs on the common domain. Sufficiency on the attained gradients follows by assigning to each gradient the common current of its representatives. This is a single-valued factorization criterion, without a smoothness or extension assertion.",
+  "stress_test": "With zero fixed gradient and velocity fixed, varying a constant entropy density changes the advective term in the admissibility example. At one spacetime point in two flat configurations with the same constant phase and nonzero constant velocity, use distinct constant entropy densities. Both meet zero production but yield different currents at zero gradient. Even identifying φ and τ does not give a gradient-only law.",
+  "archive": {
+   "analysis": "r16/20dc07e6aed5dec6dd31ea710613b368e01c57f8b34b49175d8bd7c14cb3e373.json",
+   "challenge": "r16/abf7d78a1e33f3628acf5fafd62524d9f0d3a2afee0ae357c879a69b045ddecb.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-257"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-257": {
+    "original": "6754be2e3397abcd299cea0cb562cbe89c3603e43d24fd9b79766fac6e6c394a",
+    "current": "3c99c7e52e9b0a37c02655233dffe66435723796ca328840305b3956add5c4d9",
+    "signature": "d92b2d386a1f55d202cd1d667429174dbff18d660f57c97947adebeccbc210db",
+    "application": "direct change"
+   }
+  },
+  "outgoing": [
+   "Quantum/section-3-259"
+  ],
+  "transfer": null,
+  "notes": {
+   "matter/extra-reviews.json": {
+    "reason": "The proposed factorization requires constancy of the current on equal gradients.",
+    "challenge": "With zero fixed gradient and velocity fixed, varying a constant entropy density changes the advective term in the admissibility example."
+   },
+   "grav/extra_units.json": {
+    "reason": "Equation (3.386) entails equality of currents at identical gradient inputs on the common domain. Sufficiency on the attained gradients follows by assigning to each gradient the common current of its representatives. This is a single-valued factorization criterion, without a smoothness or extension assertion.",
+    "challenge": "At one spacetime point in two flat configurations with the same constant phase and nonzero constant velocity, use distinct constant entropy densities. Both meet zero production but yield different currents at zero gradient. Even identifying φ and τ does not give a gradient-only law."
+   }
+  },
+  "questions": {
+   "Quantum#1363": {
+    "reason": "Quantum/section-3-258~3 (3.386). If the current is constant on each nonempty gradient fiber, define F there by the common value. Conversely evaluating a function twice at the same argument gives equal currents. This proves the exact set-level test on the image, with a fixed vector identification.",
+    "challenge": "Use flat spacetime, constant unit velocity and phase, and two different positive constant entropy densities. Both currents have zero divergence, but their different values lie over gradient zero. This refutes deduction from (3.385) alone, without purporting to solve other field equations.",
+    "scope": "No constitutive law, smooth extension, or identification of distinct phase variables follows. Any use of (3.386) needs the fiber test and the relevant regularity."
+   }
+  },
+  "method": "current proof",
+  "passages": {
+   "Quantum/section-3-258~1": {
+    "body": "3.258 A test of gradient dependence",
+    "page": "518",
+    "body_sha256": "890a9c70a6dbde4b88c5d51a1b07f3988dc8b638a1ef14c7e410f56078ef2064",
+    "originals": [
+     "Quantum/section-3-258~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "The proposed factorization requires constancy of the current on equal gradients. Equation (3.386) entails equality of currents at identical gradient inputs on the common domain. Sufficiency on the attained gradients follows by assigning to each gradient the common current of its representatives. This is a single-valued factorization criterion, without a smoothness or extension assertion.",
+    "challenge": "With zero fixed gradient and velocity fixed, varying a constant entropy density changes the advective term in the admissibility example. At one spacetime point in two flat configurations with the same constant phase and nonzero constant velocity, use distinct constant entropy densities. Both meet zero production but yield different currents at zero gradient. Even identifying φ and τ does not give a gradient-only law.",
+    "route": "no_inference"
+   },
+   "Quantum/section-3-258~2": {
+    "body": "The title Entropy as a Phase-Gradient Flow suggests a relation of the form",
+    "page": "518",
+    "body_sha256": "05aa6aeb73446b7ef10fbb8259e990e4ef20096d0695ed39155e0461a6b16a8e",
+    "originals": [
+     "Quantum/section-3-258~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "A gradient-only representation would require states with the same phase gradient to have the same current.",
+    "challenge": "No identification of the local φ with every source τ has been supplied.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   },
+   "Quantum/section-3-258~3": {
+    "body": "〔Quantum#1363 J_S^\\mu\\stackrel{?}{=}F^\\mu(\\nabla\\phi). \\tag{3.386}〕",
+    "page": "518",
+    "body_sha256": "fb00898a37e8c7fdd5a2a35bd2a5fa289c43e82bb5177c1a4eadecb0ecc82665",
+    "originals": [
+     "Quantum/section-3-258~3"
+    ],
+    "formulas": "Quantum#1363",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "The question sign in (3.386) correctly marks F as unspecified. The gradient is the hypothetical input, not a complete model state.",
+    "challenge": "Two states with identical gradient but different s u violate any single-valued current depending only on that gradient.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   },
+   "Quantum/section-3-258~4": {
+    "body": "For a current to be a function of the gradient alone, equal gradients must give equal currents. This condition is also sufficient on the image, since the value at a gradient can then be read from any representative. For example, in flat space with constant velocity and constant phase, different constant entropy densities give different currents in (3.385) while both divergences vanish. Thus (3.385) alone does not imply (3.386) even if both phase variables represent the same field.",
+    "page": "518",
+    "body_sha256": "0409c2496f502a1273cdeabc268ba379149c81271480c4e041ff130604c52cd6",
+    "originals": [
+     "Quantum/section-3-258~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "matter/extra-reviews.json",
+     "grav/extra_units.json"
+    ],
+    "analysis": "The proposed factorization requires constancy of the current on equal gradients. Equation (3.386) entails equality of currents at identical gradient inputs on the common domain. Sufficiency on the attained gradients follows by assigning to each gradient the common current of its representatives. This is a single-valued factorization criterion, without a smoothness or extension assertion.",
+    "challenge": "With zero fixed gradient and velocity fixed, varying a constant entropy density changes the advective term in the admissibility example. At one spacetime point in two flat configurations with the same constant phase and nonzero constant velocity, use distinct constant entropy densities. Both meet zero production but yield different currents at zero gradient. Even identifying φ and τ does not give a gradient-only law.",
+    "route": "conditional"
+   }
+  }
+ },
+ "Quantum/section-3-259": {
+  "unit": "Quantum/section-3-259",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "518",
+  "input_hash": "712fa91b6dcd57c88b9e619b2fb467566af8c56403a08ad4d68a3506203d35f0",
+  "current": "712fa91b6dcd57c88b9e619b2fb467566af8c56403a08ad4d68a3506203d35f0",
+  "graph": "c24ae8c7d62979bc8f5ae320f2f6582d3320aa9dc42c9f967b8e668a15dce594",
+  "conclusion": "The current divergence in §3.257 is a scalar balance, the horizon trace in §3.256 is a pullback, and the gradient criterion in §3.258 concerns factorization. These have distinct target types. The summary retains the supplied constructions and their application prerequisites.",
+  "stress_test": "Two constant positive entropy densities at common rest velocity have the same zero production and phase gradient but different currents. Neither current reconstruction nor state recovery follows from the balance. No unstated recovery theorem is needed for the closing distinction.",
+  "archive": {
+   "analysis": "r16/852169640292c4cf009b35a7a3ff2182e0baf8b615e2fd0c7def6c85b0993bac.json",
+   "challenge": "r16/6271ba5f7280e862e9bded497baf99a866936e3f9a2aae52ea37e083917b42a6.json"
+  },
+  "premise_intersection": [
+   "Quantum/section-3-256",
+   "Quantum/section-3-257",
+   "Quantum/section-3-258"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "Quantum/section-3-256": {
+    "original": "ea529b515982ce0e00adac951a95dea430c3c8432af2f8d3b6333a7555f7d6d3",
+    "current": "f9288bf8886ce9fccd14099dd48ff1c2d75868c51ee24acd3e2ed1bd05a98500",
+    "signature": "fc83a1e3500c85bdd3c285b09077198b30d3ec1dce0b86f5c0344143eba55016",
+    "application": "direct change"
+   },
+   "Quantum/section-3-257": {
+    "original": "6754be2e3397abcd299cea0cb562cbe89c3603e43d24fd9b79766fac6e6c394a",
+    "current": "3c99c7e52e9b0a37c02655233dffe66435723796ca328840305b3956add5c4d9",
+    "signature": "d92b2d386a1f55d202cd1d667429174dbff18d660f57c97947adebeccbc210db",
+    "application": "direct change"
+   },
+   "Quantum/section-3-258": {
+    "original": "317554fd63d5dc6e76dcb24738d79af8e9e42192eb5b318896bbff37956dd014",
+    "current": "1c8a934f23340d58c343313ed785442eaaaaf67ccc5d9abe4702bee06b6c5208",
+    "signature": "510806cae106c194f1ae35c8358d9cb0e45774d50d45f05ad61c9ad52704c719",
+    "application": "direct change"
+   }
+  },
+  "outgoing": [],
+  "transfer": {
+   "path": "grav/transfers.json",
+   "reason": "The current divergence in §3.257 is a scalar balance, the horizon trace in §3.256 is a pullback, and the gradient criterion in §3.258 concerns factorization. These have distinct target types.",
+   "challenge": "Two constant positive entropy densities at common rest velocity have the same zero production and phase gradient but different currents. Neither current reconstruction nor state recovery follows from the balance."
+  },
+  "notes": {},
+  "questions": {},
+  "method": "old proof with new direct premise review",
+  "passages": {
+   "Quantum/section-3-259~1": {
+    "body": "3.259 Interpretation and scope",
+    "page": "518",
+    "body_sha256": "483a4bd5e07889955ba8268b0194c29ac8608a43f1d6faeef0083735758f8343",
+    "originals": [
+     "Quantum/section-3-259~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This is the closing scope summary for phase-data transfer.",
+    "challenge": "The conclusion needs to acknowledge both explicit input constructions despite unsolved encoding.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "no_inference"
+   },
+   "Quantum/section-3-259~2": {
+    "body": "Entropy balance, phase restriction and information recovery are distinct operations. The phase restriction and entropy-current family in (3.384)–(3.385) are supplied; their use on a chosen shell still requires an admissible current and a justified encoding invariant. The scalar-sector Noether identity is not a general phase-to-holographic encoding theorem.",
+    "page": "518",
+    "body_sha256": "073975f40d9cbeff09028751e7c0507947de6d51e98f586bf12e7570a83ff446",
+    "originals": [
+     "Quantum/section-3-259~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The scalar restriction has a nonunique extension, the entropy-current family needs admissible states, and stress conservation controls different residuals. None constructs an encoder with recoverable information.",
+    "challenge": "The cylinder extensions in Fig. 3.81 agree on the horizon while their normal data differ. Thus even a valid current and conserved stress would not distinguish all bulk states without an extra restriction or readout.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   }
+  }
+ }
+}

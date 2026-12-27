@@ -1,0 +1,36 @@
+import hashlib, json, pathlib, zipfile, sys
+import pytest
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+BRANE=pathlib.Path('original-inputs/brane21_check/MK43_BRANE_v2_1/src')
+if BRANE.exists(): sys.path.insert(0,str(BRANE))
+from mk43_api1b import API5Module
+from mk43_brane.models import TraversalDirection, RecoveryIntent, CoverageMode, TraversalNode, CanonicalGraph, EdgeRecord
+from mk43_brane.loader import PortLoader
+from mk43_brane.ports import PortKind
+
+def intent(direction=TraversalDirection.BOTH):
+    return RecoveryIntent('generate_report','gravity','@gravity','en','markdown','bounded',direction,CoverageMode.ANNOTATED,'Gravity',{'max_depth':2,'edge_budget':5000})
+
+def test_health_and_dimensions():
+    a=API5Module(); assert a.healthcheck(); assert all(a.dimension_model().values())
+def test_resolve_and_probe():
+    a=API5Module(); assert a.resolve('gravity')=='@gravity'; assert a.probe_subject().startswith('@')
+def test_fingerprint_stable_and_forks():
+    a=API5Module(); b=a.fork_request_context(); assert a.canonical_fingerprint()==b.canonical_fingerprint(); assert a is not b
+def test_neighbors_are_direct():
+    a=API5Module(); es=a.neighbors('@gravity',TraversalDirection.BOTH); assert all(e.source=='@gravity' or e.target=='@gravity' for e in es)
+def test_closure_validates():
+    a=API5Module(); g=a.recover_closure('@gravity',intent()); assert g.root=='@gravity'; a.validate_graph(g)
+def test_object_specific_provenance():
+    a=API5Module(); assert a.recover_provenance('@gravity'); assert a.recover_provenance('@time_shell')
+def test_chirality_deterministic():
+    a=API5Module(); n=TraversalNode('@gravity',1,'@time_shell','REALIZES',1,path=('@time_shell','@gravity'),relation_path=('REALIZES',)); p=('x',)
+    assert a.resolve_chirality(n,intent(),p)==a.resolve_chirality(n,intent(),p)
+def test_admissibility_requires_provenance():
+    a=API5Module(); n=TraversalNode('@gravity',0,None,None,0,path=('@gravity',)); assert not a.admissible(n,intent(),'S0:ROOT',())
+def test_fabricated_handle_fails():
+    a=API5Module();
+    with pytest.raises(Exception): a.resolve('@definitely_fabricated_handle_xyz')
+def test_fabricated_edge_fails():
+    a=API5Module(); g=CanonicalGraph('@gravity',{'@gravity','@time_shell'},[EdgeRecord('@gravity','FAKE','@time_shell','x')])
+    with pytest.raises(Exception): a.validate_graph(g)

@@ -1,0 +1,1942 @@
+{
+ "Observation/section-11-153": {
+  "unit": "Observation/section-11-153",
+  "current": "de4930faebcc1e7566b7cff06d80ee1325b0db1c0226bd40a7f53e01f8bb85ed",
+  "previous": "de4930faebcc1e7566b7cff06d80ee1325b0db1c0226bd40a7f53e01f8bb85ed",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1032",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Continuity at zero and lag integrability justify the two-sided density and the variance-preserving fold.",
+  "challenge": "The new continuity condition rules out the point-spike covariance counterexample and the inverse-transform sign is consistent.",
+  "premises": {},
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Observation/section-11-39": {
+    "application": "The folded two-sided pairing matches (11.57) for the same restricted band. The positivity and quotient of (11.17) and the density normalization of (11.152) together determine the pairing.",
+    "objection": "One-sided and two-sided factors survive a band example. The positivity and quotient of (11.17) and the density normalization of (11.152) together determine the pairing."
+   },
+   "Observation/section-11-154": {
+    "application": "The modeled SNR follows from the noise variance identity for spectral integrals plus a weighted Cauchy bound. The full-band extension uses the two-sided density proved in §11.153 and the deterministic filter expression (11.18).",
+    "objection": "Filter variance is justified independently of whether a whole stationary realization has finite weighted norm. The full-band extension uses the two-sided density proved in §11.153 and the deterministic filter expression (11.18)."
+   },
+   "Analysis_Dynamics_Observation/section-14-6": {
+    "application": "The equal-law obstruction and decision rule are conditional on the specified information. The two-point function in §14.2 uses the conjugate on the second slot. Distinguish it from the stationary noise convention, and take finite probability laws for the information claims.",
+    "objection": "The statistical inequalities withstand support, hidden-cause and noninjectivity tests. The two-point function in §14.2 uses the conjugate on the second slot. Distinguish it from the stationary noise convention, and take finite probability laws for the information claims."
+   }
+  },
+  "passages": {
+   "Observation/section-11-153~1": {
+    "body": "11.153 Noise spectrum",
+    "pages": "1032",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-153~1"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-153~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The spectrum is interpreted as a covariance measure before choosing a density.",
+    "challenge": "A spectrum need not admit a density without regularity."
+   },
+   "Observation/section-11-153~2": {
+    "body": "The stationary noise covariance 〔Observation#360 C_n〕 depends on lag 〔Observation#361 \\tau〕 . Its Fourier transform in the stated convention gives the two-sided power spectral density 〔Observation#362 S_n^{(2)}〕 at frequency 〔Observation#363 f〕 .",
+    "pages": "1032",
+    "formulas": "Observation#360 Observation#361 Observation#362 Observation#363",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-153~2"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-153~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "At second order the lag covariance is independent of the time origin. With frequency in cycles per unit time its transform has units variance per Hz.",
+    "challenge": "A deterministic drifting mean would not meet second-order stationarity."
+   },
+   "Observation/section-11-153~3": {
+    "body": "For a stationary noise process, a power spectral density can be defined by",
+    "pages": "1032",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-153~3"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-153~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The ordinary integral is understood with the integrability and continuity stated immediately below.",
+    "challenge": "For independent centered real-time-index samples of variance one, C=1 at zero lag and zero elsewhere is integrable but discontinuous. Its ordinary transform would give zero and miss the entire variance. The new hypothesis excludes it."
+   },
+   "Observation/section-11-153~4": {
+    "body": "〔Observation#291 S_n^{(2)}(f)=\\int_{-\\infty}^{\\infty}C_n(\\tau)e^{-2\\pi i f\\tau}\\,d\\tau. \\tag{11.152}〕",
+    "pages": "1032",
+    "formulas": "Observation#291",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-153~4"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-153~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The negative phase −2πifτ in (11.152) is the forward transform. Given C(τ)=∫ exp(2πifτ)dμ(f), uniqueness of Fourier inversion identifies the continuous density with that transform of C.",
+    "challenge": "C(τ)=exp(−|τ|) yields S_two=2/(1+4π²f²). Its integral is one without any extra 2π."
+   },
+   "Observation/section-11-153~5": {
+    "body": "Equation (11.152) is the two-sided PSD. For a real stationary process define 〔Observation#367 S_n^{(1)}(f)=2S_n^{(2)}(f)〕 at 〔Observation#368 f>0〕 , so the variance is the full-line integral of 〔Observation#369 S_n^{(2)}〕 , equivalently the positive-frequency integral of 〔Observation#370 S_n^{(1)}〕 . Stationarity, windowing, environmental lines, and non-Gaussian tails require validation.",
+    "pages": "1032",
+    "formulas": "Observation#367 Observation#368 Observation#369 Observation#370",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-153~5"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-153~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For real noise C is even. There is no point mass at zero for a density, so both halves of the variance integral contribute equally.",
+    "challenge": "For that example the one-sided spectrum integrates to one on the positive half-line. Omitting the factor two would return half."
+   },
+   "Observation/section-11-153~6": {
+    "body": "For the ordinary integral formula, assume second-order stationarity with covariance continuous at zero and integrable on the real lag axis. The covariance is positive definite, so by the spectral representation theorem it is the inverse Fourier transform of a finite positive measure with total mass equal to the variance. Integrability of the covariance gives this measure the continuous density (11.152) by Fourier inversion. For real noise the density is even, so splitting the full-line integral into positive and negative frequencies proves the stated one-sided normalization. A stationary process with spectral atoms instead requires its spectral measure, with any zero-frequency atom treated separately rather than doubled. Stationarity alone does not guarantee the ordinary density or the integral formula. None of these mathematical conditions supplies the measured noise spectrum.",
+    "pages": "1032",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-153~6"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-153~6",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Covariance is positive definite as a quadratic form in samples. Cauchy–Schwarz bounds |C(t+h)−C(t)|² by 2C(0)(C(0)−Re C(h)), giving continuity everywhere. Bochner representation gives measure mass C(0). The integrability assumption then yields density by testing against smooth Fourier pairs. This proof does not fold a DC atom twice.",
+    "challenge": "A random constant in time has a DC atom and a nonintegrable constant covariance. Its variance is the mass of that atom once, exactly the stated exception."
+   }
+  }
+ },
+ "Observation/section-11-139": {
+  "unit": "Observation/section-11-139",
+  "current": "92be76a458acd3a48aa527aa3c18044586cca8d98e0a6dfadd951e7a4891ce51",
+  "previous": "92be76a458acd3a48aa527aa3c18044586cca8d98e0a6dfadd951e7a4891ce51",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1029",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The rotation expression is restricted to weak-field circular motion. Use the amended enclosed-mass interpretation of (11.23).",
+  "challenge": "Only the stated weak-field circular approximation is tested. Use the amended enclosed-mass interpretation of (11.23).",
+  "premises": {
+   "Observation/section-11-12": {
+    "result": "The enclosed-mass orbital relation and static redshift agree with the stated reference geometries. Transfer to data remains separate.",
+    "application": "The rotation expression is restricted to weak-field circular motion. Use the amended enclosed-mass interpretation of (11.23).",
+    "challenge": "Only the stated weak-field circular approximation is tested. Use the amended enclosed-mass interpretation of (11.23).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Observation/section-11-148": {
+    "application": "The proposed potential gives a change of squared circular speed only after its radial derivative is specified. The rotational response is the radial weak-field circular approximation at the same r as the reference solution.",
+    "objection": "Derivative and additive-constant tests preserve the conditional scope. The rotational response is the radial weak-field circular approximation at the same r as the reference solution."
+   }
+  },
+  "passages": {
+   "Observation/section-11-139~1": {
+    "body": "11.139 Rotation-curve scaffold",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-139~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-139~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The quantity is the circular speed at fixed radius.",
+    "challenge": "A rotation curve need not arise in a spherical field."
+   },
+   "Observation/section-11-139~2": {
+    "body": "For weak-field circular orbits in a spherical mass distribution as in (11.23),",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-139~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-139~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Newtonian gravitational acceleration in spherical symmetry depends only on interior mass. The new lead includes the weak-field and circular assumptions.",
+    "challenge": "A thin disk can have material outside the orbit contributing to radial force. The revised condition excludes this."
+   },
+   "Observation/section-11-139~3": {
+    "body": "〔Observation#275 v_c^2(r)=\\frac{GM(<r)}{r}. \\tag{11.139}〕",
+    "pages": "1029",
+    "formulas": "Observation#275",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-139~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-139~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Multiplying the acceleration GM(<r)/r² by positive r gives v_c². The result carries squared speed units.",
+    "challenge": "A central mass M yields v²=GM/r, and a uniform sphere yields v² proportional to r² inside. Both limits are consistent."
+   },
+   "Observation/section-11-139~4": {
+    "body": "Baryons, geometry, nonequilibrium structure, and measurement systematics must accompany a candidate interpretation.",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-139~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-139~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Mass includes all gravitating components in this reference. Separating baryonic and other sources requires more data.",
+    "challenge": "A baryonic increase can mimic part of an inferred dark contribution."
+   }
+  }
+ },
+ "Observation/section-11-145": {
+  "unit": "Observation/section-11-145",
+  "current": "7e03ba90f6812f7bdca99540a53af5d169c08f0897b8bccf80f0cf4d36495933",
+  "previous": "7e03ba90f6812f7bdca99540a53af5d169c08f0897b8bccf80f0cf4d36495933",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1030 1031",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The area reference is not an entropy assignment to arbitrary shells. The formula retains the semiclassical assumption and prefactor from (11.27).",
+  "challenge": "The prefactor and thermal units match the reference. The formula retains the semiclassical assumption and prefactor from (11.27).",
+  "premises": {
+   "Observation/section-11-13": {
+    "result": "Area, entropy and horizon restriction have different meanings. None here is an observation of echoes.",
+    "application": "The area reference is not an entropy assignment to arbitrary shells. The formula retains the semiclassical assumption and prefactor from (11.27).",
+    "challenge": "The prefactor and thermal units match the reference. The formula retains the semiclassical assumption and prefactor from (11.27).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-145~1": {
+    "body": "11.145 Area-entropy reference",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-145~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-145~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The horizon comparison concerns thermodynamic entropy.",
+    "challenge": "A horizon hypothesis cannot be dropped solely by reusing A."
+   },
+   "Observation/section-11-145~2": {
+    "body": "In its applicable semiclassical setting, a horizon entropy scaffold is",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-145~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-145~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The adopted reference is a semiclassical horizon with a defined area.",
+    "challenge": "A detector screen with area A has no semiclassical horizon interpretation by default."
+   },
+   "Observation/section-11-145~3": {
+    "body": "〔Observation#282 S=\\frac{k_B c^3 A}{4G\\hbar}. \\tag{11.145}〕",
+    "pages": "1030",
+    "formulas": "Observation#282",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-145~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-145~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Substituting ℓ_P²=Għ/c³ gives k_B A/(4ℓ_P²), so the displayed combination has entropy dimensions.",
+    "challenge": "For A=4ℓ_P² the reference gives k_B. Omitting c³ would break the units in SI."
+   },
+   "Observation/section-11-145~4": {
+    "body": "It is not silently transferred to every boundary, shell, or information metaphor.",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-145~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-145~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "An abstract boundary has no corresponding area or gravitational entropy law by definition.",
+    "challenge": "Copying that result to an information shell would require an additional correspondence explicitly absent here."
+   }
+  }
+ },
+ "Observation/section-11-140": {
+  "unit": "Observation/section-11-140",
+  "current": "b4d8e387cdaf93dbb107107173f05928dfb4ce11c5d564c12241c28459d10ae7",
+  "previous": "b4d8e387cdaf93dbb107107173f05928dfb4ce11c5d564c12241c28459d10ae7",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1030",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The profile is a parametrization and does not assert a global mass normalization. The comparison profile was introduced with a free dimensionless shape in §11.15.",
+  "challenge": "Free profile parameters do not fix total mass. The comparison profile was introduced with a free dimensionless shape in §11.15.",
+  "premises": {
+   "Observation/section-11-15": {
+    "result": "The rigid-rotation exclusion follows from circulation. Profile and encoding tests remain conditional.",
+    "application": "The profile is a parametrization and does not assert a global mass normalization. The comparison profile was introduced with a free dimensionless shape in §11.15.",
+    "challenge": "Free profile parameters do not fix total mass. The comparison profile was introduced with a free dimensionless shape in §11.15.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-140~1": {
+    "body": "11.140 Density profile",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-140~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-140~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This item specifies a function family.",
+    "challenge": "This is not a unique density reconstruction."
+   },
+   "Observation/section-11-140~2": {
+    "body": "A generic radial profile can be parameterized by",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-140~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-140~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A radial coordinate and reference radius set its argument.",
+    "challenge": "A zero reference radius cannot be inserted into the dimensionless argument."
+   },
+   "Observation/section-11-140~3": {
+    "body": "〔Observation#276 \\rho(r)=\\rho_s f\\!\\left(\\frac{r}{r_s};\\boldsymbol\\theta\\right). \\tag{11.140}〕",
+    "pages": "1030",
+    "formulas": "Observation#276",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-140~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-140~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For nonzero r_s, r/r_s is dimensionless, so ρ_s provides density units when f is dimensionless.",
+    "challenge": "Taking f=1 gives a constant density and enclosed mass growing as r³, so the model need not have finite total mass on an infinite radial domain."
+   },
+   "Observation/section-11-140~4": {
+    "body": "The function and parameters must be predicted or fitted under a declared model.",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-140~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-140~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A viable fit needs a physically admissible f and a declared radial domain.",
+    "challenge": "A fit on a finite interval does not establish an admissible extrapolation."
+   }
+  }
+ },
+ "Observation/section-11-141": {
+  "unit": "Observation/section-11-141",
+  "current": "d1538cc5ea66a75f672349dd8a0fd2de4de5d5edd4d08545f42517889aa1c93a",
+  "previous": "d1538cc5ea66a75f672349dd8a0fd2de4de5d5edd4d08545f42517889aa1c93a",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1030",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The surface-density ratio supplies a dimensionless convergence in a specified projection model. The projected density here plays the role of Σ_lens in §11.15.",
+  "challenge": "Compatible dimensions do not determine the source distribution. The projected density here plays the role of Σ_lens in §11.15.",
+  "premises": {
+   "Observation/section-11-15": {
+    "result": "The rigid-rotation exclusion follows from circulation. Profile and encoding tests remain conditional.",
+    "application": "The surface-density ratio supplies a dimensionless convergence in a specified projection model. The projected density here plays the role of Σ_lens in §11.15.",
+    "challenge": "Compatible dimensions do not determine the source distribution. The projected density here plays the role of Σ_lens in §11.15.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-141~1": {
+    "body": "11.141 Lensing convergence",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-141~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-141~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The label concerns projected lensing convergence rather than an inferred three-dimensional field.",
+    "challenge": "The notation Σ has a different carrier from a Gaussian covariance."
+   },
+   "Observation/section-11-141~2": {
+    "body": "For projected surface density 〔Observation#277 \\Sigma〕 ,",
+    "pages": "1030",
+    "formulas": "Observation#277",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-141~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-141~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Σ refers to projected mass per area, not measurement covariance.",
+    "challenge": "A volume density substituted directly would leave inverse length in κ."
+   },
+   "Observation/section-11-141~3": {
+    "body": "〔Observation#278 \\kappa(\\boldsymbol\\theta)=\\frac{\\Sigma(\\boldsymbol\\theta)}{\\Sigma_{\\mathrm{crit}}}. \\tag{11.141}〕",
+    "pages": "1030",
+    "formulas": "Observation#278",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-141~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-141~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Division by nonzero critical surface density produces κ in the chosen thin-lens normalization.",
+    "challenge": "Doubling Σ at fixed geometry doubles the modeled κ. Redistributing mass along projection at fixed Σ leaves this formula unchanged."
+   },
+   "Observation/section-11-141~4": {
+    "body": "Source redshift, line-of-sight structure, geometry, and shear calibration enter the forward model.",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-141~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-141~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Geometry and source redshift enter the critical scale. Instrument and shear calibration enter the inferred convergence.",
+    "challenge": "Changing the background source distance can change Σ_crit even if the lens mass is fixed."
+   }
+  }
+ },
+ "Observation/section-11-144": {
+  "unit": "Observation/section-11-144",
+  "current": "ca15079aa91278b304e4d9601b3885e9ad6cb841d7a972aa332dae62bded5f0f",
+  "previous": "ca15079aa91278b304e4d9601b3885e9ad6cb841d7a972aa332dae62bded5f0f",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1030",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The map is a requirement on a model and need not be an exact inverse. The boundary-code to bulk-target direction matches the typed map introduced in §11.15.",
+  "challenge": "No inverse is implicitly certified by the source declaration. The boundary-code to bulk-target direction matches the typed map introduced in §11.15.",
+  "premises": {
+   "Observation/section-11-15": {
+    "result": "The rigid-rotation exclusion follows from circulation. Profile and encoding tests remain conditional.",
+    "application": "The map is a requirement on a model and need not be an exact inverse. The boundary-code to bulk-target direction matches the typed map introduced in §11.15.",
+    "challenge": "No inverse is implicitly certified by the source declaration. The boundary-code to bulk-target direction matches the typed map introduced in §11.15.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Observation/section-11-149": {
+    "application": "11.149 Holographic-map boundary ← Quantum/section-3-312. The bulk-to-horizon restriction and the physical-sector isometry make different claims. Exact evaluation along an embedding does not give an isometric bulk codec. A horizon restriction can be many-to-one. Its exact inversion needs a new injectivity hypothesis, not the unrelated graviton inverse.",
+    "objection": "A nonzero bulk function vanishing along the embedding is invisible to its scalar restriction. One cannot infer an inverse on the full bulk from an unrelated sector norm law. A compactly supported perturbation away from the horizon tests noninjectivity without assuming all sectors are noninjective."
+   }
+  },
+  "passages": {
+   "Observation/section-11-144~1": {
+    "body": "11.144 Encoding map",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-144~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-144~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This is a proposed interpretation test, not an established encoder.",
+    "challenge": "The term encoding alone could refer to either direction."
+   },
+   "Observation/section-11-144~2": {
+    "body": "A holographic test requires an explicit map between boundary and bulk records,",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-144~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-144~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "An explicit map requires choices of boundary and bulk spaces.",
+    "challenge": "Exchanging arguments would require a bulk-to-boundary map rather than (11.144)."
+   },
+   "Observation/section-11-144~3": {
+    "body": "〔Observation#281 \\mathcal E:\\mathrm{BdyCodeDom}_{\\partial}\\longrightarrow\\mathrm{BulkTarget}_{\\mathrm{bulk}}. \\tag{11.144}〕",
+    "pages": "1030",
+    "formulas": "Observation#281",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-144~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-144~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The argument of E in (11.144) belongs to the boundary code domain and the output to the bulk target. The direction is opposite to restricting a bulk field.",
+    "challenge": "A constant map to one admissible bulk state is a function of exactly this type but need not distinguish boundary inputs."
+   },
+   "Observation/section-11-144~4": {
+    "body": "Domain, codomain, admissible states, information loss, and reconstruction error must be supplied by the candidate theory.",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-144~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-144~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Information loss and reconstruction error must be specified in addition to the arrow. Injectivity or surjectivity is not implied.",
+    "challenge": "An observed reconstruction error cannot be asserted until a metric and target class are supplied."
+   }
+  }
+ },
+ "Observation/section-11-146": {
+  "unit": "Observation/section-11-146",
+  "current": "b0a3511013bdb5025249ab248e0cbc95a78e0471a8d1e2490e6cc58fb82592fe",
+  "previous": "b0a3511013bdb5025249ab248e0cbc95a78e0471a8d1e2490e6cc58fb82592fe",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1031",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The information functional presupposes compatible joint and marginal states. The choice of entropy and state space is the same prerequisite as in §11.15.",
+  "challenge": "The entropy combination has finite classical checks and a necessary domain limit. The choice of entropy and state space is the same prerequisite as in §11.15.",
+  "premises": {
+   "Observation/section-11-15": {
+    "result": "The rigid-rotation exclusion follows from circulation. Profile and encoding tests remain conditional.",
+    "application": "The information functional presupposes compatible joint and marginal states. The choice of entropy and state space is the same prerequisite as in §11.15.",
+    "challenge": "The entropy combination has finite classical checks and a necessary domain limit. The choice of entropy and state space is the same prerequisite as in §11.15.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-146~1": {
+    "body": "11.146 Mutual information",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-146~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-146~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The statistic describes shared information.",
+    "challenge": "This is not a causal orientation statistic."
+   },
+   "Observation/section-11-146~2": {
+    "body": "For subsystems 〔Observation#283 A〕 and 〔Observation#284 B〕 ,",
+    "pages": "1031",
+    "formulas": "Observation#283 Observation#284",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-146~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-146~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A and B label subsystems with a joint state AB.",
+    "challenge": "One must take the marginal of the same joint state, not combine entropies of unrelated experiments."
+   },
+   "Observation/section-11-146~3": {
+    "body": "〔Observation#285 I(A:B)=S(A)+S(B)-S(AB). \\tag{11.146}〕",
+    "pages": "1031",
+    "formulas": "Observation#285",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-146~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-146~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For finite classical entropy, expanding marginal and joint sums gives Σp_AB log(p_AB/(p_A p_B)); the definition also permits quantum entropies on a stated composite. The combination must be defined.",
+    "challenge": "Independent fair bits yield 1+1−2=0 in bits. A copied fair bit gives 1+1−1=1. Divergent pieces would require a separate definition."
+   },
+   "Observation/section-11-146~4": {
+    "body": "Operational interpretation requires a defined state space and entropy functional.",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-146~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-146~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Inferring a channel from this statistic requires more than its value.",
+    "challenge": "A common source also yields nonzero information without a direct channel from A to B."
+   }
+  }
+ },
+ "Observation/section-11-151": {
+  "unit": "Observation/section-11-151",
+  "current": "7964957def8b9d9a2ef7e4db058483950ff9a29da7bdcabd952ac3dee0eebe60",
+  "previous": "7964957def8b9d9a2ef7e4db058483950ff9a29da7bdcabd952ac3dee0eebe60",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1032",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The instrument output and prediction error remain separate vectors. The state and calibration dependence of (11.1) can be fixed or incorporated in the parameterized prediction.",
+  "challenge": "An additive example confirms that the prediction alone is not the record. The state and calibration dependence of (11.1) can be fixed or incorporated in the parameterized prediction.",
+  "premises": {
+   "Observation/section-11-3": {
+    "result": "The quadratic local response remainder and first-order uncertainty sum are justified in their respective regular regimes. The measurement slot in the preceding test contract is specialized to additive data in a common record space.",
+    "application": "The instrument output and prediction error remain separate vectors. The state and calibration dependence of (11.1) can be fixed or incorporated in the parameterized prediction.",
+    "challenge": "An additive example confirms that the prediction alone is not the record. The state and calibration dependence of (11.1) can be fixed or incorporated in the parameterized prediction.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Observation/section-11-152": {
+    "application": "Linear response needs a baseline convention and local regime. This is the restricted linear regime of the observation map, justified locally by (11.2).",
+    "objection": "Saturation demonstrates the limited regime. This is the restricted linear regime of the observation map, justified locally by (11.2)."
+   }
+  },
+  "passages": {
+   "Observation/section-11-151~1": {
+    "body": "11.151 Forward measurement model",
+    "pages": "1032",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-151~1"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-151~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The forecast is a parameter-to-measurement map.",
+    "challenge": "The basic model does not imply invertibility."
+   },
+   "Observation/section-11-151~2": {
+    "body": "MeasModel maps the model parameters to the predicted measurement before observation error is added.",
+    "pages": "1032",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-151~2"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-151~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "MeasModel denotes the predicted measurement before the additive perturbation.",
+    "challenge": "A constant MeasModel would leave every input parameter indistinguishable."
+   },
+   "Observation/section-11-151~3": {
+    "body": "A measured record may be written",
+    "pages": "1032",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-151~3"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-151~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The response carrier is chosen to admit addition of the error.",
+    "challenge": "A separate disturbance model may still be needed for shot noise depending on signal level."
+   },
+   "Observation/section-11-151~4": {
+    "body": "〔Observation#289 \\mathbf y=\\mathrm{MeasModel}(\\boldsymbol\\theta)+\\boldsymbol\\varepsilon. \\tag{11.150}〕",
+    "pages": "1032",
+    "formulas": "Observation#289",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-151~4"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-151~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Once sampled in a common vector space, model plus disturbances gives y as in (11.150). Both summands have output dimension and units.",
+    "challenge": "Equal modeled output plus unequal errors produces different y even for identical θ. The ordering on page 1019 is consistent."
+   },
+   "Observation/section-11-151~5": {
+    "body": "Parameters, response map, disturbances, units, and sampling process must be declared.",
+    "pages": "1032",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-151~5"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-151~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Without a sampling rule one cannot even infer the number of recorded components from θ alone.",
+    "challenge": "A missing sampling calendar may make the error covariance unknown even if the sensor gain is known."
+   }
+  }
+ },
+ "Observation/section-11-148": {
+  "unit": "Observation/section-11-148",
+  "current": "a1d70b977f36f4bd4bc5d0ff51ff82a92c239465d0f6c8b91b70357bfe997f72",
+  "previous": "a1d70b977f36f4bd4bc5d0ff51ff82a92c239465d0f6c8b91b70357bfe997f72",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1031",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The proposed potential gives a change of squared circular speed only after its radial derivative is specified. The rotational response is the radial weak-field circular approximation at the same r as the reference solution.",
+  "challenge": "Derivative and additive-constant tests preserve the conditional scope. The rotational response is the radial weak-field circular approximation at the same r as the reference solution.",
+  "premises": {
+   "Observation/section-11-139": {
+    "result": "The rotation expression is restricted to weak-field circular motion. Use the amended enclosed-mass interpretation of (11.23).",
+    "application": "The proposed potential gives a change of squared circular speed only after its radial derivative is specified. The rotational response is the radial weak-field circular approximation at the same r as the reference solution.",
+    "challenge": "Derivative and additive-constant tests preserve the conditional scope. The rotational response is the radial weak-field circular approximation at the same r as the reference solution.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Observation/section-11-150": {
+    "application": "Neither a unique dark source nor a universal invertible dictionary is inferred. The potential response and horizon restriction give distinct directional maps with different missing inputs.",
+    "objection": "Separate inverse problems survive the chosen notation. The potential response and horizon restriction give distinct directional maps with different missing inputs."
+   }
+  },
+  "passages": {
+   "Observation/section-11-148~1": {
+    "body": "11.148 Dark-matter forward-map boundary",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-148~1"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-148~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The test concerns a conditional potential rather than a mass decomposition.",
+    "challenge": "The adjective effective does not identify a physical dark particle."
+   },
+   "Observation/section-11-148~2": {
+    "body": "The current observational module supplies",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-148~2"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-148~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Native Module 16 supplies the sum of a GR background and an ER correction.",
+    "challenge": "No potential value is fixed by the relation alone."
+   },
+   "Observation/section-11-148~3": {
+    "body": "〔Observation#287 \\Phi_{\\mathrm{eff}}(r)=\\Phi_{\\mathrm{GR}}(r)+\\delta\\Phi_{ER}(r), \\qquad v_c^2=r\\partial_r\\Phi_{\\mathrm{eff}}, \\qquad \\delta v_c^2=r\\partial_r\\delta\\Phi_{ER}. \\tag{11.148}〕",
+    "pages": "1031",
+    "formulas": "Observation#287",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-148~3"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-148~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Subtract r∂rΦ_GR from r∂r(Φ_GR+δΦ_ER) at fixed r. Linearity yields r∂rδΦ_ER in squared-speed units, with no factor of two.",
+    "challenge": "A constant shift gives δv²=0. For δΦ=−a/r the correction is +a/r, consistent with attractive acceleration and sign."
+   },
+   "Observation/section-11-148~4": {
+    "body": "The last relation follows by subtraction at the same radius and under the same circular-orbit approximation. It is a conditional response law, not a supplied radial potential or calibrated dark-matter density. The effective potential, baryonic source, galaxy geometry and stability remain required; neither an arbitrary fitted residual nor a shared name determines the native dark sector.",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-148~4"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-148~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The difference pertains to squared speed rather than the square of a speed difference. The formula leaves the potential, geometry and source decomposition to the model.",
+    "challenge": "With different radius assignments the same calculation would acquire extra terms. The text explicitly requires comparing at fixed radius."
+   }
+  }
+ },
+ "Observation/section-11-154": {
+  "unit": "Observation/section-11-154",
+  "current": "7a615e34bc93f65d0dfae63f951fb46b287dd2e6d2074cd45baa11246d94af86",
+  "previous": "7a615e34bc93f65d0dfae63f951fb46b287dd2e6d2074cd45baa11246d94af86",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1032 1033",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The modeled SNR follows from the noise variance identity for spectral integrals plus a weighted Cauchy bound. The full-band extension uses the two-sided density proved in §11.153 and the deterministic filter expression (11.18).",
+  "challenge": "Filter variance is justified independently of whether a whole stationary realization has finite weighted norm. The full-band extension uses the two-sided density proved in §11.153 and the deterministic filter expression (11.18).",
+  "premises": {
+   "Observation/section-11-153": {
+    "result": "Continuity at zero and lag integrability justify the two-sided density and the variance-preserving fold.",
+    "application": "The modeled SNR follows from the noise variance identity for spectral integrals plus a weighted Cauchy bound. The full-band extension uses the two-sided density proved in §11.153 and the deterministic filter expression (11.18).",
+    "challenge": "Filter variance is justified independently of whether a whole stationary realization has finite weighted norm. The full-band extension uses the two-sided density proved in §11.153 and the deterministic filter expression (11.18).",
+    "method": "same implication at both endpoints"
+   },
+   "Observation/section-11-9": {
+    "result": "Positive finite spectral weights give a real band-space inner product and a bounded template projection. Neither chooses the radiating modes. The response of (11.1) specializes to a delayed linear combination in strain units.",
+    "application": "The modeled SNR follows from the noise variance identity for spectral integrals plus a weighted Cauchy bound. The full-band extension uses the two-sided density proved in §11.153 and the deterministic filter expression (11.18).",
+    "challenge": "Filter variance is justified independently of whether a whole stationary realization has finite weighted norm. The full-band extension uses the two-sided density proved in §11.153 and the deterministic filter expression (11.18).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Observation/section-11-40": {
+    "application": "The linear statistic maximizes expected signal per noise standard deviation for fixed known shape. The revised text uses the spectral noise variance from §11.154, restricted to the same band as (11.57).",
+    "objection": "The result is an ideal covariance-weighted linear optimum rather than unrestricted detection theory. The revised text uses the spectral noise variance from §11.154, restricted to the same band as (11.57)."
+   },
+   "Observation/section-11-160": {
+    "application": "The final section asserts no detection, operational readiness or unique experimental identification. The instrument protocol, conditional SNR and rate and stopping definitions supply separate prerequisites.",
+    "objection": "The final wording does not convert modeled sensitivity into observed performance. The instrument protocol, conditional SNR and rate and stopping definitions supply separate prerequisites."
+   }
+  },
+  "passages": {
+   "Observation/section-11-154~1": {
+    "body": "11.154 Matched-filter statistic",
+    "pages": "1032",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-154~1"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-154~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The deterministic norm and the statistic on random noise play different roles.",
+    "challenge": "The term optimal concerns a modeled SNR, not a measured signal."
+   },
+   "Observation/section-11-154~2": {
+    "body": "For a fixed real template 〔Observation#403 h〕 in stationary additive noise with the stated spectral densities, assume a positive finite full-band noise-weighted norm and positive densities almost everywhere. The normalized filter of (11.18) is linear in the data. Its modeled squared optimal signal-to-noise ratio for a matching signal is the squared template norm",
+    "pages": "1032",
+    "formulas": "Observation#403",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-154~2"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-154~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Template h is fixed with finite positive inverse-density norm, ensuring that its conjugate transform divided by S_two is square integrable against S_two df.",
+    "challenge": "Finite variance of the noise is not sufficient for every trial template to have a finite inverse-weighted norm where the density becomes small."
+   },
+   "Observation/section-11-154~3": {
+    "body": "〔Observation#292 \\rho_{\\rm opt}^2=4\\int_0^{\\infty}\\frac{|\\widetilde h(f)|^2}{S_n^{(1)}(f)}\\,df=\\int_{-\\infty}^{\\infty}\\frac{|\\widetilde h(f)|^2}{S_n^{(2)}(f)}\\,df. \\tag{11.153}〕",
+    "pages": "1032",
+    "formulas": "Observation#292",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-154~3"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-154~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For a real template |h̃|² is even. Integrating on both frequency signs and replacing the two-sided denominator by half the one-sided value gives the first expression of (11.153).",
+    "challenge": "Take S_two=1 on the two unit comparison bands and a real conjugate-symmetric template of unit magnitude there, zero elsewhere. Both sides of (11.153) are two."
+   },
+   "Observation/section-11-154~4": {
+    "body": "The equality uses the even full-line integrand for the real template and the factor of two in the one-sided density. Interpret a filter on centered stationary noise as a mean-square integral against its spectral increments. For a trial template, the two-sided filter weights are its conjugate Fourier coefficients divided by the two-sided density. Orthogonal increments give noise variance by integrating the squared weights times that density, exactly the squared template norm. The mean response to the signal is their noise-weighted inner product. Cauchy–Schwarz now gives the maximum response per unit noise standard deviation in the matching template direction. For windowed records use the corresponding covariance. Doubling the signal amplitude quadruples the squared norm in (11.153). Template error, trials factors, nonstationarity and background estimation remain part of the decision problem.",
+    "pages": "1033",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-154~4"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-154~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For step weights the variance identity is the sum of squared weights times their disjoint-band spectral masses. Approximation in L²(dμ) extends it to conjugate g̃/S_two, giving variance ‖g‖². A deterministic h adds the mean (h|g). Dividing by ‖g‖ and maximizing gives ‖h‖, whose square is the displayed optimum.",
+    "challenge": "Doubling the physical signal multiplies optimal squared SNR by four. In contrast doubling just the trial filter leaves the mean-to-standard-deviation ratio unchanged. This distinguishes norm growth from arbitrary filter gain."
+   }
+  }
+ },
+ "Observation/section-11-152": {
+  "unit": "Observation/section-11-152",
+  "current": "f782fee068c17230fcd3cb20b790e1d810fbce7f4f837ea7ba579ee72187a346",
+  "previous": "f782fee068c17230fcd3cb20b790e1d810fbce7f4f837ea7ba579ee72187a346",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1032",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Linear response needs a baseline convention and local regime. This is the restricted linear regime of the observation map, justified locally by (11.2).",
+  "challenge": "Saturation demonstrates the limited regime. This is the restricted linear regime of the observation map, justified locally by (11.2).",
+  "premises": {
+   "Observation/section-11-151": {
+    "result": "The instrument output and prediction error remain separate vectors. The state and calibration dependence of (11.1) can be fixed or incorporated in the parameterized prediction.",
+    "application": "Linear response needs a baseline convention and local regime. This is the restricted linear regime of the observation map, justified locally by (11.2).",
+    "challenge": "Saturation demonstrates the limited regime. This is the restricted linear regime of the observation map, justified locally by (11.2).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-152~1": {
+    "body": "11.152 Linear response scaffold",
+    "pages": "1032",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-152~1"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-152~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The comparison uses a matrix model of response.",
+    "challenge": "The heading promises a scaffold, not exact nonlinear response."
+   },
+   "Observation/section-11-152~2": {
+    "body": "Within a justified linear regime,",
+    "pages": "1032",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-152~2"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-152~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "It applies exactly to a linear law or approximately after background subtraction and neglecting higher orders.",
+    "challenge": "An affine offset not removed before fitting is an additional term."
+   },
+   "Observation/section-11-152~3": {
+    "body": "〔Observation#290 \\mathbf y=\\mathbf R\\mathbf s+\\mathbf n. \\tag{11.151}〕",
+    "pages": "1032",
+    "formulas": "Observation#290",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-152~3"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-152~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "For n source components and m recorded channels, R is m by n, making R s and n in the same output space.",
+    "challenge": "For one channel with R=2, doubling s doubles the deterministic response but leaves a given noise term unchanged."
+   },
+   "Observation/section-11-152~4": {
+    "body": "Bandwidth, nonlinearity, drift, cross-talk, and saturation delimit the model.",
+    "pages": "1032",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-152~4"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-152~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A change in bandwidth or saturation can alter local gains, so the domain is explicitly limited.",
+    "challenge": "A clipped signal ceases to double above threshold, exactly the excluded situation."
+   }
+  }
+ },
+ "Observation/section-11-137": {
+  "unit": "Observation/section-11-137",
+  "current": "9a50db522557b0b3af392d59dee8931579fd975ef7a47abef86e33a936eee9b1",
+  "previous": "9a50db522557b0b3af392d59dee8931579fd975ef7a47abef86e33a936eee9b1",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1029",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Equations (11.95–97) provide model inputs on their own domains rather than a solved cosmology. The corrected locators distinguish the source action and Euler residuals from the later homogeneous-density variation.",
+  "challenge": "The new equation references and domain restrictions match the checked derivatives. The corrected locators distinguish the source action and Euler residuals from the later homogeneous-density variation.",
+  "premises": {
+   "Gravity/section-2-10": {
+    "result": "The coupled scalar equations and conservation identity follow with derivative and boundary conditions retained. The positive kinetic region is local. §2.9 fixes the Hilbert convention and phase normalization. The alias in §1.28 is a matching use, not a premise for the independently defined coefficient here.",
+    "application": "Equations (11.95–97) provide model inputs on their own domains rather than a solved cosmology. The corrected locators distinguish the source action and Euler residuals from the later homogeneous-density variation.",
+    "challenge": "The new equation references and domain restrictions match the checked derivatives. The corrected locators distinguish the source action and Euler residuals from the later homogeneous-density variation.",
+    "method": "same implication at both endpoints"
+   },
+   "Observation/section-11-85": {
+    "result": "All mixed and metric-coefficient terms occur with the correct factors on the fixed unit-lapse branch. Module 15 provides the restricted chromatic variation. The complete local density comes instead from the compatible Module 6 action and (2.28).",
+    "application": "Equations (11.95–97) provide model inputs on their own domains rather than a solved cosmology. The corrected locators distinguish the source action and Euler residuals from the later homogeneous-density variation.",
+    "challenge": "The new equation references and domain restrictions match the checked derivatives. The corrected locators distinguish the source action and Euler residuals from the later homogeneous-density variation.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Observation/section-11-138": {
+    "application": "No common numerical parameter or external constraint is inferred. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model.",
+    "objection": "Cross-scale inference remains prospective. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model."
+   }
+  },
+  "passages": {
+   "Observation/section-11-137~1": {
+    "body": "11.137 Cosmological predictions",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-137~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-137~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The target is a solution-dependent family of predictions.",
+    "challenge": "No background solution is asserted at this location."
+   },
+   "Observation/section-11-137~2": {
+    "body": "Expansion, growth and spectrum predictions require equations and initial data. The chromatic density variation and coarse-grained adjacency in (11.95) provide source-supported inputs; they do not alone fix the expansion history, growth factor or normalized power spectrum.",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-137~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-137~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A local density derivative needs initial fluctuations and an evolution law before it can determine a growth factor or spectrum. Coarse-grained adjacency alone is not a scale-factor history.",
+    "challenge": "Multiplying all initial contrast modes by two quadruples the linear power while leaving the functional form of the local variation intact."
+   },
+   "Observation/section-11-137~3": {
+    "body": "For the adopted scalar source, the interacting action, stress and residuals are explicit in §2.10, equations (2.27)–(2.30), corresponding to the “Derivative interaction” section of “Gravity, Matter, and Field Coupling” under its action-derived correction. Equations (11.96)–(11.97) give the corresponding homogeneous density and its variation. The remaining task is a specified cosmological solution including its other sectors and initial or boundary data.",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-137~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-137~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The adjusted reference now places L,T,EL_τ,EL_χ respectively in (2.27–30), and the interacting density and first variation at (11.96–97). This is the action-derived correction, not a return to the incompatible historical residuals.",
+    "challenge": "A field-dependent chromatic metric contributes a δG term in (11.97), absent in the fixed-coefficient (11.95). The corrected attribution no longer treats the latter as the total scalar derivative."
+   }
+  }
+ },
+ "Observation/section-11-155": {
+  "unit": "Observation/section-11-155",
+  "current": "4b486c1a8db35342d33f48e6d1803fd47d5d2c1f807cb40bdd13e2433d3c47eb",
+  "previous": "4b486c1a8db35342d33f48e6d1803fd47d5d2c1f807cb40bdd13e2433d3c47eb",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1033",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "It is a likelihood ratio on comparable conditional data laws. The earlier simple-hypothesis comparison states the positive denominator support of this ratio.",
+  "challenge": "Support and orientation agree with the chapter-wide likelihood convention. The earlier simple-hypothesis comparison states the positive denominator support of this ratio.",
+  "premises": {
+   "Observation/section-11-23": {
+    "result": "The scoring inequalities hold on the declared support. The revised sampling claim now gives the correct estimand and variance. The loss definitions of §11.5 and threshold and replication distinctions of §11.7 are used here.",
+    "application": "It is a likelihood ratio on comparable conditional data laws. The earlier simple-hypothesis comparison states the positive denominator support of this ratio.",
+    "challenge": "Support and orientation agree with the chapter-wide likelihood convention. The earlier simple-hypothesis comparison states the positive denominator support of this ratio.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Observation/section-11-159": {
+    "application": "The boundary defines a possible stopping policy, not its error probabilities. Use the positive likelihood-ratio convention and ordered positive A,B already stated after (11.47).",
+    "objection": "Stopping at equality and censoring at the maximum look are distinguishable. Use the positive likelihood-ratio convention and ordered positive A,B already stated after (11.47)."
+   }
+  },
+  "passages": {
+   "Observation/section-11-155~1": {
+    "body": "11.155 Likelihood-ratio test",
+    "pages": "1033",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-155~1"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-155~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The test compares two specified hypotheses.",
+    "challenge": "No decision boundary is determined from the ratio alone."
+   },
+   "Observation/section-11-155~2": {
+    "body": "Two explicit hypotheses may be compared through",
+    "pages": "1033",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-155~2"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-155~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Use one measurement and a common measure to express both densities.",
+    "challenge": "Hypotheses with different underlying observations would require a common model first."
+   },
+   "Observation/section-11-155~3": {
+    "body": "〔Observation#293 \\Lambda(\\mathbf y)=\\frac{p(\\mathbf y\\mid H_1)}{p(\\mathbf y\\mid H_0)}. \\tag{11.154}〕",
+    "pages": "1033",
+    "formulas": "Observation#293",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-155~3"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-155~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Taking the alternative density divided by the positive null density produces the dimensionless statistic in (11.154).",
+    "challenge": "If the densities are 0.2 under H₀ and 0.6 under H₁, the statistic is three. With a zero null denominator the ordinary ratio is undefined and the positive-support condition matters."
+   },
+   "Observation/section-11-155~4": {
+    "body": "Both likelihoods and the decision threshold must be fixed independently of the observed preference.",
+    "pages": "1033",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-155~4"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-155~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Its ordering can be used only with a threshold chosen independently of the observed preference.",
+    "challenge": "Tuning the threshold to declare success after measuring three would not establish size."
+   }
+  }
+ },
+ "Observation/section-11-135": {
+  "unit": "Observation/section-11-135",
+  "current": "5dd1248e8c7f1faec357b812bde3b923c8d7b0b87b24abe2951769a7b0326593",
+  "previous": "5dd1248e8c7f1faec357b812bde3b923c8d7b0b87b24abe2951769a7b0326593",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1029",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "No independence assumption is smuggled into the joint likelihood. The joint data law is the pre-factorization object in the argument after (11.39).",
+  "challenge": "Joint conditioning survives a shared-calibration counterexample. The joint data law is the pre-factorization object in the argument after (11.39).",
+  "premises": {
+   "Observation/section-11-21": {
+    "result": "Residual conventions, linear-mode summation and the single-prior likelihood factorization are correctly separated. (11.6) supplies posterior normalization and (11.21) uses elapsed time from one common onset.",
+    "application": "No independence assumption is smuggled into the joint likelihood. The joint data law is the pre-factorization object in the argument after (11.39).",
+    "challenge": "Joint conditioning survives a shared-calibration counterexample. The joint data law is the pre-factorization object in the argument after (11.39).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Observation/section-11-138": {
+    "application": "No common numerical parameter or external constraint is inferred. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model.",
+    "objection": "Cross-scale inference remains prospective. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model."
+   }
+  },
+  "passages": {
+   "Observation/section-11-135~1": {
+    "body": "11.135 Joint likelihood",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-135~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-135~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "One likelihood is specified over both data families.",
+    "challenge": "A joint likelihood need not carry two independent constraints."
+   },
+   "Observation/section-11-135~2": {
+    "body": "For conditionally modeled datasets,",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-135~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-135~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The model must specify a conditional distribution given the common parameter and instrument choices.",
+    "challenge": "Data with an exact deterministic relation can require a supported reference measure rather than a full product-space density."
+   },
+   "Observation/section-11-135~3": {
+    "body": "〔Observation#274 \\mathcal L(\\boldsymbol\\theta)=p(D_{\\mathrm{BH}},D_{\\mathrm{cosmo}}\\mid\\boldsymbol\\theta,\\mathcal M). \\tag{11.138}〕",
+    "pages": "1029",
+    "formulas": "Observation#274",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-135~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-135~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "With observations fixed the joint density is a function of θ. The chain rule factors it with the second dataset conditional on the first, not necessarily as two marginal densities.",
+    "challenge": "For jointly Gaussian scalar observations and correlation ρ≠0 the log quadratic contains a cross term. Equation (11.138) leaves that term permitted."
+   },
+   "Observation/section-11-135~4": {
+    "body": "Shared systematics and covariance must be modeled rather than eliminated by notation.",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-135~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-135~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Shared calibration and population variables may have to be marginalized together.",
+    "challenge": "One independent instrument noise model does not remove common latent population uncertainty."
+   }
+  }
+ },
+ "Observation/section-11-149": {
+  "unit": "Observation/section-11-149",
+  "current": "07cf90296649ded48ecae9517800e9f4b77e36c0546e7e2856175cd61edcf7d3",
+  "previous": "07cf90296649ded48ecae9517800e9f4b77e36c0546e7e2856175cd61edcf7d3",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1031",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "11.149 Holographic-map boundary ← Quantum/section-3-312. The bulk-to-horizon restriction and the physical-sector isometry make different claims. Exact evaluation along an embedding does not give an isometric bulk codec. A horizon restriction can be many-to-one. Its exact inversion needs a new injectivity hypothesis, not the unrelated graviton inverse.",
+  "challenge": "A nonzero bulk function vanishing along the embedding is invisible to its scalar restriction. One cannot infer an inverse on the full bulk from an unrelated sector norm law. A compactly supported perturbation away from the horizon tests noninjectivity without assuming all sectors are noninjective.",
+  "premises": {
+   "Observation/section-11-144": {
+    "result": "The map is a requirement on a model and need not be an exact inverse. The boundary-code to bulk-target direction matches the typed map introduced in §11.15.",
+    "application": "11.149 Holographic-map boundary ← Quantum/section-3-312. The bulk-to-horizon restriction and the physical-sector isometry make different claims. Exact evaluation along an embedding does not give an isometric bulk codec. A horizon restriction can be many-to-one. Its exact inversion needs a new injectivity hypothesis, not the unrelated graviton inverse.",
+    "challenge": "A nonzero bulk function vanishing along the embedding is invisible to its scalar restriction. One cannot infer an inverse on the full bulk from an unrelated sector norm law. A compactly supported perturbation away from the horizon tests noninjectivity without assuming all sectors are noninjective.",
+    "method": "same implication at both endpoints"
+   },
+   "Quantum/section-3-312": {
+    "result": "The domain projection acts as identity on the physical sector. For S the restriction in (3.435), ⟨Sx,Sy⟩=⟨x,Py⟩=⟨x,y⟩ on the initial Hilbert sector. Its range is closed by completeness and SS* is self-adjoint and idempotent with that range. Figure 3.87 uses columns with squared lengths 2/2 and 6/6 and zero inner product. Acting on those columns with S diag(.8,.2) S* gives eigenvalues .8,.2, while it vanishes on the orthogonal line. See canonical 63174–63259.",
+    "application": "11.149 Holographic-map boundary ← Quantum/section-3-312. The bulk-to-horizon restriction and the physical-sector isometry make different claims. Exact evaluation along an embedding does not give an isometric bulk codec.",
+    "challenge": "A nonzero bulk function vanishing along the embedding is invisible to its scalar restriction. One cannot infer an inverse on the full bulk from an unrelated sector norm law.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {
+   "Observation/section-11-150": {
+    "application": "Neither a unique dark source nor a universal invertible dictionary is inferred. The potential response and horizon restriction give distinct directional maps with different missing inputs.",
+    "objection": "Separate inverse problems survive the chosen notation. The potential response and horizon restriction give distinct directional maps with different missing inputs."
+   },
+   "FormalFoundations/section-12-81": {
+    "application": "Revised bulk-to-horizon direction is consistent with (12.138)–(12.139). The scalar restriction in revised (11.149) is the degree-zero instance of pullback along the horizon inclusion.",
+    "objection": "The restriction has no automatic two-sided inverse. The scalar restriction in revised (11.149) is the degree-zero instance of pullback along the horizon inclusion."
+   }
+  },
+  "passages": {
+   "Observation/section-11-149~1": {
+    "body": "11.149 Holographic-map boundary",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-149~1"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-149~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This item compares two arrows with different domains.",
+    "challenge": "The holographic claim is explicitly conditional."
+   },
+   "Observation/section-11-149~2": {
+    "body": "HorChirVec is the horizon chirality vector in the proposed correspondence between bulk and horizon data.",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-149~2"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-149~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "HorChirVec denotes the horizon vector corresponding to the bulk chromatic data, without replacing the separate horizon invariant tuple.",
+    "challenge": "A chirality vector does not fix all weighted adjacency entries."
+   },
+   "Observation/section-11-149~3": {
+    "body": "Current GR/QMO supplies the horizon pullback and a bulk/horizon correspondence proposal,",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-149~3"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-149~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Module 15 supplies the pullback and a proposed correspondence of data lists.",
+    "challenge": "Mapping two lists of labels does not establish an isometry or reconstructing map."
+   },
+   "Observation/section-11-149~4": {
+    "body": "〔Observation#288 \\tau_H(y)=\\tau(x(y)),\\qquad \\{\\tau,\\boldsymbol\\chi,W\\}_{\\mathrm{bulk}}\\longleftrightarrow \\{\\tau_H,\\mathrm{HorChirVec},W_H\\}_{\\mathrm{horizon}}. \\tag{11.149}〕",
+    "pages": "1031",
+    "formulas": "Observation#288",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-149~4"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-149~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The first equality is evaluation at the image of y under the horizon inclusion. The bidirectional arrow records a proposed correspondence, not two constructed inverse functions.",
+    "challenge": "Composing a smooth field supported in the bulk interior with the horizon inclusion gives zero. It can be added to another field without changing its unrestricted horizon trace."
+   },
+   "Observation/section-11-149~5": {
+    "body": "Restriction of a field to a horizon is a defined map, but is generally many-to-one: a nonzero field vanishing on the horizon lies in its kernel. It does not supply the boundary-to-bulk map in (11.144). Exact inversion would in addition require injective restriction on the admitted bulk sector. The restricted graviton transduction inverse in Chapter 3 is valid only on its specified image and cannot be transferred to a universal bulk–boundary decoder.",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-149~5"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-149~5",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "If restriction sends two bulk fields to one value, applying a single decoder cannot recover both. Thus an exact left inverse on the admitted bulk sector requires injectivity. The adjoint return of the gravitational isometry has a different domain.",
+    "challenge": "A restricted analytic sector might determine fields from data under extra hypotheses. The revision requires injectivity for exact recovery, leaves lossy maps possible, and correctly refuses to transfer the graviton adjoint to this domain."
+   }
+  }
+ },
+ "Observation/section-11-150": {
+  "unit": "Observation/section-11-150",
+  "current": "d28e82e8fcc73c2bc3eb295a3477f03b2b72d580d308b0c907bd485d00843d1b",
+  "previous": "d28e82e8fcc73c2bc3eb295a3477f03b2b72d580d308b0c907bd485d00843d1b",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1031",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Neither a unique dark source nor a universal invertible dictionary is inferred. The potential response and horizon restriction give distinct directional maps with different missing inputs.",
+  "challenge": "Separate inverse problems survive the chosen notation. The potential response and horizon restriction give distinct directional maps with different missing inputs.",
+  "premises": {
+   "Observation/section-11-148": {
+    "result": "The proposed potential gives a change of squared circular speed only after its radial derivative is specified. The rotational response is the radial weak-field circular approximation at the same r as the reference solution.",
+    "application": "Neither a unique dark source nor a universal invertible dictionary is inferred. The potential response and horizon restriction give distinct directional maps with different missing inputs.",
+    "challenge": "Separate inverse problems survive the chosen notation. The potential response and horizon restriction give distinct directional maps with different missing inputs.",
+    "method": "same implication at both endpoints"
+   },
+   "Observation/section-11-149": {
+    "result": "11.149 Holographic-map boundary ← Quantum/section-3-312. The bulk-to-horizon restriction and the physical-sector isometry make different claims. Exact evaluation along an embedding does not give an isometric bulk codec. A horizon restriction can be many-to-one. Its exact inversion needs a new injectivity hypothesis, not the unrelated graviton inverse.",
+    "application": "Neither a unique dark source nor a universal invertible dictionary is inferred. The potential response and horizon restriction give distinct directional maps with different missing inputs.",
+    "challenge": "Separate inverse problems survive the chosen notation. The potential response and horizon restriction give distinct directional maps with different missing inputs.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-150~1": {
+    "body": "11.150 Interpretation and scope",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-150~1"
+    ],
+    "reference": "reader04/proof/053.json#Observation/section-11-150~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This conclusion separates the dark-sector and holographic tasks.",
+    "challenge": "There is no universal decoder theorem in the summary."
+   },
+   "Observation/section-11-150~2": {
+    "body": "Dark-sector and holographic predictions require separate forward maps. The horizon restriction is defined, but a general invertible bulk–boundary dictionary remains unresolved. A residual signal must be compared with baryonic, instrumental, environmental and competing-gravity explanations before it can identify a dark-sector mechanism.",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-150~2"
+    ],
+    "reference": "graph/source-judgments.json",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "A radius-dependent residual is a candidate response. Recovering a unique cause or a full bulk state needs additional hypotheses, especially about competing sources and the kernel of restriction. Neither a unique dark source nor a universal invertible dictionary is inferred. The potential response and horizon restriction give distinct directional maps with different missing inputs.",
+    "challenge": "Matching circular speeds can arise from different baryonic and effective potentials. It does not privilege a particular holographic reconstruction. Separate inverse problems survive the chosen notation. The potential response and horizon restriction give distinct directional maps with different missing inputs."
+   }
+  }
+ },
+ "Observation/section-11-136": {
+  "unit": "Observation/section-11-136",
+  "current": "f2717312b10ff3380f67d1d0e58c9f86fcfdc45871c6df944c4bccb56342360f",
+  "previous": "f2717312b10ff3380f67d1d0e58c9f86fcfdc45871c6df944c4bccb56342360f",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1029",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The leading area target and ringdown proposal are retained without claiming a microstate count. The referenced definitions and open calculations were distinguished at §11.71.",
+  "challenge": "The native count is still a target. The referenced definitions and open calculations were distinguished at §11.71.",
+  "premises": {
+   "Observation/section-11-71": {
+    "result": "The revised radial-speed convention recovers the conditional round trip, with counting and evaporation still open. The native black-hole tuple in (3.409) and the travel-time model (2.440) supply distinct inputs. RingShift keeps its frequency type from (11.65).",
+    "application": "The leading area target and ringdown proposal are retained without claiming a microstate count. The referenced definitions and open calculations were distinguished at §11.71.",
+    "challenge": "The native count is still a target. The referenced definitions and open calculations were distinguished at §11.71.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [
+   "Gravity/section-2-47"
+  ],
+  "consumer_tests": {
+   "Observation/section-11-138": {
+    "application": "No common numerical parameter or external constraint is inferred. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model.",
+    "objection": "Cross-scale inference remains prospective. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model."
+   }
+  },
+  "passages": {
+   "Observation/section-11-136~1": {
+    "body": "11.136 Strong-gravity predictions",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-136~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-136~1",
+    "decisions": [],
+    "route": "no_inference",
+    "analysis": "The section tests what is actually predicted.",
+    "challenge": "No object-specific horizon calculation is stated."
+   },
+   "Observation/section-11-136~2": {
+    "body": "The native black-hole invariant, microconfiguration entropy, GR area-law target and ringdown correction family are described in “Black-Hole Information” and “Black-Hole and Strong-Gravity Observables.” A calculated mode spectrum, damping time, emitted image and instrumental uncertainty still require a solution and forward model.",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-136~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-136~2",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "The conditional entropy k_B log N_H needs a count on a fixed invariant class. Neither that class nor an additive shift label specifies mode damping, radiation intensity or instrumental uncertainty.",
+    "challenge": "Distinct microconfiguration counts could be assigned to the same unenumerated class until admissibility is fixed. An area-law target cannot by itself calculate a spectrum."
+   }
+  }
+ },
+ "Observation/section-11-138": {
+  "unit": "Observation/section-11-138",
+  "current": "0bc7ac685775a12600fd64d5a031a0ff8513978449079f210989702dea3ad87f",
+  "previous": "0bc7ac685775a12600fd64d5a031a0ff8513978449079f210989702dea3ad87f",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1029",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "No common numerical parameter or external constraint is inferred. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model.",
+  "challenge": "Cross-scale inference remains prospective. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model.",
+  "premises": {
+   "Observation/section-11-135": {
+    "result": "No independence assumption is smuggled into the joint likelihood. The joint data law is the pre-factorization object in the argument after (11.39).",
+    "application": "No common numerical parameter or external constraint is inferred. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model.",
+    "challenge": "Cross-scale inference remains prospective. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model.",
+    "method": "same implication at both endpoints"
+   },
+   "Observation/section-11-136": {
+    "result": "The leading area target and ringdown proposal are retained without claiming a microstate count. The referenced definitions and open calculations were distinguished at §11.71.",
+    "application": "No common numerical parameter or external constraint is inferred. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model.",
+    "challenge": "Cross-scale inference remains prospective. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model.",
+    "method": "same implication at both endpoints"
+   },
+   "Observation/section-11-137": {
+    "result": "Equations (11.95–97) provide model inputs on their own domains rather than a solved cosmology. The corrected locators distinguish the source action and Euler residuals from the later homogeneous-density variation.",
+    "application": "No common numerical parameter or external constraint is inferred. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model.",
+    "challenge": "Cross-scale inference remains prospective. This conclusion combines the separate strong-field and cosmological status arguments with their joint observational model.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [
+   "Gravity/section-2-47"
+  ],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-138~1": {
+    "body": "11.138 Interpretation and scope",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-138~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-138~1",
+    "decisions": [],
+    "route": "no_inference",
+    "analysis": "The heading closes the cross-scale requirements.",
+    "challenge": "No numerical constraint is reported."
+   },
+   "Observation/section-11-138~2": {
+    "body": "Black-hole and cosmological predictions require their respective background solutions, source sectors, initial or boundary data and observable maps. A common parameterization across scales must be derived rather than inferred from shared terminology. No candidate parameter is constrained here by an external dataset.",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-138~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-138~2",
+    "decisions": [],
+    "route": "technical",
+    "analysis": "The shared model symbol in (11.138) declares a joint type. Relating the physical values of two scale-dependent inputs requires a separate bridge, and neither calibration nor comparison data are supplied here.",
+    "challenge": "Parameters with equal names can be normalized at different scales. Without a scale map and observations their shared spelling cannot yield the same fitted value."
+   }
+  }
+ },
+ "Observation/section-11-133": {
+  "unit": "Observation/section-11-133",
+  "current": "41407e33617371b73b3ccf4731fe2d383d0b7fcd99dd40b9b0ccdef6dfd68a86",
+  "previous": "41407e33617371b73b3ccf4731fe2d383d0b7fcd99dd40b9b0ccdef6dfd68a86",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1028",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "This is a conditional linear growth law without a chosen native coupling. The sign and regime of (11.30) control the growth comparison here.",
+  "challenge": "Growing and decaying solutions verify the written signs. The sign and regime of (11.30) control the growth comparison here.",
+  "premises": {
+   "Observation/section-11-14": {
+    "result": "The distance, power measures and forecast model now retain their separate geometrical and statistical hypotheses. The revised distance model explicitly invokes the null-ray and flux assumptions from §9.4.",
+    "application": "This is a conditional linear growth law without a chosen native coupling. The sign and regime of (11.30) control the growth comparison here.",
+    "challenge": "Growing and decaying solutions verify the written signs. The sign and regime of (11.30) control the growth comparison here.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-133~1": {
+    "body": "11.133 Growth prediction",
+    "pages": "1028",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-133~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-133~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The variable D measures linear growth.",
+    "challenge": "An equation alone does not select the growing mode."
+   },
+   "Observation/section-11-133~2": {
+    "body": "A linear growth factor may satisfy a model-dependent equation of the schematic form",
+    "pages": "1028",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-133~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-133~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A pressureless regime with a compatible effective Poisson law gives one realization.",
+    "challenge": "A pressure term proportional to k² would take the model outside the pressureless example."
+   },
+   "Observation/section-11-133~3": {
+    "body": "〔Observation#272 \\ddot D+2\\mathrm{ExpRate}\\dot D-4\\pi G_{\\mathrm{eff}}\\rho_m D=0. \\tag{11.136}〕",
+    "pages": "1028",
+    "formulas": "Observation#272",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-133~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-133~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Write δ̇=−θ/a and θ̇+Hθ=−4πG_eff aρ_mδ for the selected mode. Differentiating and substituting gives δ̈+2Hδ̇−4πG_effρ_mδ=0. Taking the growth multiplier of the initial mode yields (11.136).",
+    "challenge": "For H=2/(3t), 4πGρ=2/(3t²), both t^(2/3) and t^(−1) solve the equation. Reversing the source sign loses both."
+   },
+   "Observation/section-11-133~4": {
+    "body": "The effective coupling, matter sector, scale dependence, and validity regime must be derived.",
+    "pages": "1028",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-133~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-133~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Pressure, competing stresses, scale or time dependence and nonlinear corrections require their own equations.",
+    "challenge": "The two independent solutions show why initial conditions and mode choice cannot be omitted."
+   }
+  }
+ },
+ "Observation/section-11-134": {
+  "unit": "Observation/section-11-134",
+  "current": "6d3b8be2a0be1957f49c1de602239a2d802752f3fec5316bebe3edd909d34657",
+  "previous": "6d3b8be2a0be1957f49c1de602239a2d802752f3fec5316bebe3edd909d34657",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1029",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The lensing kernel carries inverse length for dimensionless convergence and contrast. Use the projected density kernel after (11.30), not the probability window of (11.89).",
+  "challenge": "A probability-normalization inference would be unjustified. Use the projected density kernel after (11.30), not the probability window of (11.89).",
+  "premises": {
+   "Observation/section-11-14": {
+    "result": "The distance, power measures and forecast model now retain their separate geometrical and statistical hypotheses. The revised distance model explicitly invokes the null-ray and flux assumptions from §9.4.",
+    "application": "The lensing kernel carries inverse length for dimensionless convergence and contrast. Use the projected density kernel after (11.30), not the probability window of (11.89).",
+    "challenge": "A probability-normalization inference would be unjustified. Use the projected density kernel after (11.30), not the probability window of (11.89).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-134~1": {
+    "body": "11.134 Lensing projection",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-134~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-134~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The projection is along a specified line of sight.",
+    "challenge": "The projection is an angular field rather than one pooled statistic."
+   },
+   "Observation/section-11-134~2": {
+    "body": "A projected convergence can be represented as",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-134~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-134~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The upper limit χ_s indexes the source plane.",
+    "challenge": "Moving the source plane changes the permitted radial integration interval."
+   },
+   "Observation/section-11-134~3": {
+    "body": "〔Observation#273 \\kappa(\\boldsymbol\\theta)=\\int_0^{\\chi_s}W(\\chi)\\,\\delta(\\chi,\\boldsymbol\\theta)\\,d\\chi. \\tag{11.137}〕",
+    "pages": "1029",
+    "formulas": "Observation#273",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-134~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-134~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "In (11.137) the angular direction is held fixed while χ varies. Since contrast is dimensionless, W dχ must be dimensionless. There is no unit-total-mass condition.",
+    "challenge": "For constant δ and W, convergence is Wδχ_s. It need not equal the input contrast."
+   },
+   "Observation/section-11-134~4": {
+    "body": "Kernel, geometry, tracer bias, and nonlinear evolution belong to the forward model.",
+    "pages": "1029",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-134~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-134~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The geometry and the map from matter contrast to tracer data are separate inputs to a physical lensing prediction.",
+    "challenge": "A foreground at a location where W vanishes is invisible to this projection even if its local contrast is high."
+   }
+  }
+ },
+ "Observation/section-11-142": {
+  "unit": "Observation/section-11-142",
+  "current": "a4a5b4d9fb3a63091dabe6d94a26232d692c34066bc2f10bf95a8d6eafb643d4",
+  "previous": "a4a5b4d9fb3a63091dabe6d94a26232d692c34066bc2f10bf95a8d6eafb643d4",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1030",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "Homogeneity and isotropy now jointly justify the indicated scalar argument. The radial reduction was already qualified by isotropy in the argument after (11.42).",
+  "challenge": "The added isotropy condition excludes the anisotropic random-phase counterexample. The radial reduction was already qualified by isotropy in the argument after (11.42).",
+  "premises": {
+   "Observation/section-11-22": {
+    "result": "The window bound, power inversion and finite multipole inequality follow with the stated positivity, homogeneity and common measure conditions. The covariance and normalization used here are fixed by (11.29), before the windowed and angular tests.",
+    "application": "Homogeneity and isotropy now jointly justify the indicated scalar argument. The radial reduction was already qualified by isotropy in the argument after (11.42).",
+    "challenge": "The added isotropy condition excludes the anisotropic random-phase counterexample. The radial reduction was already qualified by isotropy in the argument after (11.42).",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-142~1": {
+    "body": "11.142 Two-point statistic",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-142~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-142~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The focus is the two-point moment of a real contrast.",
+    "challenge": "This is a radial rather than vector-indexed function."
+   },
+   "Observation/section-11-142~2": {
+    "body": "For a statistically homogeneous and isotropic real contrast with finite second moment,",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-142~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-142~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A finite second moment bounds absolute cross products by Cauchy–Schwarz. Homogeneity removes the choice of origin.",
+    "challenge": "A random field cos(k x₁+Φ) with uniform phase is homogeneous but gives correlation cos(k r₁)/2. This fails the new isotropy condition."
+   },
+   "Observation/section-11-142~3": {
+    "body": "〔Observation#279 \\xi(r)=\\langle\\delta(\\mathbf x)\\delta(\\mathbf x+\\mathbf r)\\rangle. \\tag{11.142}〕",
+    "pages": "1030",
+    "formulas": "Observation#279",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-142~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-142~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Under isotropy rotations take any displacement to another of equal magnitude, so the moment in (11.142) depends on r alone.",
+    "challenge": "At r=0 the expression reduces to the second moment, nonnegative by reality. It need not be one."
+   },
+   "Observation/section-11-142~4": {
+    "body": "Tracer selection and bias affect comparison with observation.",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-142~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-142~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "A selected tracer field may have a different two-point law from the underlying density.",
+    "challenge": "Replacing the field by a tracer bδ scales its auto-correlation by b²."
+   }
+  }
+ },
+ "Observation/section-11-147": {
+  "unit": "Observation/section-11-147",
+  "current": "51eab5f5cf07a266505bb54e87d2ae1267445638611576514d4893d8a1fdbb04",
+  "previous": "51eab5f5cf07a266505bb54e87d2ae1267445638611576514d4893d8a1fdbb04",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1031",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The ordered cross-power retains conjugation on the second observable. The harmonic average at (11.43) supplies the meaning of the m subscript.",
+  "challenge": "Correlated nuisance modes can pass the raw comparison. The harmonic average at (11.43) supplies the meaning of the m subscript.",
+  "premises": {
+   "Observation/section-11-22": {
+    "result": "The window bound, power inversion and finite multipole inequality follow with the stated positivity, homogeneity and common measure conditions. The covariance and normalization used here are fixed by (11.29), before the windowed and angular tests.",
+    "application": "The ordered cross-power retains conjugation on the second observable. The harmonic average at (11.43) supplies the meaning of the m subscript.",
+    "challenge": "Correlated nuisance modes can pass the raw comparison. The harmonic average at (11.43) supplies the meaning of the m subscript.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-147~1": {
+    "body": "11.147 Cross-correlation discriminator",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-147~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-147~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The target is a finite angular cross-statistic.",
+    "challenge": "A cross-correlation is a possible test input, not a unique diagnosis."
+   },
+   "Observation/section-11-147~2": {
+    "body": "Two mapped observables can be compared through",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-147~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-147~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The two observables are assumed to have compatible multipole indexing.",
+    "challenge": "Different masks can make nominally equal ℓ labels incomparable without transfer correction."
+   },
+   "Observation/section-11-147~3": {
+    "body": "〔Observation#286 C_{XY}(\\ell)=\\langle X_{\\ell m}Y^*_{\\ell m}\\rangle_m. \\tag{11.147}〕",
+    "pages": "1031",
+    "formulas": "Observation#286",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-147~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-147~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Summing X_{ℓm}Y*_{ℓm} over m and dividing by 2ℓ+1 gives (11.147). Exchanging the observations conjugates the result.",
+    "challenge": "For X=Y it is the arithmetic mean of nonnegative squared moduli. For Y=−X it changes sign as expected."
+   },
+   "Observation/section-11-147~4": {
+    "body": "Masks, noise, transfer functions, and chance correlation must be included.",
+    "pages": "1031",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-147~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-147~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Selection masks and noise can correlate modes independently of the physical signal.",
+    "challenge": "A shared survey artifact can make X and Y highly correlated with no common astronomical signal."
+   }
+  }
+ },
+ "Observation/section-11-143": {
+  "unit": "Observation/section-11-143",
+  "current": "c10a4d143fd9d53f3c97241bc9cd72da0d0ba5b35257ccdaea85a76f9907ba52",
+  "previous": "c10a4d143fd9d53f3c97241bc9cd72da0d0ba5b35257ccdaea85a76f9907ba52",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1030",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "No substitution of the logarithmic spectrum occurs. The explicit cross-reference to (11.90) fixes the Fourier convention and units of the dimensionful P.",
+  "challenge": "Fourier normalization agrees across (11.29), (11.90) and (11.143). The explicit cross-reference to (11.90) fixes the Fourier convention and units of the dimensionful P.",
+  "premises": {
+   "Observation/section-11-79": {
+    "result": "The three-dimensional spectrum is a volume and the covariance is Fourier diagonal. Use (11.29) and the inverse transform convention in (11.41) for one dimensionless contrast.",
+    "application": "No substitution of the logarithmic spectrum occurs. The explicit cross-reference to (11.90) fixes the Fourier convention and units of the dimensionful P.",
+    "challenge": "Fourier normalization agrees across (11.29), (11.90) and (11.143). The explicit cross-reference to (11.90) fixes the Fourier convention and units of the dimensionful P.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-143~1": {
+    "body": "11.143 Power spectrum",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-143~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-143~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "This is auto-power of the spatial contrast.",
+    "challenge": "The name P does not indicate probability here."
+   },
+   "Observation/section-11-143~2": {
+    "body": "For a statistically homogeneous and isotropic dimensionless contrast, 〔Observation#389 P(k)〕 here denotes the spectrum in volume units of (11.90). The Fourier covariance of the contrast is",
+    "pages": "1030",
+    "formulas": "Observation#389",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-143~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-143~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "P(k) denotes the spectrum of the same field on both Fourier factors.",
+    "challenge": "Using dimensionless logarithmic power directly would lose volume dimensions."
+   },
+   "Observation/section-11-143~3": {
+    "body": "〔Observation#280 \\langle\\delta(\\mathbf k)\\delta^*(\\mathbf k')\\rangle=(2\\pi)^3\\delta_D(\\mathbf k-\\mathbf k')P(k). \\tag{11.143}〕",
+    "pages": "1030",
+    "formulas": "Observation#280",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-143~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-143~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The covariance is proportional to δ_D(k−k′) because of conjugation. With the adopted Fourier volume normalization its coefficient is (2π)³P(k), as in (11.90).",
+    "challenge": "With the second factor conjugated, δ_D(k+k′) would violate translation invariance for nonzero modes. The minus sign on page 1017 is correct."
+   },
+   "Observation/section-11-143~4": {
+    "body": "Initial conditions, transfer, nonlinear evolution, and survey windows remain required.",
+    "pages": "1030",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-143~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-143~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Observed spectra include selection and transfer effects that are independent inputs to the comparison.",
+    "challenge": "A finite survey window can mix Fourier modes even for diagonal underlying covariance."
+   }
+  }
+ },
+ "Observation/section-11-132": {
+  "unit": "Observation/section-11-132",
+  "current": "3ba8ba547bf348b6ce622842e53152f1cfb140de5c8da0684975202b30697e2d",
+  "previous": "3ba8ba547bf348b6ce622842e53152f1cfb140de5c8da0684975202b30697e2d",
+  "reader": "0e26133cc5f4010359acb535f96e2e4a733b1c03410bc855424c77e474e7324e",
+  "pages": "1028",
+  "proof_origin": "retained inference, inputs rechecked in graph order",
+  "result": "The distance formula is the reference product of comoving distance and redshift loss. The new propagation assumption directly invokes (11.28) with transparent photon transport and the same normalization.",
+  "challenge": "The same flat-branch assumptions now apply to all three distance statements. The new propagation assumption directly invokes (11.28) with transparent photon transport and the same normalization.",
+  "premises": {
+   "Observation/section-11-14": {
+    "result": "The distance, power measures and forecast model now retain their separate geometrical and statistical hypotheses. The revised distance model explicitly invokes the null-ray and flux assumptions from §9.4.",
+    "application": "The distance formula is the reference product of comoving distance and redshift loss. The new propagation assumption directly invokes (11.28) with transparent photon transport and the same normalization.",
+    "challenge": "The same flat-branch assumptions now apply to all three distance statements. The new propagation assumption directly invokes (11.28) with transparent photon transport and the same normalization.",
+    "method": "same implication at both endpoints"
+   },
+   "Observation/section-11-77": {
+    "result": "The luminosity distance relation retains both redshift losses. The flat transparent settings and χ(z) are inherited directly from the preceding distance formula.",
+    "application": "The distance formula is the reference product of comoving distance and redshift loss. The new propagation assumption directly invokes (11.28) with transparent photon transport and the same normalization.",
+    "challenge": "The same flat-branch assumptions now apply to all three distance statements. The new propagation assumption directly invokes (11.28) with transparent photon transport and the same normalization.",
+    "method": "same implication at both endpoints"
+   }
+  },
+  "changes_in_support": [],
+  "consumer_tests": {},
+  "passages": {
+   "Observation/section-11-132~1": {
+    "body": "11.132 Distance-redshift relation",
+    "pages": "1028",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-132~1"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-132~1",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "The target is luminosity distance.",
+    "challenge": "The expression is not a general opacity law."
+   },
+   "Observation/section-11-132~2": {
+    "body": "In the flat reference model with the propagation assumptions of (11.28),",
+    "pages": "1028",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-132~2"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-132~2",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "On the flat reference branch curvature makes no distinction between comoving radial and transverse lengths.",
+    "challenge": "An opaque screen changes apparent luminosity without changing the line integral, outside the new premise."
+   },
+   "Observation/section-11-132~3": {
+    "body": "〔Observation#271 d_L(z)=(1+z)c\\int_0^z\\frac{dz'}{\\mathrm{ExpRate}(z')}. \\tag{11.135}〕",
+    "pages": "1028",
+    "formulas": "Observation#271",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-132~3"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-132~3",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Substituting (11.87) into (11.88) gives (11.135). The prefactor c gives distance units and the positive redshift factor follows from bolometric flux.",
+    "challenge": "For H=H₀(1+z)^(3/2), integrating gives d_L=2c[(1+z)−√(1+z)]/H₀, with leading slope c/H₀."
+   },
+   "Observation/section-11-132~4": {
+    "body": "Curvature, opacity, lensing, and source calibration can alter inference.",
+    "pages": "1028",
+    "formulas": "",
+    "figures": "",
+    "originals": [
+     "Observation/section-11-132~4"
+    ],
+    "reference": "reader04/proof/052.json#Observation/section-11-132~4",
+    "decisions": [],
+    "route": "carry",
+    "analysis": "Departures in propagation or calibration alter observational inversion independently of the background rate.",
+    "challenge": "Holding H fixed while altering curvature generally changes the transverse distance, confirming the final restriction."
+   }
+  }
+ }
+}

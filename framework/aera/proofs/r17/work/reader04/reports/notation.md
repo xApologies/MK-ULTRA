@@ -1,0 +1,9 @@
+# Printed symbols and protected identities
+
+Private r17 • Reader SHA-256 `5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0`
+
+All 20,660 slots remain. See the restored r17_delta.json for the eleven exact formula differences. Four Transduction entries distinguish a signature from a closure rule (10.189), a particular formation from universal formation (10.215), and two ordered compositions (10.242, 10.267). At p. 2038 (32.133) rejects an implication. The C19 changes concern route layout or conclusions and the numerical and argument corrections at §§34.1825–1827. A simplex vertex is supplied explicitly so its coordinates cannot be mistaken for the physical basis. No standard operation is renamed.
+
+The printed index retains 1,657 names, seven local-notation entries, three source limits and four aliases. Of 12,464 uses, 12,463 were matched. The displaced prose mention of SelfSustain at §10.118 is retired. The new LinkAct explanation at §32.150 distinguishes a threshold on activity from multiplication by the base weight. See names/delta.json, production/selected/review/r17_occurrence_crosswalk.csv and final_names_result.json. Check the revised first contexts and the changed earliest printed locations for HistEnd, ChirGap, RelStatus and FabConn at pp. 866, 867, 1382 and 3309. Their physical page is a locator, not a redefinition. The check found 11,497 text-box hits and 967 outlined mentions on 544 distinct clips.
+
+The six held displays, 117 protected uses and three documentary questions survived unchanged. See reader04/custody-protected.json and logs/finalprotections04.json for the paired text and scope controls. Distinguish this preservation count from the 13 parser exceptions, which include controlled typography and special marks. All three original attachments matched the r16 bytes. The preserved reconstruction ran with its unmodified reserve and authenticated 46 entries. Its success tests the archive, not the current theory.

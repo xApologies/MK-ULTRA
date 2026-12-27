@@ -10,4 +10,8 @@ Embedded source manifests describe their historical research packages and can re
 
 ## Current research update
 
-[Incremental record](publication/current_delta.json) compares the maintained GR/QMO and the cumulative ER33 snapshot with the preceding repository tree. The earlier GR/QMO edition remains available in the parent commit. The public copy uses project-relative source locations. Original and exported digests are recorded separately. The snapshot includes research notes, their finite checks and selected numerical examples. The r19 manuscript, private audit trail, source conversations and intake archives remain offline.
+[Incremental record](publication/current_delta.json) compares the maintained GR/QMO and the cumulative ER33 snapshot with the preceding repository tree. The earlier GR/QMO edition remains available in the parent commit. The public copy uses project-relative source locations. Original and exported digests are recorded separately. The snapshot includes research notes, their finite checks and selected numerical examples. The [subsequent aera update](../framework/aera/README.md) includes the r19 reader and supporting scientific evidence. Source conversations and intake archives remain offline.
+
+## aera reader and research
+
+The [current record](../framework/aera/CURRENT.json) identifies the manuscript, graph, reader indexes and follow-up research. [The editable crosswalk](../framework/aera/r19/SOURCES.csv) distinguishes original and portable bytes. [The research map](../framework/aera/sources/README.md) explains historical placements and the remaining source limits. The previous incremental record describes its own commit. The live payload manifest includes the later update.

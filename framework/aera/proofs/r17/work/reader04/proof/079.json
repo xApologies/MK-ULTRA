@@ -1,0 +1,2408 @@
+{
+ "C01/section-16-322": {
+  "unit": "C01/section-16-322",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1434",
+  "input_hash": "493ee880066a5f170ed7ea7ce49ea76f2fa3de1b198533da1729cb724324b2e3",
+  "current": "493ee880066a5f170ed7ea7ce49ea76f2fa3de1b198533da1729cb724324b2e3",
+  "graph": "ebc642f1557d294a0fa6c8dccf7f4366e160753d9547956d38b43baaed9e397b",
+  "conclusion": "Single values, sets, unresolved labels and undefined inputs stay distinct.",
+  "stress_test": "The overlap case is well typed.",
+  "archive": {
+   "analysis": "r16/0c409261c7e959230ee94afbbbc38a820775480b67ac04b45f00adb7887391c3.json",
+   "challenge": "r16/6f63e54f02623e5c3dbab96e76277ee45be44731ecfb9d614858351a588f8218.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [
+   "C01/section-16-87",
+   "C01/section-16-260",
+   "C01/section-16-323",
+   "C01/section-16-324",
+   "C01/section-16-325"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-322~1": {
+    "body": "16.322 Context",
+    "page": "1434",
+    "body_sha256": "2e230a7a40cdac1eab5516d04cdfdef0787ee0765f7e6446067cc515a85c16f3",
+    "originals": [
+     "C01/section-16-322~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This section binds the reference frames.",
+    "challenge": "No frame-independent classification is required.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-322~2": {
+    "body": "Let S and L denote speaker and listener reference contexts with accessible boundary neighborhoods 〔C01#491 B_S〕 and 〔C01#492 B_L〕 . Let x be an addressed occurrence. Choose a convention for the boundary-reference resolver before evaluating it.",
+    "page": "1434",
+    "body_sha256": "0cf0ccaf820f067858d68cec081a5b253791e67b64237c0812bc6262690b8f94",
+    "originals": [
+     "C01/section-16-322~2"
+    ],
+    "formulas": "C01#491 C01#492",
+    "figures": "",
+    "applied": [],
+    "analysis": "S and L index boundary neighborhoods for classifying the same addressed occurrence x.",
+    "challenge": "An empty speaker region still allows listener-only classification.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-322~3": {
+    "body": "Under the single-label convention, BoundaryKind S,L maps addressed occurrences partially into {KA, SA, A, DO}. Under the candidate-set convention it maps them partially into the power set of {KA, SA, A, DO}.",
+    "page": "1434",
+    "body_sha256": "2e71cfd08fc6866f31b49c184e1b2482694002e1b34223849b617c20b8d53e2c",
+    "originals": [
+     "C01/section-16-322~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A partial function into four labels returns at most one label at an input. A partial function into their power set may report several.",
+    "challenge": "The set {KA,SA} is not a member of the four-label codomain. It is a legitimate power-set output.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-322~4": {
+    "body": "The source glosses are: KA within/near speaker boundary; SA within/near listener boundary; A outside both; DO unresolved/question-boundary.",
+    "page": "1434",
+    "body_sha256": "61c10e6fb35ae825484236e264fcd829a89031a6aba0fc284f571e57badbd2f8",
+    "originals": [
+     "C01/section-16-322~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The stated KA, SA and A concern membership in the near-speaker, near-listener or neither zones. DO flags an unresolved question.",
+    "challenge": "A question about a position does not imply A, which asserts exclusion from both neighborhoods.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-322~5": {
+    "body": "An occurrence near both boundaries can have the candidate set {KA, SA}. A single-label result in that case needs a resolution rule. DO is an explicit unresolved label, which can also be a member of a candidate set. An undefined input has no output. The choice of convention and the policy for overlap, DO and undefined inputs remain open unless supplied.",
+    "page": "1434",
+    "body_sha256": "aef576b2e068da6b1850cfd998f5e08edf1959f36a96659def8395688187cd69",
+    "originals": [
+     "C01/section-16-322~5"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "At an overlap both positive membership tests can hold. A set retains both. A single label then needs a policy or the resolver remains partial. DO is a possible defined response.",
+    "challenge": "The empty set, a singleton containing DO and undefinedness are three different outcomes. No policy identifying them is stipulated.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-291": {
+  "unit": "C01/section-16-291",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1428",
+  "input_hash": "4ce889be717fb4462640223481fa5b41013a920328d85b945204f4d6093bbb70",
+  "current": "6e451150e1449e87e135354032e8bb7a6318f2a1b4e940456b70a1f052748965",
+  "graph": "7468c418664e2e131403803f1953eb2c82609928829786542dd8165444ebc3a5",
+  "conclusion": "N9 denies entailment from the stated antecedent. The outline retains that logical direction. Transport can permute a finite set of witnesses without assigning any complex phase to them.",
+  "stress_test": "Test the implication without an additional identification or realization rule. Transport can permute a finite set of witnesses without assigning any complex phase to them.",
+  "archive": {
+   "analysis": "r16/28328af5923d14d681a00f99c9e06d80270b1a8014c3e037afc3e18720d2e32e.json",
+   "challenge": "r16/4f8405f086053febdf9cb4cdd56f8c346d3377d8192a4cf14d34421325df0eed.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [
+   "C01/section-16-269"
+  ],
+  "transfer": null,
+  "notes": {
+   "T06-07-030": {
+    "reason": "N9 denies entailment from the stated antecedent. The outline retains that logical direction. Transport can permute a finite set of witnesses without assigning any complex phase to them.",
+    "challenge": "Test the implication without an additional identification or realization rule. Transport can permute a finite set of witnesses without assigning any complex phase to them.",
+    "disposition": "repaired",
+    "location": "atlas/reviews.json"
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "C01/section-16-291~1": {
+    "body": "16.291 Rejected implication N9 --- Provenance Holonomy ⇒ Quantum Phase",
+    "page": "1428",
+    "body_sha256": "c12c0b77ab572fdb184d3af1a9da860b68a180d3bba024a7abab57317dbe4775",
+    "originals": [
+     "C01/section-16-291~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "T06-07-030"
+    ],
+    "analysis": "N9 denies entailment from the stated antecedent. The outline retains that logical direction. Transport can permute a finite set of witnesses without assigning any complex phase to them.",
+    "challenge": "Test the implication without an additional identification or realization rule. Transport can permute a finite set of witnesses without assigning any complex phase to them.",
+    "route": "no_inference"
+   },
+   "C01/section-16-291~2": {
+    "body": "Rejected by Fusion R09 / Holonomy discipline. Transport can permute a finite set of witnesses without assigning any complex phase to them.",
+    "page": "1428",
+    "body_sha256": "0235883a07180ee5a1dd382231b9afdfee4e2cd81f039736b530fa9caaab5426",
+    "originals": [
+     "C01/section-16-291~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "T06-07-030"
+    ],
+    "analysis": "N9 denies entailment from the stated antecedent. The outline retains that logical direction. Transport can permute a finite set of witnesses without assigning any complex phase to them.",
+    "challenge": "Test the implication without an additional identification or realization rule. Transport can permute a finite set of witnesses without assigning any complex phase to them.",
+    "route": "technical"
+   }
+  }
+ },
+ "C01/section-16-293": {
+  "unit": "C01/section-16-293",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1428 1429",
+  "input_hash": "553a580b670a6fb12e0f453195f6363755f4483214f9b1b227bc8ea71398d49c",
+  "current": "17eac38df2ee0da563412762e0ffc421c0d41bafca5652059ecf68bdf50b06ab",
+  "graph": "5032fde6d7ed58785af8b1a0e604ad759dab571c32a13902399dcccecdc9db82",
+  "conclusion": "N11 denies entailment from the stated antecedent. The outline retains that logical direction. A terminating diamond has one final vertex and two ordered paths through distinct intermediate vertices. See §16.181 and (34.94).",
+  "stress_test": "Test the implication without an additional identification or realization rule. A terminating diamond has one final vertex and two ordered paths through distinct intermediate vertices. See §16.181 and (34.94).",
+  "archive": {
+   "analysis": "r16/e882bd7351cfa84f04c349934b689937debf66e68c12bbe915b9afe54a61f3ee.json",
+   "challenge": "r16/0d8e6bbf6ee9f8d93980e8742fb4849c68a2d6910095df0cbf1088811f7b81b9.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [],
+  "transfer": null,
+  "notes": {
+   "T06-07-032": {
+    "reason": "N11 denies entailment from the stated antecedent. The outline retains that logical direction. A terminating diamond has one final vertex and two ordered paths through distinct intermediate vertices. See §16.181 and (34.94).",
+    "challenge": "Test the implication without an additional identification or realization rule. A terminating diamond has one final vertex and two ordered paths through distinct intermediate vertices. See §16.181 and (34.94).",
+    "disposition": "repaired",
+    "location": "atlas/reviews.json"
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "C01/section-16-293~1": {
+    "body": "16.293 Rejected implication N11 --- Carrier Confluence ⇒ History Confluence",
+    "page": "1428",
+    "body_sha256": "dd7c2a67f93baf3d319d6438259ef30d1940423d8bdf514934ea0df5a5febaf4",
+    "originals": [
+     "C01/section-16-293~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "T06-07-032"
+    ],
+    "analysis": "N11 denies entailment from the stated antecedent. The outline retains that logical direction. A terminating diamond has one final vertex and two ordered paths through distinct intermediate vertices. See §16.181 and (34.94).",
+    "challenge": "Test the implication without an additional identification or realization rule. A terminating diamond has one final vertex and two ordered paths through distinct intermediate vertices. See §16.181 and (34.94).",
+    "route": "no_inference"
+   },
+   "C01/section-16-293~2": {
+    "body": "Rejected by Fusion R10. A terminating diamond has one final vertex and two ordered paths through distinct intermediate vertices. See §16.181 and (34.94).",
+    "page": "1428",
+    "body_sha256": "0178d198980ccc01a5db7426af22162ac5aecca67f9892ebbe390a05b73b3583",
+    "originals": [
+     "C01/section-16-293~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "T06-07-032"
+    ],
+    "analysis": "N11 denies entailment from the stated antecedent. The outline retains that logical direction. A terminating diamond has one final vertex and two ordered paths through distinct intermediate vertices. See §16.181 and (34.94).",
+    "challenge": "Test the implication without an additional identification or realization rule. A terminating diamond has one final vertex and two ordered paths through distinct intermediate vertices. See §16.181 and (34.94).",
+    "route": "technical"
+   },
+   "C01/section-16-293~3": {
+    "body": "Figure 16.56. Rejected implication N11 — Carrier Confluence ⇒ History Confluence. Two different ordered paths reach the same endpoint. This finite counterexample distinguishes an endpoint label, an ordered history and the retained history trace; equality of readout is not history confluence. Conditions: The displayed path carrier is a finite directed graph; Distinct intermediate vertices represent distinct records. Source-scoped semantic/typed diagram. §16.293",
+    "page": "1429",
+    "body_sha256": "c90a0bf5b601e64ee89c4fdf98bfefb2a15179043217d6ea2a9763d458a03024",
+    "originals": [
+     "C01/section-16-293~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0082",
+    "applied": [
+     "T06-07-032"
+    ],
+    "analysis": "N11 denies entailment from the stated antecedent. The outline retains that logical direction. A terminating diamond has one final vertex and two ordered paths through distinct intermediate vertices. See §16.181 and (34.94).",
+    "challenge": "Test the implication without an additional identification or realization rule. A terminating diamond has one final vertex and two ordered paths through distinct intermediate vertices. See §16.181 and (34.94).",
+    "route": "technical"
+   }
+  }
+ },
+ "C01/section-16-295": {
+  "unit": "C01/section-16-295",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1429",
+  "input_hash": "483189a1fdb72200508b578b1513b373c7973bd933a1e751cfdd26c2cd0e97d8",
+  "current": "5bb038cd6d9b54fcb4549e5dfe68ef37196888d91a66e486000f0091c15d4da1",
+  "graph": "eadc027177571d61cb1df9ee6f87dc638fc0b26e9ff89f15631486913a71d487",
+  "conclusion": "N13 is a rejected implication. Giving a grammar fixes allowable expressions, whereas a realization requires contextual types and maps.",
+  "stress_test": "One formal unary symbol can act as identity or a constant on a two-element carrier when no axiom constrains its value.",
+  "archive": {
+   "analysis": "r16/95aef63a003e948e7ca6a52e7b824c04dfb4ca092e9670668125ae40580bb421.json",
+   "challenge": "r16/c796c351ec409936c388671f282fbb0c3a3872ee87d46719a298906a4d2b1215.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [],
+  "transfer": null,
+  "notes": {
+   "atlas/units.json": {
+    "reason": "N13 is a rejected implication. Giving a grammar fixes allowable expressions, whereas a realization requires contextual types and maps.",
+    "challenge": "One formal unary symbol can act as identity or a constant on a two-element carrier when no axiom constrains its value."
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "C01/section-16-295~1": {
+    "body": "16.295 Rejected implication N13 --- Genesis Grammar ⇒ Unique Conventional Mathematics",
+    "page": "1429",
+    "body_sha256": "3267968cdd97d40b22cfd8ae8249bddd0e2353d840185eede3fa3ae91a2d385b",
+    "originals": [
+     "C01/section-16-295~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "atlas/units.json"
+    ],
+    "analysis": "N13 is a rejected implication. Giving a grammar fixes allowable expressions, whereas a realization requires contextual types and maps.",
+    "challenge": "One formal unary symbol can act as identity or a constant on a two-element carrier when no axiom constrains its value.",
+    "route": "no_inference"
+   },
+   "C01/section-16-295~2": {
+    "body": "Rejected. Several roots/operators admit multiple possible mathematical realizations and some remain untyped.",
+    "page": "1429",
+    "body_sha256": "1b08e28a43c39d018692e490205724c9e22dd73b4e62d0c29206ee1a2d129dc2",
+    "originals": [
+     "C01/section-16-295~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "atlas/units.json"
+    ],
+    "analysis": "A bare compositional role can be instantiated as the composition of total endomaps of a set or partial arrows admitted only for some inputs. The operator signature has explicit carrier and conditions slots. An unfilled slot is no uniqueness axiom.",
+    "challenge": "With one set of two points a total identity acts at both points and its proper restriction at one only. Agreement wherever the restricted role applies leaves the other point undecided by mere composition syntax.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   }
+  }
+ },
+ "C01/section-16-296": {
+  "unit": "C01/section-16-296",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1429",
+  "input_hash": "1968ec25a1c1191a7db94b152c6420df2cd6137550a2b4206097b175cffa2661",
+  "current": "2c31370ad2ed9e5bde2d9d8848374cf52b963099d1e39972825908484dc90d5f",
+  "graph": "e9718219a980a221bea0954c747447f799650b2932143e8360acb585dd713736",
+  "conclusion": "N14 is a rejected implication. An invertible change of names transports all judgments and introduces no additional inference rule.",
+  "stress_test": "Renaming both labels of a group of order two leaves an isomorphic group. No historical priority claim follows.",
+  "archive": {
+   "analysis": "r16/cfef80c47d5b3ecd11107f23a0f6de955d340f17df0ac8f88b6e576849357025.json",
+   "challenge": "r16/a048a2e12750e744dbb7fd0d931f6cf0e06974f43cededa18ce53ccee4592785.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [],
+  "transfer": null,
+  "notes": {
+   "atlas/units.json": {
+    "reason": "N14 is a rejected implication. An invertible change of names transports all judgments and introduces no additional inference rule.",
+    "challenge": "Renaming both labels of a group of order two leaves an isomorphic group. No historical priority claim follows."
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "C01/section-16-296~1": {
+    "body": "16.296 Rejected implication N14 --- Genesis Is Proven Novel Because It Has a New Name",
+    "page": "1429",
+    "body_sha256": "56eec6ab71885757d202182bfac21c87e9bb915b9cfd093687f6468c1037107e",
+    "originals": [
+     "C01/section-16-296~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "atlas/units.json"
+    ],
+    "analysis": "N14 is a rejected implication. An invertible change of names transports all judgments and introduces no additional inference rule.",
+    "challenge": "Renaming both labels of a group of order two leaves an isomorphic group. No historical priority claim follows.",
+    "route": "no_inference"
+   },
+   "C01/section-16-296~2": {
+    "body": "Rejected. Novelty requires comparison against existing mathematics and demonstration of nontrivial irreducible structure.",
+    "page": "1429",
+    "body_sha256": "fd900c770ce016d5b0f9f77b5cb166e24363db0667054d32ab56a02e44962a4c",
+    "originals": [
+     "C01/section-16-296~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "atlas/units.json"
+    ],
+    "analysis": "Rename a partial operation without altering the graph of definition or its values. The identity map intertwines the two structures exactly. A proof of structural novelty therefore requires more than a name, with a specified comparison class.",
+    "challenge": "Even an unsuccessful literature search cannot exclude an equivalent presentation with other names. A reduction or obstruction must specify what structure translations preserve.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   }
+  }
+ },
+ "C01/section-16-297": {
+  "unit": "C01/section-16-297",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1429",
+  "input_hash": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+  "current": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+  "graph": "0858dfe770d13fae93a01a72fb7f8d4ebb1cd4096a527899fe2c775dd877123f",
+  "conclusion": "Seven named roles are recoverable.",
+  "stress_test": "The seven roles do not exhaust every root.",
+  "archive": {
+   "analysis": "r16/9c76ac9790c3d43729486777365052017a3bdc575d54fa8d4f0eb36d8814b06d.json",
+   "challenge": "r16/4ad10e8171f58918a5f19bf55eff845b35f7e84c40f46d91d8076184740fb827.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [
+   "C01/section-16-299",
+   "C01/section-16-302",
+   "C01/section-16-305",
+   "C01/section-16-308",
+   "C01/section-16-311",
+   "C01/section-16-314",
+   "C01/section-16-317",
+   "C01/section-16-320"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-297~1": {
+    "body": "16.297 09 OPERATOR FORMALISM",
+    "page": "1429",
+    "body_sha256": "b8e1572c735eb892faa55a2fd659044719bbdf281d1a0a84aa6c7ced4308f424",
+    "originals": [
+     "C01/section-16-297~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The internal number 09 marks the operator source.",
+    "challenge": "The heading does not create a new operation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-297~2": {
+    "body": "The source archive supplies seven canonical Architect/Rosetta operators. Genesis does not assign a single global operator type to their glyphs. Instead each operator is an indexed role family with signatures recovered per context.",
+    "page": "1429",
+    "body_sha256": "82a07069c3dd9344db329af2d4f63121993b99e76ae729775067c391652d8060",
+    "originals": [
+     "C01/section-16-297~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The source lists AR, VE, TAL, REDIST, DESTAB, TOR and NOR. These name roles to instantiate at given contexts, so a shared spelling can occur with different carriers.",
+    "challenge": "Counting KOR as an eighth conflicts with its explicit exclusion from the Rosetta list.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-321": {
+  "unit": "C01/section-16-321",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1434",
+  "input_hash": "2ff4cdd97d1ef978a89a7be73e7de43eab314bad9cf072d9ad57cd74b6280097",
+  "current": "2ff4cdd97d1ef978a89a7be73e7de43eab314bad9cf072d9ad57cd74b6280097",
+  "graph": "d370cf6a52ad082b01fbf920879b850b99c670a355cf3f19991b0139066fd64e",
+  "conclusion": "KOR is a root without an automatic operator type.",
+  "stress_test": "The vocabulary does not identify an operation.",
+  "archive": {
+   "analysis": "r16/74c1317312ce0153bfc03706ef36d585dbc3fee07dc71469eff1cd8107153034.json",
+   "challenge": "r16/bd7f2319409b0dd8283418cefcab4db6cc01112635979a43cfe6e21e73d0e0e0.json"
+  },
+  "premise_intersection": [],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {},
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-321~1": {
+    "body": "16.321 KOR / realization",
+    "page": "1434",
+    "body_sha256": "b936875ee7546969664eae125bcc65f503c34631b2b3886783c9eef4d021de8e",
+    "originals": [
+     "C01/section-16-321~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Realization is one reading of KOR.",
+    "challenge": "Collapse and realization need not denote a physical measurement.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-321~2": {
+    "body": "KOR (collapse/realization) is semantically central but is not one of the seven Rosetta glyph operators in the addendum. Genesis therefore treats KOR as a root/relationship class whose mathematical instances must be typed separately. This prevents “collapse” from being silently identified with measurement, quotient, limit, projection, or dynamical singularity.",
+    "page": "1434",
+    "body_sha256": "421f8ce4c29bf2c3a88ff65a35db10c53639c653dc8e362fa549739f51718e5b",
+    "originals": [
+     "C01/section-16-321~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The seven names in the operator atlas are inherit, propagate, stabilize, redistribute, destabilize, close and normalize. KOR is absent there and occurs explicitly in the root inventory.",
+    "challenge": "Treating CLOSE as KOR because both allow closure readings would conflate a listed glyph with a root.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-321~3": {
+    "body": "Genesis borrows Japanese-like this/that/over-there/question logic but expresses it through boundaries. This is not cosmetic deixis; it changes how reference is typed.",
+    "page": "1434",
+    "body_sha256": "f0b3c1799f789a8fdb6bfd2cedf18e1632ca0cfb5e28a0bc1b628fb0e1d00e11",
+    "originals": [
+     "C01/section-16-321~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The demonstrative analogy motivates a boundary-indexed interpretation rather than a cross-language mathematical identity.",
+    "challenge": "The analogy provides no theorem about Japanese grammar. The operational claim is the subsequent resolver dependence.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-294": {
+  "unit": "C01/section-16-294",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1429",
+  "input_hash": "8daf1865b8c829e3ebb05801e393543dc251d1c6bfdf1fa71d760b895666ce9b",
+  "current": "5206789b3bbd4c9e3a6fabb2071fee71a7d7266e7838e11b11c4a96bb25168a6",
+  "graph": "a2c707c8222247058e6bb02a7ae3c36465b07de7587a5db2637a2cb8fda0f190",
+  "conclusion": "N12 is a rejected implication. A historical six-digit order does not specify an action on the six distinct basin labels. The two involutions of §34.917 require their own orderings.",
+  "stress_test": "Reindex two basin labels while keeping the digit string fixed. The action in the fixed label coordinates can change.",
+  "archive": {
+   "analysis": "r16/3e375bf9f43ac6b178f5d74e6bcae05519a74ab907a24c2c6f75469a160bee4c.json",
+   "challenge": "r16/512a72db8b014c70505665fded50e2837fa15e3dff862a8160d4c29174f5a859.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-8"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-8": {
+    "original": "fc3a9cd6f6e28dbd3cb2c66bd0ebe5744247acd5ccbe3d039e1009d5c24d4e1f",
+    "current": "fc3a9cd6f6e28dbd3cb2c66bd0ebe5744247acd5ccbe3d039e1009d5c24d4e1f",
+    "signature": "e910a918607c1d75f0d9b3487c6bd830be3f781d8b927c4fe4fcc95f8a4153fc",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {
+   "atlas/units.json": {
+    "reason": "N12 is a rejected implication. A historical six-digit order does not specify an action on the six distinct basin labels. The two involutions of §34.917 require their own orderings.",
+    "challenge": "Reindex two basin labels while keeping the digit string fixed. The action in the fixed label coordinates can change."
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "C01/section-16-294~1": {
+    "body": "16.294 Rejected implication N12 --- Historical 142857 Cipher ⇒ Current C6 Basin Cycle",
+    "page": "1429",
+    "body_sha256": "c2b9d1d302da95752d1f6a4616e1b41e0a1b8c94744a0c3050760a1879b907bb",
+    "originals": [
+     "C01/section-16-294~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "atlas/units.json"
+    ],
+    "analysis": "N12 is a rejected implication. A historical six-digit order does not specify an action on the six distinct basin labels. The two involutions of §34.917 require their own orderings.",
+    "challenge": "Reindex two basin labels while keeping the digit string fixed. The action in the fixed label coordinates can change.",
+    "route": "no_inference"
+   },
+   "C01/section-16-294~2": {
+    "body": "Rejected. The historical digit pattern belongs to the surrounding grammar. It supplies no cyclic order of the six Road basins, so neither a basin-to-root correspondence nor a gauge generator may be inferred from that proposed cycle.",
+    "page": "1429",
+    "body_sha256": "5aa993ad5592c54391d5f5a478dfa1d261f4e56fb72a78698b2d6e649b0885de",
+    "originals": [
+     "C01/section-16-294~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "atlas/units.json"
+    ],
+    "analysis": "Six symbols and a length-six repetend can be aligned by many bijections. The digit successor relation changes under conjugation by an arbitrary relabeling. Without a distinguished alignment the labels do not inherit a cycle, much less Lie-algebraic structure.",
+    "challenge": "A six-cycle would determine two neighbors for each site. Swapping adjacent labels changes which neighbors a chosen third site sees yet preserves all six names. No root normalization or commutator fixes that ambiguity here.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   }
+  }
+ },
+ "C01/section-16-292": {
+  "unit": "C01/section-16-292",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1428",
+  "input_hash": "1b736cdea50d2783b5489c556c7d8a0d62d0949977aad554c4476afadbd33828",
+  "current": "8420e45355076b1ca668e25e821b7b2b6b0256be1ec192974530ecf5b98549cb",
+  "graph": "0828b6e549d8bf19f832bd88d74cd71b84c57f349f6e359a287f344bfb9292ed",
+  "conclusion": "N10 denies entailment from the stated antecedent. The outline retains that logical direction. An external relation between sites can coexist with an empty interpreted state at their interface.",
+  "stress_test": "Test the implication without an additional identification or realization rule. An external relation between sites can coexist with an empty interpreted state at their interface.",
+  "archive": {
+   "analysis": "r16/80418c34a79d3002dd5333be7b06f69fb359a5efd23af10e224b496e991ca72b.json",
+   "challenge": "r16/636fa163f44fae0fc8d488762873e08845d1518ec2c2904c95c9d93ba8709836.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-126"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-126": {
+    "original": "6243f4ff6c7b254142633f77b5244df14fad5fc3d22f7d2ece1fe30ba4443e5a",
+    "current": "6243f4ff6c7b254142633f77b5244df14fad5fc3d22f7d2ece1fe30ba4443e5a",
+    "signature": "01d753121881dfc0acd26072cce717319b39ad7a4f32945a883c4a440353bd6e",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {
+   "T06-07-031": {
+    "reason": "N10 denies entailment from the stated antecedent. The outline retains that logical direction. An external relation between sites can coexist with an empty interpreted state at their interface.",
+    "challenge": "Test the implication without an additional identification or realization rule. An external relation between sites can coexist with an empty interpreted state at their interface.",
+    "disposition": "repaired",
+    "location": "atlas/reviews.json"
+   }
+  },
+  "questions": {},
+  "method": "current proof",
+  "passages": {
+   "C01/section-16-292~1": {
+    "body": "16.292 Rejected implication N10 --- Empty Interface Contains Relational Fusion Matter",
+    "page": "1428",
+    "body_sha256": "6b2fc5b03ab27f79eade1b23b15267e282d40a524aface51959b826cef047b32",
+    "originals": [
+     "C01/section-16-292~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "T06-07-031"
+    ],
+    "analysis": "N10 denies entailment from the stated antecedent. The outline retains that logical direction. An external relation between sites can coexist with an empty interpreted state at their interface.",
+    "challenge": "Test the implication without an additional identification or realization rule. An external relation between sites can coexist with an empty interpreted state at their interface.",
+    "route": "no_inference"
+   },
+   "C01/section-16-292~2": {
+    "body": "Rejected by Fusion R05. Here emptiness concerns the interpreted state at the interface. The interface carrier has one point linking the two designated sites. Their ordered pair belongs to an external relation, not to the empty set. An empty interface carrier would impose no site identification.",
+    "page": "1428",
+    "body_sha256": "384a45ea3cb8007f46c1c02b155e9e51382295c5962e51f3c72b14ea88243275",
+    "originals": [
+     "C01/section-16-292~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [
+     "T06-07-031"
+    ],
+    "analysis": "For interface J={j}, the two maps pick sites a* and b* in tagged carriers. The relation generated by (a*,b*) identifies those sites. Applying the interpretation to their agreed null label still yields ∅. With J=∅ the image of the span supplies zero pairs.",
+    "challenge": "Take singletons on both sides. With J empty the coproduct has two sites; with the two maps from {j} the quotient has one. In neither case can a nonempty pair be an element of ∅.",
+    "use": "Read with the current unit transfer and tests",
+    "route": "technical"
+   }
+  }
+ },
+ "C01/section-16-299": {
+  "unit": "C01/section-16-299",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1429",
+  "input_hash": "645090c325720b156cc40bb0eb926edfc5071d94fc0c0936f092f5ca7ef42ef0",
+  "current": "645090c325720b156cc40bb0eb926edfc5071d94fc0c0936f092f5ca7ef42ef0",
+  "graph": "30da57a53ad68910539aa8f6a7e3f0ac8396ad743c444aa88c4afebf769b8885",
+  "conclusion": "Continuity adjacency is the relevant data. Inheritance is one of the seven declared roles.",
+  "stress_test": "Source mark and role are aligned. Inheritance is one of the seven declared roles.",
+  "archive": {
+   "analysis": "r16/70c3cf76ce567215db9c1adb1d1e3d37516aa2d3a54ead3e044c2b61b118f8af.json",
+   "challenge": "r16/819f78e8f0abe18d6a3e65a1d099e614ff25da412eace49d79aa737d0ed15b90.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-297"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-297": {
+    "original": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "current": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "signature": "0858dfe770d13fae93a01a72fb7f8d4ebb1cd4096a527899fe2c775dd877123f",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-300"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-299~1": {
+    "body": "16.299 OP-AR — INHERIT",
+    "page": "1429",
+    "body_sha256": "68cd1126fe323c9b96fd141e70924816b886580591fb876ecbe304a7a2a04050",
+    "originals": [
+     "C01/section-16-299~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "OP-AR is the inheritance entry.",
+    "challenge": "The AR code is distinct from the ARKA token.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-299~2": {
+    "body": "Architect glyph: .· Source role: preserve prior continuity adjacency during recursive stage propagation.",
+    "page": "1429",
+    "body_sha256": "35faa86d6210ec4084a3c57fbf2c60f3756886f5998834658bbf2330006299e6",
+    "originals": [
+     "C01/section-16-299~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The low-high pair is retained. Its role requires preservation of prior continuity adjacency through recursive propagation.",
+    "challenge": "Preserving edges need not preserve nonedges. The role states no induced graph isomorphism.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-302": {
+  "unit": "C01/section-16-302",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1430 1431",
+  "input_hash": "d58d8ad0ad668b5833c72d32b96b285e73ba5015e6f5d7754b393b623f2417f8",
+  "current": "d58d8ad0ad668b5833c72d32b96b285e73ba5015e6f5d7754b393b623f2417f8",
+  "graph": "377692ede7851809c73ee77ccb7d3fc28b6f87b3c5d21ac84205ed5597fe515d",
+  "conclusion": "Propagation is distinguished from inheritance. Traversal is the movement role in the native seven.",
+  "stress_test": "The label neither fixes velocity nor a trajectory. Traversal is the movement role in the native seven.",
+  "archive": {
+   "analysis": "r16/b7319f60a334ab220ba23f541d4dfd0b80452f2f17456108724b226cde3dec4c.json",
+   "challenge": "r16/8c8046f1fd11e68ee64ab4f0f604a549944ca4fd27eb3b7603b95e4ab41b8e37.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-297"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-297": {
+    "original": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "current": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "signature": "0858dfe770d13fae93a01a72fb7f8d4ebb1cd4096a527899fe2c775dd877123f",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-303"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-302~1": {
+    "body": "16.302 OP-VE — PROPAGATE",
+    "page": "1430",
+    "body_sha256": "cda97cbde43fdc562b686684acfe25b4cf48e27c87cd54ab33344bbd4d9f45da",
+    "originals": [
+     "C01/section-16-302~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The root code for propagation is VE.",
+    "challenge": "VE is not the VEL field role.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-302~2": {
+    "body": "Architect glyph: ·· Source role: traversal / movement / recursive state advancement.",
+    "page": "1430",
+    "body_sha256": "aee901395230ac051258a48a31a91018a5c51c6cf32a77f1cb13496689a80a72",
+    "originals": [
+     "C01/section-16-302~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The double middle-dot glyph marks movement or state advancement.",
+    "challenge": "Traversal can occur in discrete steps with no continuous parameter.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-302~3": {
+    "body": "Figure 16.58. OP-VE — PROPAGATE. A native language root organizes semantic ancestry, a scoped role and the requirement for a translation witness. Root families are neighborhoods of meaning, not automatic equivalence classes of mathematical objects. Conditions: No universal conventional mathematical type follows from the root name; All translations require explicit scope and a witness. Source-scoped semantic/typed diagram. §16.302",
+    "page": "1431",
+    "body_sha256": "fc5a72f1226f858313efe575a495658023f45f9c290c328bd84b37832ae1ed9f",
+    "originals": [
+     "C01/section-16-302~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0086",
+    "applied": [],
+    "analysis": "The panel places VE above the four requirements including explicit scope and translation. It gives no selection of physical evolution.",
+    "challenge": "The figure’s witness branch would still need a concrete assignment for a stochastic reading.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-305": {
+  "unit": "C01/section-16-305",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1431",
+  "input_hash": "d1443c49b85ea158da63efdd71277e35850f252d248520ba1080865b246e6fe9",
+  "current": "d1443c49b85ea158da63efdd71277e35850f252d248520ba1080865b246e6fe9",
+  "graph": "b4dea38ec78050cf5277b8b6cb30cdbebe778cb1a28441783be87793419df8cd",
+  "conclusion": "Resistance is the assigned role. TAL supplies the lock role in the source formalism.",
+  "stress_test": "The title does not guarantee a mathematical fixed point. TAL supplies the lock role in the source formalism.",
+  "archive": {
+   "analysis": "r16/c6d48dcc779d5cbb273ff810fc389e970a7fb2af663362ab41e4fce65610cef1.json",
+   "challenge": "r16/00f84f6fab742839e0049658461981e58394e7ddf6df01199e313ef7c86b9701.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-297"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-297": {
+    "original": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "current": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "signature": "0858dfe770d13fae93a01a72fb7f8d4ebb1cd4096a527899fe2c775dd877123f",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-306"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-305~1": {
+    "body": "16.305 OP-TAL — STABILIZE",
+    "page": "1431",
+    "body_sha256": "dd781e730b1a7b9af93e8a778f8b57b11167ae6f7e33ea2e8d379bb9bd97d26a",
+    "originals": [
+     "C01/section-16-305~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading identifies stabilization.",
+    "challenge": "TAL denotes an aim, rather than a limit already reached.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-305~2": {
+    "body": "Architect glyph: .°. Source role: drift resistance / inertial lock / persistence retention.",
+    "page": "1431",
+    "body_sha256": "015e14e48e54663c78ecbc87c3107ce6bbf745dd4b3922eebde1752f9129b2ab",
+    "originals": [
+     "C01/section-16-305~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The ring flanked by two low points is the native mark for retaining persistence or resisting drift.",
+    "challenge": "Replacing the low points by higher ones would confuse this token with TOR. Both are correctly lowered.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-308": {
+  "unit": "C01/section-16-308",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1431",
+  "input_hash": "366212dbf9649dcdc22b42d1ec61d48d55d257857d0253cebe890805c7ebd4d0",
+  "current": "366212dbf9649dcdc22b42d1ec61d48d55d257857d0253cebe890805c7ebd4d0",
+  "graph": "0e8ed773556c2f77d1e26c6acaff2d4bef6b9874eee34a14732f9cfd10467f03",
+  "conclusion": "The two mark groups retain one role. The source names a directed occupancy transfer role.",
+  "stress_test": "Redistribution has no automatic conservation theorem. The source names a directed occupancy transfer role.",
+  "archive": {
+   "analysis": "r16/8c84a70fcccde6c7455bdcfcc6f0dce338076b59d5a03fa12d80c48d45b4f58f.json",
+   "challenge": "r16/f1b594a96d0875e0cc5ee9080a07b322a002363c3d2c826d3d99b34f5e7542d2.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-297"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-297": {
+    "original": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "current": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "signature": "0858dfe770d13fae93a01a72fb7f8d4ebb1cd4096a527899fe2c775dd877123f",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-309"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-308~1": {
+    "body": "16.308 OP-REDIST — REDISTRIBUTE",
+    "page": "1431",
+    "body_sha256": "ac2ded94c27888680396e2437c2b9af892b5d58771925661fa15e6f60d387d24",
+    "originals": [
+     "C01/section-16-308~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "REDIST describes redistribution.",
+    "challenge": "The heading identifies one operator despite the split glyph.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-308~2": {
+    "body": "Architect glyph: .·· .° Source role: directed occupancy flow through density-bearing topology.",
+    "page": "1431",
+    "body_sha256": "8c368b5e64b4c69bb95dedeacfaf7ce687d491d90d62111b4fda587edbebaf90",
+    "originals": [
+     "C01/section-16-308~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The printed mark groups correspond to one declared action over a density-bearing topology.",
+    "challenge": "An oriented flow with a sink could lose occupancy. No mass balance is asserted from the role alone.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-311": {
+  "unit": "C01/section-16-311",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1432",
+  "input_hash": "6b95128542dc8b62d717abe8c06e6549999542cc6537a142b4322a2590ebc4bf",
+  "current": "6b95128542dc8b62d717abe8c06e6549999542cc6537a142b4322a2590ebc4bf",
+  "graph": "f3b2752b3080a3c0d8c214f937ab923998717b1e30b0000a0aa5bb6ec6902449",
+  "conclusion": "Failure is a possible branch. The architecture includes a failure role.",
+  "stress_test": "This is not a forced step. The architecture includes a failure role.",
+  "archive": {
+   "analysis": "r16/35da792d354ab6d839ff5dcdab5633a0fd1369dab448e8f51e7296ba459bf925.json",
+   "challenge": "r16/c12ed4a1572f0d79a23443424b94423dd4feb5dd6489466653a02cdf8a79cffa.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-297"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-297": {
+    "original": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "current": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "signature": "0858dfe770d13fae93a01a72fb7f8d4ebb1cd4096a527899fe2c775dd877123f",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-312"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-311~1": {
+    "body": "16.311 OP-DESTAB — DESTABILIZE",
+    "page": "1432",
+    "body_sha256": "08e8ab6f52d3bc09d045c5375391e446350acd2f6ff7fe972435e8dbac81f8f9",
+    "originals": [
+     "C01/section-16-311~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The header distinguishes destabilization.",
+    "challenge": "The prefix distinguishes it from REDIST.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-311~2": {
+    "body": "Architect glyph: ··° ·° Source role: collapse pressure / boundary weakening / continuity failure.",
+    "page": "1432",
+    "body_sha256": "c012616f97a8e59e912e379ea6bba26074d71634c5bcfbe963f4264c192a7046",
+    "originals": [
+     "C01/section-16-311~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The two native ring-ended groups identify weakening or continuity failure in the source.",
+    "challenge": "Pressure may be present without actual collapse. The source lists alternatives rather than equivalence of outcomes.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-314": {
+  "unit": "C01/section-16-314",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1432",
+  "input_hash": "e6b9c6c4456b2db30768bca52bcee9c623e0bb89c223903f38b5e3782321947e",
+  "current": "e6b9c6c4456b2db30768bca52bcee9c623e0bb89c223903f38b5e3782321947e",
+  "graph": "ac88d070578d0d1a2a05369e5f0f78c5222d4d7890157b3ea30a1f2015faa84a",
+  "conclusion": "The ring and middle dots identify TOR. The conventional source list includes a bounded-closure role.",
+  "stress_test": "The source role matches the printed marks. The conventional source list includes a bounded-closure role.",
+  "archive": {
+   "analysis": "r16/a8a67b99cdd3a7fc5343880236cf2704f29b2fd75c8b4f33a0d725c8b47ef60c.json",
+   "challenge": "r16/5da01cac07727d0d268398e3c948cc4df15ac11271609e84a50f54b7d3285657.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-297"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-297": {
+    "original": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "current": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "signature": "0858dfe770d13fae93a01a72fb7f8d4ebb1cd4096a527899fe2c775dd877123f",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-315"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-314~1": {
+    "body": "16.314 OP-TOR — CLOSE",
+    "page": "1432",
+    "body_sha256": "1bf5c60e4af24b75596a81f79bcac26aa5547f6d99d5cfbdff77a08fa8c21619",
+    "originals": [
+     "C01/section-16-314~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "TOR is the closure heading.",
+    "challenge": "TOR is not TAL.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-314~2": {
+    "body": "Architect glyph: ·°· Source role: convergence realization / bounded closure.",
+    "page": "1432",
+    "body_sha256": "2bf01c799b277b6173acef130ea207f1faaaa73094d99cf6650eb342a57a7fea",
+    "originals": [
+     "C01/section-16-314~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The source links the middle-ring notation to bounded closure or realized convergence.",
+    "challenge": "Bounded oscillation need not converge, so the phrase does not establish existence of a limit by boundedness alone.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-317": {
+  "unit": "C01/section-16-317",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1432 1433",
+  "input_hash": "e62c41667524d0903561a2a73d550c86bcc03be7625b6c40334e037030f94c19",
+  "current": "e62c41667524d0903561a2a73d550c86bcc03be7625b6c40334e037030f94c19",
+  "graph": "5de0991b15bfd623b4703e8e549a8e3778b9381c0f7442e59ba9dc3060cec533",
+  "conclusion": "NOR denotes bounded recentering. The marked anchors distinguish this source role.",
+  "stress_test": "No automatic identification with unit norm. The marked anchors distinguish this source role.",
+  "archive": {
+   "analysis": "r16/2078392a2b2dd1bb6db4f56c2db78e6bd3f101e2a2aaf944cedd2ac3c84a7c5f.json",
+   "challenge": "r16/49543d8e247e8f30b482a3947372c6373d72b2a5052c9c1da4e25f69dd131f43.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-297"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-297": {
+    "original": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "current": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "signature": "0858dfe770d13fae93a01a72fb7f8d4ebb1cd4096a527899fe2c775dd877123f",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-318"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-317~1": {
+    "body": "16.317 OP-NOR — NORMALIZE",
+    "page": "1432",
+    "body_sha256": "dedde03a61998712506faf1e0498fecb7a0fbd7cdb55aaaf67a051a958e7066a",
+    "originals": [
+     "C01/section-16-317~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The header names normalization.",
+    "challenge": "The code is NOR rather than AR.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-317~2": {
+    "body": "Architect glyph: ■ .· ■ Source role: anchored continuity rebalance / bounded recentering.",
+    "page": "1432",
+    "body_sha256": "bb0027b625748cf733455e07766746a627269e578fc254db446048e17c65eefa",
+    "originals": [
+     "C01/section-16-317~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The two enclosing squares and central mark pair reproduce the anchored rebalance token.",
+    "challenge": "Centering a distribution differs from scaling its length to one.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-317~3": {
+    "body": "Figure 16.59. OP-NOR — NORMALIZE. A native language root organizes semantic ancestry, a scoped role and the requirement for a translation witness. Root families are neighborhoods of meaning, not automatic equivalence classes of mathematical objects. Conditions: No universal conventional mathematical type follows from the root name; All translations require explicit scope and a witness. Source-scoped semantic/typed diagram. §16.317",
+    "page": "1433",
+    "body_sha256": "7f5677af4cf5f846b44de2ed18484af3c2415490ab9819b02ee1e5e49e4efd27",
+    "originals": [
+     "C01/section-16-317~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0087",
+    "applied": [],
+    "analysis": "The NOR diagram presents ancestry and a translation witness as separate requirements, consistent with operator-specific typing.",
+    "challenge": "The displayed scope branch prevents importing a Euclidean inner product by convention.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-298": {
+  "unit": "C01/section-16-298",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1429",
+  "input_hash": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+  "current": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+  "graph": "0a35126e1b216a3c475e8f444970a8cc502f5600f7bf9e2c42917194061460ca",
+  "conclusion": "The contextual four-tuple is preserved. D6 records endpoints, premise and status. The operator-specific notation instantiates these four positions.",
+  "stress_test": "The schema does not force equal carriers across roles. D6 records endpoints, premise and status. The operator-specific notation instantiates these four positions.",
+  "archive": {
+   "analysis": "r16/5d81b04a156a74888ad271271a1bf97c1249330df8e4e8137b45e8c224d8d37b.json",
+   "challenge": "r16/885701bb2cf962e7b8b9a1145528679eb56bf6d38ebb9335886338918de5e532.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-80"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-80": {
+    "original": "39d81c5ad3bf9c195dbd29eb93d5d5449b17a25df282e9f91ed8aa66080406ed",
+    "current": "39d81c5ad3bf9c195dbd29eb93d5d5449b17a25df282e9f91ed8aa66080406ed",
+    "signature": "447f42570d8c8da51f032c5814f7469d9405e3deb641de72fdd946dfd8a8eb3a",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-300",
+   "C01/section-16-303",
+   "C01/section-16-306",
+   "C01/section-16-309",
+   "C01/section-16-312",
+   "C01/section-16-315",
+   "C01/section-16-318",
+   "C01/section-16-320",
+   "C01/section-16-411",
+   "C01/section-16-412",
+   "C01/section-16-413",
+   "C01/section-16-414",
+   "C01/section-16-415",
+   "C01/section-16-416",
+   "C01/section-16-417"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-298~1": {
+    "body": "16.298 Signature schema",
+    "page": "1429",
+    "body_sha256": "8211de658ed78536154ec99bd4c49a3bc7700815cf4c0aa957c71132b07587c6",
+    "originals": [
+     "C01/section-16-298~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The schema describes typing before evaluation.",
+    "challenge": "A signature is a record rather than an output value.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-298~2": {
+    "body": "For an operator role (written ω in §16.300) and context c, CtxSig specifies the input and output types, conditions of use and status.",
+    "page": "1429",
+    "body_sha256": "5e07ee89b8e7417814efcc1a624d5ba2a48efeb42cb92f042ab1ce44c17946dc",
+    "originals": [
+     "C01/section-16-298~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "For fixed role ω and context c, CtxSig supplies type and applicability data.",
+    "challenge": "Keeping c fixed while changing ω can change the instance.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-298~3": {
+    "body": "CtxSig ( GenOpRole ,c) = ( SigDomain c , SigTarget c , OpPremise c , SigStatus c ). The first two slots play the input and output roles of §16.80. Their carriers depend on the instance.",
+    "page": "1429",
+    "body_sha256": "53c8abf471e73e1dcb2149c0ccaf9f5d104c412c8e57a84ba8420b5f05126f06",
+    "originals": [
+     "C01/section-16-298~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The first two entries SigDomain and SigTarget implement the OpInputType and OpOutType positions of §16.80.",
+    "challenge": "Taking domain and target as fixed global sets would contradict the explicit carrier qualification.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-298~4": {
+    "body": "In this tuple, 〔C01#472 \\mathrm{SigDomain}_c〕 and 〔C01#473 \\mathrm{SigTarget}_c〕 are domain/codomain, 〔C01#474 \\mathrm{OpPremise}_c〕 hypotheses/admissibility, and 〔C01#475 \\mathrm{SigStatus}_c〕 status. A mathematical instance is partial whenever 〔C01#476 \\mathrm{OpPremise}_c〕 does not hold globally.",
+    "page": "1429",
+    "body_sha256": "a56ef25d92ef44de37760b0819a2e9edfeab9d01557ae82b19c59616c8abc3b1",
+    "originals": [
+     "C01/section-16-298~4"
+    ],
+    "formulas": "C01#472 C01#473 C01#474 C01#475 C01#476",
+    "figures": "",
+    "applied": [],
+    "analysis": "OpPremise restricts the admissible input set and SigStatus reports the standing of the instance. If the premise fails somewhere the prescribed action cannot be total on its proposed domain.",
+    "challenge": "If no input satisfies a required condition, the empty partial action is possible where such an instance is admitted. No totality is inferred.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-300": {
+  "unit": "C01/section-16-300",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1430",
+  "input_hash": "a47b6ea60cc66bbb9a69244fe9766c0f13bb1da3f870eacae22c3f4bce4869a6",
+  "current": "a47b6ea60cc66bbb9a69244fe9766c0f13bb1da3f870eacae22c3f4bce4869a6",
+  "graph": "7db04756dfeb0bd7fc10dff09afd1d5769fcfbd9c9cf3e7a54607a78207cbde1",
+  "conclusion": "InheritOp has a partial source type. The signature must be instantiated with the inheritance role.",
+  "stress_test": "No arbitrary operator is installed. The signature must be instantiated with the inheritance role.",
+  "archive": {
+   "analysis": "r16/dccd33a3a2a6a9d20cf215206a12154ef0b1174bde7f61c77d873707e5dfe66f.json",
+   "challenge": "r16/0c5ef6b850572b2e5777da3ce189d89f0c033d1dc40e39fd7d8289625ebe7478.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-298",
+   "C01/section-16-299"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-298": {
+    "original": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "current": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "signature": "0a35126e1b216a3c475e8f444970a8cc502f5600f7bf9e2c42917194061460ca",
+    "application": "stable statement"
+   },
+   "C01/section-16-299": {
+    "original": "645090c325720b156cc40bb0eb926edfc5071d94fc0c0936f092f5ca7ef42ef0",
+    "current": "645090c325720b156cc40bb0eb926edfc5071d94fc0c0936f092f5ca7ef42ef0",
+    "signature": "30da57a53ad68910539aa8f6a7e3f0ac8396ad743c444aa88c4afebf769b8885",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-301"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-300~1": {
+    "body": "16.300 Genesis typing rule",
+    "page": "1430",
+    "body_sha256": "b74b1bf473cedc4ed64c1feb9ae1492bf6700b90a4433fa070edcb71894dd1ad",
+    "originals": [
+     "C01/section-16-300~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The rule governs an instance of OP-AR.",
+    "challenge": "The role label alone is insufficient.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-300~2": {
+    "body": "The role inherit may be instantiated as 〔C01#477 \\mathrm{InheritOp}_c\\colon \\mathrm{SigDomain}_c\\rightharpoonup\\mathrm{SigTarget}_c〕 only after 〔C01#478 \\mathrm{CtxSig}(\\omega,c)〕 is closed. The glyph alone supplies no linearity, continuity, reversibility, probabilistic, unitary, or physical claim.",
+    "page": "1430",
+    "body_sha256": "cbb23ae084a8ce86097fba586dfe80fc3981cd41a87b0acf1c8d5a94218ee82e",
+    "originals": [
+     "C01/section-16-300~2"
+    ],
+    "formulas": "C01#477 C01#478",
+    "figures": "",
+    "applied": [],
+    "analysis": "The InheritOp arrow can be defined only after endpoint types, hypotheses and status are specified for c. An adjacency criterion alone does not supply additional algebraic laws.",
+    "challenge": "An adjacency-preserving map could collapse a triangle to a looped point. The signature cannot guarantee invertibility or unitarity.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-303": {
+  "unit": "C01/section-16-303",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1431",
+  "input_hash": "be6da483ff7a21adfa6a9d073a525d244c8d10f19770b7d05d4f0e47cffdfb1e",
+  "current": "be6da483ff7a21adfa6a9d073a525d244c8d10f19770b7d05d4f0e47cffdfb1e",
+  "graph": "64953ce9718ba3f566172e60834ce810ee6370c2ad51fb901c97483d696a44c6",
+  "conclusion": "The PropOp arrow carries no implied unitary law. Propagation must be interpreted over specified states and admissible steps.",
+  "stress_test": "A partial arrow is appropriate. Propagation must be interpreted over specified states and admissible steps.",
+  "archive": {
+   "analysis": "r16/0c09a5e6335e6baf24a2d9f4a700c786feb3d443477861d418d00398bc4cff32.json",
+   "challenge": "r16/6926a6f998ca499564a2314616002159925637da82d0b600f68dc11a32c8e447.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-298",
+   "C01/section-16-302"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-298": {
+    "original": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "current": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "signature": "0a35126e1b216a3c475e8f444970a8cc502f5600f7bf9e2c42917194061460ca",
+    "application": "stable statement"
+   },
+   "C01/section-16-302": {
+    "original": "d58d8ad0ad668b5833c72d32b96b285e73ba5015e6f5d7754b393b623f2417f8",
+    "current": "d58d8ad0ad668b5833c72d32b96b285e73ba5015e6f5d7754b393b623f2417f8",
+    "signature": "377692ede7851809c73ee77ccb7d3fc28b6f87b3c5d21ac84205ed5597fe515d",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-304"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-303~1": {
+    "body": "16.303 Genesis typing rule",
+    "page": "1431",
+    "body_sha256": "f78ed4f0c12287807f8241c3170632cb4f54ad91078166afd99d33f46e98d4a1",
+    "originals": [
+     "C01/section-16-303~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading applies the instance rule to traversal.",
+    "challenge": "A propagation label may describe several admissible updates before a map is selected.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-303~2": {
+    "body": "The role propagate may be instantiated as 〔C01#479 \\mathrm{PropOp}_c\\colon \\mathrm{SigDomain}_c\\rightharpoonup\\mathrm{SigTarget}_c〕 only after 〔C01#480 \\mathrm{CtxSig}(\\omega,c)〕 is closed. The glyph alone supplies no linearity, continuity, reversibility, probabilistic, unitary, or physical claim.",
+    "page": "1431",
+    "body_sha256": "992a15956963d72fe82a825d861f1d97a338b0f8e9650a49f1dc31abbf25bc93",
+    "originals": [
+     "C01/section-16-303~2"
+    ],
+    "formulas": "C01#479 C01#480",
+    "figures": "",
+    "applied": [],
+    "analysis": "A declared domain and target together with admission and status permit typing PropOp as a partial map. A unique evolution rule would need separate definition.",
+    "challenge": "A move on a finite graph lacking outgoing edges at a sink cannot be total there. The printed harpoon allows this.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-306": {
+  "unit": "C01/section-16-306",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1431",
+  "input_hash": "33a38e7ef0172e86280923282e9e72e9ac98704cd854c5979109ddd52d3739cf",
+  "current": "33a38e7ef0172e86280923282e9e72e9ac98704cd854c5979109ddd52d3739cf",
+  "graph": "1b811e5ab825a7131e4a4d44f4f7a2cac7fcff4bfa88eedbf91c80cc16e4152c",
+  "conclusion": "StabOp denotes a candidate partial map. A contract for stabilization must specify the admissible operating domain.",
+  "stress_test": "No contraction is implied. A contract for stabilization must specify the admissible operating domain.",
+  "archive": {
+   "analysis": "r16/399a8387156f5152fba902fd1935bc7e8929ef9b2bec67f33d268620a5846896.json",
+   "challenge": "r16/877d83466610df417bb3381d826e514812e2df8fe5cc317631393015d5844f37.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-298",
+   "C01/section-16-305"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-298": {
+    "original": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "current": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "signature": "0a35126e1b216a3c475e8f444970a8cc502f5600f7bf9e2c42917194061460ca",
+    "application": "stable statement"
+   },
+   "C01/section-16-305": {
+    "original": "d1443c49b85ea158da63efdd71277e35850f252d248520ba1080865b246e6fe9",
+    "current": "d1443c49b85ea158da63efdd71277e35850f252d248520ba1080865b246e6fe9",
+    "signature": "b4dea38ec78050cf5277b8b6cb30cdbebe778cb1a28441783be87793419df8cd",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-307"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-306~1": {
+    "body": "16.306 Genesis typing rule",
+    "page": "1431",
+    "body_sha256": "14cf74fcd448f944aa3a75457155b21d6e3a474e0dce2c8561d4946d25c16358",
+    "originals": [
+     "C01/section-16-306~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The typing rule is scoped to the TAL role.",
+    "challenge": "Typing a stabilizer is different from a stability proof.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-306~2": {
+    "body": "The role stabilize may be instantiated as 〔C01#481 \\mathrm{StabOp}_c\\colon \\mathrm{SigDomain}_c\\rightharpoonup\\mathrm{SigTarget}_c〕 only after 〔C01#482 \\mathrm{CtxSig}(\\omega,c)〕 is closed. The glyph alone supplies no linearity, continuity, reversibility, probabilistic, unitary, or physical claim.",
+    "page": "1431",
+    "body_sha256": "01544a6e1e43b557ca24d6e1ed26c9827bcc67c2239713754a8ab900e3d06b78",
+    "originals": [
+     "C01/section-16-306~2"
+    ],
+    "formulas": "C01#481 C01#482",
+    "figures": "",
+    "applied": [],
+    "analysis": "The partial arrow records where a stabilizing action may have an output. Lock criteria require instance data rather than punctuation.",
+    "challenge": "A lock onto one selected point could be many-to-one. The text explicitly withholds reversibility.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-309": {
+  "unit": "C01/section-16-309",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1431",
+  "input_hash": "77ffc7c2915e5c5d293543fb7b5e85f5ff921e3517e9cd491be749397f131318",
+  "current": "77ffc7c2915e5c5d293543fb7b5e85f5ff921e3517e9cd491be749397f131318",
+  "graph": "fc2e6e4d764e5e25eb20380676542efc239d8307e8f596532c77393575e30473",
+  "conclusion": "RedistOp is typed conditionally. Distribution carriers and admissible transfer conditions must instantiate the scheme.",
+  "stress_test": "No probabilistic import. Distribution carriers and admissible transfer conditions must instantiate the scheme.",
+  "archive": {
+   "analysis": "r16/3d15b8da36ebb65166cef026d1a624744e2e85714b4bf59bf385f6d98824fe5d.json",
+   "challenge": "r16/98fc583cbee8f00760abaae6ec28e9b25ef4d59d24820a14cedc112992af42ea.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-298",
+   "C01/section-16-308"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-298": {
+    "original": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "current": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "signature": "0a35126e1b216a3c475e8f444970a8cc502f5600f7bf9e2c42917194061460ca",
+    "application": "stable statement"
+   },
+   "C01/section-16-308": {
+    "original": "366212dbf9649dcdc22b42d1ec61d48d55d257857d0253cebe890805c7ebd4d0",
+    "current": "366212dbf9649dcdc22b42d1ec61d48d55d257857d0253cebe890805c7ebd4d0",
+    "signature": "0e8ed773556c2f77d1e26c6acaff2d4bef6b9874eee34a14732f9cfd10467f03",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-310"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-309~1": {
+    "body": "16.309 Genesis typing rule",
+    "page": "1431",
+    "body_sha256": "0f2903482697dfed14ca350eb1551297c391e72025797ec6c2023e7ac256eb2a",
+    "originals": [
+     "C01/section-16-309~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The rule assigns the redistribution arrow.",
+    "challenge": "The candidate action is not a prescribed transition matrix.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-309~2": {
+    "body": "The role redistribute may be instantiated as 〔C01#483 \\mathrm{RedistOp}_c\\colon \\mathrm{SigDomain}_c\\rightharpoonup\\mathrm{SigTarget}_c〕 only after 〔C01#484 \\mathrm{CtxSig}(\\omega,c)〕 is closed. The glyph alone supplies no linearity, continuity, reversibility, probabilistic, unitary, or physical claim.",
+    "page": "1431",
+    "body_sha256": "34b65bf13b27abe30951725bf08c0cecdf47c5cf44358f509245a6905ded9768",
+    "originals": [
+     "C01/section-16-309~2"
+    ],
+    "formulas": "C01#483 C01#484",
+    "figures": "",
+    "applied": [],
+    "analysis": "Declaring the role and input and output types permits a partial map subject to premises. Neither a weight law nor a normalization is supplied by the signature alone.",
+    "challenge": "A deterministic nonlinear transfer also has input and output types, so neither probability nor linearity follows.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-312": {
+  "unit": "C01/section-16-312",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1432",
+  "input_hash": "1a40425e395fd7ab91e474b72e8d28333c6eb64728daec21ab0d524b4a5f4ccf",
+  "current": "1a40425e395fd7ab91e474b72e8d28333c6eb64728daec21ab0d524b4a5f4ccf",
+  "graph": "3915e3cff22c5c34a0a88e40814da307900ebde9dcf6b000b8452fec1c7f03cb",
+  "conclusion": "DestabOp carries no automatic inverse. The input conditions have to specify which weakening events the action covers.",
+  "stress_test": "Distinct from inverse stabilization. The input conditions have to specify which weakening events the action covers.",
+  "archive": {
+   "analysis": "r16/9d72950e69f7b26ac6bad9bc8965f864187da1fe58e50fd3c4181ea7b1259817.json",
+   "challenge": "r16/99ba4f152373a6fb9a3539dad9dbb4b9368d3107c8db52de5fddd447777a090e.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-298",
+   "C01/section-16-311"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-298": {
+    "original": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "current": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "signature": "0a35126e1b216a3c475e8f444970a8cc502f5600f7bf9e2c42917194061460ca",
+    "application": "stable statement"
+   },
+   "C01/section-16-311": {
+    "original": "6b95128542dc8b62d717abe8c06e6549999542cc6537a142b4322a2590ebc4bf",
+    "current": "6b95128542dc8b62d717abe8c06e6549999542cc6537a142b4322a2590ebc4bf",
+    "signature": "f3b2752b3080a3c0d8c214f937ab923998717b1e30b0000a0aa5bb6ec6902449",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-313"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-312~1": {
+    "body": "16.312 Genesis typing rule",
+    "page": "1432",
+    "body_sha256": "f1908c2f7627420462275b257a0695ec800691ef1f96aa2f609ccc14d8159d3c",
+    "originals": [
+     "C01/section-16-312~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The rule binds the destabilization candidate.",
+    "challenge": "The name alone does not impose a formal negation.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-312~2": {
+    "body": "The role destabilize may be instantiated as 〔C01#485 \\mathrm{DestabOp}_c\\colon \\mathrm{SigDomain}_c\\rightharpoonup\\mathrm{SigTarget}_c〕 only after 〔C01#486 \\mathrm{CtxSig}(\\omega,c)〕 is closed. The glyph alone supplies no linearity, continuity, reversibility, probabilistic, unitary, or physical claim.",
+    "page": "1432",
+    "body_sha256": "d81b633307fd82ee73e43bf3c3ef89066eb485b7bfc819458d2deec34434330a",
+    "originals": [
+     "C01/section-16-312~2"
+    ],
+    "formulas": "C01#485 C01#486",
+    "figures": "",
+    "applied": [],
+    "analysis": "Typing a partial DestabOp requires a context-specific failure criterion. The generic schema confers neither continuity nor reversibility.",
+    "challenge": "A constant failure state can forget the preceding state entirely, defeating any general inverse claim.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-315": {
+  "unit": "C01/section-16-315",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1432",
+  "input_hash": "02e12d637effebf8b0d636c657c0f0d19f35cb9f918698402f7f76f99cf4d4a5",
+  "current": "02e12d637effebf8b0d636c657c0f0d19f35cb9f918698402f7f76f99cf4d4a5",
+  "graph": "3eb0c81962bbecddb9c873da03e38c70ba02d79eb44b3caa5965ad228d970aa7",
+  "conclusion": "CloseOp is a partial realization candidate. Closure must be established on the declared source and target types.",
+  "stress_test": "No unconditional closure or totality. Closure must be established on the declared source and target types.",
+  "archive": {
+   "analysis": "r16/5e49a94f26dd1a4b23421c13fe2c7de05ffa70395811e62a4a27a0b32ab0ca15.json",
+   "challenge": "r16/57b398e2f185eddabc5c7aa02bea40e85a55a1302f48b4fab9a5d9c90cbf4f6f.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-298",
+   "C01/section-16-314"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-298": {
+    "original": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "current": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "signature": "0a35126e1b216a3c475e8f444970a8cc502f5600f7bf9e2c42917194061460ca",
+    "application": "stable statement"
+   },
+   "C01/section-16-314": {
+    "original": "e6b9c6c4456b2db30768bca52bcee9c623e0bb89c223903f38b5e3782321947e",
+    "current": "e6b9c6c4456b2db30768bca52bcee9c623e0bb89c223903f38b5e3782321947e",
+    "signature": "ac88d070578d0d1a2a05369e5f0f78c5222d4d7890157b3ea30a1f2015faa84a",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-316"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-315~1": {
+    "body": "16.315 Genesis typing rule",
+    "page": "1432",
+    "body_sha256": "f45b4aed53d5cb3080c42c0f82d86811b11c1f477acfa58fa55a78ae93632dbb",
+    "originals": [
+     "C01/section-16-315~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The instance rule is applied to CLOSE.",
+    "challenge": "The term rule is a typing rule.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-315~2": {
+    "body": "The role close may be instantiated as 〔C01#487 \\mathrm{CloseOp}_c\\colon \\mathrm{SigDomain}_c\\rightharpoonup\\mathrm{SigTarget}_c〕 only after 〔C01#488 \\mathrm{CtxSig}(\\omega,c)〕 is closed. The glyph alone supplies no linearity, continuity, reversibility, probabilistic, unitary, or physical claim.",
+    "page": "1432",
+    "body_sha256": "edfd0e1cce8353a3363231a78cb5e7096351ff0d0d493127879aeb44d2346715",
+    "originals": [
+     "C01/section-16-315~2"
+    ],
+    "formulas": "C01#487 C01#488",
+    "figures": "",
+    "applied": [],
+    "analysis": "The arrow restricts a closing operation to contexts where the signature and hypotheses are fixed. It does not establish convergence by itself.",
+    "challenge": "A convergence operation on convergent sequences has no prescribed value at an alternating sequence. That is permitted by the harpoon.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-318": {
+  "unit": "C01/section-16-318",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1433",
+  "input_hash": "2ec4d40c1fd7b1660ad91c45d58432ef729690a0962bb277592ac2fdc3c2dbb7",
+  "current": "2ec4d40c1fd7b1660ad91c45d58432ef729690a0962bb277592ac2fdc3c2dbb7",
+  "graph": "f8b8c7650a8c25e6b6492ec36ccdf11fe85490cda8e97a9e6222cfa0c55596cc",
+  "conclusion": "NormOp remains partial. A normalizer needs a concrete anchor and an admitted input set.",
+  "stress_test": "The normalizer may exclude inputs. A normalizer needs a concrete anchor and an admitted input set.",
+  "archive": {
+   "analysis": "r16/df29bf837e6ddedb578f9da4ce6c3bb1122388f25aeb65f14de81932b940d777.json",
+   "challenge": "r16/b3fe99bb74deff916b56c8f718eb50a0ee99881daf75141e012e24d2628ede66.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-298",
+   "C01/section-16-317"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-298": {
+    "original": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "current": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "signature": "0a35126e1b216a3c475e8f444970a8cc502f5600f7bf9e2c42917194061460ca",
+    "application": "stable statement"
+   },
+   "C01/section-16-317": {
+    "original": "e62c41667524d0903561a2a73d550c86bcc03be7625b6c40334e037030f94c19",
+    "current": "e62c41667524d0903561a2a73d550c86bcc03be7625b6c40334e037030f94c19",
+    "signature": "5de0991b15bfd623b4703e8e549a8e3778b9381c0f7442e59ba9dc3060cec533",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [
+   "C01/section-16-319"
+  ],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-318~1": {
+    "body": "16.318 Genesis typing rule",
+    "page": "1433",
+    "body_sha256": "75d3296cb6d31e08ce316a55ab4bb9be5b73e020d91a56bdf16935cbe334bc57",
+    "originals": [
+     "C01/section-16-318~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Typing concerns the normalization token.",
+    "challenge": "The entry types one contextual candidate.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-318~2": {
+    "body": "The role normalize may be instantiated as 〔C01#489 \\mathrm{NormOp}_c\\colon \\mathrm{SigDomain}_c\\rightharpoonup\\mathrm{SigTarget}_c〕 only after 〔C01#490 \\mathrm{CtxSig}(\\omega,c)〕 is closed. The glyph alone supplies no linearity, continuity, reversibility, probabilistic, unitary, or physical claim.",
+    "page": "1433",
+    "body_sha256": "a088e98c048280ff0437b9907a653f0f66a60bf81a1f8556b9217f0a84c0cf8e",
+    "originals": [
+     "C01/section-16-318~2"
+    ],
+    "formulas": "C01#489 C01#490",
+    "figures": "",
+    "applied": [],
+    "analysis": "The harpoon allows a restricted domain for NormOp once contextual conditions are fixed. No preferred norm arises solely from the operator name.",
+    "challenge": "A norm-based implementation fails at zero unless extended. Nothing in the glyph supplies such an extension.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-320": {
+  "unit": "C01/section-16-320",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1433 1434",
+  "input_hash": "61c4e29cd8065a4c1741ff24d29757a67e6f88e39d787d42c0d0e4428ed2165f",
+  "current": "61c4e29cd8065a4c1741ff24d29757a67e6f88e39d787d42c0d0e4428ed2165f",
+  "graph": "147f3de9b992aa8cd45511a1e3b346dc8266ae331f57b589ab630c110a837625",
+  "conclusion": "The six-step order is semantic. The ordered list specifies a proposed route whose steps would require actual signatures and compatible intermediates.",
+  "stress_test": "No universal factorization is licensed. The ordered list specifies a proposed route whose steps would require actual signatures and compatible intermediates.",
+  "archive": {
+   "analysis": "r16/99d035391a178ff9258858834aaa359f0ae91dd311523a115927a97314e20b0a.json",
+   "challenge": "r16/e87be3b97c1161e114341aafcb37b9c0b188c04ecf83ac656b61771af22b5503.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-120",
+   "C01/section-16-297",
+   "C01/section-16-298"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-120": {
+    "original": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "current": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "signature": "fbda029b9d6a87eab0b5b9a79283860f42b84c5e3696a58bc098fe6cea828856",
+    "application": "stable statement"
+   },
+   "C01/section-16-297": {
+    "original": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "current": "803d5eac549b8008731fc77fa84e57de5e21239218c0799a7a306f10ffd54ce9",
+    "signature": "0858dfe770d13fae93a01a72fb7f8d4ebb1cd4096a527899fe2c775dd877123f",
+    "application": "stable statement"
+   },
+   "C01/section-16-298": {
+    "original": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "current": "e0fcf3dd9963b93de4443ee87dbe1e4993684aab347f1cc08e7366b28f487495",
+    "signature": "0a35126e1b216a3c475e8f444970a8cc502f5600f7bf9e2c42917194061460ca",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-320~1": {
+    "body": "16.320 Canonical pipeline as a semantic sequence",
+    "page": "1433",
+    "body_sha256": "6e53d72eefbf9ad053a38d37430bdecb2d83c6715230413a12b8715ea2f48590",
+    "originals": [
+     "C01/section-16-320~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The qualifier semantic limits the pipeline claim.",
+    "challenge": "A semantic sequence cannot supply unspecified operator domains.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-320~2": {
+    "body": "The Rosetta source gives the sequence",
+    "page": "1433",
+    "body_sha256": "11a6e0688189bdb106c780e4e3fa3dad25f706d93e056ef0edffdbebf73e91a3",
+    "originals": [
+     "C01/section-16-320~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The native Rosetta sequence is the authority for this ordering.",
+    "challenge": "The phrase gives an order rather than verifying every transition.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-320~3": {
+    "body": "inherit → propagate → stabilize → redistribute → close → normalize",
+    "page": "1433",
+    "body_sha256": "ef298518ae7a0fa3024c58a38f342335a4f9ef0d06fa728c4fd33a06d40721e9",
+    "originals": [
+     "C01/section-16-320~3"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The printed order is inheritance, propagation, stabilization, redistribution, closure and normalization.",
+    "challenge": "Reversing closure and normalization would disagree with the printed source sequence.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-320~4": {
+    "body": "with destabilization as a divergence/failure mode. Genesis records this as a source semantic ordering , not a universally proved operator factorization. A later theorem may promote a scoped instance when all six signatures and intermediate types are explicit.",
+    "page": "1433",
+    "body_sha256": "3c4a7a1c835c02457933e576d97d03efd9796914de1342f58a20fb726a42bd04",
+    "originals": [
+     "C01/section-16-320~4"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Destabilization is a failure branch rather than a seventh required step. Composition of the six main actions would need admissible links at each stage.",
+    "challenge": "A single unavailable intermediate state blocks an otherwise typed six-step attempt. The text requires a separate scoped theorem.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-320~5": {
+    "body": "Figure 16.60. Canonical pipeline as a semantic sequence. Premises, rule and conclusion are separate proof objects. The lower branch marks a possible counterexample to an unstated stronger claim, emphasizing that an inference requires a typed rule and hypotheses. Conditions: The diagram is proof architecture rather than a new theorem; The selected inference rule must be checked against the manuscript. Source-scoped semantic/typed diagram. §16.320",
+    "page": "1434",
+    "body_sha256": "2b98283c530f23b609198181a879982e2f40f4c7f7544c58b5f705952c76adb7",
+    "originals": [
+     "C01/section-16-320~5"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0088",
+    "applied": [],
+    "analysis": "Figure 16.60 separates premise data from inference and marks a possible counterexample to overextension. The diagram asserts no factorization law.",
+    "challenge": "The orange branch is a possible challenge, not a claimed disproof of every admissible pipeline.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-301": {
+  "unit": "C01/section-16-301",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1430",
+  "input_hash": "77c8bcfd22c480daec939f9ea119a6fcf437fc0c20ea1a9a194dc5a3f6a9bcf6",
+  "current": "77c8bcfd22c480daec939f9ea119a6fcf437fc0c20ea1a9a194dc5a3f6a9bcf6",
+  "graph": "f7d42ce6302a6c87c12ef814f7aa10a5e56002a18b79d9dd35c705abbda9190e",
+  "conclusion": "Matching types are insufficient for inheritance composition. A9 demands endpoint and required witness compatibility.",
+  "stress_test": "The diagram respects intermediate admission. A9 demands endpoint and required witness compatibility.",
+  "archive": {
+   "analysis": "r16/e4e486ffa4576ce90afe20992c51c55b1f6f6b6cc88f83e38f9ea0286242110a.json",
+   "challenge": "r16/5dd3d64bce7b26e215f572ea0a797fd601048aae435672660a14a154d15bd671.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-120",
+   "C01/section-16-300"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-120": {
+    "original": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "current": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "signature": "fbda029b9d6a87eab0b5b9a79283860f42b84c5e3696a58bc098fe6cea828856",
+    "application": "stable statement"
+   },
+   "C01/section-16-300": {
+    "original": "a47b6ea60cc66bbb9a69244fe9766c0f13bb1da3f870eacae22c3f4bce4869a6",
+    "current": "a47b6ea60cc66bbb9a69244fe9766c0f13bb1da3f870eacae22c3f4bce4869a6",
+    "signature": "7db04756dfeb0bd7fc10dff09afd1d5769fcfbd9c9cf3e7a54607a78207cbde1",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-301~1": {
+    "body": "16.301 Composition question",
+    "page": "1430",
+    "body_sha256": "1ac91840f310d676732c648eb6b27effcfcf080a06df27eda3bacd51f8981888",
+    "originals": [
+     "C01/section-16-301~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "This is the composition test for the preceding arrow.",
+    "challenge": "A question about composition does not assert closure.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-301~2": {
+    "body": "Any composition involving inherit is admitted only under A9. If source/target types close but history, scope, aspect, or Bandwidth does not, the composite remains undefined.",
+    "page": "1430",
+    "body_sha256": "87c622bd050b5168e4a772c13aa55d49556ca0079dc8e9f8bfc67dd029d54fb3",
+    "originals": [
+     "C01/section-16-301~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "A missing proof of the required prior adjacency, or an inadmissible history or scope, blocks use even with matching types. Operative Bandwidth must permit the steps.",
+    "challenge": "A graph transformation whose required prior adjacency was lost in a previous quotient would fail the inherited-data test.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-301~3": {
+    "body": "Figure 16.57. Composition question. Directed records are shown with a source, target and type; the dotted shortcut is deliberately not licensed without an admissible composition. Relational structure does not automatically assert causation, equality or a universal graph topology. Conditions: The graph is a finite illustrative carrier; Composition requires compatible domains and an admitted rule. Source-scoped semantic/typed diagram. §16.301",
+    "page": "1430",
+    "body_sha256": "07818ff881fa5f9bdfe27062ee5a670969774bf1186d6803245df1ae6cac8bf2",
+    "originals": [
+     "C01/section-16-301~3"
+    ],
+    "formulas": "",
+    "figures": "AERA-V16-0085",
+    "applied": [],
+    "analysis": "Figure 16.57 labels r₁ followed by r₂ and displays r₂∘r₁ only conditionally. The dashed path signals the missing composition check.",
+    "challenge": "Swapping r₁ and r₂ generally breaks the intermediate type. The visible order follows the arrows.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-304": {
+  "unit": "C01/section-16-304",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1431",
+  "input_hash": "8cbb4722e28b5b6b52ccd7aef7e5435caaa805482f036cc9ec6baa67b43ba8dc",
+  "current": "8cbb4722e28b5b6b52ccd7aef7e5435caaa805482f036cc9ec6baa67b43ba8dc",
+  "graph": "a6b426a1552a483e43df9255c3cec76e3a8e8b4e786067ea4c957c2b7e913b2d",
+  "conclusion": "Recursive advancement is conditional. The A9 rule for a second traversal checks the reached state.",
+  "stress_test": "Matching state types do not license every word. The A9 rule for a second traversal checks the reached state.",
+  "archive": {
+   "analysis": "r16/e5a65b31719df430b833503ec56007e53ca53318fd220ee5e7997a4488b79720.json",
+   "challenge": "r16/20becec0bc30439d8a727eec03e4ef787f8aa09dd851c2cb8885748df8733795.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-120",
+   "C01/section-16-303"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-120": {
+    "original": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "current": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "signature": "fbda029b9d6a87eab0b5b9a79283860f42b84c5e3696a58bc098fe6cea828856",
+    "application": "stable statement"
+   },
+   "C01/section-16-303": {
+    "original": "be6da483ff7a21adfa6a9d073a525d244c8d10f19770b7d05d4f0e47cffdfb1e",
+    "current": "be6da483ff7a21adfa6a9d073a525d244c8d10f19770b7d05d4f0e47cffdfb1e",
+    "signature": "64953ce9718ba3f566172e60834ce810ee6370c2ad51fb901c97483d696a44c6",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-304~1": {
+    "body": "16.304 Composition question",
+    "page": "1431",
+    "body_sha256": "cceeebc65a6f86823bf5da3cdb5d4f84b3e1af8387ad63e91d7941c26d4afee3",
+    "originals": [
+     "C01/section-16-304~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The question is whether movement can participate in a further step.",
+    "challenge": "Composing movements is a separate question from listing them.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-304~2": {
+    "body": "Any composition involving propagate is admitted only under A9. If source/target types close but history, scope, aspect, or Bandwidth does not, the composite remains undefined.",
+    "page": "1431",
+    "body_sha256": "853dc20894f9aa0985d1e76cee7f1c2a78c6cd48203dbcefc4f3c7355d66f5e9",
+    "originals": [
+     "C01/section-16-304~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "After one update the second step needs a valid history, aspect, scope and available capacity. The signature match alone addresses none of those restrictions.",
+    "challenge": "A two-edge route with a one-edge budget is type-compatible and still prohibited by the Bandwidth test.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-307": {
+  "unit": "C01/section-16-307",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1431",
+  "input_hash": "e6b6b03ee7ff549be988e7b99b70d4c510ff8d59e1bc9d2d0c9680c0115b8a40",
+  "current": "e6b6b03ee7ff549be988e7b99b70d4c510ff8d59e1bc9d2d0c9680c0115b8a40",
+  "graph": "9890cdb15c6e8a81fcdb7493a9008dbc7948cb1d3cf718293e34a333914eccdd",
+  "conclusion": "The next application is subject to A9. Compatibility is necessary at the stabilized output.",
+  "stress_test": "An independently admitted second step is needed. Compatibility is necessary at the stabilized output.",
+  "archive": {
+   "analysis": "r16/3889143517471c4aa9ae523b5f080a99a37d2922760b8fdf2a6fbb13d927363d.json",
+   "challenge": "r16/ddb1f7447a63b3acd79a702cd5b0da16e7042f8f92bbd8084dd4f4cbaea228a0.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-120",
+   "C01/section-16-306"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-120": {
+    "original": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "current": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "signature": "fbda029b9d6a87eab0b5b9a79283860f42b84c5e3696a58bc098fe6cea828856",
+    "application": "stable statement"
+   },
+   "C01/section-16-306": {
+    "original": "33a38e7ef0172e86280923282e9e72e9ac98704cd854c5979109ddd52d3739cf",
+    "current": "33a38e7ef0172e86280923282e9e72e9ac98704cd854c5979109ddd52d3739cf",
+    "signature": "1b811e5ab825a7131e4a4d44f4f7a2cac7fcff4bfa88eedbf91c80cc16e4152c",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-307~1": {
+    "body": "16.307 Composition question",
+    "page": "1431",
+    "body_sha256": "ff5c72f4869198bde31ffae7f8b90044e2bee8f4c3a00c9a86ba8713211a8068",
+    "originals": [
+     "C01/section-16-307~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The heading asks when stabilization composes.",
+    "challenge": "A stabilized state need not be a valid initial state.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-307~2": {
+    "body": "Any composition involving stabilize is admitted only under A9. If source/target types close but history, scope, aspect, or Bandwidth does not, the composite remains undefined.",
+    "page": "1431",
+    "body_sha256": "9bfe2e32fe67dc63ec0b8d1b5b83672677fc0d999fa6413d6b41b12675984b78",
+    "originals": [
+     "C01/section-16-307~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "An output carrier match alone leaves open the history of lock selection, status, scope and availability required for the next update.",
+    "challenge": "A lock permitting only internal changes can block a geometrical change even on the same nominal carrier.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-310": {
+  "unit": "C01/section-16-310",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1432",
+  "input_hash": "61008fdbaab0c20003d6dbc2e6e6b7f2a4fdffeef85f82aabded72e5b1f75ded",
+  "current": "61008fdbaab0c20003d6dbc2e6e6b7f2a4fdffeef85f82aabded72e5b1f75ded",
+  "graph": "047ccfb2c83edab658b52333535ad395f2bafb59a3e82e80964c1d00d4753b66",
+  "conclusion": "Flow compositions are constrained. The operative rule must admit the new occupancy state after transfer.",
+  "stress_test": "A9 blocks unauthorized sequences. The operative rule must admit the new occupancy state after transfer.",
+  "archive": {
+   "analysis": "r16/ed941bd00605021441d10e88e762af21d84a7828f700b01f02d1f90d87561df3.json",
+   "challenge": "r16/9c55ad5aca7bda2299bec05a35df9656689073f3f1d262b7fcbef08a3c5c2752.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-120",
+   "C01/section-16-309"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-120": {
+    "original": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "current": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "signature": "fbda029b9d6a87eab0b5b9a79283860f42b84c5e3696a58bc098fe6cea828856",
+    "application": "stable statement"
+   },
+   "C01/section-16-309": {
+    "original": "77ffc7c2915e5c5d293543fb7b5e85f5ff921e3517e9cd491be749397f131318",
+    "current": "77ffc7c2915e5c5d293543fb7b5e85f5ff921e3517e9cd491be749397f131318",
+    "signature": "fc2e6e4d764e5e25eb20380676542efc239d8307e8f596532c77393575e30473",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-310~1": {
+    "body": "16.310 Composition question",
+    "page": "1432",
+    "body_sha256": "f61f8024ec19cef7b0719f81f493c8b5a8b4a57455532408d387019de75cfa45",
+    "originals": [
+     "C01/section-16-310~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Sequential transfer raises an A9 question.",
+    "challenge": "The heading raises and does not assume iterability.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-310~2": {
+    "body": "Any composition involving redistribute is admitted only under A9. If source/target types close but history, scope, aspect, or Bandwidth does not, the composite remains undefined.",
+    "page": "1432",
+    "body_sha256": "d3feadbec58ecd57c170d1aec5823d88818f31af21ee2cc53be95b9ef08578b1",
+    "originals": [
+     "C01/section-16-310~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Admission requires compatibility of the new history, region, aspect and remaining capacity, beyond the nominal type of a density.",
+    "challenge": "A prior transfer can exhaust the source node. Repeating it solely because the density types match would be invalid.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-313": {
+  "unit": "C01/section-16-313",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1432",
+  "input_hash": "3b378020c3889b2b9b33a6fb6d583c6028acbb48afa547ab8a368a088463fb7f",
+  "current": "3b378020c3889b2b9b33a6fb6d583c6028acbb48afa547ab8a368a088463fb7f",
+  "graph": "1a68e7a980862cf646a65aca09e8fd85869863144402ae147fa13d870e410844",
+  "conclusion": "Admissibility remains necessary after a failure event. The output status of a failure may violate the next operation’s requirements.",
+  "stress_test": "A failure state may itself be defined. The output status of a failure may violate the next operation’s requirements.",
+  "archive": {
+   "analysis": "r16/59676b95c5ae5ffed4e4bfaa23c1475125b872ea337ea87ee1091c99e0c6f18c.json",
+   "challenge": "r16/6886d4b0ddc7f028744c75ad9b539a22bdc44317079bb7314c769356169269a5.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-120",
+   "C01/section-16-312"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-120": {
+    "original": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "current": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "signature": "fbda029b9d6a87eab0b5b9a79283860f42b84c5e3696a58bc098fe6cea828856",
+    "application": "stable statement"
+   },
+   "C01/section-16-312": {
+    "original": "1a40425e395fd7ab91e474b72e8d28333c6eb64728daec21ab0d524b4a5f4ccf",
+    "current": "1a40425e395fd7ab91e474b72e8d28333c6eb64728daec21ab0d524b4a5f4ccf",
+    "signature": "3915e3cff22c5c34a0a88e40814da307900ebde9dcf6b000b8452fec1c7f03cb",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-313~1": {
+    "body": "16.313 Composition question",
+    "page": "1432",
+    "body_sha256": "4c8fb3090c16afbe1f1e3409e50550e8159afd17ebc30083fce753a42c596678",
+    "originals": [
+     "C01/section-16-313~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The question concerns post-failure composition.",
+    "challenge": "The partial map need not be undefined whenever the output marks a failure.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-313~2": {
+    "body": "Any composition involving destabilize is admitted only under A9. If source/target types close but history, scope, aspect, or Bandwidth does not, the composite remains undefined.",
+    "page": "1432",
+    "body_sha256": "0211e6eb32f49fa96c842a759128456faca8f7a723e7b3d678258fd480ff6372",
+    "originals": [
+     "C01/section-16-313~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The operation’s output can inhabit the correct carrier yet have a failed aspect, missing witness or insufficient Bandwidth, blocking composition.",
+    "challenge": "A subsequent success-only action cannot consume a failure marker just because both statuses occur in the same record type.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-316": {
+  "unit": "C01/section-16-316",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1432",
+  "input_hash": "99785b096dc98d14e1617e96d40a5cb3010a516a93bde83ce74ea4c85517821b",
+  "current": "99785b096dc98d14e1617e96d40a5cb3010a516a93bde83ce74ea4c85517821b",
+  "graph": "f9f881c0d7085342c59cfd511ee3d4a193f36093ad84086f8ec37a492fac9a33",
+  "conclusion": "A further update needs compatible conditions. A closed output may have an aspect unavailable to the next operation.",
+  "stress_test": "Composite domain may remain restricted. A closed output may have an aspect unavailable to the next operation.",
+  "archive": {
+   "analysis": "r16/18f49bb10adb9cf9bda7f8752c566ac500fea90939ffc69849e0b149fd4afda7.json",
+   "challenge": "r16/a141ded47614aade5cf60667c2251c240c6a04f0f46fb5de2cf837e543f5ebd5.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-120",
+   "C01/section-16-315"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-120": {
+    "original": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "current": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "signature": "fbda029b9d6a87eab0b5b9a79283860f42b84c5e3696a58bc098fe6cea828856",
+    "application": "stable statement"
+   },
+   "C01/section-16-315": {
+    "original": "02e12d637effebf8b0d636c657c0f0d19f35cb9f918698402f7f76f99cf4d4a5",
+    "current": "02e12d637effebf8b0d636c657c0f0d19f35cb9f918698402f7f76f99cf4d4a5",
+    "signature": "3eb0c81962bbecddb9c873da03e38c70ba02d79eb44b3caa5965ad228d970aa7",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-316~1": {
+    "body": "16.316 Composition question",
+    "page": "1432",
+    "body_sha256": "8fecea951a84979cb0b68a6bfc47a41bb4f296f2d8f1d12d7eccd45b24073e28",
+    "originals": [
+     "C01/section-16-316~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The question concerns composition through closure.",
+    "challenge": "The heading does not assert repeated closure is idempotent.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-316~2": {
+    "body": "Any composition involving close is admitted only under A9. If source/target types close but history, scope, aspect, or Bandwidth does not, the composite remains undefined.",
+    "page": "1432",
+    "body_sha256": "2836ce6b1f872e9538e90d5ae2cfcbd45c74d47854f47573fdf37f049aeb802e",
+    "originals": [
+     "C01/section-16-316~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Under A9 the target must be usable with its actual status, history, scope and operational restrictions. A closing step alone does not justify further processing.",
+    "challenge": "Even an output marked complete can be unsuitable for a subsequent process requiring the ongoing aspect.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ },
+ "C01/section-16-319": {
+  "unit": "C01/section-16-319",
+  "reader": "5bee7f407f70a12f162ec16a89dd3ab54d39b5324fb7c6a3d1c0cbd6d14ec2c0",
+  "pages": "1433",
+  "input_hash": "0c180ae340e48971862cb72965ba364aeb4010e5e04dccd7630656714751cf0e",
+  "current": "0c180ae340e48971862cb72965ba364aeb4010e5e04dccd7630656714751cf0e",
+  "graph": "2dd9c59c29ef0df606b272b278136be1e3f205d0bb2cd1b60671508e59760a3c",
+  "conclusion": "Normalization does not clear other constraints. A recentered value must satisfy the next role’s witnesses and scope.",
+  "stress_test": "Rebalancing is not a sufficient condition for the next operation. A recentered value must satisfy the next role’s witnesses and scope.",
+  "archive": {
+   "analysis": "r16/029f96c185beb6185f3294003e0879b73a4deba39c67dfcb19bc4f637662745d.json",
+   "challenge": "r16/11d8b4ee73898c9aef47d748be272b835d6590254aa249b538329fc719bb4c47.json"
+  },
+  "premise_intersection": [
+   "C01/section-16-120",
+   "C01/section-16-318"
+  ],
+  "additional": [],
+  "separated": [],
+  "prerequisites": {
+   "C01/section-16-120": {
+    "original": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "current": "52daeeaed9f8d0910275c75af69b973c1b9c6ec0f759eaa861223317ccb35c08",
+    "signature": "fbda029b9d6a87eab0b5b9a79283860f42b84c5e3696a58bc098fe6cea828856",
+    "application": "stable statement"
+   },
+   "C01/section-16-318": {
+    "original": "2ec4d40c1fd7b1660ad91c45d58432ef729690a0962bb277592ac2fdc3c2dbb7",
+    "current": "2ec4d40c1fd7b1660ad91c45d58432ef729690a0962bb277592ac2fdc3c2dbb7",
+    "signature": "f8b8c7650a8c25e6b6492ec36ccdf11fe85490cda8e97a9e6222cfa0c55596cc",
+    "application": "stable statement"
+   }
+  },
+  "outgoing": [],
+  "transfer": null,
+  "notes": {},
+  "questions": {},
+  "method": "unchanged source and prerequisite cone",
+  "passages": {
+   "C01/section-16-319~1": {
+    "body": "16.319 Composition question",
+    "page": "1433",
+    "body_sha256": "16a71aa80f50ec518fdb4db4e03fbb4d0be0185418482bc8a4c3afd14131450e",
+    "originals": [
+     "C01/section-16-319~1"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "The issue is composition with the anchored rebalance.",
+    "challenge": "A separately defined normalizer may still be unsuitable for a compound.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   },
+   "C01/section-16-319~2": {
+    "body": "Any composition involving normalize is admitted only under A9. If source/target types close but history, scope, aspect, or Bandwidth does not, the composite remains undefined.",
+    "page": "1433",
+    "body_sha256": "c829b18d11c8b833e66a5f850d95d6fbc7775f4516ae477c88e0216f5477a3d6",
+    "originals": [
+     "C01/section-16-319~2"
+    ],
+    "formulas": "",
+    "figures": "",
+    "applied": [],
+    "analysis": "Domain matching can hold but leave necessary offset history, aspect or available capacity unsatisfied. A9 then denies the composition.",
+    "challenge": "Discarding the original center would break a consumer that needs the offset witness despite identical vector shape.",
+    "use": "Same inputs and local inference",
+    "route": "reused"
+   }
+  }
+ }
+}

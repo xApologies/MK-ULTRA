@@ -1,0 +1,241 @@
+{
+  "schema_version": "local-scrutiny03-followup.instance.1",
+  "kind": "Source-defined candidate with explicit unresolved constitutive slots. Null means not recovered/selected, never zero.",
+  "source_candidate": {
+    "source_key": "C-WHITE",
+    "phase": "constant tau_* on S1",
+    "chi": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_adjacency": "W_ij=delta_ij",
+    "total_metric": "eta",
+    "status": "VERIFIED_IDENTITY_NOT_FULL_SOLUTION",
+    "source_reference": "SOURCE_TO_EQUATION_MAP.json: scalar_primary:C-WHITE"
+  },
+  "action_branch": {
+    "equation": "report (2); manuscript (78.13a,f)",
+    "phase_normalization_options": {
+      "displayed_Module_4": "W_tau=V/2",
+      "separately_declared_alternate": "W_tau=V"
+    },
+    "selected_normalization": "Displayed Module4: W_tau=V/2; exact-shift subfamily V=2*C_tau",
+    "phase_symmetry_subcase": "W_tau=C_tau constant",
+    "symmetry_subcase_status": "CONDITIONAL_EXACT_SHIFT_SUBFAMILY; C_tau not fixed by symmetry",
+    "C_tau": null,
+    "beta": null,
+    "gamma": null,
+    "requirements": [
+      "beta>0 for healthy local certificate",
+      "gamma finite",
+      "constant couplings",
+      "G and U C2 on a neighborhood of the certified closed ball",
+      "metric-independent G in the independently varied scalar action"
+    ],
+    "parameter_roles": {
+      "beta": "Unselected constant source parameter; beta>0 is a healthy-branch hypothesis, not a recovered numerical value.",
+      "gamma": "Unselected constant source parameter; finite gamma drops out of K0 cross-block but remains nonlinear.",
+      "C_tau": "Arbitrary constant on exact continuous-shift subfamily; no zero offset selected."
+    }
+  },
+  "critical_jet": {
+    "equations": "report (4)-(6),(12)-(13)",
+    "G0": null,
+    "U0": null,
+    "grad_U0": null,
+    "Hess_U0": null,
+    "source_reference_for_jet": null,
+    "healthy_requirement": "G0 symmetric positive definite",
+    "isolated_stationarity_requirement": "grad_U0=0",
+    "sufficient_chromatic_minimum_requirement": "Hess_U0 positive definite",
+    "evaluated_kinetic_form": "diag(beta,G0), b(0)=0, pointwise Schur margin=beta",
+    "evaluated_phase_mass_parameter": "0 only for isolated exact-shift scalar action; extra quadratic terms unresolved",
+    "evaluated_chromatic_mass_parameters": "eig(G0^(-1/2) Hess_U0 G0^(-1/2))",
+    "additional_quadratic_variations": null,
+    "spectrum_domain": "Constant stationary background of the isolated exact-shift scalar sector with beta>0,G0>0; actual criticality/Hessian/extra quadratic variations remain unselected."
+  },
+  "extra_sector": {
+    "equations": "report (6)-(8)",
+    "declaration": null,
+    "permitted_declarations": [
+      "absent explicitly",
+      "independently specified constant vacuum",
+      "specified general ER/matter action and residuals"
+    ],
+    "source_action_reference": null,
+    "J_tau_at_candidate": null,
+    "J_chi_at_candidate": null,
+    "stationarity_residuals": [
+      "J_tau at White on exact-shift branch",
+      "-grad U(0)+J_chi at White"
+    ],
+    "T_X_at_candidate": null,
+    "rho_X_if_constant_vacuum": null,
+    "extra_field_equations_checked": null,
+    "residuals_vanish_along_all_retained_q_trajectories": null,
+    "note": "A fixed graph does not set scalar variations or stress to zero. First variation vanishing alone does not remove quadratic couplings.",
+    "null_fields_reason": "No intended local S_X, absence declaration, or full source-selected J_I/T_X family recovered in the finite search."
+  },
+  "metric_and_vacuum": {
+    "equations": "report (7)-(11),(20)",
+    "variation_context": "Independent-metric residual evaluated conditionally; full composite variation/attachment not certified",
+    "options": [
+      "independently varied Einstein metric",
+      "composite metric with full variational attachment proved"
+    ],
+    "kappa": "8*pi*G_N, source c=1 convention",
+    "bare_Lambda": 0,
+    "Module_10_as_printed_bare_Lambda": 0,
+    "P_star": "C_tau+U0",
+    "Lambda_eff_if_constant_vacuum": "bare_Lambda+kappa*(P_star+rho_X)",
+    "full_White_Einstein_residual": "kappa*(C_tau+U0)*eta-kappa*T_X",
+    "full_White_vacuum_requirement": "Lambda_eff=0",
+    "de_Sitter_representative_requirement": "Lambda_eff>0; h=sqrt(Lambda_eff/3)",
+    "readout_inputs": {
+      "g0": null,
+      "g_chi_at_zero": null,
+      "lambda_ER": null,
+      "Xi": null,
+      "normalization_and_convergence": null
+    },
+    "full_White_composite_residual": "eta-g0-g_chi_at_zero-lambda_ER*Xi*Xi^T",
+    "full_composite_variation_certificate": null,
+    "cosmic_time_vs_native_depth_calibration": null,
+    "extra_stress_trace_split": {
+      "rho_trace": "-trace_eta(T_X)/4",
+      "Pi": "T_X+rho_trace*eta",
+      "flat_source_residual": "kappa*(C_tau+U0+rho_trace)*eta-kappa*Pi",
+      "zero_conditions": [
+        "Pi=0",
+        "C_tau+U0+rho_trace=0"
+      ],
+      "role": "Exact algebraic decomposition, not a chosen vacuum stress."
+    },
+    "recovered_conditional_interface": "Reference-subtracted metric identity in Native_ER_Attachment/DERIVATION.md lines92-106, for supplied common context; not a native selection law."
+  },
+  "local_neighborhood": {
+    "equations": "report (14)-(19)",
+    "coordinate_normalization": null,
+    "radius_r": null,
+    "g_minus": null,
+    "g_plus": null,
+    "m_U": null,
+    "bound_source_or_proof": null,
+    "requirements": [
+      "g_minus>0, g_plus>=g_minus, m_U>0, r>0",
+      "g_minus I <= G(chi) <= g_plus I for ||chi||<=r",
+      "Hess U(chi)>=m_U I for ||chi||<=r",
+      "grad U(0)=0",
+      "beta-gamma^2*g_plus*r^2>=beta/2>0"
+    ],
+    "derived_kappa_star": "min(beta/2,g_minus)/(1+abs(gamma)*r)^2",
+    "derived_barrier_delta": "m_U*r^2/2"
+  },
+  "homogeneous_initial_data": {
+    "equations": "report (18)-(22)",
+    "chi_initial": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "phase_initial": "tau_star constant, unselected branch parameter",
+    "field_velocity_initial": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "relative_energy_initial": 0,
+    "requirements": [
+      "||chi_initial||<r",
+      "epsilon_initial=0.5*velocity^T K velocity+U(chi_initial)-U0",
+      "0<=epsilon_initial<delta"
+    ],
+    "background_declaration": "Target total eta in Cartesian homogeneous chart. Composite/dynamical realization not established.",
+    "options": [
+      "prescribed regular H>=0",
+      "isolated spatially flat expanding Einstein branch with Lambda_eff>=0 and constraint",
+      "other declared background with its own energy/continuation controls"
+    ],
+    "a_initial": null,
+    "H_initial": 0,
+    "exchange_law_and_positive_budget": null,
+    "phase_global_context": "S1 or compactness modulo exact translations with uniform coefficients",
+    "zero_energy_qualification": "Initial algebra only. Does not certify persistence if a full field residual is nonzero or supply a strict positive barrier."
+  },
+  "native_endpoint": {
+    "equation": "report (3)",
+    "evaluated_L_ER": 0,
+    "evaluated_strict_positive_spectral_sector": "Empty for exactly W_ij=delta_ij; do not replace with the normal chain.",
+    "bounded_initial_data_rule": "q_0=q_minus_1 implies q_n=q_0",
+    "q_initial": null,
+    "q_readout_attachment": null,
+    "omitted_variable_residuals": null,
+    "native_depth_clock_map": null,
+    "conditional_adapter_test": {
+      "source": "A lines4703-4719",
+      "identification_adopted": false,
+      "if_entrywise_native": "R_W=dotW-RHS=alpha_adapter*I",
+      "stationarity_if_adopted": "alpha_adapter=0",
+      "constraints": "Native W>=0; actual model must specify allowed variations at zero off-diagonal entries."
+    }
+  },
+  "certification_status": {
+    "source_candidate": "VERIFIED_IDENTITY",
+    "full_physical_instance": "UNRESOLVED_INPUTS",
+    "residual_substitution": "VERIFIED_REDUCTION_WITH_UNSELECTED_COEFFICIENTS",
+    "local_confinement": "INHERITED_CONDITIONAL_THEOREM_NOT_INSTANTIATED",
+    "positive_band_for_this_W": "CONTRADICTED_INFERENCE",
+    "source_math_modified": false,
+    "new_current_manuscript_defect_established": false,
+    "fresh_local_investigation_performed": true,
+    "new_physical_selection": false,
+    "independent_calculations": "residual_calculation_receipt.json",
+    "scientific_role": "No invented source functions, parameter values, or compensating sources."
+  },
+  "allowed_conclusions": [
+    "constant-field scalar solution if (6) holds",
+    "independent-metric Einstein vacuum solution if (7) and extra-sector equations hold",
+    "full White attachment if (10) and (11) additionally hold in the admitted metric context",
+    "homogeneous healthy-domain confinement if (14)-(19) hold",
+    "future homogeneous ODE continuation under the controlled background/Einstein assumptions"
+  ],
+  "not_established_by_this_certificate": [
+    "full coupled PDE stability",
+    "geodesic completeness",
+    "nontrivial strict-band propagation at W=I",
+    "physical clock calibration",
+    "unconditional microscopic White-State vacuum or cosmological bounce"
+  ],
+  "diagnostic_examples_not_selected": [
+    {
+      "source": "metric:C02/C13",
+      "role": "Already-verified illustrative White-compatible metric; receipt reused, no native selector or full-history claim."
+    },
+    {
+      "source": "scalar_local:L11",
+      "role": "G=I,U=0 density counterexample; Hessian zero cannot provide strict-positive barrier."
+    },
+    {
+      "source": "scalar_local:L19/L20/L22",
+      "role": "Conventional scalar proxy explicitly physical_claim=false."
+    },
+    {
+      "source": "Scrutiny03 normal chain",
+      "role": "Conditional scalar comparison J_ell, not native tensor Time Shell or quantum isometry."
+    }
+  ]
+}

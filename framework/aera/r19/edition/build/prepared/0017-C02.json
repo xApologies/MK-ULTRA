@@ -1,0 +1,573 @@
+{
+  "html": "<h1 id=\"chapter-17\">Chapter 17 — Vera: common foundations and interpretive scope</h1>\n<p>Vera studies what a transformation must retain when its output is required to preserve more than a visible value. A derivation has premises, a path has an order, and a recovered structure has an identity criterion. These distinctions are mathematical data whenever they change an admissible continuation, a proof obligation or the answer to a specified question. They are not inferred from the names of the objects.</p>\n<h2 id=\"section-17-1\">17.1 Decorated occurrences and admissible transitions</h2>\n<p class=\"notation-key\" data-key=\"v226\">The decorated occurrence <span data-math-token=\"130\"></span> retains the carrier <span data-math-token=\"131\"></span> with its history, witness data and premise context.</p>\n<p class=\"notation-key\" data-key=\"WitnessData\">The decorated occurrence keeps its witness in WitnessData.</p>\n<p>A decorated occurrence is</p>\n<p><span data-math-token=\"0\"></span></p>\n<p>where <span data-math-token=\"1\"></span> is the carrier, <span data-math-token=\"2\"></span> is retained history, <span data-math-token=\"3\"></span> is witness data, and <span data-math-token=\"4\"></span> is the context in which premises may be used. The extended form <span data-math-token=\"5\"></span> records the same carrier, history, witness data <span data-math-token=\"134\"></span> and premise context <span data-math-token=\"135\"></span>, together with the explicit persistence or closure contract <span data-math-token=\"6\"></span>. Section 18.1 gives the corresponding field names. The contract declares which distinctions the construction must preserve; it is not an assertion that every possible history must be retained.</p>\n<p class=\"notation-key\" data-key=\"v227\">The witness <span data-math-token=\"132\"></span> supports this transition by <span data-math-token=\"133\"></span>. The witness contract determines what must also be retained with the occurrence.</p>\n<p>A witnessed transition is written</p>\n<p><span data-math-token=\"7\"></span></p>\n<p>The map <span data-math-token=\"8\"></span> may be partial. An undefined value does not license an arbitrary completion. A transition is admissible only when its source and target are typed, its required premises are available in the stated context, its invariants are preserved, a sufficient witness exists or can be reconstructed, and its output remains in the declared closure domain. A possible transition, an admissible transition and a realized transition are different assertions.</p>\n<!-- ATLAS-BEGIN AERA-V17-0001 -->\n<figure class=\"atlas-figure\" id=\"figure-17-1\" data-atlas-id=\"AERA-V17-0001\">\n<img src=\"aera-asset:/assets/derived/f7c20b76cb4c415d3b7ae91342ac84d0e9693d8b55d75af1e618a5884aefddf3.svg\" style=\"width:100%\" alt=\"Decorated occurrences and admissible transitions\" />\n<figcaption><strong>Figure 17.1. Decorated occurrences and admissible transitions.</strong> A decorated occurrence retains a carrier, history, witness data, premise context and possibly a closure contract. Carrier equality is weaker than equality of the full occurrence. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-1\">§17.1</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0001 -->\n<h2 id=\"section-17-2\">17.2 Equivalence and separation</h2>\n<p>Formal, carrier and readout equivalence are distinct:</p>\n<p><span data-math-token=\"9\"></span></p>\n<p>Under projections that preserve the declared relations,</p>\n<p><span data-math-token=\"10\"></span></p>\n<p>The converse implications require additional hypotheses. Formal equivalence may preserve history, witnesses, admissible premises and invariants that carrier or readout equivalence forgets.</p>\n<p><strong>Separation proposition.</strong> If two admissible occurrences have the same carrier but differ in contract-relevant decoration, the carrier alone cannot distinguish them.</p>\n<p><strong>Proof.</strong> The forgetful projection <span data-math-token=\"11\"></span> sends two contract-distinct occurrences to one image. It is not injective on the required equivalence classes. A procedure receiving only that image cannot determine which occurrence was supplied without further information. ∎</p>\n<!-- ATLAS-BEGIN AERA-V17-0002 -->\n<figure class=\"atlas-figure\" id=\"figure-17-2\" data-atlas-id=\"AERA-V17-0002\">\n<img src=\"aera-asset:/assets/derived/f0d05b5051c1f162dd48009e644332aca0eb7e67ac13c8b151a5e9a689eee444.svg\" style=\"width:95%\" alt=\"Equivalence and separation\" />\n<figcaption><strong>Figure 17.2. Equivalence and separation.</strong> Formal, carrier and readout equivalence forget different kinds of information. The direction of the implications is not reversible without extra assumptions. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-specific equivalence hierarchy, conceptual quotient schematic.</span> <a class=\"figure-section\" href=\"#section-17-2\">§17.2</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0002 -->\n<h2 id=\"section-17-3\">17.3 Composition and a history-sensitive counterexample</h2>\n<p>For</p>\n<p><span data-math-token=\"12\"></span></p>\n<p>the composite <span data-math-token=\"13\"></span> is licensed only if the output conditions of <span data-math-token=\"14\"></span> satisfy the input conditions of <span data-math-token=\"15\"></span>. Its witness must contain the stage witnesses and the required compatibility information. Equal intermediate carriers need not be interchangeable if the domain of the next map depends on retained history.</p>\n<p>To see the obstruction, let <span data-math-token=\"16\"></span> be witnessed paths with the same endpoint carrier and different intermediate events. Let the domain of a later operation <span data-math-token=\"17\"></span> require precisely the presence, at this carrier, of an event retained by <span data-math-token=\"18\"></span> but not by <span data-math-token=\"19\"></span>. The endpoint readout is equal, but admissibility of <span data-math-token=\"20\"></span> differs. The same example applies to lineage, chronology, causal history and recovery whenever the stated contract retains the differing event. It asserts no such dependence when the contract proves the histories interchangeable.</p>\n<!-- ATLAS-BEGIN AERA-V17-0003 -->\n<figure class=\"atlas-figure\" id=\"figure-17-3\" data-atlas-id=\"AERA-V17-0003\">\n<img src=\"aera-asset:/assets/derived/cbb5a9c42e4436428d170b136f31d4fe43378a5812db426203d494cfdbcff8a1.svg\" style=\"width:100%\" alt=\"Composition and a history-sensitive counterexample\" />\n<figcaption><strong>Figure 17.3. Composition and a history-sensitive counterexample.</strong> Two witnessed paths share a terminal carrier but have distinct intermediate events. The later map may be admitted after one history and undefined after the other. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-3\">§17.3</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0003 -->\n<h2 id=\"section-17-4\">17.4 The no-erasure theorem</h2>\n<p>Let <span data-math-token=\"21\"></span> identify two occurrences <span data-math-token=\"22\"></span> that belong to different required identity classes. There is no function <span data-math-token=\"23\"></span> satisfying <span data-math-token=\"24\"></span> for both <span data-math-token=\"25\"></span>.</p>\n<p><strong>Proof.</strong> Since <span data-math-token=\"26\"></span>, a function <span data-math-token=\"27\"></span> has one value on their common image. It cannot simultaneously return two distinct required antecedents. ∎</p>\n<p>The result is relative to the required identity relation. It does not forbid recovery of a coarser invariant, nor recovery with additional independent evidence. It forbids manufacturing an erased distinction from the common image alone.</p>\n<!-- ATLAS-BEGIN AERA-V17-0023 -->\n<figure class=\"atlas-figure\" id=\"figure-17-4\" data-atlas-id=\"AERA-V17-0023\">\n<img src=\"aera-asset:/assets/derived/00e2c9ef907bd88a66f3100419424247132fe433806468ff8f1db09325567415.svg\" style=\"width:100%\" alt=\"The no-erasure theorem\" />\n<figcaption><strong>Figure 17.4. The no-erasure theorem.</strong> Distinct classes share one observable image. No single-valued left inverse of this observation map can recover both original classes from that shared image. A right inverse, when it exists, selects a representative and does not recover every original input. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Finite mathematical non-injectivity witness, exact for declared classes.</span> <a class=\"figure-section\" href=\"#section-17-4\">§17.4</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0023 -->\n<h2 id=\"section-17-5\">17.5 Question-relative sufficiency</h2>\n<p class=\"notation-key\" data-key=\"v36\">The index <span data-math-token=\"128\"></span> identifies the question being posed about a decorated occurrence. A result of <span data-math-token=\"129\"></span> records an unresolved verdict. Outside its domain there is no verdict.</p>\n<p>For a specified question <span data-math-token=\"28\"></span>, write the partial evidence decision as</p>\n<p><span data-math-token=\"29\"></span></p>\n<p>Here <span data-math-token=\"30\"></span> denotes a witnessed positive result, <span data-math-token=\"31\"></span> unresolved or insufficient evidence, and <span data-math-token=\"32\"></span> a witnessed rejection. These are evidence dispositions, not a claim that unresolved propositions are false. The notation does not supply a decision algorithm or prove that every question is decidable.</p>\n<p>The information requirement <span data-math-token=\"33\"></span> denotes the retained information needed for the distinctions relevant to question <span data-math-token=\"34\"></span>. For a fixed question set the order used below is deterministic factorization on attained values. The necessary criterion is definite: a projection that identifies occurrences with different relevant verdicts or future admissibility is insufficient.</p>\n<p><strong>Sufficiency lemma.</strong> A representation sufficient for one question class may be insufficient for another.</p>\n<p><strong>Proof.</strong> Question classes can induce different equivalence relations. A map that separates the classes needed for one readout need not separate the finer or different classes required for chronology, reconstruction, authority or future admissibility. The separation proposition applies to any pair identified by the map but distinguished by the second question. ∎</p>\n<p>Preservation of a question under a partial map requires the declared invariant relation between every admitted source and image. A witness is required when preservation is not definitional. Preservation composes only when the intermediate witness contracts are compatible. The premise structure must distinguish definitions, derived premises, imported assumptions, computational witnesses and contextual authority; omitting a required premise does not remove the dependence.</p>\n<p>For a fixed set of questions there is an exact set-theoretic sufficiency construction. Let <span data-math-token=\"35\"></span> be the declared decorated carrier and let <span data-math-token=\"36\"></span> be the specified questions. Adjoin a distinct symbol <span data-math-token=\"37\"></span> for undefinedness and extend each question to <span data-math-token=\"38\"></span>; this symbol is not a negative verdict. Define</p>\n<p><span data-math-token=\"39\"></span></p>\n<p>Equality of the answer families proves reflexivity, symmetry and transitivity. Each question descends uniquely to <span data-math-token=\"40\"></span>, so the quotient answers every listed question and every deterministic function of the answer family. An additional question descends exactly when its answer, including definedness, is constant on each quotient class. If another statistic <span data-math-token=\"41\"></span> is sufficient, write <span data-math-token=\"42\"></span>. Equal <span data-math-token=\"43\"></span>-values then imply equal answers for every <span data-math-token=\"44\"></span>, and hence equal <span data-math-token=\"45\"></span>-classes. Thus</p>\n<p><span data-math-token=\"46\"></span></p>\n<p>is well-defined and unique, with <span data-math-token=\"47\"></span>. This proves that the answer quotient is the coarsest sufficient statistic in the ordering by deterministic factorization. It does not provide a smallest bit encoding, an effective algorithm, or a guarantee of sufficiency for arbitrary questions outside <span data-math-token=\"48\"></span>. If future admissibility is relevant, its verdicts and definedness must be among the questions; source provenance or witnesses not determined by these answers must likewise be retained as additional required questions. Infinite or undecidable question families can yield a mathematically defined quotient without a computable representation.</p>\n<!-- ATLAS-BEGIN AERA-V17-0024 -->\n<figure class=\"atlas-figure\" id=\"figure-17-5\" data-atlas-id=\"AERA-V17-0024\">\n<img src=\"aera-asset:/assets/derived/2bd84d1ab1b981f6fde643c181ff2b8f051203a37c7d5192112835d91a31c129.svg\" style=\"width:95%\" alt=\"Question-relative sufficiency\" />\n<figcaption><strong>Figure 17.5. Question-relative sufficiency.</strong> Two question classes induce different necessary distinctions. A representation adequate for one question need not separate the classes demanded by another. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-5\">§17.5</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0024 -->\n<h2 id=\"section-17-6\">17.6 Reconstruction and failure conditions</h2>\n<p>An exact reconstruction relative to a declared equivalence requires source identities, the relevant dependency edges, transformation order where it matters, retained invariants, admissible premises, the equivalence relation, integrity evidence and a final verification predicate. These are conditions on a mathematical reconstruction, not a substitute for the construction itself.</p>\n<p>The first obstruction should remain identifiable: a source outside a map’s domain is a type failure; absent premises or insufficient witnesses are evidence failures; an inadmissible premise is an authority mismatch; a result outside the admitted domain is a closure failure. Loss of history, insufficient readout resolution, confusion of names with identities, and unrecorded reconciliation are different failures. They cannot be repaired by assigning the same negative verdict to all cases.</p>\n<p>The nine specializations below test sufficiency for specified distinctions. A decoding on an attained image can be defined by taking the common required answer over each nonempty fiber. Two incompatible answers on one fiber rule it out. For composed decodings the first output must meet the domain and witness conditions of the next. This argument entails no effective test for arbitrary questions.</p>\n<!-- ATLAS-BEGIN AERA-V17-0004 -->\n<figure class=\"atlas-figure\" id=\"figure-17-6\" data-atlas-id=\"AERA-V17-0004\">\n<img src=\"aera-asset:/assets/derived/e25a323c789db96816cbbe717ff8affdffa1a6d25f60e59a8bf97bf95c30a305.svg\" style=\"width:100%\" alt=\"Reconstruction, failure and open conditions\" />\n<figcaption><strong>Figure 17.6. Reconstruction, failure and open conditions.</strong> Reconstruction failures are separated by their first breached contract: typing, missing witness, premise authority or closure. The categories cannot be collapsed into one negative verdict. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-6\">§17.6</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0004 -->\n<h2 id=\"section-17-7\">17.7 History-bearing configurations</h2>\n<p>A provisional decorated occurrence may be written</p>\n<p><span data-math-token=\"49\"></span></p>\n<p>where the components are placeholders for already-developed kinds of structure:</p>\n<ul>\n<li><span data-math-token=\"50\"></span>: present configuration;</li>\n<li><span data-math-token=\"51\"></span>: chirality organization/readout;</li>\n<li><span data-math-token=\"52\"></span>: inherited traversal/history structure;</li>\n<li><span data-math-token=\"53\"></span>: domain-relative admissibility information relevant to continuation.</li>\n</ul>\n<p>This tuple is a working interface, not a claim that these four components form an exhaustive or final ontology.</p>\n<!-- ATLAS-BEGIN AERA-V17-0005 -->\n<figure class=\"atlas-figure\" id=\"figure-17-7\" data-atlas-id=\"AERA-V17-0005\">\n<img src=\"aera-asset:/assets/derived/22ed3fe0bdb8fedd658075be43290d04a3890ad17aca1f79375aec638526b7a4.svg\" style=\"width:95%\" alt=\"History-bearing configurations\" />\n<figcaption><strong>Figure 17.7. History-bearing configurations.</strong> The provisional state includes present configuration, chirality readout, inherited History and domain-dependent admissibility. These named components are a working interface, not an asserted final ontology. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-7\">§17.7</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0005 -->\n<h2 id=\"section-17-8\">17.8 History and event-indexed updates</h2>\n<p>The history construction is</p>\n<p><span data-math-token=\"54\"></span></p>\n<p>with <span data-math-token=\"55\"></span> and the append/composition operation <span data-math-token=\"56\"></span> required to be earned in the active domain.</p>\n<p>The next admissible configuration may depend not only on an instantaneous chirality readout but also on inherited historical structure.</p>\n<p>Suppose a rule chooses one admitted outgoing event at each decorated state in its domain. Taking its target gives the conditional state update</p>\n<p><span data-math-token=\"57\"></span></p>\n<p>where <span data-math-token=\"58\"></span> denotes the active domain and <span data-math-token=\"59\"></span> denotes this selected state map. With two outgoing events of different targets, (17.8) alone permits either continuation. At a state without an admitted event this selection has no value.</p>\n<p class=\"notation-key\" data-key=\"EventAppend\">Where the update is defined, EventAppend returns the receiving state with the admitted event appended to its history.</p>\n<p>The notation alone does not choose a physical generator. A typed update family is nevertheless supplied by the Bandwidth path algebra. In a declared organizational domain, let <span data-math-token=\"60\"></span> be an admitted available generator and let <span data-math-token=\"61\"></span> be a retained History ending at <span data-math-token=\"62\"></span>. The event-indexed update is</p>\n<p><span data-math-token=\"63\"></span></p>\n<p>Its domain consists precisely of the decorated states whose terminal object matches the source of <span data-math-token=\"64\"></span> and for which that event is currently admitted. For <span data-math-token=\"65\"></span> admitted after the first update,</p>\n<p><span data-math-token=\"66\"></span></p>\n<p>The equality is associativity of the retained ordered word. It does not replace the two-event History <span data-math-token=\"67\"></span> by the single event represented by the endpoint composite <span data-math-token=\"68\"></span>: the source explicitly retains words even when their endpoint operators agree. Identity events are typed self-transitions; whether an idle step is recorded remains part of the declared event record, not a reason to erase a witnessed event.</p>\n<p>This construction works for the source-defined family of admitted generators, including a declared History-dependent assignment <span data-math-token=\"69\"></span>. It defines the update and append operation for each admitted event. It does not choose which event occurs, determine the environment’s generator assignment, or assert a universal single-valued <span data-math-token=\"70\"></span>. A selected rule must retain the event as well as its target to implement the ordered append in the family <span data-math-token=\"71\"></span>.</p>\n<!-- ATLAS-BEGIN AERA-V17-0006 -->\n<figure class=\"atlas-figure\" id=\"figure-17-8\" data-atlas-id=\"AERA-V17-0006\">\n<img src=\"aera-asset:/assets/derived/15a94571e3accec2a15f48387e5cd70401118845eab5c828f26170419f67013c.svg\" style=\"width:95%\" alt=\"History and the unresolved update map\" />\n<figcaption><strong>Figure 17.8. History and the unresolved update map.</strong> Configuration and History are updated as related but distinct structures. The event-indexed family in (17.9a) supplies an update for each admitted event; it does not select the general generator in (17.9). <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-8\">§17.8</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0006 -->\n<h2 id=\"section-17-9\">17.9 Projection does not erase History</h2>\n<p>Rainbow Road / Möbius traversal motivates the standing distinction</p>\n<p><span data-math-token=\"72\"></span></p>\n<p>A coarse readout may return to the same visible state while traversal, winding, orientation ancestry, chirality ancestry, or other earned historical structure differs.</p>\n<p>Thus:</p>\n<blockquote>\n<p><strong>Same readout does not imply same historical occurrence.</strong></p>\n</blockquote>\n<!-- ATLAS-BEGIN AERA-V17-0007 -->\n<figure class=\"atlas-figure\" id=\"figure-17-9\" data-atlas-id=\"AERA-V17-0007\">\n<img src=\"aera-asset:/assets/derived/491ba4aefbb727209ba23b9642a7c0fb137487299fc962a6f9dfa05afabb047f.svg\" style=\"width:100%\" alt=\"Projection does not erase History\" />\n<figcaption><strong>Figure 17.9. Projection does not erase History.</strong> Two traversals can have identical visible readout while retaining distinct Historical organization. The projector is not an inverse for the source occurrence. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-9\">§17.9</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0007 -->\n<h2 id=\"section-17-10\">17.10 Parallel configuration and history updates</h2>\n<p><span data-math-token=\"73\"></span></p>\n<p>alongside</p>\n<p><span data-math-token=\"74\"></span></p>\n<p>The new decorated occurrence then exposes a new continuation landscape:</p>\n<p><span data-math-token=\"75\"></span></p>\n<p>Every <span data-math-token=\"76\"></span> remains schematic until the corresponding relation earns its mathematical type.</p>\n<h2 id=\"section-17-11\">17.11 Scope and local primitives</h2>\n<p>A locally admitted primitive is acceptable when: 1. the current question does not require its deeper derivation; 2. its imported structure is known or recorded; 3. its provenance can be recovered when the foundational question reopens.</p>\n<p>Thus:</p>\n<p><span data-math-token=\"77\"></span></p>\n<p>and:</p>\n<p><span data-math-token=\"78\"></span></p>\n<!-- ATLAS-BEGIN AERA-V17-0025 -->\n<figure class=\"atlas-figure\" id=\"figure-17-10\" data-atlas-id=\"AERA-V17-0025\">\n<img src=\"aera-asset:/assets/derived/ca6968670392132337e09140c8e91009a4a6ab448314f03effca8264bc15eb59.svg\" style=\"width:95%\" alt=\"Scope and local primitives\" />\n<figcaption><strong>Figure 17.10. Scope and local primitives.</strong> A local primitive can be admitted under an explicitly stated scope while its deeper provenance remains accessible for a later foundational question. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-11\">§17.11</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0025 -->\n<h2 id=\"section-17-12\">17.12 Semantic addresses</h2>\n<p>An established symbol may invoke a deep structure without restating its derivation.</p>\n<p>Within Genesis, the rainbow symbol</p>\n<p><span data-math-token=\"79\"></span></p>\n<p>can function as an address into an already-earned structural domain.</p>\n<p>Candidate principle:</p>\n<blockquote>\n<p><strong>A symbol should not have to repeat its provenance in order to inherit it.</strong></p>\n</blockquote>\n<p>A symbol’s brevity does not imply shallow meaning.</p>\n<h2 id=\"section-17-13\">17.13 Kinds of historical relation</h2>\n<p>The following remains a working hypothesis:</p>\n<p><span data-math-token=\"80\"></span></p>\n<p>without assuming that the relation is temporal, linear, unique, or fully recoverable.</p>\n<p>Linear algebra, transformation composition, path topology, proof derivation, rewriting systems, and Feynman-style transition structures are retained as teaching landscapes for this idea.</p>\n<p>The central question is:</p>\n<p><span data-math-token=\"81\"></span></p>\n<p>Those terms are not assumed equivalent.</p>\n<!-- ATLAS-BEGIN AERA-V17-0009 -->\n<figure class=\"atlas-figure\" id=\"figure-17-11\" data-atlas-id=\"AERA-V17-0009\">\n<img src=\"aera-asset:/assets/derived/d27925b2de53312deb069f08719efbdd4a54466fd0c85dcf861e0763a09eb3a3.svg\" style=\"width:95%\" alt=\"Kinds of historical relation\" />\n<figcaption><strong>Figure 17.11. Kinds of historical relation.</strong> Antecedence, inheritance, composition and orientation are possible historical relations, not interchangeable relations or automatically a linear timeline. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-13\">§17.13</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0009 -->\n<h2 id=\"section-17-14\">17.14 Möbius traversal and Rainbow Road</h2>\n<p>The Möbius band supplies a visible example of traversal History. Use the core circle and transport a local transverse orientation. In Figure 17.12 the transverse coordinate v ranges over a symmetric interval of half-width strictly between zero and one.</p>\n<p>One <span data-math-token=\"82\"></span> circuit returns to the same base neighborhood with reversed local orientation; a second circuit (<span data-math-token=\"83\"></span> total) restores the initial local orientation. A coarse readout can therefore return while History differs.</p>\n<p>Rainbow Road enriches this with ordered basin structure, chirality organization, admissible transitions, winding, and continuation.</p>\n<p>Standing lesson:</p>\n<blockquote>\n<p><strong>Returning to where you started does not mean you are where you began.</strong></p>\n</blockquote>\n<p>The example distinguishes traversal from clock time; its extension to Rainbow Road remains subject to the declared transition structure.</p>\n<!-- ATLAS-BEGIN AERA-V17-0027 -->\n<figure class=\"atlas-figure\" id=\"figure-17-12\" data-atlas-id=\"AERA-V17-0027\">\n<img src=\"aera-asset:/assets/derived/8fa7ff8659c1e5189011ad9028c697198d0ed992718fb907a5f48c3b1aed15d0.svg\" style=\"width:100%\" alt=\"Möbius traversal and Rainbow Road\" />\n<figcaption><strong>Figure 17.12. Möbius traversal and Rainbow Road.</strong> A Möbius traversal reverses a transported local orientation after one circuit and restores it after two. This conventional topological construction illustrates a coarse-return/historical-difference distinction. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation; Standard Möbius parametrization with half-twist: x=(1+v cos(t/2)) cos t; y=(1+v cos(t/2)) sin t; z=v sin(t/2), t∈[0,4π].</span> <span class=\"figure-status\">Calculated conventional topology example; no physical metric inferred.</span> <a class=\"figure-section\" href=\"#section-17-14\">§17.14</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0027 -->\n<h2 id=\"section-17-15\">17.15 Admissible composition of histories</h2>\n<p><span data-math-token=\"84\"></span></p>\n<p>Here <span data-math-token=\"85\"></span> must earn status as an admissible event and <span data-math-token=\"86\"></span> must earn status as an admissible append/composition operation in the active bounded domain. The index <span data-math-token=\"87\"></span> marks earned compositional succession; it is not automatically physical time.</p>\n<!-- ATLAS-BEGIN AERA-V17-0010 -->\n<figure class=\"atlas-figure\" id=\"figure-17-13\" data-atlas-id=\"AERA-V17-0010\">\n<img src=\"aera-asset:/assets/derived/4e85f40759551ad1fc3356fd34ae4e3d9c0b050ace556fe7310f21ded3e44301.svg\" style=\"width:100%\" alt=\"Admissible composition of histories\" />\n<figcaption><strong>Figure 17.13. Admissible composition of histories.</strong> Appended events enter an ordered history only with a typed event and an admissible composition operation. A sequence index is not automatically physical time. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-15\">§17.15</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0010 -->\n<h2 id=\"section-17-16\">17.16 History before chronology</h2>\n<p>Do not define History by assuming a linear temporal parameter. A time-independent historical landscape may possess earned composition, antecedence, inheritance, dependence, orientation, branching, convergence, recurrence, or other organization without first possessing clock time.</p>\n<p>Candidate statements to investigate rather than assume:</p>\n<p><span data-math-token=\"88\"></span></p>\n<p><span data-math-token=\"89\"></span></p>\n<h2 id=\"section-17-17\">17.17 Continuability</h2>\n<p>If <span data-math-token=\"90\"></span> provisionally denotes earned continuations, a minimal candidate condition for continuability is</p>\n<p><span data-math-token=\"91\"></span></p>\n<p class=\"notation-key\" data-key=\"NextPairs\">Each member of NextPairs pairs a successor with its extended history. <span data-key=\"BandHistGen\">BandHistGen</span> supplies the events permitted by Bandwidth and the history so far.</p>\n<p>The unrestricted symbol <span data-math-token=\"92\"></span> does not impose one carrier type on every domain. In the admitted Bandwidth realization of §17.8, its one-step continuations have the explicit typed form</p>\n<p><span data-math-token=\"93\"></span></p>\n<p>This is a set or class according to the declared generator family. If identity transformations are included, nonemptiness can hold even at an operatively saturated state. Nontrivial continuability is therefore tested using <span data-math-token=\"94\"></span> instead. The distinction follows directly: every member of the displayed family has an admitted generator witness, and every admitted generator supplies such a member; removing the identity removes the trivial witness. No claim that a nontrivial continuation always exists is required. The general History framework remains open to other earned types.</p>\n<!-- ATLAS-BEGIN AERA-V17-0028 -->\n<figure class=\"atlas-figure\" id=\"figure-17-14\" data-atlas-id=\"AERA-V17-0028\">\n<img src=\"aera-asset:/assets/derived/de168fbfbc56c8ee571e4ab8a3271dff9105cd7096b2fb342333cf0957dd1221.svg\" style=\"width:100%\" alt=\"Continuability\" />\n<figcaption><strong>Figure 17.14. Continuability.</strong> A transition can preserve a declared continuity invariant while reaching a terminal occurrence with no admitted successors in a model that omits identity events. If identities are included, terminality instead means that no nontrivial continuation is admitted. Continuity and nontrivial continuability therefore differ. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-17\">§17.17</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0028 -->\n<h2 id=\"section-17-18\">17.18 Composition of multiple histories</h2>\n<p>An earned history string may behave as a thread. Multiple threads do not automatically form a yarn.</p>\n<blockquote>\n<p><strong>The organization of threads is what can give rise to higher-order History.</strong></p>\n</blockquote>\n<p>The organizing relation must itself be earned. At another Resolution an earned yarn-like object may participate as a thread in a larger historical construction. Recursive promotion remains bounded by closure.</p>\n<p class=\"notation-key\" data-key=\"HistThread\">Each index on HistThread identifies a separate history before any composition.</p>\n<!-- ATLAS-BEGIN AERA-V17-0012 -->\n<figure class=\"atlas-figure\" id=\"figure-17-15\" data-atlas-id=\"AERA-V17-0012\">\n<img src=\"aera-asset:/assets/derived/4c31e0cf2bb5dd09a648ee4487f3bd48bdf9e0dd0facf396ac05622148f95672.svg\" style=\"width:95%\" alt=\"Composition of multiple histories\" />\n<figcaption><strong>Figure 17.15. Composition of multiple histories.</strong> Several history threads can be joined only if a new organizing relation is admitted. Graphical overlap or coincident endpoints is not a mathematical composition theorem. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-18\">§17.18</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0012 -->\n<h2 id=\"section-17-19\">17.19 Recursion inside a closure domain</h2>\n<p>Closure bounds the admitted domain while recursion can change internal availability:</p>\n<p><span data-math-token=\"95\"></span></p>\n<p>The next continuation must be generated from the new decorated occurrence, not retroactively selected from the old one.</p>\n<p>Closure does not imply eternity. Eternity/indefinite continuation requires additional earned conditions such as nonterminal reachable states or another adequate continuation theorem.</p>\n<!-- ATLAS-BEGIN AERA-V17-0013 -->\n<figure class=\"atlas-figure\" id=\"figure-17-16\" data-atlas-id=\"AERA-V17-0013\">\n<img src=\"aera-asset:/assets/derived/757e861a6c7410aa2ba59c742bf3ae4953a14889be8d13bccdcbff7494a1c140.svg\" style=\"width:95%\" alt=\"Recursion inside a closure domain\" />\n<figcaption><strong>Figure 17.16. Recursion inside a closure domain.</strong> A closure domain can remain fixed while the set of available internal transformations changes with the realized decorated occurrence. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-19\">§17.19</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0013 -->\n<h2 id=\"section-17-20\">17.20 Time as a possible readout</h2>\n<p>The active philosophical/mathematical question is:</p>\n<p><span data-math-token=\"96\"></span></p>\n<p>Do not resolve this by definition. Test it against the earned Time-Shell architecture.</p>\n<!-- ATLAS-BEGIN AERA-V17-0014 -->\n<figure class=\"atlas-figure\" id=\"figure-17-17\" data-atlas-id=\"AERA-V17-0014\">\n<img src=\"aera-asset:/assets/derived/2067fcfdd5e5ce9ead81f2faf38df4a8c10f6d2e7520ad5a3f680944c2bbb67d.svg\" style=\"width:95%\" alt=\"Time as a possible readout\" />\n<figcaption><strong>Figure 17.17. Time as a possible readout.</strong> An ordering/readout of History may admit a temporal interpretation. The construction does not define clock time or prove that all History is temporal. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-20\">§17.20</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0014 -->\n<h2 id=\"section-17-21\">17.21 History retained through future availability</h2>\n<p>A prior event may survive without a complete explicit diary when its consequences alter later availability.</p>\n<p>Candidate principle:</p>\n<p><span data-math-token=\"97\"></span></p>\n<p>Prior excitation altering later emission is an analogy for retained history, not a proof of this general claim.</p>\n<!-- ATLAS-BEGIN AERA-V17-0015 -->\n<figure class=\"atlas-figure\" id=\"figure-17-18\" data-atlas-id=\"AERA-V17-0015\">\n<img src=\"aera-asset:/assets/derived/a5270fcf5d3b4613ba2ee68c5fd81566f57a66c22dafabd9a560c748b683fca4.svg\" style=\"width:95%\" alt=\"History retained through future availability\" />\n<figcaption><strong>Figure 17.18. History retained through future availability.</strong> Retention of a past event can manifest as different future admissibility sets without preserving a complete explicit event diary. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-21\">§17.21</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0015 -->\n<h2 id=\"section-17-22\">17.22 History encoded in state</h2>\n<p>Standing question:</p>\n<p><span data-math-token=\"98\"></span></p>\n<p>For the event maps (17.9a) there is an exact answer for deterministic continuation on a declared set of decorated states. Fix the event alphabet and the observations to retain. Require each event to give a partial function on this set. For every finite event word, including the empty word, ask whether the word is executable and, when it is, record the specified answers at the reached state. Distinguish a failed execution from a successful execution with an undefined answer. Apply (17.6a) to this entire family of questions. Two states in the same class enable the same single events. After any common enabled event their successors are again equivalent, since a question about a subsequent word is answered by prefixing that event to the word. Thus each event gives a well-defined partial update on the classes. Conversely, any state description determining the observations, event availability and updated description for each enabled event determines all these answers by induction on word length. By (17.6b) the quotient is therefore the coarsest such deterministic description. A present carrier suffices for predicting these answers exactly when every pair with that carrier agrees on them. This result neither selects an event nor identifies the physical readout.</p>\n<!-- ATLAS-BEGIN AERA-V17-0016 -->\n<figure class=\"atlas-figure\" id=\"figure-17-19\" data-atlas-id=\"AERA-V17-0016\">\n<img src=\"aera-asset:/assets/derived/06be39cf45390d4231aa1a4838b8ac47b1c05a5feae9215ce03322c4dce0208d.svg\" style=\"width:95%\" alt=\"History encoded in state\" />\n<figcaption><strong>Figure 17.19. History encoded in state.</strong> Historical information may survive in a state, its environment or independent witnesses. Unrecoverable distinctions must be distinguished from merely inaccessible ones. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-22\">§17.22</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0016 -->\n<h2 id=\"section-17-23\">17.23 Types are hypotheses</h2>\n<ul>\n<li>Naming an object does not earn the object.</li>\n<li>Drawing an arrow does not earn a transition.</li>\n<li>Writing <span data-math-token=\"99\"></span> does not earn a path.</li>\n<li>Writing <span data-math-token=\"100\"></span> does not earn History.</li>\n<li>Writing <span data-math-token=\"101\"></span> does not earn equivalence.</li>\n<li>Writing <span data-math-token=\"102\"></span> does not earn closure.</li>\n<li>Two observed cases do not earn a binary taxonomy.</li>\n<li>An explicitly admitted primitive must carry an admission record describing what structure it imports.</li>\n</ul>\n<p>Standing question:</p>\n<p><span data-math-token=\"103\"></span></p>\n<!-- ATLAS-BEGIN AERA-V17-0029 -->\n<figure class=\"atlas-figure\" id=\"figure-17-20\" data-atlas-id=\"AERA-V17-0029\">\n<img src=\"aera-asset:/assets/derived/029a8df2ea648ab33bf159ee5451b3fb57635a541e007dc310a15bdda799c5aa.svg\" style=\"width:95%\" alt=\"Types are hypotheses\" />\n<figcaption><strong>Figure 17.20. Types are hypotheses.</strong> Notation is not a type certificate. An arrow, path, equivalence or closure operator requires a specific domain, rule and supporting hypotheses. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-23\">§17.23</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0029 -->\n<h2 id=\"section-17-24\">17.24 Non-exhaustive classification</h2>\n<p>Let <span data-math-token=\"136\"></span> here be the family being classified under the declared equivalence. Two observations witnessed to represent distinct members establish only</p>\n<p><span data-math-token=\"104\"></span></p>\n<p>not</p>\n<p><span data-math-token=\"105\"></span></p>\n<p>Therefore no binary taxonomy is admitted merely because two examples, two contrasts, or two apparently opposed questions are visible.</p>\n<p>The working order is</p>\n<p><span data-math-token=\"106\"></span></p>\n<p>The standing audit question is:</p>\n<blockquote>\n<p><strong>Did I discover the available structure—or did I manufacture a boundary by how I divided it?</strong></p>\n</blockquote>\n<p>A pair is an initial sample. A trichotomy, five-fold classification, seven generators, countable family, continuum, lattice, graph, category, stratification, or other structure remains available until excluded by mathematics.</p>\n<!-- ATLAS-BEGIN AERA-V17-0017 -->\n<figure class=\"atlas-figure\" id=\"figure-17-21\" data-atlas-id=\"AERA-V17-0017\">\n<img src=\"aera-asset:/assets/derived/c2465ee41a2791e4e8b1b1176dc840139210d769cc5f7da74f444b43a1ad3053.svg\" style=\"width:85%\" alt=\"Non-exhaustive classification\" />\n<figcaption><strong>Figure 17.21. Non-exhaustive classification.</strong> The two observed cases represent distinct classes under the declared equivalence. This gives a lower bound of two classes without excluding further classes. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-24\">§17.24</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0017 -->\n<h2 id=\"section-17-25\">17.25 Correspondence and analogy</h2>\n<p>An analogy is treated as a candidate path through a question-landscape. It is neither dismissed as informal nor promoted directly to theorem.</p>\n<p>Given analogy <span data-math-token=\"107\"></span>, Vera records:</p>\n<ol type=\"1\">\n<li>source structure;</li>\n<li>target structure;</li>\n<li>proposed correspondence;</li>\n<li>invariants apparently preserved;</li>\n<li>distinctions apparently collapsed;</li>\n<li>domain of admissibility;</li>\n<li>failure boundary;</li>\n<li>whether the analogy is injective, surjective, faithful, partial, or merely heuristic;</li>\n<li>new questions exposed by its failure.</li>\n</ol>\n<p>The location where an analogy breaks is itself evidence: it can reveal a distinction that the original vocabulary lacked.</p>\n<!-- ATLAS-BEGIN AERA-V17-0030 -->\n<figure class=\"atlas-figure\" id=\"figure-17-22\" data-atlas-id=\"AERA-V17-0030\">\n<img src=\"aera-asset:/assets/derived/8c9371910f678a684cb1012199d9c6d4e102a2272d531b296a84c8bcceb5db11.svg\" style=\"width:95%\" alt=\"Correspondence and analogy\" />\n<figcaption><strong>Figure 17.22. Correspondence and analogy.</strong> A candidate correspondence must document preserved invariants, collapsed distinctions, admissible domain and failure boundaries before becoming a theorem. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-25\">§17.25</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0030 -->\n<h2 id=\"section-17-26\">17.26 Admissible paths</h2>\n<p>For a path</p>\n<p><span data-math-token=\"108\"></span></p>\n<p>endpoint equality does not establish path identity. Each arrow requires an admissibility rule. The path may carry History, provenance, witnesses, orientation, Resolution dependence, and future-admissibility effects.</p>\n<p>Where appropriate, a formal interface to a mathematical domain may expose typed admissible paths rather than only their endpoint values.</p>\n<!-- ATLAS-BEGIN AERA-V17-0018 -->\n<figure class=\"atlas-figure\" id=\"figure-17-23\" data-atlas-id=\"AERA-V17-0018\">\n<img src=\"aera-asset:/assets/derived/7fcba3097a3a3122bb4196c615d4a222251e2d18ee8002695eee1e51d33f9b9f.svg\" style=\"width:100%\" alt=\"Admissible paths\" />\n<figcaption><strong>Figure 17.23. Admissible paths.</strong> Different admissible paths are not identified by equal endpoints. Path objects can themselves be transformed only after a higher-level relation is defined. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-26\">§17.26</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0018 -->\n<h2 id=\"section-17-27\">17.27 History-dependent continuation</h2>\n<p>For a recursively evolving decorated state,</p>\n<p><span data-math-token=\"109\"></span></p>\n<p>the next admissible family may depend on the realized path:</p>\n<p><span data-math-token=\"110\"></span></p>\n<p>The recursion may remain inside a closure domain while its internal landscape of admissible paths changes. Closure bounds the landscape; it does not imply that the landscape is static.</p>\n<p>Whenever an admitted next event is specified, its update is given by the corresponding event-indexed map in (17.9a). Repeated composition retains the entire ordered History by (17.9b). This realizes History-dependent continuation as a typed family without silently choosing a selector or promoting the existence of a possible next step into a law determining that step.</p>\n<!-- ATLAS-BEGIN AERA-V17-0019 -->\n<figure class=\"atlas-figure\" id=\"figure-17-24\" data-atlas-id=\"AERA-V17-0019\">\n<img src=\"aera-asset:/assets/derived/3606ae9ae65de8429bb49da9c147d725d67b4374ffb4576325bedbb1901c73fc.svg\" style=\"width:100%\" alt=\"History-dependent continuation\" />\n<figcaption><strong>Figure 17.24. History-dependent continuation.</strong> A recursive continuation may depend on the retained history, even when the current visible carrier agrees across occurrences. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-27\">§17.27</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0019 -->\n<h2 id=\"section-17-28\">17.28 Finite observations and completeness</h2>\n<p>Lists generated during exploration are lower bounds on discovered structure, not claims of completeness. If twenty continuity relations have been identified, the correct provisional statement is</p>\n<p><span data-math-token=\"111\"></span></p>\n<p>unless a closure or generation theorem proves that the list is exhaustive.</p>\n<p>The lower bound in (17.34) applies only after twenty pairwise distinct relations have been identified under the declared equivalence criterion. Twenty names or proposed question types alone do not establish that premise. With witnesses of pairwise distinctness, mapping each of the twenty labels to its witnessed relation is injective, which proves the bound; exhaustive classification still requires a separate generation or closure theorem.</p>\n<!-- ATLAS-BEGIN AERA-V17-0031 -->\n<figure class=\"atlas-figure\" id=\"figure-17-25\" data-atlas-id=\"AERA-V17-0031\">\n<img src=\"aera-asset:/assets/derived/b06770c1b138be32825ff59e69251a313fe71aa6b68e202038d0e4969bc72f69.svg\" style=\"width:95%\" alt=\"Finite observations and completeness\" />\n<figcaption><strong>Figure 17.25. Finite observations and completeness.</strong> The middle bar counts twenty candidate names. They give a lower bound of twenty relations only if pairwise distinctness has been established. Exhaustiveness requires its own proof. Bar heights illustrate stages of inquiry and are not proportional to counts. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-28\">§17.28</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0031 -->\n<h2 id=\"section-17-29\">17.29 Presentations and transformation rules</h2>\n<p>Consider</p>\n<p><span data-math-token=\"112\"></span></p>\n<p>As values, all presentations evaluate to <span data-math-token=\"113\"></span>. As a path of presentations,</p>\n<p><span data-math-token=\"114\"></span></p>\n<p>each arrow requires a rule that licenses the transformation.</p>\n<p>For a value <span data-math-token=\"115\"></span>, define provisionally a presentation landscape</p>\n<p><span data-math-token=\"116\"></span></p>\n<p class=\"notation-key\" data-key=\"VersionEdges\">At a given version, VersionEdges lists the allowed moves within this fiber. In (17.38) both <span data-math-token=\"137\"></span> and <span data-math-token=\"138\"></span> range over <span data-math-token=\"139\"></span>.</p>\n<p>Equality of evaluation does not automatically produce an edge. Instead define</p>\n<p><span data-math-token=\"117\"></span></p>\n<p>Then <span data-math-token=\"118\"></span> is a path landscape over an endpoint equivalence class. Different transformation systems can induce different landscapes on the same set of presentations.</p>\n<p>This creates separate questions of endpoint, presentation, admissible transformation, path, History, provenance, and future availability. None is collapsed into another without an explicit quotient theorem.</p>\n<!-- ATLAS-BEGIN AERA-V17-0032 -->\n<figure class=\"atlas-figure\" id=\"figure-17-26\" data-atlas-id=\"AERA-V17-0032\">\n<img src=\"aera-asset:/assets/repaired/AERA-V17-0032-r02.svg\" style=\"width:95%\" alt=\"Presentations and transformation rules\" />\n<figcaption><strong>Figure 17.26. Presentations and transformation rules.</strong> The presentations 1+1, 3-1 and 2+0 evaluate to 2, yet no particular legal rewrite path between them is implied solely by that equality. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Ordinary arithmetic presentations with separately declared rewrite edges.</span> <a class=\"figure-section\" href=\"#section-17-29\">§17.29</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0032 -->\n<h2 id=\"section-17-30\">17.30 Typed transformations</h2>\n<p>Where a mathematical object exposes legal transformations, queries, projections, or transports, these operations can be interpreted as a typed path interface:</p>\n<p><span data-math-token=\"119\"></span></p>\n<p>This is a candidate mathematical interpretation, not a universal definition of every mathematical object.</p>\n<!-- ATLAS-BEGIN AERA-V17-0033 -->\n<figure class=\"atlas-figure\" id=\"figure-17-27\" data-atlas-id=\"AERA-V17-0033\">\n<img src=\"aera-asset:/assets/derived/f9a9d429b51cd28204c145336cbfc07eb7f22971e19bc2afeabad54d7a68ce36.svg\" style=\"width:100%\" alt=\"Typed transformations\" />\n<figcaption><strong>Figure 17.27. Typed transformations.</strong> The query, admissibility predicate, legal path, result and subsequent available paths form a typed transformation interface. Each composition edge has a domain condition. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-30\">§17.30</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0033 -->\n<h2 id=\"section-17-31\">17.31 An open family of continuity relations</h2>\n<p>Continuity is not restricted to a binary classification.</p>\n<p>Let</p>\n<p><span data-math-token=\"120\"></span></p>\n<p>denote the family of continuity relations exposed by the active question-landscape.</p>\n<p>Current witnessed candidates include, without claim of exhaustion:</p>\n<ol type=\"1\">\n<li>path continuity;</li>\n<li>compositional continuity;</li>\n<li>historical continuity;</li>\n<li>identity continuity;</li>\n<li>admissibility continuity;</li>\n<li>domain continuity;</li>\n<li>closure continuity;</li>\n<li>provenance continuity;</li>\n<li>witness continuity;</li>\n<li>Resolution continuity;</li>\n<li>readout continuity;</li>\n<li>relational continuity;</li>\n<li>structural continuity;</li>\n<li>recursive continuity;</li>\n<li>branch continuity;</li>\n<li>orientation/chirality continuity;</li>\n<li>information continuity;</li>\n<li>causal continuity;</li>\n<li>topological continuity in the strict sense;</li>\n<li>continuity of a path-object under transformation.</li>\n</ol>\n<p>Each comparison fixes its test. Path continuity can preserve endpoints even when a change in the record destroys provenance continuity.</p>\n<!-- ATLAS-BEGIN AERA-V17-0020 -->\n<figure class=\"atlas-figure\" id=\"figure-17-28\" data-atlas-id=\"AERA-V17-0020\">\n<img src=\"aera-asset:/assets/derived/67e6ab6cc91d3aab50cf643f4696e981aaeaf0622a9c1e25095faf7160f95e4a.svg\" style=\"width:100%\" alt=\"An open family of continuity relations\" />\n<figcaption><strong>Figure 17.28. An open family of continuity relations.</strong> Twenty source-named continuity relations are displayed as distinct candidates. The text does not establish their independence, exhaustive classification or minimal generators. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">20 named source candidates, not an exhaustive classification.</span> <a class=\"figure-section\" href=\"#section-17-31\">§17.31</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0020 -->\n<h2 id=\"section-17-32\">17.32 Continuability</h2>\n<p>A useful distinction exposed by the expanded landscape is <strong>continuability</strong>. An admissible transition</p>\n<p><span data-math-token=\"121\"></span></p>\n<p>may terminate at a state with no available continuation. In (17.42) the argument <span data-math-token=\"140\"></span> abbreviates the reached state with its retained history, so the generator family is evaluated at <span data-math-token=\"141\"></span> as in (17.33). In this example the available family excludes idle identities, as in §17.17. Hence</p>\n<p><span data-math-token=\"122\"></span></p>\n<p>The transition can satisfy several continuity relations while destroying the possibility of continued recursion. Thus continuity and continuability need not coincide.</p>\n<h2 id=\"section-17-33\">17.33 Higher path continuity</h2>\n<p>Once paths are themselves objects, an additional typed rule can admit a transformation between them,</p>\n<p><span data-math-token=\"123\"></span></p>\n<p>The question “are these the same path through refinement?” creates a higher-level continuity problem. Recursive promotion of paths to objects must remain bounded by the active closure discipline.</p>\n<!-- ATLAS-BEGIN AERA-V17-0021 -->\n<figure class=\"atlas-figure\" id=\"figure-17-29\" data-atlas-id=\"AERA-V17-0021\">\n<img src=\"aera-asset:/assets/derived/2032e851fb3cdd67e7e24596d83029ffc7352a8fbc63fe831c78387e6b264ede.svg\" style=\"width:100%\" alt=\"Higher path continuity\" />\n<figcaption><strong>Figure 17.29. Higher path continuity.</strong> A transformation between paths is a higher-order operation requiring its own witness. Identity through path refinement is not reducible to endpoint equality. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-33\">§17.33</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0021 -->\n<h2 id=\"section-17-34\">17.34 Equal values and different histories</h2>\n<p>Consider</p>\n<p><span data-math-token=\"124\"></span></p>\n<p>As arithmetic evaluations, all three expressions terminate at the same value. Under endpoint equivalence they coincide. But as decorated occurrences we may write</p>\n<p><span data-math-token=\"125\"></span></p>\n<p>Whether these are “the same two” is not answered by arithmetic alone. It depends on what the active theory preserves.</p>\n<p>If future admissibility depends on <span data-math-token=\"126\"></span>, then the carrier <span data-math-token=\"127\"></span> is not a sufficient state. If no permitted observation or future transformation can distinguish the histories, a quotient may be justified. If the histories have been erased, their recovery cannot be manufactured from the endpoint alone.</p>\n<p>This small example is a model for the entire library: the present can be extensionally equal while its becoming remains structurally distinct.</p>\n<h2 id=\"section-17-35\">17.35 Past, history, provenance and memory</h2>\n<p>The following terms are deliberately separated:</p>\n<ul>\n<li><strong>past:</strong> antecedent event structure, whether retained or not;</li>\n<li><strong>History:</strong> ordered structure retained as relevant to the present occurrence;</li>\n<li><strong>provenance:</strong> witnessed ancestry and admissible derivational origin;</li>\n<li><strong>memory:</strong> information about antecedent structure currently accessible to the system.</li>\n</ul>\n<p>These need not coincide. Their separation creates questions that can subsequently be formalized rather than hidden inside one overloaded word.</p>\n<!-- ATLAS-BEGIN AERA-V17-0022 -->\n<figure class=\"atlas-figure\" id=\"figure-17-30\" data-atlas-id=\"AERA-V17-0022\">\n<img src=\"aera-asset:/assets/derived/05fea2a16d4c7b9e59e0726d281f608ee3af267adaae7a19198bfb13af66d57e.svg\" style=\"width:95%\" alt=\"Past, history, provenance and memory\" />\n<figcaption><strong>Figure 17.30. Past, history, provenance and memory.</strong> Past, History, provenance and memory are distinguished by antecedence, retention, witnessed derivation and current accessibility respectively. <span class=\"figure-conditions\">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class=\"figure-status\">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class=\"figure-section\" href=\"#section-17-35\">§17.35</a></figcaption>\n</figure>\n<!-- ATLAS-END AERA-V17-0022 -->\n",
+  "math": [
+    {
+      "display": true,
+      "source": "\\widetilde {\\mathrm{FourSlotOcc}}=(x,\\mathrm{DerivHist}_x,\\mathrm{WitnessData}_x,A_x), \\tag{17.1}"
+    },
+    {
+      "display": false,
+      "source": "x"
+    },
+    {
+      "display": false,
+      "source": "\\mathrm{DerivHist}_x"
+    },
+    {
+      "display": false,
+      "source": "\\mathrm{WitnessData}_x"
+    },
+    {
+      "display": false,
+      "source": "A_x"
+    },
+    {
+      "display": false,
+      "source": "\\widetilde {\\mathrm{FiveSlotOcc}}=(x,\\mathrm{DerivHist},W,A,P)"
+    },
+    {
+      "display": false,
+      "source": "P"
+    },
+    {
+      "display": true,
+      "source": "\\widetilde {\\mathrm{FourSlotOcc}}\\xrightarrow{f,\\mathrm{StepWit}_f}\\widetilde y. \\tag{17.2}"
+    },
+    {
+      "display": false,
+      "source": "f"
+    },
+    {
+      "display": true,
+      "source": "\\widetilde x\\sim_F\\widetilde y,\\qquad x\\sim_K y,\\qquad\\rho_R(x)=\\rho_R(y). \\tag{17.3}"
+    },
+    {
+      "display": true,
+      "source": "\\widetilde x\\sim_F\\widetilde y\\Rightarrow x\\sim_Ky\\Rightarrow\\rho_R(x)=\\rho_R(y). \\tag{17.4}"
+    },
+    {
+      "display": false,
+      "source": "p(\\widetilde x)=x"
+    },
+    {
+      "display": true,
+      "source": "\\widetilde x\\xrightarrow f\\widetilde y\\xrightarrow g\\widetilde z, \\tag{17.5}"
+    },
+    {
+      "display": false,
+      "source": "g\\circ f"
+    },
+    {
+      "display": false,
+      "source": "f"
+    },
+    {
+      "display": false,
+      "source": "g"
+    },
+    {
+      "display": false,
+      "source": "P,Q:u\\leadsto v"
+    },
+    {
+      "display": false,
+      "source": "g"
+    },
+    {
+      "display": false,
+      "source": "P"
+    },
+    {
+      "display": false,
+      "source": "Q"
+    },
+    {
+      "display": false,
+      "source": "g"
+    },
+    {
+      "display": false,
+      "source": "q:X\\to Q"
+    },
+    {
+      "display": false,
+      "source": "x_1,x_2"
+    },
+    {
+      "display": false,
+      "source": "r:Q\\to X"
+    },
+    {
+      "display": false,
+      "source": "r(q(x_i))=x_i"
+    },
+    {
+      "display": false,
+      "source": "i=1,2"
+    },
+    {
+      "display": false,
+      "source": "q(x_1)=q(x_2)"
+    },
+    {
+      "display": false,
+      "source": "r"
+    },
+    {
+      "display": false,
+      "source": "j"
+    },
+    {
+      "display": true,
+      "source": "D_j:\\widetilde X\\rightharpoonup\\{\\mathrm{ta},\\mathrm{ma},\\mathrm{nai}\\}. \\tag{17.6}"
+    },
+    {
+      "display": false,
+      "source": "\\mathrm{ta}"
+    },
+    {
+      "display": false,
+      "source": "\\mathrm{ma}"
+    },
+    {
+      "display": false,
+      "source": "\\mathrm{nai}"
+    },
+    {
+      "display": false,
+      "source": "I_j(\\widetilde x)"
+    },
+    {
+      "display": false,
+      "source": "j"
+    },
+    {
+      "display": false,
+      "source": "X"
+    },
+    {
+      "display": false,
+      "source": "d_j:X\\rightharpoonup Y_j"
+    },
+    {
+      "display": false,
+      "source": "\\bot_j"
+    },
+    {
+      "display": false,
+      "source": "\\widehat d_j:X\\to Y_j\\sqcup\\{\\bot_j\\}"
+    },
+    {
+      "display": true,
+      "source": "x\\sim_J x'\\quad\\Longleftrightarrow\\quad\n\\widehat d_j(x)=\\widehat d_j(x')\\quad\\text{for all }j\\in J. \\tag{17.6a}"
+    },
+    {
+      "display": false,
+      "source": "X/{\\sim_J}"
+    },
+    {
+      "display": false,
+      "source": "t:X\\to Z"
+    },
+    {
+      "display": false,
+      "source": "\\widehat d_j=f_j\\circ t"
+    },
+    {
+      "display": false,
+      "source": "t"
+    },
+    {
+      "display": false,
+      "source": "j"
+    },
+    {
+      "display": false,
+      "source": "\\sim_J"
+    },
+    {
+      "display": true,
+      "source": "\\bar q:t(X)\\to X/{\\sim_J},\\qquad \\bar q(t(x))=[x]_J \\tag{17.6b}"
+    },
+    {
+      "display": false,
+      "source": "q=\\bar q\\circ t"
+    },
+    {
+      "display": false,
+      "source": "J"
+    },
+    {
+      "display": true,
+      "source": "X_n=(C_n,\\chi_n,\\mathfrak h_n,\\mathcal A_n), \\tag{17.7}"
+    },
+    {
+      "display": false,
+      "source": "C_n"
+    },
+    {
+      "display": false,
+      "source": "\\chi_n"
+    },
+    {
+      "display": false,
+      "source": "\\mathfrak h_n"
+    },
+    {
+      "display": false,
+      "source": "\\mathcal A_n"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\mathrm{HistKeep}_{n+1}=\\mathrm{HistKeep}_n\\cdot E_n} \\tag{17.8}"
+    },
+    {
+      "display": false,
+      "source": "E_n"
+    },
+    {
+      "display": false,
+      "source": "\\cdot"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{X_{n+1}=\\mathcal G_D(X_n,\\mathrm{HistKeep}_n)} \\tag{17.9}"
+    },
+    {
+      "display": false,
+      "source": "D"
+    },
+    {
+      "display": false,
+      "source": "\\mathcal G_D"
+    },
+    {
+      "display": false,
+      "source": "a:X\\to Y"
+    },
+    {
+      "display": false,
+      "source": "\\mathrm{DerivHist}"
+    },
+    {
+      "display": false,
+      "source": "X"
+    },
+    {
+      "display": true,
+      "source": "\\mathrm{EventAppend}_a(X,\\mathrm{DerivHist})=(Y,\\mathrm{DerivHist}\\cdot a). \\tag{17.9a}"
+    },
+    {
+      "display": false,
+      "source": "a"
+    },
+    {
+      "display": false,
+      "source": "b:Y\\to Z"
+    },
+    {
+      "display": true,
+      "source": "(\\mathrm{EventAppend}_b\\circ\\mathrm{EventAppend}_a)(X,\\mathrm{DerivHist})\n  =(Z,(\\mathrm{DerivHist}\\cdot a)\\cdot b)\n  =(Z,\\mathrm{DerivHist}\\cdot(a,b)). \\tag{17.9b}"
+    },
+    {
+      "display": false,
+      "source": "(a,b)"
+    },
+    {
+      "display": false,
+      "source": "b\\circ a"
+    },
+    {
+      "display": false,
+      "source": "\\operatorname{HistPresGen}(X,\\mathrm{DerivHist})"
+    },
+    {
+      "display": false,
+      "source": "\\mathcal G_D"
+    },
+    {
+      "display": false,
+      "source": "\\{\\mathrm{EventAppend}_a\\}"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\rho(X_i)=\\rho(X_j)\\not\\Rightarrow \\mathrm{HistKeep}_i=\\mathrm{HistKeep}_j.} \\tag{17.10}"
+    },
+    {
+      "display": true,
+      "source": "\\text{configuration}\n\\rightsquigarrow\n\\text{admissible event}\n\\rightsquigarrow\n\\text{updated configuration} \\tag{17.11}"
+    },
+    {
+      "display": true,
+      "source": "\\mathrm{HistKeep}_n\n\\rightsquigarrow\n\\mathrm{HistKeep}_n\\cdot E_n\n=\n\\mathrm{HistKeep}_{n+1}. \\tag{17.12}"
+    },
+    {
+      "display": true,
+      "source": "(X_{n+1},\\mathrm{HistKeep}_{n+1})\n\\rightsquigarrow\n\\text{new admissible future}. \\tag{17.13}"
+    },
+    {
+      "display": false,
+      "source": "\\rightsquigarrow"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\text{local primitiveness}\\neq\\text{foundational primitiveness}} \\tag{17.14}"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\text{declared abstraction}\\neq\\text{sloppy mathematics}.} \\tag{17.15}"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{🌀} \\tag{17.16}"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\text{transition implies some form of historical relation}} \\tag{17.17}"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\text{What structure makes one occurrence a successor, descendant, image, continuation, or transformed realization of another?}} \\tag{17.18}"
+    },
+    {
+      "display": false,
+      "source": "2\\pi"
+    },
+    {
+      "display": false,
+      "source": "4\\pi"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\mathrm{HistKeep}_{n+1}=\\mathrm{HistKeep}_n\\cdot E_n} \\tag{17.19}"
+    },
+    {
+      "display": false,
+      "source": "E_n"
+    },
+    {
+      "display": false,
+      "source": "\\cdot"
+    },
+    {
+      "display": false,
+      "source": "n"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\text{Chronology may be downstream of History}} \\tag{17.20}"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\text{History becomes geometry before it becomes chronology}} \\tag{17.21}"
+    },
+    {
+      "display": false,
+      "source": "\\mathcal A(\\mathrm{HistKeep}_n)"
+    },
+    {
+      "display": true,
+      "source": "\\mathcal A(\\mathrm{HistKeep}_n)\\neq\\varnothing. \\tag{17.22}"
+    },
+    {
+      "display": false,
+      "source": "\\mathcal A"
+    },
+    {
+      "display": true,
+      "source": "\\mathrm{NextPairs}_B(X,\\mathrm{DerivHist})=\n\\{(Y,\\mathrm{DerivHist}\\cdot a):a\\in\\operatorname{BandHistGen}_B(X,\\mathrm{DerivHist}),\\ a:X\\to Y\\}. \\tag{17.22a}"
+    },
+    {
+      "display": false,
+      "source": "\\operatorname{HistNonId}_B(X,\\mathrm{DerivHist})=\\operatorname{BandHistGen}_B(X,\\mathrm{DerivHist})\\setminus\\{\\mathrm{id}_X\\}"
+    },
+    {
+      "display": true,
+      "source": "(X_n,\\mathrm{HistKeep}_n)\\xrightarrow{E_n}(X_{n+1},\\mathrm{HistKeep}_{n+1}). \\tag{17.23}"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\text{Does History require time, or can time be one organization/readout of History?}} \\tag{17.24}"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\text{History can survive as altered future availability}} \\tag{17.25}"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\text{What portion of History has become state?}} \\tag{17.26}"
+    },
+    {
+      "display": false,
+      "source": "P"
+    },
+    {
+      "display": false,
+      "source": "H"
+    },
+    {
+      "display": false,
+      "source": "\\sim"
+    },
+    {
+      "display": false,
+      "source": "\\operatorname{Cl}"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\\text{What did the notation just make me assume?}} \\tag{17.27}"
+    },
+    {
+      "display": true,
+      "source": "|\\mathcal A|\\ge 2, \\tag{17.28}"
+    },
+    {
+      "display": true,
+      "source": "|\\mathcal A|=2. \\tag{17.29}"
+    },
+    {
+      "display": true,
+      "source": "\\boxed{\n\\text{observe}\n\\to\n\\text{open the landscape}\n\\to\n\\text{enumerate admissible paths}\n\\to\n\\text{test relations}\n\\to\n\\text{seek generators}\n\\to\n\\text{classify only when earned}.\n} \\tag{17.30}"
+    },
+    {
+      "display": false,
+      "source": "a"
+    },
+    {
+      "display": true,
+      "source": "\\gamma:x_0\\to x_1\\to\\cdots\\to x_n, \\tag{17.31}"
+    },
+    {
+      "display": true,
+      "source": "(X_n,\\mathrm{HistKeep}_n)\\xrightarrow{\\gamma_n}(X_{n+1},\\mathrm{HistKeep}_{n+1}), \\tag{17.32}"
+    },
+    {
+      "display": true,
+      "source": "\\gamma_{n+1}\\in\\operatorname{HistPresGen}(X_{n+1},\\mathrm{HistKeep}_{n+1}). \\tag{17.33}"
+    },
+    {
+      "display": true,
+      "source": "|\\mathfrak C_{\\mathrm{cont}}|\\ge20 \\tag{17.34}"
+    },
+    {
+      "display": true,
+      "source": "3-1 = 1+1 = 2+0 = 2. \\tag{17.35}"
+    },
+    {
+      "display": false,
+      "source": "2"
+    },
+    {
+      "display": true,
+      "source": "3-1\\longrightarrow1+1\\longrightarrow2+0\\longrightarrow2, \\tag{17.36}"
+    },
+    {
+      "display": false,
+      "source": "v"
+    },
+    {
+      "display": true,
+      "source": "\\mathcal P_v=\\{p:\\operatorname{eval}(p)=v\\}. \\tag{17.37}"
+    },
+    {
+      "display": true,
+      "source": "\\mathrm{VersionEdges}_v=\\{(p,q):p\\to q\\text{ is admissible under the active transformation system}\\}. \\tag{17.38}"
+    },
+    {
+      "display": false,
+      "source": "(\\mathcal P_v,\\mathrm{VersionEdges}_v)"
+    },
+    {
+      "display": true,
+      "source": "\\text{query source}\n\\to\n\\text{admissibility}\n\\to\n\\text{path}\n\\to\n\\text{result}\n\\to\n\\text{updated available paths}. \\tag{17.39}"
+    },
+    {
+      "display": true,
+      "source": "\\mathfrak C_{\\mathrm{cont}}(X,\\mathrm{CtyHistory},\\Gamma,D,R,P,\\ldots) \\tag{17.40}"
+    },
+    {
+      "display": true,
+      "source": "X_0\\to X_1 \\tag{17.41}"
+    },
+    {
+      "display": true,
+      "source": "\\operatorname{HistPresGen}(X_1)=\\varnothing. \\tag{17.42}"
+    },
+    {
+      "display": true,
+      "source": "\\Gamma_0\\Longrightarrow\\Gamma_1. \\tag{17.43}"
+    },
+    {
+      "display": true,
+      "source": "1+1=2,\\qquad 3-1=2,\\qquad 0+2=2. \\tag{17.44}"
+    },
+    {
+      "display": true,
+      "source": "(2,\\mathrm{DerivHist}_{1+1}),\\qquad (2,\\mathrm{DerivHist}_{3-1}),\\qquad (2,\\mathrm{DerivHist}_{0+2}). \\tag{17.45}"
+    },
+    {
+      "display": false,
+      "source": "\\mathrm{DerivHist}"
+    },
+    {
+      "display": false,
+      "source": "2"
+    },
+    {
+      "display": false,
+      "source": "j"
+    },
+    {
+      "display": false,
+      "source": "\\mathrm{ma}"
+    },
+    {
+      "display": false,
+      "source": "\\widetilde {\\mathrm{FourSlotOcc}}"
+    },
+    {
+      "display": false,
+      "source": "x"
+    },
+    {
+      "display": false,
+      "source": "\\mathrm{StepWit}_f"
+    },
+    {
+      "display": false,
+      "source": "f"
+    },
+    {
+      "display": false,
+      "source": "W"
+    },
+    {
+      "display": false,
+      "source": "A"
+    },
+    {
+      "display": false,
+      "source": "\\mathcal A"
+    },
+    {
+      "display": false,
+      "source": "p"
+    },
+    {
+      "display": false,
+      "source": "q"
+    },
+    {
+      "display": false,
+      "source": "\\mathcal P_v"
+    },
+    {
+      "display": false,
+      "source": "X_1"
+    },
+    {
+      "display": false,
+      "source": "(X_1,\\mathrm{HistKeep}_1)"
+    }
+  ]
+}

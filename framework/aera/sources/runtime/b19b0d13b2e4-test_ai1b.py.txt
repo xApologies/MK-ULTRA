@@ -1,0 +1,85 @@
+import sys,copy,hashlib,zipfile,json,time
+from pathlib import Path
+import pytest
+ROOT=Path(__file__).resolve().parents[1]
+BRANE=Path('original-inputs/ai1b_build/brane/MK43_BRANE_v2_1/src')
+if BRANE.exists(): sys.path.insert(0,str(BRANE))
+from mk43_ai1b import create_module
+from mk43_ai1b.models import Decision
+from mk43_ai1b.errors import InterpretationError,CollapseValidationError
+from mk43_brane.models import RuntimeRequest,EdgeRecord,CanonicalGraph,TraversalDirection,CoverageMode
+from mk43_brane.loader import PortLoader
+from mk43_brane.ports import PortKind
+
+@pytest.fixture
+def ai(): return create_module()
+@pytest.fixture
+def req(): return RuntimeRequest.from_dict({'operation':'generate_report','subject':'@Root','request_id':'r1','options':{'depth_budget':3,'edge_budget':20,'node_budget':20}})
+@pytest.fixture
+def graph():
+ g=CanonicalGraph('@Root',{'@Root','@A','@B','@C','@D'},[])
+ for e in [EdgeRecord('@Root','DEPENDS_ON','@A','p1'),EdgeRecord('@Root','RELATES','@B','p2'),EdgeRecord('@A','LEADS_TO','@C','p3'),EdgeRecord('@C','CYCLES','@Root','p4'),EdgeRecord('@B','LEADS_TO','@D','p5')]: g.add_edge(e)
+ return g
+
+def test_01_manifest_role(): assert json.loads((ROOT/'brane_module.json').read_text())['role']=='ai'
+def test_02_declarations(ai): assert (ai.contract_version,ai.internal_dimension,ai.canonical_state_policy,ai.rewrite_policy)==('2.0',5,'READ_ONLY','DERIVED_ONLY')
+def test_03_methods(ai): assert all(callable(getattr(ai,x)) for x in ('interpret','rank','continue_or_terminate','place_continuation','collapse','validate_collapse','dimension_model','fork_request_context','canonical_fingerprint','healthcheck'))
+def test_04_dimensions(ai): assert ai.dimension_model()=={'identity':True,'dependency':True,'chirality':True,'recursion':True,'provenance':True}
+def test_05_context_isolated(ai): assert ai.fork_request_context() is not ai
+def test_06_fingerprint(ai): assert ai.canonical_fingerprint()==ai.canonical_fingerprint()
+def test_07_health(ai): assert ai.healthcheck() is True
+def test_08_interpret_id(ai,req): assert ai.interpret_structured(req).request_id=='r1'
+def test_09_root_from_request(ai,req): assert ai.interpret(req).root_hint=='@Root'
+def test_10_ambiguity_structured(ai,req): assert isinstance(ai.interpret_structured(req).ambiguities,tuple)
+def test_11_rank_all_once(ai,graph):
+ c=graph.neighbors('@Root'); out=ai.rank(c,{'node_handle':'@Root','path':('@Root',)}); assert len(out)==len(c) and len({id(x) for x in out})==len(c)
+def test_12_rank_stable(ai,graph):
+ c=graph.neighbors('@Root'); ctx={'node_handle':'@Root','path':('@Root',)}; assert [x.target for x in ai.rank(c,ctx)]==[x.target for x in ai.rank(c,ctx)]
+def test_13_rank_reasons(ai,graph): assert ai.rank_records(graph.neighbors('@Root'),{'node_handle':'@Root','path':('@Root',)})[0].reason_codes
+def test_14_decision_closed(ai,req,graph):
+ i=ai.interpret(req); n=type('N',(),{'depth':0})(); d=ai.continue_or_terminate(n,graph.edges[0],i,{}); assert d in {x.value for x in Decision}
+def test_15_termination_leaf(ai,graph):
+ r=RuntimeRequest.from_dict({'operation':'generate_report','subject':'@Root','options':{'termination_handles':['@A']}}); i=ai.interpret(r); x=ai.collapse(graph,i); assert any(n.handle=='@A' and n.kind=='leaf' for n in x.ordered_nodes)
+def test_16_termination_continuation(ai,graph):
+ r=RuntimeRequest.from_dict({'operation':'generate_report','subject':'@Root','options':{'termination_handles':['@A']}}); x=ai.collapse(graph,ai.interpret(r)); assert '@A' in x.continuation_handles
+def test_17_defer_frontier(ai,graph):
+ r=RuntimeRequest.from_dict({'operation':'generate_report','subject':'@Root','options':{'defer_handles':['@B']}}); x=ai.collapse(graph,ai.interpret(r)); assert '@B' in x.frontier
+def test_18_invalid_evidence(ai,req):
+ i=ai.interpret(req); n=type('N',(),{'depth':0})(); e=type('E',(),{'target':'','relation':'','source':'@R'})(); assert ai.continue_or_terminate(n,e,i,{})=='REJECT_INVALID'
+def test_19_cycle(ai,req,graph): assert ai.collapse(graph,ai.interpret(req)).cycle_references
+def test_20_depth(ai,graph):
+ r=RuntimeRequest.from_dict({'operation':'generate_report','subject':'@Root','options':{'depth_budget':1}}); x=ai.collapse(graph,ai.interpret(r)); assert x.continuation_handles
+def test_21_node_budget(ai,graph):
+ r=RuntimeRequest.from_dict({'operation':'generate_report','subject':'@Root','options':{'node_budget':1}}); x=ai.collapse(graph,ai.interpret(r)); assert x.frontier
+def test_22_edge_budget(ai,graph):
+ r=RuntimeRequest.from_dict({'operation':'generate_report','subject':'@Root','options':{'edge_budget':1}}); x=ai.collapse(graph,ai.interpret(r)); assert x.frontier
+def test_23_time_budget(ai,graph):
+ r=RuntimeRequest.from_dict({'operation':'generate_report','subject':'@Root','options':{'time_budget_ms':1}}); x=ai.collapse(graph,ai.interpret(r)); assert x.ordered_nodes
+def test_24_accounting(ai,req,graph): ai.collapse(graph,ai.interpret(req)); assert ai.validation_receipt().branch_accounted
+def test_25_root(ai,req,graph): assert ai.collapse(graph,ai.interpret(req)).root=='@Root'
+def test_26_provenance(ai,req,graph): ai.collapse(graph,ai.interpret(req)); assert ai.decision_provenance()
+def test_27_canonical_provenance(ai,req,graph): ai.collapse(graph,ai.interpret(req)); assert any(d.evidence_refs for d in ai.decision_provenance())
+def test_28_graph_unchanged(ai,req,graph):
+ b=copy.deepcopy(graph); ai.collapse(graph,ai.interpret(req)); assert graph==b
+def test_29_external_unchanged(ai):
+ x={'a':1}; b=copy.deepcopy(x); ai.fork_request_context(); assert x==b
+def test_30_no_qmo(ai,req,graph): assert not hasattr(ai.collapse(graph,ai.interpret(req)),'qmo')
+def test_31_replay(ai,req,graph):
+ x=ai.collapse(graph,ai.interpret(req)); f=ai.validation_receipt().output_fingerprint; x=ai.collapse(graph,ai.interpret(req)); assert ai.validation_receipt().output_fingerprint==f
+def test_32_parallel_context(ai):
+ a,b=ai.fork_request_context(),ai.fork_request_context(); a._context.diagnostics.append('x'); assert not b._context.diagnostics
+def test_33_malformed(ai):
+ with pytest.raises(InterpretationError): ai.interpret_structured(type('R',(),{'operation':'bad','subject':'x'})())
+def test_34_structured_error(ai):
+ with pytest.raises(InterpretationError): ai.interpret_structured(type('R',(),{'operation':'generate_report','subject':''})())
+def test_35_library_partial_plan(ai,req,graph): assert ai.plan_library_recovery(ai.collapse(graph,ai.interpret(req))).handles
+def test_36_deterministic_fallback(ai,graph): assert ai.rank(graph.neighbors('@Root'),{})
+def test_37_zip_load():
+ z=Path('original-inputs/MK43_AI_v1.B_FULL.zip')
+ if not z.exists(): pytest.skip('final zip not built yet')
+ lm=PortLoader.from_zip(z,PortKind.AI,hashlib.sha256(z.read_bytes()).hexdigest()); assert lm.instance.healthcheck(); lm.close()
+def test_38_end_to_end_fixture(ai,req,graph):
+ i=ai.interpret(req); x=ai.collapse(graph,i); ai.validate_collapse(x,graph)
+def test_39_order_repro(ai,req,graph):
+ a=[n.handle for n in ai.collapse(graph,ai.interpret(req)).ordered_nodes]; b=[n.handle for n in ai.collapse(graph,ai.interpret(req)).ordered_nodes]; assert a==b
+def test_40_alpha_preserved(): assert (ROOT/'ALPHA_1_0_PRESERVED/MK43_AI_v1_0_ALPHA/README.md').is_file()

@@ -1,0 +1,128 @@
+{
+ "revision": "aera-native-corridor-geometry-r01",
+ "selectors": [
+  {
+   "role": "selector",
+   "path": "CURRENT_NATIVE_QMO.json",
+   "sha256": "c6dae2f0f5d645d35f99947ff3f7600cb049f24b49e8f389021e6769bf124fd5",
+   "first": "",
+   "last": "",
+   "passage_sha256": ""
+  },
+  {
+   "role": "authority",
+   "path": "GR_QMO_API_FULL_v1_0_0/registry/CURRENT_MATHEMATICAL_AUTHORITY.json",
+   "sha256": "6bc1fd1f5eac688c2db4aa71aaa491054fbefa0c55673e57d4855b44412c3817",
+   "first": "",
+   "last": "",
+   "passage_sha256": ""
+  },
+  {
+   "role": "canonical",
+   "path": "GR_QMO_API_FULL_v1_0_0/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md",
+   "sha256": "c024d4d1555ce7dce83d82b93a2c1377282905157a21fc27c5aadd8a4f2c0152",
+   "first": "",
+   "last": "",
+   "passage_sha256": ""
+  },
+  {
+   "role": "database",
+   "path": "GR_QMO_API_FULL_v1_0_0/registry/GR_QMO.sqlite",
+   "sha256": "183090d6ff1d46e4d75e7251550b85da204b5047ab3c3e11bcea6e916638a594",
+   "first": "",
+   "last": "",
+   "passage_sha256": ""
+  },
+  {
+   "role": "definitions",
+   "path": "GR_QMO_API_FULL_v1_0_0/registry/CURRENT_DEFINITION_INDEX.json",
+   "sha256": "9f72b3492dd800733fd509e9395341fa55e5ca9db36fed702b75ee19104ff530",
+   "first": "",
+   "last": "",
+   "passage_sha256": ""
+  }
+ ],
+ "original_passages": {
+  "lock exclusion": {
+   "role": "lock exclusion",
+   "path": "GR_QMO_API_FULL_v1_0_0/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md",
+   "sha256": "c024d4d1555ce7dce83d82b93a2c1377282905157a21fc27c5aadd8a4f2c0152",
+   "first": "53710",
+   "last": "53727",
+   "passage_sha256": "7a0f87ee52192c5d94aa5cf6c7ec3cc26e75396c1e3149be27e62bf787bca79b",
+   "text": "## Mass-Protection Constraint\n\nLet \\(P_g\\) project onto the gravitational helicon sector and\n\\(P_{\\mathrm{lock}}\\) project onto localized continuity-lock modes.\nFor every admissible recursive correction operator \\(\\mathcal{R}\\),\n\n\\[\n[\\mathcal{R},P_g]=0,\n\\]\n\nand\n\n\\[\nP_{\\mathrm{lock}}\\mathcal{R}P_g=0.\n\\]\n\nA freely propagating gravitational helicon cannot acquire a localized\ncontinuity-lock mass without leaving the gravitational mode class."
+  },
+  "cut and soft target": {
+   "role": "cut and soft target",
+   "path": "GR_QMO_API_FULL_v1_0_0/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md",
+   "sha256": "c024d4d1555ce7dce83d82b93a2c1377282905157a21fc27c5aadd8a4f2c0152",
+   "first": "54110",
+   "last": "54176",
+   "passage_sha256": "c339c7ad0e241ab4214a73982e80603d1d468981502becc6f2446c9d467277c0",
+   "text": "For an admissible path\n\n\\[\nP=(e_1,\\ldots,e_n),\n\\]\n\ndefine the path weight\n\n\\[\n\\mathcal{A}(P)\n=\n\\prod_{k=1}^{n}\\mathcal{A}(e_k).\n\\]\n\nWith accumulated orientation phase \\(\\Omega(P)\\), define\n\n\\[\nK(b,a)\n=\n\\sum_{P:a\\to b}\n\\mathcal{A}(P)e^{i\\Omega(P)}.\n\\]\n\nChoose an admissible intermediate cut C such that every admissible path from a to c crosses C exactly once. Require a bijection between these paths and composable pairs of the matching a-to-m and m-to-c subpaths, for m in C. In particular, the intermediate state must retain any data needed for admissible concatenation. Require multiplicative path amplitudes and additive orientation phases under that concatenation, and finite sums or an explicit convergence prescription that justifies their regrouping. The kernels on the right below are the matching subpath kernels for this same cut. Then\n\n\\[\nK(c,a)\n=\n\\sum_{m\\in C} K(c,m)K(m,a).\n\\]\n\nThis is a conditional native path-composition identity. A complete state space alone does not supply the once-crossed cut or the decomposition/convergence hypotheses; an arbitrary sum over all intermediate vertices can count the same path more than once. A fixed-time intermediate slice is an admissible special case when these hypotheses hold. The native-to-soft derivation and pole/residue calculation remain the separate obligations recorded below.\n\nLet \\(\\mathcal{V}_g(p_i,q)\\) insert a low-amplitude gravitational helicon mode.\nThe readable soft target is\n\n\\[\n\\mathcal{M}_{n+1}(p_1,\\ldots,p_n;q)\n\\longrightarrow\nS_g(q)\\mathcal{M}_n(p_1,\\ldots,p_n)\n\\]\n\nas \\(q\\to0\\), with\n\n\\[\nS_g(q)\n=\n\\frac{\\kappa}{2}\n\\sum_i\n\\eta_i\n\\frac{\np_i^\\mu p_i^\\nu\\epsilon_{\\mu\\nu}\n}{\np_i\\cdot q\n}.\n\\]\n\nThe native origin of universality is shared continuity inheritance rather than\na selective gravitational charge.\n\n## Formal Status\n\n```text\nnative factorization: conditional on the stated path-cut, composition and convergence hypotheses\nprojected soft target: generated\nexplicit native-to-soft derivation: open proof obligation\npole/residue calculation: open proof obligation"
+  },
+  "identity and branch are separate tests": {
+   "role": "identity and branch are separate tests",
+   "path": "GR_QMO_API_FULL_v1_0_0/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md",
+   "sha256": "c024d4d1555ce7dce83d82b93a2c1377282905157a21fc27c5aadd8a4f2c0152",
+   "first": "54279",
+   "last": "54336",
+   "passage_sha256": "cd8a5317986fda753bd6a6021566ffb24bd5bfe5d9fd6b9ee7006b3f21e57aba",
+   "text": "Let \\(P_g\\) project onto the gravitational helicon family, and let\n\\(\\mathcal{R}\\) denote the complete admissible correction operator. Stability\nrequires\n\n\\[\n[\\mathcal{R},P_g]=0,\n\\]\n\n\\[\nP_{\\mathrm{forbidden}}\\mathcal{R}P_g=0.\n\\]\n\nDefine the graviton identity record\n\n\\[\n\\mathfrak{I}_g\n=\n\\left(\nW_g,\n\\chi_g,\n\\lambda_g,\n\\mathrm{TT}_g,\nU_g\n\\right),\n\\]\n\nwhere \\(W_g\\) is topology class, \\(\\chi_g\\) is chirality orbit,\n\\(\\lambda_g\\) is spectral branch, \\(\\mathrm{TT}_g\\) is tensor admissibility,\nand \\(U_g\\) is universal substrate coupling.\n\nRecursive stability is\n\n\\[\n\\mathcal{R}(\\mathfrak{I}_g)\n\\sim\n\\mathfrak{I}_g.\n\\]\n\nComponentwise,\n\n\\[\nW_g'=W_g,\n\\]\n\n\\[\n\\chi_g'\\in\\operatorname{Orbit}(\\chi_g),\n\\]\n\n\\[\n\\lambda_g'\\in\\text{massless branch},\n\\]\n\n\\[\nP_{\\mathrm{TT}}H_g'=H_g',\n\\]\n\n\\[\nU_g'=U_g."
+  },
+  "representation and image inverse": {
+   "role": "representation and image inverse",
+   "path": "GR_QMO_API_FULL_v1_0_0/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md",
+   "sha256": "c024d4d1555ce7dce83d82b93a2c1377282905157a21fc27c5aadd8a4f2c0152",
+   "first": "63174",
+   "last": "63259",
+   "passage_sha256": "f43983accc6fccdb3d0db0ed55ed788649e74c7e8e9144db53fd374f8bd502f9",
+   "text": "## Protected architecture\n\nPreserve the user's Time-Space / Genesis Field / Resolution / Bandwidth /\nPersistence / Chirality dependencies. Rainbow Road remains the History-bearing\ntransport structure. ER foam remains the native substrate. The source gravitational\nsequence remains helicon → gravitational helicon mode → graviton → continuity\nperturbation → Time-Shell projection → readable metric → spacetime curvature.\nNo new location or equivalence of source objects is inferred from this outline.\nNative 3+1+1 is not relabeled as five ordinary spatial dimensions. Recursive update\ndepth is not silently relabeled as physical time.\n\n## Installed composition\n\nLet q=delta C, retaining its distinction from a connection difference. The source\nclosure and readout are:\n\n    q* = R_C[delta C_m + F_g(q*)]\n    h  = Pi_T(q*)\n    g  = g_bar + h.\n\nThese are inherited operator contracts. The installation provides callbacks for\nthe evaluated readout and keeps the original symbolic contracts in the registry.\nIt does not substitute identity operators for missing native implementations.\n\nRetain the original matter fields Phi, source T, boundary/gauge data b, and units.\nOn the domain D of the reversible representation:\n\n    P_MK(N) = (g_bar + Pi_T(q*(N)), Phi_N, b_N)\n    I(N) = L_D(P_MK(N))\n    rho_D I(N) = P_MK(N).\n\nThe proof is rho_D L_D=id_D. If another attachment has the same readout, apply\nL_D to obtain the same I. This proves uniqueness of the representation attachment,\nnot injectivity or coverage of the original microscopic P_MK.\n\nFor every supported finite typed tensor expression:\n\n    rho_out C_G I = C_GR P_MK.\n\nThe tensor/frame translator supplies both round trips and checks the selected\nsmooth metric-compatible torsion-free connection. Its local smooth anchor is\nrepresentation context, not a newly derived microscopic map.\n\n## Downstream geometry\n\nFor g=g_bar+h on a shared regular Lorentzian domain:\n\n    K^rho_(mu nu) = 1/2 g^(rho sigma)\n      [bar_nabla_mu h_(nu sigma) + bar_nabla_nu h_(mu sigma)\n                                - bar_nabla_sigma h_(mu nu)]\n\n    R^rho_(sigma mu nu) = Rbar^rho_(sigma mu nu)\n      + bar_nabla_mu K^rho_(nu sigma) - bar_nabla_nu K^rho_(mu sigma)\n      + K^rho_(mu lambda) K^lambda_(nu sigma)\n      - K^rho_(nu lambda) K^lambda_(mu sigma).\n\nThe full inverse metric and quadratic terms are retained. This geometric identity\ndoes not extend an original first-order projection into an independently proved\nnonlinear native projection. Ricci/scalar/Einstein curvature are the usual typed\ncontractions on the supplied output, as already recorded in the source GR module.\n\n## Field equation and source\n\nThe exact-GR branch carries the original conditions:\n\n    G[g]+Lambda g-kappa T = 0\n    nabla T = 0\n    Delta_MK43[g,T] = 0.\n\nThey translate to the matched Genesis residual and conservation equations.\nThey are not made true by encoding a metric. In particular, the executable\nadapter never sets T=(G+Lambda g)/kappa to certify a requested solution.\nThe source's c=1 convention and the explicit kappa=8*pi*G/c^4 convention must\nnot be mixed. Physical constants, units, matter fields and boundary data are\nretained in the complete output packet. No invented free-scalar matter is activated.\n\n## Optional mode-image inverse (separate representation)\n\nThe recorded optional Hilbert-space contract is T_g=Pi_T P_TT and\nT_g^dagger T_g=P_g on the native gravitational sector. For the restricted map S:\n\n    S* S = id; Y_g=Im(S); S^(-1)|Y_g=S*|Y_g; Q=S S*.\n\nThe represented operation is S A S* on Y_g, with matched domains.\nThis does not identify a quantum state with a classical metric or invert a\ntrace-out channel. TT is radiative-sector structure, not the full static metric."
+  },
+  "status limits": {
+   "role": "status limits",
+   "path": "GR_QMO_API_FULL_v1_0_0/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md",
+   "sha256": "c024d4d1555ce7dce83d82b93a2c1377282905157a21fc27c5aadd8a4f2c0152",
+   "first": "54700",
+   "last": "54723",
+   "passage_sha256": "beade7b455aa00443450c52c511ea3355f5762192e78074a219488a2f1ee454f",
+   "text": "16 PASS\n17 PASS_BY_NATIVE_PROBABILITY_PRESERVATION\n18 PASS_BY_NATIVE_CAUSAL_ORDER\n19 PROVISIONAL_PASS_NATIVE_FACTORIZATION; EXPLICIT_SOFT_DERIVATION_OPEN\n20 PASS_BY_NATIVE_TRANSDUCTION_CONSTRAINT_CLOSURE\n21 PASS\n22 PASS\n23 PASS_BY_RECURSIVE_RADIATIVE_STABILITY\n24 PASS\n25 PASS\n26 PASS_BY_CONFIGURATION_SPACE_PROJECTION\n27 PASS\n28 PASS\n29 PASS_BY_CORRESPONDENCE_REGISTRY\n30 PROVISIONAL_PASS_INFORMATION_MODEL; MICROSTATE_COUNTING_OPEN\n31 PASS\n32 PASS\n33 PASS_BY_PARAMETER_REGISTRY\n34 PASS\n35 PASS_THEORETICAL; OBSERVATIONAL_BRANCH_DEPENDS_ON_12\n```\n\n## Strict External-Data Boundary\n"
+  },
+  "explicit open calculations": {
+   "role": "explicit open calculations",
+   "path": "GR_QMO_API_FULL_v1_0_0/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md",
+   "sha256": "c024d4d1555ce7dce83d82b93a2c1377282905157a21fc27c5aadd8a4f2c0152",
+   "first": "55016",
+   "last": "55062",
+   "passage_sha256": "1464609e424e0b9b444c44b9853d4e55c7539199019f2110ebddef7d980036de",
+   "text": "# 19. RP-28 Formal Status\n\n```text\nRECOVERED:\n    original graviton ancestry\n    Time-Shell projection\n    readable spin-2 sector\n    Einstein limit\n    universal coupling\n    native high-energy domain\n    black-hole and cosmology branches\n\nGENERATED_AND_CANONICALIZED:\n    native dispersion\n    mass protection\n    self-coupling fixed point\n    projected-GR inheritance\n    native probability preservation\n    native causal order\n    native factorization\n    soft-graviton target\n    native constraint closure\n    recursive/radiative stability\n    3+1+1 configuration-space projection\n    correspondence registry\n    black-hole information model\n    parameter registry\n    Gravity Audit v2 registry\n\nEXTERNAL:\n    Audit 12 observational comparison\n\nOPEN_PROOF_OBLIGATIONS:\n    explicit native-to-soft-factor derivation\n    physical pole and residue calculation\n    explicit horizon microstate count\n    evaporation evolution and information-recovery curve\n```\n\n## RP-28 Canonical Result\n\n```text\nThe gravity closure mathematics has been integrated into the graph.\nThe related handles and edges have been registered.\nDownstream gravity objects have been marked as recompiled.\nThe API can now recover and audit these generated mathematical objects.\n```"
+  },
+  "edge-shift example only": {
+   "role": "edge-shift example only",
+   "path": "GR_QMO_API_FULL_v1_0_0/checkpoints/expanded/MKUltra_ER_TimeShell_Integration_v0_1/REPORT.md",
+   "sha256": "ed4f3eff8f88b6f107b537ca45bc669ee70de0d8d4ab07e52265d79429f7bcdf",
+   "first": "236",
+   "last": "296",
+   "passage_sha256": "7146e20bad7136748f6f2264386200d8384c1f57f2e9233db3ab79e11ba6d7e2",
+   "text": "## 7. A nonlinear ER–helicon branch with explicit backreaction\n\nThis section is NEW MODEL DEVELOPMENT under the user's full-agency instruction. It is not attributed to the original manuscript. Its aim is to supply a coherent native-depth dynamical candidate while leaving the graph physical, rather than replacing it with the GRC-1 encoding.\n\n### 7.1 Local edge-amplitude version\n\nFor a fixed allowed edge set, introduce retained real amplitudes r_e,n and set off-diagonal weights W_e,n=r_e,n^2. Nonnegative weights follow identically. Self-weights remain separate. The r variables are additional branch data; their sign history at zero crossings is not reconstructed from W by fiat.\n\nDefine the discrete action\n\n    S = sum_n [ 1/2 ||H_(n+1)-H_n||^2\n                + sum_e I_e/2 (r_e,n+1-r_e,n)^2\n                - V(H_n,r_n) ],\n\n    V(H,r)= c_A^2/2 sum_{e=(i,j)} r_e^2 (H_i-H_j)^2\n             + sum_e nu_e/4 (r_e^2-r_e,*^2)^2,              (D1)\n\nwith I_e>0, nu_e>=0. The equations are\n\n    Delta_n^2 H + c_A^2 L(r^2)H=0,\n    I_e Delta_n^2 r_e + c_A^2 r_e(H_i-H_j)^2\n                      + nu_e r_e(r_e^2-r_e,*^2)=0.         (D2)\n\nThe first is exactly the recovered recurrence for the instantaneous graph; freezing r recovers the source's fixed graph. The second supplies backreaction rather than treating changing weights as external parameters. The potential is nonnegative. It is not a proven global stability theorem for the finite-step dynamics.\n\nThe two-step update is explicitly invertible: q_(n-1)=2q_n-q_(n+1)-M^(-1)grad V(q_n), for q=(H,r) and the positive diagonal inertial matrix M. In canonical kick–drift coordinates the map is symplectic. The report does not claim exact energy conservation for this nonlinear fixed-step integrator. The fixed-W invariant N3 does not survive unchanged when W changes.\n\nUniform shifts H->H+c1 leave V invariant, and sum_i H_i has zero second difference. This preserves the native constant mode. It does not prove Lorentzian masslessness.\n\nGeneral edge changes can mix previously selected spectral subspaces. Consequently D2 alone does not meet every archived gravitational-projector preservation condition. This is an identified issue, not suppressed.\n\n### 7.2 A mode-preserving coherent breathing branch\n\nA particularly useful controlled branch avoids this mixing. Fix the physical graph shape W0 and its Laplacian L0. Let a_n be one retained collective amplitude for a coherent finite foam patch:\n\n    W_ij(n)=a_n^2 W0_ij   (i!=j),\n    L_n=a_n^2 L0,\n\nwhile retaining the specified self-weights. This does not identify W0 with canonical GRC-1 weights.\n\nUse\n\n    V(H,a)=c_A^2 a^2 H^T L0 H/2 + nu(a^2-a_*^2)^2/4.      (D3)\n\nThe exact coupled recurrence is\n\n    Delta_n^2 H + c_A^2 a_n^2 L0 H_n=0,\n    I_a Delta_n^2 a_n + c_A^2 a_n H_n^T L0 H_n\n                       +nu a_n(a_n^2-a_*^2)=0.             (D4)\n\nThis supplies two-way ER/mode feedback and an explicit reversible update. Every fixed spectral projector P of L0 commutes with L_n. If two initial H states lie in its image, all subsequent H states do too. Thus a previously admitted spectral sector is retained without declaring its complement physically irrelevant. This invariant-subspace statement is weaker than commutation of the complete nonlinear backreaction map with a projector on arbitrary extended states: the breathing equation itself depends on the occupied amplitudes. The full archived correction-algebra condition is not established by this step. The identification of that P with the actual gravitational-helicon/TT sector is still a separate source obligation.\n\nThe shape restriction is substantial: it describes a coherent breathing patch, not arbitrary topology changes, independent edge rearrangements, or microscopic locality of a globally shared collective variable. It is a controlled new branch, not an assertion that all ER foam has only one degree of freedom.\n\nAt a=0, off-diagonal weights vanish and a uniform stationary H gives a fixed state, compatible algebraically with identity-like adjacency when self-weights are one. Its stability depends on the potential; if a_* is nonzero, a=0 is an unstable stationary point. No cosmological bounce, nucleation mechanism, or original white-core physics is inferred.\n\n### Nonlinear stability warning\n\nEven if each instantaneous eta_n lies in (0,4), a varying sequence can have parametric instability. For one mode alternate eta=1/2 and eta=7/2. Each fixed recurrence is oscillatory, but the two-step transfer has determinant one and trace -17/4, so one Floquet multiplier has modulus greater than one.\n\nThis sequence is a counterexample to an incorrect stability criterion, not asserted to be a trajectory of D4. A nonlinear stability proof for the coupled branch remains open. All executions in this report are finite tests, not global guarantees."
+  },
+  "transport through image": {
+   "role": "transport through image",
+   "path": "GR_QMO_API_FULL_v1_0_0/checkpoints/expanded/MK43_Graviton_TimeShell_Handoff_v0_1/REPORT.md",
+   "sha256": "e4a147954b26c0cfd087f59d5499e674e7e2dd7046a500ae071e8d95eae8a1af",
+   "first": "209",
+   "last": "259",
+   "passage_sha256": "91dbfce60ff9512c741b2fe58fda7c6100cc48a700b8d2e839d633e054398ac4",
+   "text": "## 6. Return through the shell on the source's gravitational-mode image\n\nLet H_g be the physical gravitational Hilbert sector in S06. Restrict the recorded transduction map to it:\n\n    S := T_g|_(H_g).\n\nThe archived norm identity gives\n\n    S* S = id_(H_g),                                  (19)\n\nwhere S* is the adjoint of the restricted map. This notation avoids assuming an unrecorded identity on arbitrary nonphysical complements.\n\nLet Y_g = Im(S). Then\n\n    S^{-1}|_(Y_g) = S*|_(Y_g).                        (20)\n\n**Proof.** For x∈H_g, S*Sx=x. For y=Sx∈Y_g, SS*y=SS*Sx=Sx=y. ∎\n\nThe image projection is Q=SS*, with Q²=Q and Q*=Q. In a Hilbert realization S is an isometry and its image is closed. A candidate readable vector y belongs to this image exactly when Qy=y.\n\nThis proves an inverse on the source-declared represented sector. It does not prove Y_g equals an entire independently specified GR Hilbert space; nor does it invert the separate trace-preserving channel obtained after discarding unreadable information. Trace preservation does not imply injectivity.\n\n### Operator and recurrence preservation\n\nFor a linear native operation A preserving H_g, define its represented operation on Y_g by\n\n    A_read = S A S*|_(Y_g).                           (21)\n\nThen\n\n    A_read S = S A,\n    (AB)_read = A_read B_read,\n    [A,B]_read = [A_read,B_read].                      (22)\n\nMatrix elements obey\n\n    <Sx,A_read Sy> = <x,Ay>.\n\nThe proofs insert S*S=id between the factors. For unbounded operators, domains and adjoint domains must be matched; these formulas are not licenses to ignore functional-analytic restrictions.\n\nFor a fixed representation, applying S to the recorded recurrence yields\n\n    y_(n+1) - 2y_n + y_(n-1) + A_read y_n = 0,\n    A = c_A² L_ER|_(H_g),                             (23)\n\nprovided the chosen sector is invariant and the operator is defined there. This preserves native update behavior on its image. It does **not** identify n with readable time or establish A_read as an independently known GR wave operator. The actual clock and generator correspondence must come from the source realization.\n\nSource constraint intertwining C_read Pi_T = Pi_T C_native similarly carries a physical kernel to the readable physical kernel. It does not, without more information, identify all gauge orbits or guarantee a converse lift for every readable solution.\n\nThese mode-level facts coexist with the classical geometric handoff. Combining a quantum state and a classical metric into one invertible variable would need an extra specified representation map; this report does not invent it.\n"
+  },
+  "status of spin assumption": {
+   "role": "status of spin assumption",
+   "path": "GR_QMO_API_FULL_v1_0_0/checkpoints/expanded/MK43_Graviton_TimeShell_Handoff_v0_1/REPORT.md",
+   "sha256": "e4a147954b26c0cfd087f59d5499e674e7e2dd7046a500ae071e8d95eae8a1af",
+   "first": "293",
+   "last": "334",
+   "passage_sha256": "f3fc97fc192a0f904a9c34e7ecf21b80e568895a02e099d5253239ac193b912a",
+   "text": "## 8. Source reconciliation, not source replacement\n\nThe API's RP28 ledger records pass-type statuses for 34 items other than the external-data item 12, with qualifications for several entries. Those labels are retained exactly in S09. The TOME physical page 447, §60.2, also states that the projection's domain, kernel, gauge quotient, and nonlinear extension remain unresolved. A rendered copy of the page is included and was visually checked.\n\nThis report cannot erase either record. Their coexistence means that a *source-relative composition theorem* and an *independently evaluated microscopic projection theorem* are not interchangeable. The current derivation uses the recovered operator contracts; it does not claim to resolve every status discrepancy or to certify an executable realization that is not present in the inspected operator passages.\n\nThe useful accomplishment is not another proposed foam or graviton. It is the attachment of the existing contracts to the downstream geometric calculator and the reversible Genesis expression, with the exact points of dependence made visible.\n\n## 9. Executed checks and their boundaries\n\nRun:\n\n    python code/checks.py\n\nThe included result has **29 passing named checks**. They verify:\n\n- exact isometry/image inverses and preservation of operators, products, commutators, matrix elements, and the native recurrence in a synthetic realization;\n- a sector-preserving correction and lock-exclusion condition, plus readable constraints;\n- the implicit fixed-point response on an exactly solvable matrix fixture and failure of the no-feedback shortcut;\n- the prior GRC-1 component inverse and nonvanishing Jacobian;\n- all 64 connection-difference components and all 256 curvature-difference components against independent coordinate calculations on a curved-background four-dimensional fixture;\n- the four contracted Bianchi components, retention of the quadratic connection terms, and rejection of the idea that every metric input is a vacuum solution;\n- the two TT polarizations and a control demonstrating that TT projection discards other metric content.\n\nThe curved fixture is\n\n    g_bar = diag(-1, 1, (1+r²)², 1),\n    g     = diag(-(1+r²), 1, (1+r²)², (1+r)²),  r>-1.\n\nIts reference scalar curvature is −4/(1+r²). The background is genuinely curved, so the connection-difference check is not merely a flat-coordinate test. The fixture is not asserted to be generated by MK43's native operators, and no stress tensor was defined to force its Einstein residual to vanish.\n\nThese tests are reproducible mathematical checks, not an observational validation, not a proof assistant certification, and not a rerun of the thirty-five-item physical audit.\n\n## 10. Result stated without scope inflation\n\n**Assembled:** the source gravitational closure → original shell readout → full geometric calculation → reversible Genesis representation, on its admitted and matched domain.\n\n**Proved here:** uniqueness of this representation attachment, exact connection/curvature identities, mode-image recovery and operation transport from the archived norm contract, and the fixed-point response formula under explicitly stated analytic conditions.\n\n**Inherited, not independently re-certified:** the original spin-two, mass-protection, universal-coupling, UV, and projected-GR claims, with their source-specific scope and qualifications.\n\n**Not established here:** a universal numerical/formula-level realization of every microscopic source operator, a new proof of native convergence/coverage, or recovery of arbitrary original microscopic states from a complete classical metric alone."
+  }
+ }
+}
