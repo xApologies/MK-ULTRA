@@ -1,11 +1,12 @@
 # aera · Research supporting the current theory
 
-The primary theory paper is the frozen r19 reader. The [maintained GR/QMO](../../../api/gr-qmo/00_START_HERE.md) governs native graph queries. The [cumulative ER33 checkpoint](../../gravity-and-er-foam/AERA_r19_ER33_20261227/CHECKPOINT.md) records the later work on transport and accessible readings. The studies here retain the assumptions, terminology and review status of their own dates. Historical private labels describe those sources. Reproducibility checks do not establish physical confirmation.
+The primary theory paper is the frozen r19 reader. The [maintained GR/QMO](../../../api/gr-qmo/00_START_HERE.md) governs native graph queries. The [ER52 checkpoint](../../gravity-and-er-foam/AERA_r19_ER52_20261227/CHECKPOINT.md) continues the [ER33 work on transport](../../gravity-and-er-foam/AERA_r19_ER33_20261227/CHECKPOINT.md). The [cumulative index](../../gravity-and-er-foam/AERA_r19_ER52_20261227/INDEX.tsv) covers all 56 reports. The studies here retain the assumptions, terminology and review status of their own dates. Historical private labels describe those sources. Reproducibility checks do not establish physical confirmation.
 
 ## Find the mathematics
 
 | Question | Sources and limits |
 | --- | --- |
+| What can determine PrimeObs? | [ER52 argument](../../gravity-and-er-foam/AERA_r19_ER52_20261227/ER52.md) · [r19 sources](../../gravity-and-er-foam/AERA_r19_ER52_20261227/sources/ER52_sources.tsv) · [worked cases](../../gravity-and-er-foam/AERA_r19_ER52_20261227/examples/) · [replay instructions](../../gravity-and-er-foam/AERA_r19_ER52_20261227/README.md). A unique intermediate rule can still lose the transfer witness after closure. |
 | What can be inferred from a gravitational signal? | [Science 01 paper](science01/run/final/paper.pdf) · [text](science01/run/final/paper.md) · [verdict](science01/run/final/verdict.md) · [proposed changes](science01/run/final/proposals.md) · [open questions](science01/run/final/questions.tsv). The proposals are separate from the r19 text. |
 | Which network changes can remain hidden? | [Propagation and changing links](science01/run/foam/results.md) · [paired benchmark](science01/cache/evidence/model/derivations.md) · [finite-word argument](science01/run/word/note.md) · [challenge](science01/run/challenge/challenge.md) · [interactive wave lab](science01/cache/evidence/aera_Wave_Lab.html). Download the HTML and open locally for interaction. |
 | Do dimensions or fields follow from the readout? | [Anonymous probe recovery](science01/run/dimension.md) · [metric and shell](science01/run/field.md) · [historical return counterexample](science01/run/recover/results.md). The tests distinguish input assumptions from what the measurements identify. |

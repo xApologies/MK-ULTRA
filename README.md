@@ -8,8 +8,8 @@ Organized MK-ULTRA mathematical physics research, foundational papers, source co
 - [Equations](framework/aera/index/equations.tsv) · [variables](framework/aera/index/notation/name_index.csv) · [figures](framework/aera/index/figures.tsv) · [proofs and challenges](framework/aera/proofs/README.md) · [text GR/QMO](framework/aera/native/README.md)
 - [Mathematical sources](framework/aera/sources/README.md) · [Science 01 and supporting research](framework/aera/research/README.md)
 
-- [aera research through ER33](framework/gravity-and-er-foam/AERA_r19_ER33_20261227/README.md) · [latest derivation](framework/gravity-and-er-foam/AERA_r19_ER33_20261227/ER33.md) · [open questions](framework/gravity-and-er-foam/AERA_r19_ER33_20261227/CHECKPOINT.md) · [report index](framework/gravity-and-er-foam/AERA_r19_ER33_20261227/INDEX.tsv)
-- [Current mathematical definitions](api/gr-qmo/registry/CURRENT_DEFINITION_INDEX.json) · [update provenance and checks](provenance/publication/current_delta.json)
+- [aera research through ER52](framework/gravity-and-er-foam/AERA_r19_ER52_20261227/README.md) · [PrimeObs derivation](framework/gravity-and-er-foam/AERA_r19_ER52_20261227/ER52.md) · [research checkpoint](framework/gravity-and-er-foam/AERA_r19_ER52_20261227/CHECKPOINT.md) · [56 reports](framework/gravity-and-er-foam/AERA_r19_ER52_20261227/INDEX.tsv) · [ER33 baseline](framework/gravity-and-er-foam/AERA_r19_ER33_20261227/README.md)
+- [Current mathematical definitions](api/gr-qmo/registry/CURRENT_DEFINITION_INDEX.json) · [GR/QMO and ER33 provenance](provenance/publication/current_delta.json) · [ER52 provenance](provenance/publication/er52.json)
 - [MK Ultra — Unified Theory of Gravity / the 987-page foundational paper](MK%20Ultra.pdf)
 - [MK Ultra Companion — historical companion paper](MK%20Ultra%20Companion%20.pdf)
 - [Current GR/QMO API and package entry](api/gr-qmo/00_START_HERE.md)
@@ -21,7 +21,7 @@ The Companion is retained as an already published historical research paper. Its
 
 The maintained GR/QMO revision `aera-native-corridor-geometry-r01` has 2,397 objects, 74,191 active typed connections, 12,355 source occurrences and 14 checkpoints. The native registry retains the conditions on its 28 integration edges. The original COMPLETE package and its digest remain recorded in the [provenance index](provenance/publication_index.json).
 
-The ER33 research snapshot follows the frozen r19 manuscript. Its 37 notes and four interactive examples retain their original research labels. In ER33, one reading suffices under the stated cover, access and witness conditions. The physical site counts at the two endpoints remain undetermined. The [r19 manuscript](framework/aera/reader/README.md) is available with its original review labels. Independent review is pending.
+The two ER research snapshots cover 56 reports and 372 pages alongside frozen r19. ER52 determines the closed output on its matched sector. The choice before closure remains conditional, and recovery of the original exchange requires a separate test. In ER33, one reading suffices under the stated cover, access and witness conditions. The physical site counts at the two endpoints remain undetermined. The [r19 manuscript](framework/aera/reader/README.md) is available with its original review labels. Independent review is pending.
 
 ## Framework collections
 
