@@ -1,0 +1,296 @@
+{
+  "status": "SOURCE_ASSESSMENT_COMPLETE_WITH_EXPLICIT_NATIVE_LIFT_OBSTRUCTIONS",
+  "sources": [
+    {
+      "id": "64_RECOVERED_ADMISSIBILITY_TRANSITION_OPERATOR",
+      "source": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\64_RECOVERED_ADMISSIBILITY_TRANSITION_OPERATOR.md",
+      "sha256": "544fd9262a2a99609face51bfbf5fdccbe5fec30b88de86b4ccc0802b3b1f90c",
+      "bytes": 1846,
+      "line_range": [
+        1,
+        103
+      ],
+      "source_copy": "_organize\\AERA_Configuration_Lift_Recovery_r01\\workers\\source\\source_copies\\64_RECOVERED_ADMISSIBILITY_TRANSITION_OPERATOR.md",
+      "source_copy_sha256": "544fd9262a2a99609face51bfbf5fdccbe5fec30b88de86b4ccc0802b3b1f90c",
+      "numbered_text": "1: # 64 — Recovered Admissibility Transition Operator\n2: \n3: Atlas v7 used a generic weighted configuration Laplacian. The historical AERA archive supplies a more native algebra and therefore removes much of that arbitrariness.\n4: \n5: ## Recovered admissibility law\n6: \n7: Phase II defines\n8: \n9: ```text\n10: A_ij = alpha_ij * theta_ij * gamma_ij\n11: ```\n12: \n13: with transition allowed iff `A_ij > 0`, together with\n14: \n15: ```text\n16: A(P) = product_m A(e_m)\n17: ```\n18: \n19: for path admissibility,\n20: \n21: ```text\n22: A_ik = sum_j A_ij A_jk\n23: ```\n24: \n25: for composition, and\n26: \n27: ```text\n28: sum_j A_ij = 1\n29: ```\n30: \n31: as a conservation/normalization identity.\n32: \n33: These relations already have the algebraic form of a normalized transition kernel.\n34: \n35: ## Native transition operator\n36: \n37: For a scalar amplitude/function `f` on admissible states define\n38: \n39: ```text\n40: (T_A f)(i) = sum_j A_ij f(j).\n41: ```\n42: \n43: Because\n44: \n45: ```text\n46: sum_j A_ij=1,\n47: ```\n48: \n49: `T_A` preserves the constant mode:\n50: \n51: ```text\n52: T_A 1 = 1.\n53: ```\n54: \n55: No differential operator is required.\n56: \n57: ## Path composition\n58: \n59: The matrix product law\n60: \n61: ```text\n62: (T_A^2)_ik = sum_j A_ij A_jk\n63: ```\n64: \n65: matches the recovered two-step admissibility composition.\n66: \n67: Likewise, `T_A^n` encodes n-step admissible propagation in the scalarized recovered sector.\n68: \n69: ## Geometry-first spectral operator\n70: \n71: Two equivalent spectral conventions are available:\n72: \n73: ```text\n74: transition convention: T_A\n75: ```\n76: \n77: or\n78: \n79: ```text\n80: defect/Laplacian convention: L_A = I - T_A.\n81: ```\n82: \n83: They have the same eigenvectors. If\n84: \n85: ```text\n86: T_A h = mu h,\n87: ```\n88: \n89: then\n90: \n91: ```text\n92: L_A h = (1-mu) h.\n93: ```\n94: \n95: Therefore the choice between them is an eigenvalue normalization choice, not a change of mode geometry.\n96: \n97: ## Consequence for v7\n98: \n99: The previous generic `D-W` operator is retained only as a broad graph-theoretic option. The **preferred native Atlas operator** is now the recovered admissibility transition family based on `A_ij`.\n100: \n101: ## Status\n102: \n103: **RECOVERED ALGEBRA + ATLAS OPERATOR EXTRACTION.**"
+    },
+    {
+      "id": "65_CONFIGURATION_LEVEL_ADMISSIBILITY_LIFT",
+      "source": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\65_CONFIGURATION_LEVEL_ADMISSIBILITY_LIFT.md",
+      "sha256": "43c8e58fde2a4d1637c1aea9211a316907996b2dc014ab955b4f830c0f58bd09",
+      "bytes": 1332,
+      "line_range": [
+        1,
+        59
+      ],
+      "source_copy": "_organize\\AERA_Configuration_Lift_Recovery_r01\\workers\\source\\source_copies\\65_CONFIGURATION_LEVEL_ADMISSIBILITY_LIFT.md",
+      "source_copy_sha256": "43c8e58fde2a4d1637c1aea9211a316907996b2dc014ab955b4f830c0f58bd09",
+      "numbered_text": "1: # 65 — Configuration-Level Admissibility Lift\n2: \n3: The recovered operator `T_A` acts on substrate states. Atlas requires an operator on normalized Unit-String configurations.\n4: \n5: Let\n6: \n7: ```text\n8: U_1 = { c | Adm(c)=1, ell(c)=1 }.\n9: ```\n10: \n11: A single admissible reconfiguration step between Unit Strings is written\n12: \n13: ```text\n14: c -> d.\n15: ```\n16: \n17: Define the configuration-level admissibility kernel\n18: \n19: ```text\n20: A_U(c,d)\n21: ```\n22: \n23: as the recovered/derived admissibility assigned to that reconfiguration after enforcing:\n24: \n25: - Bandwidth availability;\n26: - chirality/orientation compatibility;\n27: - topology compatibility;\n28: - invariant Unit-String normalization;\n29: - any declared persistence constraints relevant to the sector.\n30: \n31: Require the normalized sector law\n32: \n33: ```text\n34: sum_d A_U(c,d)=1\n35: ```\n36: \n37: whenever the admissible successor set is nonempty.\n38: \n39: Then\n40: \n41: ```text\n42: (T_U f)(c)=sum_d A_U(c,d) f(d).\n43: ```\n44: \n45: and\n46: \n47: ```text\n48: L_U = I - T_U.\n49: ```\n50: \n51: ## Important distinction\n52: \n53: `A_U` is not automatically identical to the primitive state-level `A_ij`. It is the **induced admissibility kernel on configuration space**. A complete implementation must derive it from the lower state/path algebra rather than inventing it independently.\n54: \n55: ## Status\n56: \n57: **TYPED LIFT TARGET.**\n58: \n59: Its required algebraic form is fixed; its exact derivation from primitive state transitions remains an implementation/recovery task."
+    },
+    {
+      "id": "50_UNIT_STRING_CONFIGURATION_ALGEBRA",
+      "source": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\50_UNIT_STRING_CONFIGURATION_ALGEBRA.md",
+      "sha256": "50e77e47f95a3b52bf6da0ef559f454eab3f1b88a0e24fa733348fa73f3cda58",
+      "bytes": 1136,
+      "line_range": [
+        1,
+        43
+      ],
+      "source_copy": "_organize\\AERA_Configuration_Lift_Recovery_r01\\workers\\source\\source_copies\\50_UNIT_STRING_CONFIGURATION_ALGEBRA.md",
+      "source_copy_sha256": "50e77e47f95a3b52bf6da0ef559f454eab3f1b88a0e24fa733348fa73f3cda58",
+      "numbered_text": "1: # 50 — Unit String Configuration Algebra\n2: \n3: ## Native Unit String\n4: \n5: A Unit String configuration is an admissible path/configuration `c` in the S3 continuity domain with intrinsic valuation\n6: \n7: ```text\n8: ell(c) = 1.\n9: ```\n10: \n11: The value `1` is the invariant normalization. It does not specify a straight shape.\n12: \n13: Define\n14: \n15: ```text\n16: U_1 = { c | Adm(c)=1 and ell(c)=1 }.\n17: ```\n18: \n19: ## Bandwidth action\n20: \n21: Let `A_B` be the Bandwidth Algebra. A generator `g in Gen(B)` may act on a Unit String configuration when the transformation is typed and admissible:\n22: \n23: ```text\n24: g : c_i -> c_j.\n25: ```\n26: \n27: The action must preserve the Unit String invariant when declared as a configuration-preserving transformation:\n28: \n29: ```text\n30: ell(c_j)=ell(c_i)=1.\n31: ```\n32: \n33: The S3 continuity structure, chirality constraints, Helicon organization, boundary conditions and Bandwidth determine which configurations are available. The configuration is not arbitrarily chosen by an observer.\n34: \n35: ## Lift to Time-Space\n36: \n37: Each stage of a path carries an address plus a local direction class:\n38: \n39: ```text\n40: c_hat = ((p_0,d_0),...,(p_n,d_n)).\n41: ```\n42: \n43: The smooth readout of this construction is the tangent lift into `UT(S3)`."
+    },
+    {
+      "id": "PROVENANCE",
+      "source": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\SOURCES\\PROVENANCE.md",
+      "sha256": "751adec40cabc284e469c442b8f007fe6ca2c97c2b1bfab420a8a11a8369ccd2",
+      "bytes": 1249,
+      "line_range": [
+        1,
+        18
+      ],
+      "source_copy": "_organize\\AERA_Configuration_Lift_Recovery_r01\\workers\\source\\source_copies\\PROVENANCE.md",
+      "source_copy_sha256": "751adec40cabc284e469c442b8f007fe6ca2c97c2b1bfab420a8a11a8369ccd2",
+      "numbered_text": "1: # Provenance\n2: \n3: Atlas v1.0 is constructed from the active live-model state plus the source artifacts preserved in `SOURCES/KEY_SOURCES` and the previous chirality-landscape Version 1 checkpoint in `FOUNDATION`.\n4: \n5: No image-generated label is accepted as source provenance. Source-derived claims should continue to resolve through the API/source corpus rather than through image captions.\n6: \n7: \n8: ## v7 Helicon / Unit String source anchors\n9: - MK43U_AERA_Phase_I_II_III_Master_Copy_Full.pdf — Phase III.2 state graph, Phase III.5 Helicon spectral theory, Phase III.10 quantum/harmonic decomposition.\n10: - Helicon.md / Helicon_Recovery_Report_FULL.md — recovered tuple H=(L,Omega_H,C_H,W_H), pi symmetry, circulation/topology roles.\n11: - Unit of Time.pdf / i.pdf — Unit String as invariant continuation path; length/configuration distinction; geodesic/admissible-continuation lineage.\n12: \n13: \n14: ## v8 source anchors\n15: - Phase II.1 Full Admissibility Algebra: A_ij factorization, path product, composition, row conservation.\n16: - Phase III.3 Geometric Expression Operator U.\n17: - Phase III.5 Helicon spectral theory: L_H(H_alpha)=lambda_alpha H_alpha.\n18: - Helicon/Chirality Companion: chirality structure -> allowed spectral mode -> admissible update; rotation symmetry/mode tower."
+    },
+    {
+      "id": "NATIVE_INTERACTION_FACTORIZATION",
+      "source": "_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md",
+      "sha256": "4efe3c773ec45e971a94ea1b9914e22491066dc61a475b4cb2160f303add76f2",
+      "line_range": [
+        54085,
+        54178
+      ],
+      "source_copy": "_organize\\AERA_Configuration_Lift_Recovery_r01\\workers\\source\\source_copies\\NATIVE_INTERACTION_FACTORIZATION.md",
+      "source_copy_sha256": "a589d6524b99840a19d9a288cf5d3c0d92b70b5ff933f313c36fbc1c830e1ba2",
+      "numbered_text": "54085: # 7. Native Interaction Factorization and Soft-Graviton Target\n54086: \n54087: ## Handle\n54088: \n54089: ```text\n54090: @native_interaction_factorization\n54091: ```\n54092: \n54093: ## Type\n54094: \n54095: ```text\n54096: Type: AdmissiblePathCompositionLaw\n54097: Domain: admissible interaction paths\n54098: Codomain: composable native transition kernels\n54099: DependsOn:\n54100:     @admissibility\n54101:     @orientation\n54102:     @gravitational_helicon_mode\n54103:     @universal_coupling\n54104: UsedBy:\n54105:     @soft_graviton_limit\n54106:     @scattering_audit\n54107:     @multiparticle_gravity\n54108: ```\n54109: \n54110: For an admissible path\n54111: \n54112: \\[\n54113: P=(e_1,\\ldots,e_n),\n54114: \\]\n54115: \n54116: define the path weight\n54117: \n54118: \\[\n54119: \\mathcal{A}(P)\n54120: =\n54121: \\prod_{k=1}^{n}\\mathcal{A}(e_k).\n54122: \\]\n54123: \n54124: With accumulated orientation phase \\(\\Omega(P)\\), define\n54125: \n54126: \\[\n54127: K(b,a)\n54128: =\n54129: \\sum_{P:a\\to b}\n54130: \\mathcal{A}(P)e^{i\\Omega(P)}.\n54131: \\]\n54132: \n54133: Choose an admissible intermediate cut C such that every admissible path from a to c crosses C exactly once. Require a bijection between these paths and composable pairs of the matching a-to-m and m-to-c subpaths, for m in C. In particular, the intermediate state must retain any data needed for admissible concatenation. Require multiplicative path amplitudes and additive orientation phases under that concatenation, and finite sums or an explicit convergence prescription that justifies their regrouping. The kernels on the right below are the matching subpath kernels for this same cut. Then\n54134: \n54135: \\[\n54136: K(c,a)\n54137: =\n54138: \\sum_{m\\in C} K(c,m)K(m,a).\n54139: \\]\n54140: \n54141: This is a conditional native path-composition identity. A complete state space alone does not supply the once-crossed cut or the decomposition/convergence hypotheses; an arbitrary sum over all intermediate vertices can count the same path more than once. A fixed-time intermediate slice is an admissible special case when these hypotheses hold. The native-to-soft derivation and pole/residue calculation remain the separate obligations recorded below.\n54142: \n54143: Let \\(\\mathcal{V}_g(p_i,q)\\) insert a low-amplitude gravitational helicon mode.\n54144: The readable soft target is\n54145: \n54146: \\[\n54147: \\mathcal{M}_{n+1}(p_1,\\ldots,p_n;q)\n54148: \\longrightarrow\n54149: S_g(q)\\mathcal{M}_n(p_1,\\ldots,p_n)\n54150: \\]\n54151: \n54152: as \\(q\\to0\\), with\n54153: \n54154: \\[\n54155: S_g(q)\n54156: =\n54157: \\frac{\\kappa}{2}\n54158: \\sum_i\n54159: \\eta_i\n54160: \\frac{\n54161: p_i^\\mu p_i^\\nu\\epsilon_{\\mu\\nu}\n54162: }{\n54163: p_i\\cdot q\n54164: }.\n54165: \\]\n54166: \n54167: The native origin of universality is shared continuity inheritance rather than\n54168: a selective gravitational charge.\n54169: \n54170: ## Formal Status\n54171: \n54172: ```text\n54173: native factorization: conditional on the stated path-cut, composition and convergence hypotheses\n54174: projected soft target: generated\n54175: explicit native-to-soft derivation: open proof obligation\n54176: pole/residue calculation: open proof obligation\n54177: ```\n54178: "
+    },
+    {
+      "id": "NATIVE_CONTINUATION_AND_UNIT_STRING",
+      "source": "_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md",
+      "sha256": "4efe3c773ec45e971a94ea1b9914e22491066dc61a475b4cb2160f303add76f2",
+      "line_range": [
+        56128,
+        56302
+      ],
+      "source_copy": "_organize\\AERA_Configuration_Lift_Recovery_r01\\workers\\source\\source_copies\\NATIVE_CONTINUATION_AND_UNIT_STRING.md",
+      "source_copy_sha256": "b552095a5a309cdeea66d11a78ce581e187ffe1955ef15a8b2418d71f90ccfee",
+      "numbered_text": "56128: ## RP-30.3 Admissible Continuation\n56129: \n56130: ```text\n56131: HANDLE:\n56132:     @admissible_continuation\n56133: \n56134: STATUS:\n56135:     recovered\n56136:     linked\n56137: ```\n56138: \n56139: Let:\n56140: \n56141: ```text\n56142: TimeMan = structured Time-Space manifold\n56143: C : TimeMan → TimeMan\n56144: A(x) = inherited admissible successor domain of x\n56145: ```\n56146: \n56147: A proposed continuation is:\n56148: \n56149: ```text\n56150: x' = C(x)\n56151: ```\n56152: \n56153: It is admissible when:\n56154: \n56155: ```text\n56156: C(x) ∈ A(x)\n56157: ```\n56158: \n56159: Equivalent predicate:\n56160: \n56161: ```text\n56162: Adm(x,C(x)) = 1\n56163: ```\n56164: \n56165: Inheritance compatibility:\n56166: \n56167: ```text\n56168: π_E ∘ I = C ∘ π_E\n56169: ```\n56170: \n56171: Pointwise:\n56172: \n56173: ```text\n56174: π_E(I(ξ)) = C(π_E(ξ))\n56175: ```\n56176: \n56177: Canonical trace:\n56178: \n56179: ```text\n56180: @time_space\n56181: ↓\n56182: @ordering\n56183: ↓\n56184: @continuation_operator\n56185: ↓\n56186: @inheritance\n56187: ↓\n56188: @admissibility\n56189: ↓\n56190: @admissible_continuation\n56191: ↓\n56192: @geodesic\n56193: ↓\n56194: @unit_string\n56195: ```\n56196: \n56197: ## RP-30.4 Geodesic\n56198: \n56199: ```text\n56200: HANDLE:\n56201:     @geodesic\n56202: \n56203: STATUS:\n56204:     recovered\n56205:     linked\n56206: ```\n56207: \n56208: Carrier:\n56209: \n56210: ```text\n56211: γ : I → TimeMan\n56212: ```\n56213: \n56214: Geodesic equation:\n56215: \n56216: ```text\n56217: ∇_{γ̇} γ̇ = 0\n56218: ```\n56219: \n56220: Local-coordinate form:\n56221: \n56222: ```text\n56223: d²γ^μ/ds²\n56224: +\n56225: Γ^μ_{αβ}\n56226: (dγ^α/ds)\n56227: (dγ^β/ds)\n56228: =\n56229: 0\n56230: ```\n56231: \n56232: Canonical interpretation:\n56233: \n56234: ```text\n56235: Admissible Continuation\n56236: =\n56237: allowed successor relation\n56238: \n56239: Geodesic\n56240: =\n56241: geometric path realizing that relation\n56242: ```\n56243: \n56244: Finite admissible history:\n56245: \n56246: ```text\n56247: H:\n56248: U₀ → U₁ → ... → Uₙ\n56249: ```\n56250: \n56251: with every segment satisfying inherited admissibility.\n56252: \n56253: ## RP-30.5 Unit String\n56254: \n56255: ```text\n56256: HANDLE:\n56257:     @unit_string\n56258: \n56259: STATUS:\n56260:     recovered\n56261:     canonical\n56262: ```\n56263: \n56264: Intrinsic path measure:\n56265: \n56266: ```text\n56267: ℓ(γ)\n56268: =\n56269: ∫_I sqrt(|g_τ(γ̇,γ̇)|) ds\n56270: ```\n56271: \n56272: Unit-normalized admissible geodesic:\n56273: \n56274: ```text\n56275: ℓ(γ_U) = 1\n56276: ```\n56277: \n56278: Canonical definition:\n56279: \n56280: ```text\n56281: Unit String\n56282: =\n56283: geodesic-constrained admissible continuation interval\n56284: normalized to invariant measure one\n56285: ```\n56286: \n56287: Trace:\n56288: \n56289: ```text\n56290: @S0\n56291: ↓\n56292: @admissible_continuation\n56293: ↓\n56294: @geodesic\n56295: ↓\n56296: @intrinsic_path_measure\n56297: ↓\n56298: @unit_string\n56299: ↓\n56300: @invariant_interval\n56301: ```\n56302: "
+    },
+    {
+      "id": "PHASE_MASTER",
+      "source": "_inbox\\_old\\Clover-Live\\EXTRACTED\\TOP_LEVEL\\MK43ULTRA\\MK 43ULTRA\\MK43U_AERA_Phase_I_II_III_Master_Copy_Full.pdf",
+      "sha256": "5478f6d94bd7cb49b08900c185db35da023e3bdcd3973b842dbc26277e92f87e",
+      "line_range": "Source-cache line ranges and physical PDF pages in attached receipt",
+      "source_copy": "_organize\\AERA_Configuration_Lift_Recovery_r01\\workers\\source\\source_copies\\PHASE_I_III_MASTER_FULL_TEXT.txt",
+      "source_copy_sha256": "47f1dd192edaedc4815713a4165884469834463a29362681b6c74533f9f99f05",
+      "receipt": "_organize\\AERA_Configuration_Lift_Recovery_r01\\workers\\source\\PHASE_MASTER_RECOVERY.json",
+      "receipt_sha256": "e5ad9e9be3075371d08f9b5d4c960070e508d20678831d3287d643dea1b42b85",
+      "sections": [
+        {
+          "section": "PhaseII.1 Full Admissibility Algebra",
+          "text_lines": [
+            245,
+            263
+          ],
+          "physical_pdf_page": 9,
+          "text": "Phase II.1 - Full Admissibility Algebra\nAdmissibility algebra determines what can and cannot occur in the substrate. A transition exists only if\ncontinuity, orientation, and topology compatibility all permit it.\nThis was later reinterpreted as a chirality-consistent existence operator.\nAdmissibility operator:\nA_ij = alpha_ij * theta_ij * gamma_ij\nalpha_ij = continuity admissibility, alpha_ij in [0,1]\ntheta_ij = orientation admissibility\ngamma_ij = topology admissibility, gamma_ij in {0,1}\nTransition allowed iff:\nA_ij > 0\nTransition forbidden iff:\nA_ij = 0\nPathway admissibility:\nA(P) = product_m A(e_m)\nComposition:\nA_ik = sum_j A_ij A_jk\nConservation identity:\nsum_j A_ij = 1"
+        },
+        {
+          "section": "PhaseII.2 Orientation Group Structure",
+          "text_lines": [
+            264,
+            288
+          ],
+          "physical_pdf_pages": [
+            9,
+            10
+          ],
+          "text": "Phase II.2 - Orientation Group Structure\nThe orientation group was defined to support phase circulation, spinor closure, chirality, helicon winding, knot\nidentity, and charge foundations.\nInitial structure:\nG_Omega = U(1) x SU(2) x C\nwhere:\n- U(1) supports phase circulation,\n- SU(2) supports spinor closure,\n- C supports chirality / handedness class.\nThe user later noted chirality seeds may sit deeper than this group structure.\n\nMK43 Ultra / AERA Phase I-III Master Copy\nPage 10\nOrientation element:\nomega = (e^(i theta), q, chi)\ne^(i theta) in U(1)\nq in SU(2)\nchi in {+1, -1}\nComposition:\nomega_a o omega_b\n= (e^(i(theta_a + theta_b)), q_a q_b, chi_a chi_b)\nLoop circulation:\nOmega_H = product_j omega_ej\nClosure:\nOmega_H^m = omega_0"
+        },
+        {
+          "section": "PhaseIII.1 Chirality Seed Formalization",
+          "text_lines": [
+            467,
+            502
+          ],
+          "physical_pdf_page": 15,
+          "text": "Phase III.1 - Chirality Seed Formalization\nChirality seeds became the deepest proposed substrate layer, below ER foam. A seed is a primitive diagonal\noccupancy structure expressing exist / does-not-exist geometry.\nTwo seeds:\n- chi_plus: occupied top-left and bottom-right.\n- chi_minus: occupied top-right and bottom-left.\nThe open quadrants are not useless. They are unrealized but admissibly attachable interfaces.\nBy stacking, rotating, and composing seeds, larger chirality structures arise. A stacked pair can appear fully\noccupied from one view while retaining internal open channels from another. Rotating a chirality cube converts\nvertical stacking into lateral adjacency. This means orientation generates adjacency.\nPrimitive basis:\nC_0 = {chi_plus, chi_minus}\nQuadrants:\nQ = {TL, TR, BL, BR}\nchi_plus:\nE(TL) = 1\nE(BR) = 1\nE(TR) = 0\nE(BL) = 0\nchi_minus:\nE(TR) = 1\nE(BL) = 1\nE(TL) = 0\nE(BR) = 0\nOpen means:\nunrealized but admissibly attachable.\nStacking:\nC_z = (chi_plus, chi_minus)\nRotation:\nR_i(C_z) = C_i\nComposition:\nC_a ·_rho C_b = C_c\niff\nA(C_a, C_b, rho) = 1\nOtherwise:\nC_a ·_rho C_b = empty"
+        },
+        {
+          "section": "PhaseIII.2 Exact State-Space Definition",
+          "text_lines": [
+            506,
+            531
+          ],
+          "physical_pdf_page": 16,
+          "text": "Phase III.2 - Exact State-Space Definition\nThe exact state-space definition made chirality seeds the primitive substrate object.\nA state contains:\n- chirality occupancy,\n- orientation embedding,\n- layer/depth index,\n- admissibility status.\nThe global substrate is an admissibility graph. Geometry emerges from compatibility connectivity.\nPrimitive substrate state:\ns_i = (chi_i, rho_i, sigma_i, A_i)\nchi_i in C_0\nrho_i in SO(3) or later orientation embedding group\nsigma_i in Z\nA_i in {0,1}\nGlobal state set:\nS = {s_i}_{i in I}\nAdjacency graph:\nG = (S, E)\nEdge e_ij exists iff:\nA(s_i, s_j, rho_ij) = 1\nHelicon:\nH subset G\nKnot:\nK subset G\nReadable projection:\nP_Lambda : G -> (M, g_munu)"
+        },
+        {
+          "section": "PhaseIII.3 Exact Update Operators",
+          "text_lines": [
+            532,
+            554
+          ],
+          "physical_pdf_pages": [
+            16,
+            17
+          ],
+          "text": "Phase III.3 - Exact Update Operators\nA major refinement occurred here: updates are not primitive time evolution. Chirality structures express\nthrough geometric update. Time emerges only from the ordering of expression.\nGeometric update is local and admissibility-constrained. Distant regions may express independently unless\nconnected by admissibility pathways.\nPrimitive geometric expression operator:\nU : S -> S\nLocal form:\ns_i' = U_i(s_i, N(s_i))\nNeighborhood:\nN(s_i) = {s_j : (s_i, s_j) in E}\nComposite update:\nU = (U_chi, U_rho, U_sigma, U_A)\nRefined interpretation:\n\nMK43 Ultra / AERA Phase I-III Master Copy\nPage 17\nU is not fundamental temporal evolution.\nU is geometric expression.\nTime_readable = R(Gamma, U_local)\nGamma = global chirality compatibility structure\nU_local = local geometric expression events\nR = readable ordering projection"
+        },
+        {
+          "section": "PhaseIII.9 Gravitational Continuum Limit",
+          "text_lines": [
+            688,
+            722
+          ],
+          "physical_pdf_page": 20,
+          "text": "Phase III.9 - Gravitational Continuum Limit Proof - Corrected\nThe first draft accidentally introduced an action integral. The user correctly rejected this because MK43 Ultra is\na geometry engine and does not use calculus at the native layer.\nThe corrected proof replaced least-action calculus with maximal admissibility continuity efficiency.\nMassive knot:\nK = (V_K, E_K, Omega_K, C_K, W_K, chi_K)\nContinuity saturation:\nC_K(x)\nContinuity flow:\nPhi_ij\nEquilibrium condition:\nsum Phi_in = sum Phi_out\nAdmissible restructuring path:\nP = (s_1, s_2, ..., s_n)\nPath efficiency:\nXi(P)\nReadable propagation principle:\nP* = argmax_{P in P_set} Xi(P)\nMeaning:\npropagation follows maximal admissibility continuity efficiency.\nNo native action integral is used.\nCurvature condition:\nXi(P_1) != Xi(P_2)\nfor neighboring paths near continuity saturation.\nReadable projection:\ncontinuity redistribution asymmetry -> metric curvature\nEinstein continuum projection:\nR_munu^(C) - (1/2) R^(C) g_munu^(C)\n= kappa T_munu^(C)\nGravitational wave:\ndelta C -> h_munu\nBlack hole:\nC_K(x) -> C_max\nWeak-field readable limit:\nnabla^2 Phi_G = 4 pi G rho"
+        },
+        {
+          "section": "PhaseIII.10 Quantum Harmonic Decomposition",
+          "text_lines": [
+            723,
+            751
+          ],
+          "physical_pdf_page": 21,
+          "text": "Phase III.10 - Quantum / Harmonic Decomposition Proof\n\nMK43 Ultra / AERA Phase I-III Master Copy\nPage 21\nThe final Phase III proof showed that quantum-wave behavior emerges from admissible helicon spectral\ndecomposition, not from primitive wavefunction ontology.\nInterference is compatibility reinforcement / cancellation. Measurement is knot-lock interaction. Uncertainty is\nlocalization versus spectral participation geometry.\nHelicon spectral modes:\nL_H(H_alpha) = lambda_alpha H_alpha\nReadable decomposition:\nPsi = sum_alpha c_alpha H_alpha\nTwo-path restructuring:\nPsi_1 = sum_alpha a_alpha H_alpha\nPsi_2 = sum_beta b_beta H_beta\nCombined:\nPsi_T = Psi_1 + Psi_2\nInterference:\nsome modes reinforce admissibility\nsome modes suppress admissibility\nMeasurement:\nrestructuring compatibility -> stable knot-lock interaction\nUncertainty:\nstrong localization -> broad spectral participation\nnarrow spectral participation -> broad restructuring distribution\nSchrodinger equation appears only as readable continuum approximation:\ni hbar partial_t psi = H_hat psi\nNative layer:\nadmissible restructuring modes + chirality compatibility + continuity redistribution"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "P01",
+      "status": "SOURCE_RECOVERED",
+      "claim": "Atlas64 supplies a parameterized primitive admissibility array A_ij=alpha_ij theta_ij gamma_ij, allowed iff A_ij>0, path products and row sum one.",
+      "source_ids": [
+        "64_RECOVERED_ADMISSIBILITY_TRANSITION_OPERATOR"
+      ],
+      "lines": [
+        7,
+        34
+      ],
+      "boundary": "The recovered original PhaseII.1 supplies alpha as continuity admissibility in [0,1], theta as orientation admissibility without a stated scalar range/evaluation, and gamma as topology admissibility in {0,1}. No numerical entries are fixed. The admitted nonnegative scalar normalized sector remains explicit; the boolean state compatibility predicate is distinct."
+    },
+    {
+      "id": "P02",
+      "status": "SOURCE_RECOVERED_WITH_SCOPE",
+      "claim": "T_A f(i)=sum_j A_ij f(j), T_A 1=1; T_A powers represent successive steps and L_A=I-T_A.",
+      "source_ids": [
+        "64_RECOVERED_ADMISSIBILITY_TRANSITION_OPERATOR"
+      ],
+      "lines": [
+        40,
+        103
+      ],
+      "boundary": "The source explicitly says scalarized recovered sector. Its two-step notation does not establish idempotence A^2=A. Finite sums or analytic convergence/boundedness must be maintained."
+    },
+    {
+      "id": "P03",
+      "status": "SOURCE_DEFINED_TARGET_UNDERDETERMINED",
+      "claim": "A_U is a distinct kernel on U1={c:Adm(c)=1,ell(c)=1}; five compatibility conditions and row normalization on nonempty successor sectors are specified.",
+      "source_ids": [
+        "65_CONFIGURATION_LEVEL_ADMISSIBILITY_LIFT"
+      ],
+      "lines": [
+        3,
+        59
+      ],
+      "boundary": "No primitive-to-configuration realization map, admissible path family for a configuration move, initialization/fiber weights, path-counting rule or induced transition weight is supplied by this file."
+    },
+    {
+      "id": "P04",
+      "status": "SOURCE_DEFINED_CONFIGURATION_FAMILY",
+      "claim": "Atlas50 gives Unit-String paths/configurations in S3, typed Bandwidth-generator action g:c_i→c_j, invariant ell=1, and addressed-direction histories.",
+      "source_ids": [
+        "50_UNIT_STRING_CONFIGURATION_ALGEBRA"
+      ],
+      "lines": [
+        3,
+        45
+      ],
+      "boundary": "This is a constrained family of configurations, not a unique primitive state realization. An address-direction sequence is not by itself a complete algebraic identification with the primitive indices i."
+    },
+    {
+      "id": "P05",
+      "status": "SOURCE_SUPPORTED_COMPLEX_SECTOR_SEPARATE",
+      "claim": "Operative QMO factorization uses A(P)=product A(e) and K(b,a)=sum_P A(P)exp(iOmega(P)). Composition needs a once-crossed cut, composable-subpath bijection, enough intermediate information, multiplicative amplitudes, additive phases and justified regrouping.",
+      "source_ids": [
+        "NATIVE_INTERACTION_FACTORIZATION"
+      ],
+      "boundary": "Complex K is not the positive scalar A_U. No Born-rule conversion |K|^2, phase deletion or normalization is supplied for this lift. The conditional composition theorem does not prove native cut/decomposition hypotheses."
+    },
+    {
+      "id": "P06",
+      "status": "NATIVE_IDENTITY_SCOPE_ESTABLISHED",
+      "claim": "@unit_string is a canonical geodesic-constrained admissible continuation interval with invariant measure one; preceding native admissibility is C(x)∈A(x) and finite histories have segmentwise admissibility.",
+      "source_ids": [
+        "NATIVE_CONTINUATION_AND_UNIT_STRING"
+      ],
+      "boundary": "Atlas algebraic U1 is a source-scoped continuation of the Unit-String subject, with smooth tangent/geodesic readouts. No universal equality of all Atlas configurations to canonical smooth geodesics is established."
+    },
+    {
+      "id": "P07",
+      "status": "ORIGINAL_SOURCE_RECOVERED",
+      "claim": "The cited 23-page PhaseI–III master has been recovered in the preserved Clover-Live historical source. Two copies have identical SHA-256; targeted actual PDF text matches the existing cached text.",
+      "source_ids": [
+        "PROVENANCE",
+        "PHASE_MASTER"
+      ],
+      "boundary": "PhaseIII defines state tuples and boolean adjacency, local update component names, a maximal-efficiency path-selection principle with unspecified Xi, and readable spectral superposition. None supplies the missing Unit-String generator realization, path ensemble, initial fiber law, macrostep convention or induced normalized configuration weight."
+    }
+  ],
+  "search_scope": [
+    "Read top-level handoff verification and next_task JSON before the native source investigation.",
+    "Read complete Atlas50,64,65 and source provenance; config worker independently handles other Atlas/Bandwidth sections.",
+    "Read complete current native factorization and continuation/geodesic/Unit-String sections.",
+    "Initial targeted _organize searches did not locate the PhaseI–III master. The parent then located it in preserved _inbox/_old/Clover-Live; complete relevant sections were read and actual PDF pages9,10,15,16,17,20,21 checked by text extraction.",
+    "Primitive alpha,theta,gamma definitions and state/update/path principles now come from that recovered original, not an inference from Atlas shorthand.",
+    "No historical PDF visual audit, archive extraction, source mutation or broad QMO correctness audit performed."
+  ],
+  "prohibited_inferences": [
+    "Do not equate A_U with A_ij by notation.",
+    "Do not select an arbitrary uniform successor law, fiber distribution, initial microscopic state, schedule, stopping time, or path ensemble.",
+    "Do not treat complex K, its absolute square or sum of amplitudes as a supplied positive transition law.",
+    "Do not infer native realization from a generic pushforward/normalization theorem.",
+    "Do not force single-valued selection where a legitimate source-defined family remains parameterized."
+  ],
+  "source_preservation": [
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\64_RECOVERED_ADMISSIBILITY_TRANSITION_OPERATOR.md",
+      "current_sha256": "544fd9262a2a99609face51bfbf5fdccbe5fec30b88de86b4ccc0802b3b1f90c",
+      "matches_recorded": true
+    },
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\65_CONFIGURATION_LEVEL_ADMISSIBILITY_LIFT.md",
+      "current_sha256": "43c8e58fde2a4d1637c1aea9211a316907996b2dc014ab955b4f830c0f58bd09",
+      "matches_recorded": true
+    },
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\50_UNIT_STRING_CONFIGURATION_ALGEBRA.md",
+      "current_sha256": "50e77e47f95a3b52bf6da0ef559f454eab3f1b88a0e24fa733348fa73f3cda58",
+      "matches_recorded": true
+    },
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\SOURCES\\PROVENANCE.md",
+      "current_sha256": "751adec40cabc284e469c442b8f007fe6ca2c97c2b1bfab420a8a11a8369ccd2",
+      "matches_recorded": true
+    },
+    {
+      "path": "_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md",
+      "current_sha256": "4efe3c773ec45e971a94ea1b9914e22491066dc61a475b4cb2160f303add76f2",
+      "matches_recorded": true
+    },
+    {
+      "path": "_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md",
+      "current_sha256": "4efe3c773ec45e971a94ea1b9914e22491066dc61a475b4cb2160f303add76f2",
+      "matches_recorded": true
+    },
+    {
+      "path": "_inbox\\_old\\Clover-Live\\EXTRACTED\\TOP_LEVEL\\MK43ULTRA\\MK 43ULTRA\\MK43U_AERA_Phase_I_II_III_Master_Copy_Full.pdf",
+      "current_sha256": "5478f6d94bd7cb49b08900c185db35da023e3bdcd3973b842dbc26277e92f87e",
+      "matches_recorded": true
+    }
+  ]
+}

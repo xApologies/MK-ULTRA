@@ -1,0 +1,414 @@
+{
+  "schema": "aera.source-scoped-configuration-lift.v1",
+  "existing_native_owner": "@unit_string",
+  "scope": "Atlas configuration family associated with normalized Unit Strings; preserve the original native smooth/geodesic branch and all persistent identities.",
+  "status": "CONDITIONAL_DERIVATION_COMPLETE_NATIVE_REALIZATION_NOT_ESTABLISHED",
+  "source_target": "Atlas v8 FORMAL/65_CONFIGURATION_LEVEL_ADMISSIBILITY_LIFT.md",
+  "source_target_status": "TYPED LIFT TARGET",
+  "configuration_domain": "U_1 = {c: Adm(c)=1 and ell(c)=1}; declared finite/recursive Atlas configurations. No universal identification with smooth geodesics.",
+  "scalar_sector": {
+    "primitive_law": "A_ij = alpha_ij theta_ij gamma_ij; A(P)=product_e A(e); sum_j A_ij=1",
+    "required": "finite real nonnegative row-normalized primitive kernel on finite/countable state carrier",
+    "source_factor_domains": {
+      "alpha": "[0,1]",
+      "gamma": "{0,1}",
+      "theta": "orientation admissibility; range and formula not supplied"
+    },
+    "not_inferred": [
+      "theta in [0,1]",
+      "A^2=A",
+      "A_U equals primitive A_ij",
+      "A_U equals complex interaction K or |K|^2",
+      "A_U equals component update U_A"
+    ]
+  },
+  "realization_inputs": [
+    {
+      "id": "AU-I1",
+      "name": "Primitive-to-configuration realization and initialization",
+      "required": "Source-supported primitive fiber and law mu_c, or an abstract/parameterized equivalent. No default representative or uniform law.",
+      "native_recovery_status": "NOT_RECOVERED"
+    },
+    {
+      "id": "AU-I2",
+      "name": "Generator implementation in primitive histories",
+      "required": "A verified correspondence from a typed configuration action to primitive realization events, including valuation preservation.",
+      "native_recovery_status": "NOT_RECOVERED"
+    },
+    {
+      "id": "AU-I3",
+      "name": "Event identity and aggregation",
+      "required": "Disjoint alternatives, history-sensitive output assembly and a stopping/horizon rule; no endpoint deduplication, duplicated full mass or arbitrary word-counting.",
+      "native_recovery_status": "NOT_RECOVERED"
+    },
+    {
+      "id": "AU-I4",
+      "name": "Sector predicates",
+      "required": "Declared bandwidth, chirality/orientation, topology, normalization and relevant persistence/identity constraints; abstract source predicates are acceptable.",
+      "native_recovery_status": "SOURCE_TYPED_REQUIREMENTS_WITHOUT_COMPLETE_REALIZATION_CORRESPONDENCE"
+    },
+    {
+      "id": "AU-I5",
+      "name": "Positive mass and closed sector",
+      "required": "0 < Z(c) < infinity for each dynamic row, and successor closure for iterates. Nonempty generator support alone is insufficient.",
+      "native_recovery_status": "NOT_ESTABLISHED"
+    }
+  ],
+  "formulas": {
+    "path_weight": "w_c(P)=mu_c(i_0) product_{k=0}^{n-1} A_{i_k,i_{k+1}}",
+    "raw_target_weight": "W(c,d)=sum_{P in R_c: F_c(P)=d} I_c(P) w_c(P)",
+    "normalizer": "Z(c)=sum_d W(c,d)",
+    "kernel": "A_U(c,d)=W(c,d)/Z(c), for 0<Z(c)<infinity",
+    "operator": "(T_U f)(c)=sum_d A_U(c,d) f(d)",
+    "defect_operator": "L_U=I-T_U",
+    "partial_domain": "T_U: ell^infinity(U_1) -> ell^infinity(D), D={c:0<Z(c)<infinity}",
+    "closed_sector_domain": "T_U: ell^infinity(C) -> ell^infinity(C) only if C subset D and A_U(c,C)=1",
+    "representative_independence": "W_r(d)/Z_r=W_rprime(d)/Z_rprime for all admissible representatives and targets",
+    "hel_quotient": "q_ab=sum_{d in C_b}A_U(c,d) independent of c in C_a; T_U Q=Q T_H^Q; L_U Q=Q L_H^Q on the declared closed class sector"
+  },
+  "proofs": [
+    {
+      "id": "AU-P1",
+      "title": "Disjoint path mass",
+      "proof_markdown": "For a finite prefix-free family, choose its largest path length \\(N\\). Extend each shorter path to all length-\\(N\\) paths. Its extension weights sum to its original weight by the row-normalization of \\(A\\). Prefix-free paths have disjoint extension sets; therefore\n\\[\n0\\le\\sum_{P\\in\\mathcal R_c}w_c(P)\\le\\sum_i\\mu_c(i)=1.\n\\]\nFor a countable prefix-free family, every finite partial sum satisfies the same bound. Monotone convergence gives the countable result.\n\nA path and its proper extension are overlapping cylinder events. Summing all finite horizons instead gives total mass \\(\\sum_{n\\ge0}1\\), not a one-step normalization. A source-specified event/stopping rule is essential. The formal weight of an empty word does not establish a positive configuration self-loop.\n\nRecursive configurations also do not automatically provide finite realization events. All finite factors may be positive while an infinite product vanishes. The required event measure, stopping rule and assembly must be specified for any such extension.",
+      "status": "NEW_DERIVATION_UNDER_EXPLICIT_REALIZATION_HYPOTHESES",
+      "native_hypotheses_verified": false
+    },
+    {
+      "id": "AU-P2",
+      "title": "The induced normalized kernel",
+      "proof_markdown": "Partition accepted events by their assembled target:\n\\[\nW(c,d)=\\sum_{\\substack{P\\in\\mathcal R_c\\\\F_c(P)=d}}I_c(P)w_c(P),\n\\qquad Z(c)=\\sum_dW(c,d).\n\\]\nOn \\(D=\\{c:0<Z(c)<\\infty\\}\\), define\n\\[\n\\boxed{A_U(c,d)=\\frac{W(c,d)}{Z(c)}}.\n\\]\nIn the disjoint normalized-event model, \\(Z(c)\\le1\\) by AU-P1. More general source-defined weighted-event models must establish finite positive \\(Z\\) directly rather than inheriting this bound.\n\nEvery summand is nonnegative. The target fibers partition accepted events, so nonnegative-sum rearrangement yields\n\\[\n\\sum_dA_U(c,d)=Z(c)^{-1}\\sum_dW(c,d)=1.\n\\]\nThe construction preserves relative raw target weights. Among rows obtained by one common positive rescaling, normalization is unique: \\(b(c,d)=k(c)W(c,d)\\) and \\(\\sum_db(c,d)=1\\) force \\(k(c)=Z(c)^{-1}\\).\n\nThis is the declared conditional prescription of retaining the relative primitive-event weights while conditioning on accepted events. Row conservation alone does not select this prescription among all possible task-specific scalarizations. It is not proof that the unfiltered primitive law already preserves the sector. Uniqueness holds given the realization and conditioning prescription, not independently of them.\n\nA nonempty generator-successor set alone does not establish \\(Z>0\\): it must have a positive-weight accepted primitive realization. If \\(Z=0\\), the normalized row is undefined. No self-loop, uniform row, floor or convenient transition is inserted.",
+      "status": "NEW_DERIVATION_UNDER_EXPLICIT_REALIZATION_HYPOTHESES",
+      "native_hypotheses_verified": false
+    },
+    {
+      "id": "AU-P3",
+      "title": "Operators and their domains",
+      "proof_markdown": "For bounded real or complex \\(f\\) on \\(\\mathcal U_1\\),\n\\[\n(T_Uf)(c)=\\sum_dA_U(c,d)f(d),\\quad c\\in D.\n\\]\nSince\n\\[\n\\sum_d|A_U(c,d)f(d)|\\le\\|f\\|_\\infty,\n\\]\nthe series is absolutely convergent and \\(T_U:\\ell^\\infty(\\mathcal U_1)\\to\\ell^\\infty(D)\\) is linear, positive on real nonnegative functions and contractive. It preserves the constant function on \\(D\\).\n\nTo iterate it as an evolution, require a declared successor-closed \\(\\mathcal C\\subseteq D\\):\n\\[\nA_U(c,\\mathcal C)=1\\quad(c\\in\\mathcal C).\n\\]\nThen \\(T_U\\) is an endomorphism of \\(\\ell^\\infty(\\mathcal C)\\), and\n\\[\nL_U=I-T_U,\\quad L_U1=0,\\quad \\|L_U\\|_{\\infty\\to\\infty}\\le2.\n\\]\nWithout this closure the partial-row construction is not an evolution on all \\(\\mathcal U_1\\).\n\nThese are bounded-function results only. They do not establish unitarity, self-adjointness, detailed balance, physical energy conservation or global stability. Those require separate measure, symmetry and dynamics.",
+      "status": "NEW_DERIVATION_UNDER_EXPLICIT_REALIZATION_HYPOTHESES",
+      "native_hypotheses_verified": false
+    },
+    {
+      "id": "AU-P4",
+      "title": "Representative independence",
+      "proof_markdown": "For two admissible microscopic realizations \\(r,r'\\) of the same configuration, write raw target masses \\(W_r(d)\\) and positive totals \\(Z_r\\). A normalized law independent of the representative exists exactly when\n\\[\n\\frac{W_r(d)}{Z_r}=\\frac{W_{r'}(d)}{Z_{r'}}\\quad\\text{for every }d.\n\\]\nNecessity follows by evaluating any common law at each target; sufficiency follows by taking the common row.\n\nFor a finite or countably supported source-supplied nonnegative normalized mixing law \\(\\nu_c(r)\\), with \\(0<\\sum_r\\nu_c(r)Z_r<\\infty\\), conditioning the mixture gives\n\\[\nA_U^\\nu(c,d)=\n\\frac{\\sum_r\\nu_c(r)W_r(d)}\n     {\\sum_r\\nu_c(r)Z_r}.\n\\]\nIf the normalized rows agree, their common factor can be taken outside the sum, proving independence of \\(\\nu_c\\). If they differ, choosing \\(\\nu_c\\) changes the law. A convenient uniform average cannot supply missing native initialization.\n\nAfter filtering, equality of normalized block sums is the necessary criterion; equality of raw block sums is stronger when \\(Z_r\\) varies. In the unfiltered case \\(Z_r=1\\), a source-defined quotient \\(\\pi:S\\to\\mathcal C\\) obeys the usual condition\n\\[\n\\sum_{\\pi(j)=d}A_{ij}\n\\quad\\text{independent of }i\\in\\pi^{-1}(c).\n\\]\nThis proves a criterion; it does not recover the missing native quotient map.",
+      "status": "NEW_DERIVATION_UNDER_EXPLICIT_REALIZATION_HYPOTHESES",
+      "native_hypotheses_verified": false
+    },
+    {
+      "id": "AU-P5",
+      "title": "Restricted Helicon quotient",
+      "proof_markdown": "Assume a Helicon-compatible sector is successor-closed and is partitioned by its declared disjoint nonempty classes \\(C_a\\). If\n\\[\nq_{ab}=\\sum_{d\\in C_b}A_U(c,d)\n\\]\nis independent of \\(c\\in C_a\\), then \\(\\sum_bq_{ab}=1\\). Define \\(T_H^Qh(a)=\\sum_bq_{ab}h(b)\\) and \\(Qh(c)=h(a)\\) on \\(C_a\\). Directly,\n\\[\n(T_UQh)(c)=\\sum_b\\sum_{d\\in C_b}A_U(c,d)h(b)\n=\\sum_bq_{ab}h(b)=(QT_H^Qh)(c).\n\\]\nThus \\(T_UQ=QT_H^Q\\) and \\(L_UQ=QL_H^Q\\). A nonzero quotient eigenfunction whose lift belongs to the declared function space lifts with the corresponding eigenvalue.\n\nIf mass escapes the covered classes, the restricted rows need not sum to one. Renormalizing them defines a separately conditioned kernel. If block sums depend on the representative, the quotient is not defined by the displayed formula.\n\nThe proof supplies Atlas/66's conclusion once its configuration-lift, closure and equitability hypotheses hold. It does not identify historical \\(L_H\\) with \\(L_H^Q\\), certify native realization of the hypotheses, or close the pending operator correspondence.",
+      "status": "NEW_DERIVATION_UNDER_EXPLICIT_REALIZATION_HYPOTHESES",
+      "native_hypotheses_verified": false
+    },
+    {
+      "id": "AU-P6",
+      "title": "Composition boundary",
+      "proof_markdown": "Primitive fixed-length products obey \\(A^{m+n}=A^mA^n\\). Iterating the completed configuration kernel is also mathematically defined on a successor-closed sector. Identifying that iteration with direct multi-step primitive recovery additionally needs compatible concatenation, an unambiguous intermediate cut/assembly, and a source-supported conditional-state or renewal law.\n\nFiltering and renormalizing each step is generally different from conditioning only on a final endpoint after several primitive steps. Normalization alone does not prove their equivalence. Return paths, overlapping cuts and untracked history require explicit source treatment.",
+      "status": "NEW_DERIVATION_UNDER_EXPLICIT_REALIZATION_HYPOTHESES",
+      "native_hypotheses_verified": false
+    }
+  ],
+  "finite_implementation_boundary": "Evaluator checks explicitly supplied finite scalar/path data and predicates; it cannot authenticate native event identity, prove predicate truth or establish a physical model. Fixtures are diagnostics, not native instances.",
+  "zero_row_policy": "UNDEFINED; no self-loop, floor, uniform law or new successor is invented.",
+  "history_policy": "Preserve distinct native histories and provenance; require source-defined subdivision when histories project to one scalar cylinder. Do not merge by endpoint.",
+  "composition_boundary": "Configuration iteration requires compatible concatenation/cut/conditional-state data before identification with direct multi-step primitive recovery.",
+  "downstream_boundary": [
+    "Historical L_H correspondence remains unestablished.",
+    "Helicon quotient additionally requires successor closure and normalized block-sum independence.",
+    "No new unitary, self-adjoint, physical-conservation, global-stability or native existence claim."
+  ],
+  "mathematical_completion": "Conditional induced-family algebra and proofs completed. Intended native-model realization remains open; parameterization is allowed but must have a source-supported realization correspondence.",
+  "sources": [
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\50_UNIT_STRING_CONFIGURATION_ALGEBRA.md",
+      "sha256": "50e77e47f95a3b52bf6da0ef559f454eab3f1b88a0e24fa733348fa73f3cda58",
+      "role": "Recovered Atlas source"
+    },
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\52_UNIT_STRING_CONFIGURATION_GRAPH.md",
+      "sha256": "36a0de64ed4967d903beb21380cd90f864cf3dcd9969a6f7ce709041baafabc7",
+      "role": "Recovered Atlas source"
+    },
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\57_UNIT_STRING_TO_HELICON_DESCRIPTOR.md",
+      "sha256": "e12d64f04cc9e32944ae4ae930bdecb69e1c2090af305c12fe457fd7c8f97ddd",
+      "role": "Recovered Atlas source"
+    },
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\58_HELICON_EQUIVALENCE_AND_QUOTIENT.md",
+      "sha256": "0fe144ecce78ae6cd573c8355fe7bc814d1e24eefc264c16ccbf8af3cbf0913e",
+      "role": "Recovered Atlas source"
+    },
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\60_EQUITABLE_HELICON_PARTITION_THEOREM.md",
+      "sha256": "7c0c622b008cb196d310540ea8175f35dbcd40a46a78d668b360c091dd8d3924",
+      "role": "Recovered Atlas source"
+    },
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\64_RECOVERED_ADMISSIBILITY_TRANSITION_OPERATOR.md",
+      "sha256": "544fd9262a2a99609face51bfbf5fdccbe5fec30b88de86b4ccc0802b3b1f90c",
+      "role": "Recovered Atlas source"
+    },
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\65_CONFIGURATION_LEVEL_ADMISSIBILITY_LIFT.md",
+      "sha256": "43c8e58fde2a4d1637c1aea9211a316907996b2dc014ab955b4f830c0f58bd09",
+      "role": "Recovered Atlas source"
+    },
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\66_HELICON_QUOTIENT_OF_ADMISSIBILITY_DYNAMICS.md",
+      "sha256": "76e689c724cdec71b63ee33d3908b3f476ea4f25426e568d00c48c061065f779",
+      "role": "Recovered Atlas source"
+    },
+    {
+      "path": "_organize\\mathematical-atlas\\extracted\\src-01b92e516a3f585f9513ffc9a7cda930__f1cef20090d9\\attempt-0001\\content\\ATLAS_OF_TIME_SPACE_V8_0_20260816\\FORMAL\\67_HISTORICAL_LH_IDENTIFICATION_BOUND.md",
+      "sha256": "85bb926ba39a90b672265de6392849e2680bfb4b84d6a1ae044c15f2d22fcd93",
+      "role": "Recovered Atlas source"
+    },
+    {
+      "path": "_inbox\\_old\\Clover-Live\\EXTRACTED\\TOP_LEVEL\\MK43ULTRA\\MK 43ULTRA\\MK43U_AERA_Phase_I_II_III_Master_Copy_Full.pdf",
+      "sha256": "5478f6d94bd7cb49b08900c185db35da023e3bdcd3973b842dbc26277e92f87e",
+      "physical_pages": [
+        9,
+        16,
+        20,
+        21
+      ],
+      "role": "Recovered original primitive admissibility/state/update/path-selection source; targeted page evidence in PHASE_MASTER_RECOVERY.json"
+    }
+  ],
+  "supporting_records": [
+    {
+      "path": "_organize\\AERA_Configuration_Lift_Recovery_r01\\workers\\source\\PHASE_MASTER_RECOVERY.json",
+      "sha256": "e5ad9e9be3075371d08f9b5d4c960070e508d20678831d3287d643dea1b42b85"
+    },
+    {
+      "path": "_organize\\AERA_Configuration_Lift_Recovery_r01\\workers\\source\\PRIMITIVE_SOURCE_ASSESSMENT.json",
+      "sha256": "b761201a61ca1539d0342a9490d4d1180c4845efa0a63bd2848483ac892cdb86"
+    },
+    {
+      "path": "_organize\\AERA_Configuration_Lift_Recovery_r01\\workers\\witness\\CONFIGURATION_SOURCE_ASSESSMENT.json",
+      "sha256": "3b8f2ab966ed92544b86488a82096c88dacb21003f750a2b24122b4157e98f48"
+    }
+  ],
+  "derivation_document": {
+    "path": "_organize\\AERA_Configuration_Lift_Recovery_r01\\workers\\verification\\A_U_DERIVATION.md",
+    "sha256": "bdb0cf2d6ce5ca999a5b980f9323ea6b7e735151e73fb28752289ef7a31282a2",
+    "full_markdown": "# Configuration admissibility from the recovered path algebra\n\nThis is a newly supplied derivation from recovered premises, with explicit realization hypotheses. It does not establish that the missing realization correspondence exists in the intended native model. Parameterized native families are acceptable; a universal numerical implementation is not a prerequisite for mathematical completion.\n\n## Sources and distinctions\n\nThe original MK43U AERA Phase I–III Master Copy Full, physical page 9, SHA-256 5478f6d94bd7cb49b08900c185db35da023e3bdcd3973b842dbc26277e92f87e, supplies\n\\[\nA_{ij}=\\alpha_{ij}\\theta_{ij}\\gamma_{ij},\\quad\nA(P)=\\prod_{e\\in P}A(e),\\quad \\sum_jA_{ij}=1.\n\\]\nHere \\(\\alpha_{ij}\\in[0,1]\\), \\(\\gamma_{ij}\\in\\{0,1\\}\\), and \\(\\theta_{ij}\\) is orientation admissibility with no supplied range or formula. Allowed transitions have \\(A_{ij}>0\\); forbidden transitions have \\(A_{ij}=0\\). The derivation below explicitly selects the finite, real, nonnegative, row-normalized sector. In that sector \\(0\\le A_{ij}\\le1\\), but there is no separate conclusion that \\(\\theta_{ij}\\in[0,1]\\).\n\nAtlas v8 FORMAL/64 reads the composition law as powers of \\(T_A\\). Thus\n\\[\n(A^{m+n})_{ik}=\\sum_j(A^m)_{ij}(A^n)_{jk},\n\\]\nwith step counts distinguished. This does not assert \\(A^2=A\\) for a one-step matrix.\n\nAtlas FORMAL/50, /52 and /65 define\n\\[\n\\mathcal U_1=\\{c:\\operatorname{Adm}(c)=1,\\ \\ell(c)=1\\},\n\\]\nwith typed Bandwidth-generator actions preserving the active constraints. FORMAL/52 permits tuple-valued weights and explicitly makes scalarization task-specific. FORMAL/65 labels \\(A_U\\) a typed lift target, distinct from primitive \\(A_{ij}\\). S33 permits different operator histories with the same endpoint operator but different history/holonomy.\n\nThe original native Unit-String smooth/geodesic branch remains intact. General finite/recursive Atlas configurations are not thereby identified with smooth geodesics. The complex interaction kernel \\(K=\\sum_PA(P)e^{i\\Omega(P)}\\), its modulus squared, and the component update \\(U_A\\) are not the configuration kernel \\(A_U\\). No new Born rule, selector or scalarization is inferred.\n\n## Realization data and admitted family\n\nLet \\(S\\) be a finite or countable primitive state carrier with the selected scalar kernel \\(A\\). Fix a declared sector of \\(\\mathcal U_1\\). For each starting configuration \\(c\\), require:\n\n1. A source-supported primitive realization and initialization law \\(\\mu_c(i)\\ge0\\), \\(\\sum_i\\mu_c(i)=1\\), on its declared primitive fiber. A fixed state is the special case of a source-defined point mass. No uniform distribution, terminal-point selection or representative choice is inferred.\n2. A family \\(\\mathcal R_c\\) of disjoint primitive realization events representing one declared configuration step. A finite primitive path \\(P=(i_0,\\ldots,i_n)\\) has weight\n   \\[\n   w_c(P)=\\mu_c(i_0)\\prod_{k=0}^{n-1}A_{i_ki_{k+1}}.\n   \\]\n   A prefix-free family of state-path cylinders is a sufficient mathematical event model. Event identity and its source interpretation must be established, not inferred from unique string labels.\n3. A source-supported assembly \\(F_c(P)\\in\\mathcal U_1\\), with a typed generator witness for \\(c\\to F_c(P)\\). A primitive endpoint state is not automatically a configuration. A generator word is not automatically one allowed generator step.\n4. The sector's bandwidth, chirality/orientation, topology, normalization and persistence/identity conditions. Let \\(I_c(P)\\in\\{0,1\\}\\) denote their conjunction. These may be abstract source predicates; no universal numerical algorithm is demanded.\n\nDifferent histories cannot be merged merely because they have the same endpoint. Conversely, repeated presentations of one event cannot each receive its full weight. If distinct native histories project to one scalar state-path event, a source-defined subdivision of that event's mass or a richer primitive carrier is required. Neither counting each presentation nor silently discarding it resolves that missing correspondence.\n\nThe input family is deliberately conditional on this structural realization. An arbitrary numerical choice of \\(A\\), \\(\\mu\\) or generator does not establish native correspondence. The mathematical obstruction is missing source linkage and aggregation, not the absence of numerical values or a universal enumerator.\n\n## AU-P1 — Disjoint path mass\n\nFor a finite prefix-free family, choose its largest path length \\(N\\). Extend each shorter path to all length-\\(N\\) paths. Its extension weights sum to its original weight by the row-normalization of \\(A\\). Prefix-free paths have disjoint extension sets; therefore\n\\[\n0\\le\\sum_{P\\in\\mathcal R_c}w_c(P)\\le\\sum_i\\mu_c(i)=1.\n\\]\nFor a countable prefix-free family, every finite partial sum satisfies the same bound. Monotone convergence gives the countable result.\n\nA path and its proper extension are overlapping cylinder events. Summing all finite horizons instead gives total mass \\(\\sum_{n\\ge0}1\\), not a one-step normalization. A source-specified event/stopping rule is essential. The formal weight of an empty word does not establish a positive configuration self-loop.\n\nRecursive configurations also do not automatically provide finite realization events. All finite factors may be positive while an infinite product vanishes. The required event measure, stopping rule and assembly must be specified for any such extension.\n\n## AU-P2 — The induced normalized kernel\n\nPartition accepted events by their assembled target:\n\\[\nW(c,d)=\\sum_{\\substack{P\\in\\mathcal R_c\\\\F_c(P)=d}}I_c(P)w_c(P),\n\\qquad Z(c)=\\sum_dW(c,d).\n\\]\nOn \\(D=\\{c:0<Z(c)<\\infty\\}\\), define\n\\[\n\\boxed{A_U(c,d)=\\frac{W(c,d)}{Z(c)}}.\n\\]\nIn the disjoint normalized-event model, \\(Z(c)\\le1\\) by AU-P1. More general source-defined weighted-event models must establish finite positive \\(Z\\) directly rather than inheriting this bound.\n\nEvery summand is nonnegative. The target fibers partition accepted events, so nonnegative-sum rearrangement yields\n\\[\n\\sum_dA_U(c,d)=Z(c)^{-1}\\sum_dW(c,d)=1.\n\\]\nThe construction preserves relative raw target weights. Among rows obtained by one common positive rescaling, normalization is unique: \\(b(c,d)=k(c)W(c,d)\\) and \\(\\sum_db(c,d)=1\\) force \\(k(c)=Z(c)^{-1}\\).\n\nThis is the declared conditional prescription of retaining the relative primitive-event weights while conditioning on accepted events. Row conservation alone does not select this prescription among all possible task-specific scalarizations. It is not proof that the unfiltered primitive law already preserves the sector. Uniqueness holds given the realization and conditioning prescription, not independently of them.\n\nA nonempty generator-successor set alone does not establish \\(Z>0\\): it must have a positive-weight accepted primitive realization. If \\(Z=0\\), the normalized row is undefined. No self-loop, uniform row, floor or convenient transition is inserted.\n\n## AU-P3 — Operators and their domains\n\nFor bounded real or complex \\(f\\) on \\(\\mathcal U_1\\),\n\\[\n(T_Uf)(c)=\\sum_dA_U(c,d)f(d),\\quad c\\in D.\n\\]\nSince\n\\[\n\\sum_d|A_U(c,d)f(d)|\\le\\|f\\|_\\infty,\n\\]\nthe series is absolutely convergent and \\(T_U:\\ell^\\infty(\\mathcal U_1)\\to\\ell^\\infty(D)\\) is linear, positive on real nonnegative functions and contractive. It preserves the constant function on \\(D\\).\n\nTo iterate it as an evolution, require a declared successor-closed \\(\\mathcal C\\subseteq D\\):\n\\[\nA_U(c,\\mathcal C)=1\\quad(c\\in\\mathcal C).\n\\]\nThen \\(T_U\\) is an endomorphism of \\(\\ell^\\infty(\\mathcal C)\\), and\n\\[\nL_U=I-T_U,\\quad L_U1=0,\\quad \\|L_U\\|_{\\infty\\to\\infty}\\le2.\n\\]\nWithout this closure the partial-row construction is not an evolution on all \\(\\mathcal U_1\\).\n\nThese are bounded-function results only. They do not establish unitarity, self-adjointness, detailed balance, physical energy conservation or global stability. Those require separate measure, symmetry and dynamics.\n\n## AU-P4 — Representative independence\n\nFor two admissible microscopic realizations \\(r,r'\\) of the same configuration, write raw target masses \\(W_r(d)\\) and positive totals \\(Z_r\\). A normalized law independent of the representative exists exactly when\n\\[\n\\frac{W_r(d)}{Z_r}=\\frac{W_{r'}(d)}{Z_{r'}}\\quad\\text{for every }d.\n\\]\nNecessity follows by evaluating any common law at each target; sufficiency follows by taking the common row.\n\nFor a finite or countably supported source-supplied nonnegative normalized mixing law \\(\\nu_c(r)\\), with \\(0<\\sum_r\\nu_c(r)Z_r<\\infty\\), conditioning the mixture gives\n\\[\nA_U^\\nu(c,d)=\n\\frac{\\sum_r\\nu_c(r)W_r(d)}\n     {\\sum_r\\nu_c(r)Z_r}.\n\\]\nIf the normalized rows agree, their common factor can be taken outside the sum, proving independence of \\(\\nu_c\\). If they differ, choosing \\(\\nu_c\\) changes the law. A convenient uniform average cannot supply missing native initialization.\n\nAfter filtering, equality of normalized block sums is the necessary criterion; equality of raw block sums is stronger when \\(Z_r\\) varies. In the unfiltered case \\(Z_r=1\\), a source-defined quotient \\(\\pi:S\\to\\mathcal C\\) obeys the usual condition\n\\[\n\\sum_{\\pi(j)=d}A_{ij}\n\\quad\\text{independent of }i\\in\\pi^{-1}(c).\n\\]\nThis proves a criterion; it does not recover the missing native quotient map.\n\n## AU-P5 — Restricted Helicon quotient\n\nAssume a Helicon-compatible sector is successor-closed and is partitioned by its declared disjoint nonempty classes \\(C_a\\). If\n\\[\nq_{ab}=\\sum_{d\\in C_b}A_U(c,d)\n\\]\nis independent of \\(c\\in C_a\\), then \\(\\sum_bq_{ab}=1\\). Define \\(T_H^Qh(a)=\\sum_bq_{ab}h(b)\\) and \\(Qh(c)=h(a)\\) on \\(C_a\\). Directly,\n\\[\n(T_UQh)(c)=\\sum_b\\sum_{d\\in C_b}A_U(c,d)h(b)\n=\\sum_bq_{ab}h(b)=(QT_H^Qh)(c).\n\\]\nThus \\(T_UQ=QT_H^Q\\) and \\(L_UQ=QL_H^Q\\). A nonzero quotient eigenfunction whose lift belongs to the declared function space lifts with the corresponding eigenvalue.\n\nIf mass escapes the covered classes, the restricted rows need not sum to one. Renormalizing them defines a separately conditioned kernel. If block sums depend on the representative, the quotient is not defined by the displayed formula.\n\nThe proof supplies Atlas/66's conclusion once its configuration-lift, closure and equitability hypotheses hold. It does not identify historical \\(L_H\\) with \\(L_H^Q\\), certify native realization of the hypotheses, or close the pending operator correspondence.\n\n## AU-P6 — Composition boundary\n\nPrimitive fixed-length products obey \\(A^{m+n}=A^mA^n\\). Iterating the completed configuration kernel is also mathematically defined on a successor-closed sector. Identifying that iteration with direct multi-step primitive recovery additionally needs compatible concatenation, an unambiguous intermediate cut/assembly, and a source-supported conditional-state or renewal law.\n\nFiltering and renormalizing each step is generally different from conditioning only on a final endpoint after several primitive steps. Normalization alone does not prove their equivalence. Return paths, overlapping cuts and untracked history require explicit source treatment.\n\n## Disposition\n\nCompleted: a conditional path-induced family with normalization, finite/countable convergence, operator-domain and contraction proofs, representative-independence criterion and restricted quotient proof.\n\nStill needed for the intended native family: the verified link from primitive histories to a declared configuration action/valuation, its initialization and history-sensitive event-weight aggregation, and proof of positive accepted mass and sector closure. Abstract or parameterized source definitions can supply these; unique numerical choices are not required.\n\nThe original primitive source is now recovered. The remaining obstacle is not an unavailable Phase II paper: it is that the recovered text does not supply the required primitive-to-configuration correspondence. No global mathematical nonexistence is claimed.\n"
+  },
+  "conditioning_prescription": "Retain relative supplied primitive-event weights and condition on the admitted event; row normalization alone does not uniquely select a native scalarization.",
+  "mixing_domain": "Finite or countably supported nonnegative normalized source law nu with 0 < sum_r nu(r) Z_r < infinity.",
+  "hel_quotient_domain": "Disjoint nonempty classes partition the successor-closed Helicon sector; representative-independent block sums are additionally required.",
+  "source_receipts": [
+    {
+      "path": "sources/configuration_lift_recovery/source/CONDITIONAL_CONSTRUCTION_SOURCE_REVIEW.json",
+      "sha256": "e4d09143e7d285daf4cd37a27940cb6ddc90ee53b3ee2c4b50237b9a9858e129",
+      "bytes": 11645
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/NATIVE_PRIMITIVE_RECORDS.json",
+      "sha256": "3bd9fa91687504a05c55259eb42803937aea10789f833b2ebf312c2d7ff3712e",
+      "bytes": 14819
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/PHASE_MASTER_RECOVERY.json",
+      "sha256": "05951ca42d77a13a3060913806f0422ea419e9e85d3a342f76ff204b99bb7496",
+      "bytes": 35987
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/PRIMITIVE_SOURCE_ASSESSMENT.json",
+      "sha256": "5db85d1c054a37f60aac0642644ac8363a8ba6a8aef6df2ce4da22c6eaaf9e7d",
+      "bytes": 34583
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/PRIMITIVE_SOURCE_ASSESSMENT.md",
+      "sha256": "dc3351f4b2009ce47a60be42faa45ba03da36f169d19a72dd91da2f769658d3f",
+      "bytes": 6529
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/50_UNIT_STRING_CONFIGURATION_ALGEBRA.md",
+      "sha256": "50e77e47f95a3b52bf6da0ef559f454eab3f1b88a0e24fa733348fa73f3cda58",
+      "bytes": 1136
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/64_RECOVERED_ADMISSIBILITY_TRANSITION_OPERATOR.md",
+      "sha256": "544fd9262a2a99609face51bfbf5fdccbe5fec30b88de86b4ccc0802b3b1f90c",
+      "bytes": 1846
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/65_CONFIGURATION_LEVEL_ADMISSIBILITY_LIFT.md",
+      "sha256": "43c8e58fde2a4d1637c1aea9211a316907996b2dc014ab955b4f830c0f58bd09",
+      "bytes": 1332
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full 2_page_09.txt",
+      "sha256": "bbced74fcf951ec8ee98e92ab6b89ea310f2d592ecb53a28943181e78d5473e8",
+      "bytes": 1755
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full 2_page_10.txt",
+      "sha256": "b80dd77ed67695c2b67eeeb31a638b9a1928933e7e2388f90385496e76e3070a",
+      "bytes": 1375
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full 2_page_15.txt",
+      "sha256": "3019d08be5e8ae2fc669aa3dbd7b9f7eb52068fe20b9e2cda8655bbd3dfee3b7",
+      "bytes": 1621
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full 2_page_16.txt",
+      "sha256": "68b00c028c41abb8b7454afc05a07248207b7e0bdedaa629bbafb211d9e86bab",
+      "bytes": 1352
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full 2_page_17.txt",
+      "sha256": "bf846ad8c157af691cea9c9732e308277053354944c0757406190224123479df",
+      "bytes": 1749
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full 2_page_20.txt",
+      "sha256": "58857d38470cecf53368b1f929ac4a3e96b82aacc4357048d1bdb9afe36c16e4",
+      "bytes": 1347
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full 2_page_21.txt",
+      "sha256": "018db8c7483aa8df228b6671985fae8a8b4eef733d208dd3f49d0bc6d86e3c0a",
+      "bytes": 1128
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full_page_09.txt",
+      "sha256": "bbced74fcf951ec8ee98e92ab6b89ea310f2d592ecb53a28943181e78d5473e8",
+      "bytes": 1755
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full_page_10.txt",
+      "sha256": "b80dd77ed67695c2b67eeeb31a638b9a1928933e7e2388f90385496e76e3070a",
+      "bytes": 1375
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full_page_15.txt",
+      "sha256": "3019d08be5e8ae2fc669aa3dbd7b9f7eb52068fe20b9e2cda8655bbd3dfee3b7",
+      "bytes": 1621
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full_page_16.txt",
+      "sha256": "68b00c028c41abb8b7454afc05a07248207b7e0bdedaa629bbafb211d9e86bab",
+      "bytes": 1352
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full_page_17.txt",
+      "sha256": "bf846ad8c157af691cea9c9732e308277053354944c0757406190224123479df",
+      "bytes": 1749
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full_page_20.txt",
+      "sha256": "58857d38470cecf53368b1f929ac4a3e96b82aacc4357048d1bdb9afe36c16e4",
+      "bytes": 1347
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/MK43U_AERA_Phase_I_II_III_Master_Copy_Full_page_21.txt",
+      "sha256": "018db8c7483aa8df228b6671985fae8a8b4eef733d208dd3f49d0bc6d86e3c0a",
+      "bytes": 1128
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/NATIVE_CONTINUATION_AND_UNIT_STRING.md",
+      "sha256": "b552095a5a309cdeea66d11a78ce581e187ffe1955ef15a8b2418d71f90ccfee",
+      "bytes": 1956
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/NATIVE_INTERACTION_FACTORIZATION.md",
+      "sha256": "a589d6524b99840a19d9a288cf5d3c0d92b70b5ff933f313c36fbc1c830e1ba2",
+      "bytes": 2596
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/PHASE_I_III_MASTER_FULL_TEXT.txt",
+      "sha256": "47f1dd192edaedc4815713a4165884469834463a29362681b6c74533f9f99f05",
+      "bytes": 32329
+    },
+    {
+      "path": "sources/configuration_lift_recovery/source/source_copies/PROVENANCE.md",
+      "sha256": "751adec40cabc284e469c442b8f007fe6ca2c97c2b1bfab420a8a11a8369ccd2",
+      "bytes": 1249
+    },
+    {
+      "path": "sources/configuration_lift_recovery/witness/CONFIGURATION_SOURCE_ASSESSMENT.json",
+      "sha256": "0bb82724f63f528fafb51bd4a8f5c87cfa84104fd6cd8118f81396982cc24e1a",
+      "bytes": 61461
+    },
+    {
+      "path": "sources/configuration_lift_recovery/witness/CONFIGURATION_SOURCE_RECEIPTS.json",
+      "sha256": "5a70b58a0bc9e377b2596102b3c398c7a167dc39d3294f0cf9309a1fee35c0bf",
+      "bytes": 53137
+    },
+    {
+      "path": "sources/configuration_lift_recovery/witness/i_targeted_text.txt",
+      "sha256": "2db8833e5932490e13e22083f607c3b2c5e33c8231255a6d58e0978fafc020a1",
+      "bytes": 16547
+    },
+    {
+      "path": "sources/configuration_lift_recovery/witness/Unit_of_Time_targeted_text.txt",
+      "sha256": "24aad0c12d2aeece18dd8786d7e925b54686d416072619715583abc039e6b45e",
+      "bytes": 10186
+    },
+    {
+      "path": "sources/configuration_lift_recovery/Phase_I_II_III_Master_Copy_Full.pdf",
+      "sha256": "5478f6d94bd7cb49b08900c185db35da023e3bdcd3973b842dbc26277e92f87e",
+      "bytes": 40035,
+      "original": "_inbox\\_old\\Clover-Live\\EXTRACTED\\TOP_LEVEL\\MK43ULTRA\\MK 43ULTRA\\MK43U_AERA_Phase_I_II_III_Master_Copy_Full.pdf"
+    }
+  ],
+  "preserved_native_branch": {
+    "section": "RP-30.5 Unit String",
+    "canonical_original_lines": [
+      56253,
+      56285
+    ],
+    "original_canonical_sha256": "4efe3c773ec45e971a94ea1b9914e22491066dc61a475b4cb2160f303add76f2",
+    "verbatim": "## RP-30.5 Unit String\n\n```text\nHANDLE:\n    @unit_string\n\nSTATUS:\n    recovered\n    canonical\n```\n\nIntrinsic path measure:\n\n```text\nℓ(γ)\n=\n∫_I sqrt(|g_τ(γ̇,γ̇)|) ds\n```\n\nUnit-normalized admissible geodesic:\n\n```text\nℓ(γ_U) = 1\n```\n\nCanonical definition:\n\n```text\nUnit String\n=\ngeodesic-constrained admissible continuation interval\nnormalized to invariant measure one\n```",
+    "scope": "Smooth geodesic-constrained native branch preserved; Atlas finite/recursive configurations are a source-scoped family, not all smooth geodesics."
+  },
+  "derivation_markdown": "# Configuration admissibility from the recovered path algebra\n\nThis is a newly supplied derivation from recovered premises, with explicit realization hypotheses. It does not establish that the missing realization correspondence exists in the intended native model. Parameterized native families are acceptable; a universal numerical implementation is not a prerequisite for mathematical completion.\n\n## Sources and distinctions\n\nThe original MK43U AERA Phase I–III Master Copy Full, physical page 9, SHA-256 5478f6d94bd7cb49b08900c185db35da023e3bdcd3973b842dbc26277e92f87e, supplies\n\\[\nA_{ij}=\\alpha_{ij}\\theta_{ij}\\gamma_{ij},\\quad\nA(P)=\\prod_{e\\in P}A(e),\\quad \\sum_jA_{ij}=1.\n\\]\nHere \\(\\alpha_{ij}\\in[0,1]\\), \\(\\gamma_{ij}\\in\\{0,1\\}\\), and \\(\\theta_{ij}\\) is orientation admissibility with no supplied range or formula. Allowed transitions have \\(A_{ij}>0\\); forbidden transitions have \\(A_{ij}=0\\). The derivation below explicitly selects the finite, real, nonnegative, row-normalized sector. In that sector \\(0\\le A_{ij}\\le1\\), but there is no separate conclusion that \\(\\theta_{ij}\\in[0,1]\\).\n\nAtlas v8 FORMAL/64 reads the composition law as powers of \\(T_A\\). Thus\n\\[\n(A^{m+n})_{ik}=\\sum_j(A^m)_{ij}(A^n)_{jk},\n\\]\nwith step counts distinguished. This does not assert \\(A^2=A\\) for a one-step matrix.\n\nAtlas FORMAL/50, /52 and /65 define\n\\[\n\\mathcal U_1=\\{c:\\operatorname{Adm}(c)=1,\\ \\ell(c)=1\\},\n\\]\nwith typed Bandwidth-generator actions preserving the active constraints. FORMAL/52 permits tuple-valued weights and explicitly makes scalarization task-specific. FORMAL/65 labels \\(A_U\\) a typed lift target, distinct from primitive \\(A_{ij}\\). S33 permits different operator histories with the same endpoint operator but different history/holonomy.\n\nThe original native Unit-String smooth/geodesic branch remains intact. General finite/recursive Atlas configurations are not thereby identified with smooth geodesics. The complex interaction kernel \\(K=\\sum_PA(P)e^{i\\Omega(P)}\\), its modulus squared, and the component update \\(U_A\\) are not the configuration kernel \\(A_U\\). No new Born rule, selector or scalarization is inferred.\n\n## Realization data and admitted family\n\nLet \\(S\\) be a finite or countable primitive state carrier with the selected scalar kernel \\(A\\). Fix a declared sector of \\(\\mathcal U_1\\). For each starting configuration \\(c\\), require:\n\n1. A source-supported primitive realization and initialization law \\(\\mu_c(i)\\ge0\\), \\(\\sum_i\\mu_c(i)=1\\), on its declared primitive fiber. A fixed state is the special case of a source-defined point mass. No uniform distribution, terminal-point selection or representative choice is inferred.\n2. A family \\(\\mathcal R_c\\) of disjoint primitive realization events representing one declared configuration step. A finite primitive path \\(P=(i_0,\\ldots,i_n)\\) has weight\n   \\[\n   w_c(P)=\\mu_c(i_0)\\prod_{k=0}^{n-1}A_{i_ki_{k+1}}.\n   \\]\n   A prefix-free family of state-path cylinders is a sufficient mathematical event model. Event identity and its source interpretation must be established, not inferred from unique string labels.\n3. A source-supported assembly \\(F_c(P)\\in\\mathcal U_1\\), with a typed generator witness for \\(c\\to F_c(P)\\). A primitive endpoint state is not automatically a configuration. A generator word is not automatically one allowed generator step.\n4. The sector's bandwidth, chirality/orientation, topology, normalization and persistence/identity conditions. Let \\(I_c(P)\\in\\{0,1\\}\\) denote their conjunction. These may be abstract source predicates; no universal numerical algorithm is demanded.\n\nDifferent histories cannot be merged merely because they have the same endpoint. Conversely, repeated presentations of one event cannot each receive its full weight. If distinct native histories project to one scalar state-path event, a source-defined subdivision of that event's mass or a richer primitive carrier is required. Neither counting each presentation nor silently discarding it resolves that missing correspondence.\n\nThe input family is deliberately conditional on this structural realization. An arbitrary numerical choice of \\(A\\), \\(\\mu\\) or generator does not establish native correspondence. The mathematical obstruction is missing source linkage and aggregation, not the absence of numerical values or a universal enumerator.\n\n## AU-P1 — Disjoint path mass\n\nFor a finite prefix-free family, choose its largest path length \\(N\\). Extend each shorter path to all length-\\(N\\) paths. Its extension weights sum to its original weight by the row-normalization of \\(A\\). Prefix-free paths have disjoint extension sets; therefore\n\\[\n0\\le\\sum_{P\\in\\mathcal R_c}w_c(P)\\le\\sum_i\\mu_c(i)=1.\n\\]\nFor a countable prefix-free family, every finite partial sum satisfies the same bound. Monotone convergence gives the countable result.\n\nA path and its proper extension are overlapping cylinder events. Summing all finite horizons instead gives total mass \\(\\sum_{n\\ge0}1\\), not a one-step normalization. A source-specified event/stopping rule is essential. The formal weight of an empty word does not establish a positive configuration self-loop.\n\nRecursive configurations also do not automatically provide finite realization events. All finite factors may be positive while an infinite product vanishes. The required event measure, stopping rule and assembly must be specified for any such extension.\n\n## AU-P2 — The induced normalized kernel\n\nPartition accepted events by their assembled target:\n\\[\nW(c,d)=\\sum_{\\substack{P\\in\\mathcal R_c\\\\F_c(P)=d}}I_c(P)w_c(P),\n\\qquad Z(c)=\\sum_dW(c,d).\n\\]\nOn \\(D=\\{c:0<Z(c)<\\infty\\}\\), define\n\\[\n\\boxed{A_U(c,d)=\\frac{W(c,d)}{Z(c)}}.\n\\]\nIn the disjoint normalized-event model, \\(Z(c)\\le1\\) by AU-P1. More general source-defined weighted-event models must establish finite positive \\(Z\\) directly rather than inheriting this bound.\n\nEvery summand is nonnegative. The target fibers partition accepted events, so nonnegative-sum rearrangement yields\n\\[\n\\sum_dA_U(c,d)=Z(c)^{-1}\\sum_dW(c,d)=1.\n\\]\nThe construction preserves relative raw target weights. Among rows obtained by one common positive rescaling, normalization is unique: \\(b(c,d)=k(c)W(c,d)\\) and \\(\\sum_db(c,d)=1\\) force \\(k(c)=Z(c)^{-1}\\).\n\nThis is the declared conditional prescription of retaining the relative primitive-event weights while conditioning on accepted events. Row conservation alone does not select this prescription among all possible task-specific scalarizations. It is not proof that the unfiltered primitive law already preserves the sector. Uniqueness holds given the realization and conditioning prescription, not independently of them.\n\nA nonempty generator-successor set alone does not establish \\(Z>0\\): it must have a positive-weight accepted primitive realization. If \\(Z=0\\), the normalized row is undefined. No self-loop, uniform row, floor or convenient transition is inserted.\n\n## AU-P3 — Operators and their domains\n\nFor bounded real or complex \\(f\\) on \\(\\mathcal U_1\\),\n\\[\n(T_Uf)(c)=\\sum_dA_U(c,d)f(d),\\quad c\\in D.\n\\]\nSince\n\\[\n\\sum_d|A_U(c,d)f(d)|\\le\\|f\\|_\\infty,\n\\]\nthe series is absolutely convergent and \\(T_U:\\ell^\\infty(\\mathcal U_1)\\to\\ell^\\infty(D)\\) is linear, positive on real nonnegative functions and contractive. It preserves the constant function on \\(D\\).\n\nTo iterate it as an evolution, require a declared successor-closed \\(\\mathcal C\\subseteq D\\):\n\\[\nA_U(c,\\mathcal C)=1\\quad(c\\in\\mathcal C).\n\\]\nThen \\(T_U\\) is an endomorphism of \\(\\ell^\\infty(\\mathcal C)\\), and\n\\[\nL_U=I-T_U,\\quad L_U1=0,\\quad \\|L_U\\|_{\\infty\\to\\infty}\\le2.\n\\]\nWithout this closure the partial-row construction is not an evolution on all \\(\\mathcal U_1\\).\n\nThese are bounded-function results only. They do not establish unitarity, self-adjointness, detailed balance, physical energy conservation or global stability. Those require separate measure, symmetry and dynamics.\n\n## AU-P4 — Representative independence\n\nFor two admissible microscopic realizations \\(r,r'\\) of the same configuration, write raw target masses \\(W_r(d)\\) and positive totals \\(Z_r\\). A normalized law independent of the representative exists exactly when\n\\[\n\\frac{W_r(d)}{Z_r}=\\frac{W_{r'}(d)}{Z_{r'}}\\quad\\text{for every }d.\n\\]\nNecessity follows by evaluating any common law at each target; sufficiency follows by taking the common row.\n\nFor a finite or countably supported source-supplied nonnegative normalized mixing law \\(\\nu_c(r)\\), with \\(0<\\sum_r\\nu_c(r)Z_r<\\infty\\), conditioning the mixture gives\n\\[\nA_U^\\nu(c,d)=\n\\frac{\\sum_r\\nu_c(r)W_r(d)}\n     {\\sum_r\\nu_c(r)Z_r}.\n\\]\nIf the normalized rows agree, their common factor can be taken outside the sum, proving independence of \\(\\nu_c\\). If they differ, choosing \\(\\nu_c\\) changes the law. A convenient uniform average cannot supply missing native initialization.\n\nAfter filtering, equality of normalized block sums is the necessary criterion; equality of raw block sums is stronger when \\(Z_r\\) varies. In the unfiltered case \\(Z_r=1\\), a source-defined quotient \\(\\pi:S\\to\\mathcal C\\) obeys the usual condition\n\\[\n\\sum_{\\pi(j)=d}A_{ij}\n\\quad\\text{independent of }i\\in\\pi^{-1}(c).\n\\]\nThis proves a criterion; it does not recover the missing native quotient map.\n\n## AU-P5 — Restricted Helicon quotient\n\nAssume a Helicon-compatible sector is successor-closed and is partitioned by its declared disjoint nonempty classes \\(C_a\\). If\n\\[\nq_{ab}=\\sum_{d\\in C_b}A_U(c,d)\n\\]\nis independent of \\(c\\in C_a\\), then \\(\\sum_bq_{ab}=1\\). Define \\(T_H^Qh(a)=\\sum_bq_{ab}h(b)\\) and \\(Qh(c)=h(a)\\) on \\(C_a\\). Directly,\n\\[\n(T_UQh)(c)=\\sum_b\\sum_{d\\in C_b}A_U(c,d)h(b)\n=\\sum_bq_{ab}h(b)=(QT_H^Qh)(c).\n\\]\nThus \\(T_UQ=QT_H^Q\\) and \\(L_UQ=QL_H^Q\\). A nonzero quotient eigenfunction whose lift belongs to the declared function space lifts with the corresponding eigenvalue.\n\nIf mass escapes the covered classes, the restricted rows need not sum to one. Renormalizing them defines a separately conditioned kernel. If block sums depend on the representative, the quotient is not defined by the displayed formula.\n\nThe proof supplies Atlas/66's conclusion once its configuration-lift, closure and equitability hypotheses hold. It does not identify historical \\(L_H\\) with \\(L_H^Q\\), certify native realization of the hypotheses, or close the pending operator correspondence.\n\n## AU-P6 — Composition boundary\n\nPrimitive fixed-length products obey \\(A^{m+n}=A^mA^n\\). Iterating the completed configuration kernel is also mathematically defined on a successor-closed sector. Identifying that iteration with direct multi-step primitive recovery additionally needs compatible concatenation, an unambiguous intermediate cut/assembly, and a source-supported conditional-state or renewal law.\n\nFiltering and renormalizing each step is generally different from conditioning only on a final endpoint after several primitive steps. Normalization alone does not prove their equivalence. Return paths, overlapping cuts and untracked history require explicit source treatment.\n\n## Disposition\n\nCompleted: a conditional path-induced family with normalization, finite/countable convergence, operator-domain and contraction proofs, representative-independence criterion and restricted quotient proof.\n\nStill needed for the intended native family: the verified link from primitive histories to a declared configuration action/valuation, its initialization and history-sensitive event-weight aggregation, and proof of positive accepted mass and sector closure. Abstract or parameterized source definitions can supply these; unique numerical choices are not required.\n\nThe original primitive source is now recovered. The remaining obstacle is not an unavailable Phase II paper: it is that the recovered text does not supply the required primitive-to-configuration correspondence. No global mathematical nonexistence is claimed.\n",
+  "implementation": {
+    "path": "mk43_integration/configuration_lift.py",
+    "scope": "Finite exact-rational evaluator of supplied conditional realization data, not a native existence witness.",
+    "caller_inputs_are_not_authenticated_by_boolean_flags": true,
+    "source_declared_support": "c -> d iff a typed configuration generator satisfies the sector constraints.",
+    "realized_positive_support": "A_U(c,d)>0 iff at least one admitted positive-mass event assembles d (countable nonnegative family). Equality with all declared generator successors additionally requires positive realization of each successor.",
+    "no_default_for_zero_normalizer": true
+  },
+  "typed_local_dependencies": [
+    {
+      "input": "A",
+      "type": "finite/countable nonnegative scalar row-normalized primitive kernel",
+      "role": "path multiplication",
+      "source": "Phase II.1; Atlas FORMAL/64",
+      "native_identity": "not separately established"
+    },
+    {
+      "input": "U_1 and ell",
+      "type": "admissible configuration family, invariant valuation one",
+      "role": "domain and codomain",
+      "source": "Atlas FORMAL/50 and /65; native RP-30.5 distinguished smooth branch",
+      "native_owner": "@unit_string"
+    },
+    {
+      "input": "R_c, mu_c, F_c",
+      "type": "source-supported disjoint histories, initialization and assembly",
+      "role": "primitive-to-configuration realization",
+      "status": "intended native correspondence not recovered"
+    },
+    {
+      "input": "I_c",
+      "type": "conjunction of sector predicates",
+      "role": "bandwidth, chirality/orientation, topology, normalization, persistence, admissibility and boundary admission",
+      "source": "Atlas FORMAL/50 /52 /65; S33"
+    },
+    {
+      "input": "Z(c)>0 and closed sector",
+      "type": "positivity and invariance hypotheses",
+      "role": "normalization; repeated operator action",
+      "status": "proved sufficient, intended native satisfaction not established"
+    }
+  ]
+}

@@ -1,22 +1,39 @@
-# GR/QMO public edition
+# GR/QMO research edition
 
-This public package preserves the full authoritative COMPLETE 1.0.0 mathematical payload: 2,397 objects, 75,457 graph edges, 12,260 occurrences, 14 checkpoints, and zero dangling endpoints. The SQLite registry, full dependency index, canonical mathematical definitions, integration objects, conditions, and source papers are unchanged. No graph was rebuilt or merged, and no mathematical closure was reinterpreted.
+This checkout follows the maintained revision `aera-native-corridor-geometry-r01`. Its 2,397 objects have 74,191 active typed connections and 12,355 source occurrences. The 14 research checkpoints retain their original scope.
 
-`PUBLICATION_EDITION.json` records the original-to-public file dispositions. The source is `COMPLETE.zip`, SHA-256 `2cfd927ac20aee20b33f3eed8326344e5ef5bcb4a74bc0fe501644d0089c9149`.
+The public copy removes workstation prefixes from source locations. A path starting with `_organize` or `_inbox` identifies original evidence retained offline. The export updates package checksums and rebuilds SQLite from the same definitions and relationships. [Source and public digests](../../provenance/publication/current_delta.json) distinguish these files. Original validation and migration records describe the maintained inputs. Public verification uses the current manifest and a clean database rebuild. Keep all hypotheses, including the conditions on the 28 integration edges, when using the graph.
 
-The public verifier includes the tested Windows comparison-boundary path normalization. Manifest keys use forward slashes and remove harmless leading `./` components; filenames, case, mathematics, and hash inputs are preserved. The separate API 4.3 archive and historical API directory are omitted; `registry/OMITTED_HISTORICAL_MATERIAL.json` records their identities. They are not runtime dependencies.
+The optional historical migration test requires the exact private predecessor database and its review. The comparison checks the original SHA-256 digests before comparing records with workstation prefixes removed. A clean build needs neither historical file.
 
-Research checkpoint archives and expanded records remain byte-identical and are explicitly required by `registry/CHECKPOINTS.json`. Inactive historical source evidence inside those checkpoints records the original research context; it does not supply active graph edges or aliases. The active loader uses only the current GR/QMO index and registry. Retired connections stay retired.
+## Work offline
 
-`api/GR_QMO_API_FULL_CURRENT/GR_QMO_CHECKSUMS.sha256` uses paths relative to its containing directory. Its listed file digests are unchanged. Only publication metadata, packaging documentation, and verifier compatibility code differ from COMPLETE. `MANIFEST.json` seals this public edition.
-
-The full dependency index exceeds GitHub's ordinary file limit and is tracked through Git LFS. Obtain LFS content before running checks; a pointer file is not a usable mathematical index.
+Use Python with SymPy and NumPy installed. From this directory run
 
 ```text
-git lfs pull
-python mk43.py verify
-python tests/test_installation.py
-python tools/run_regressions.py --output reruns/regressions
+python -B mk43.py status
+python -B mk43.py verify
+python -B mk43.py object @native_graviton_dispersion --limit 5
+python -B mk43.py object @unit_string --limit 5
+python -B mk43.py object @mass --limit 5
+python -B tests/test_installation.py
+python -B tools/run_regressions.py
 ```
 
-Installation and regression checks establish software integrity and supplied fixture results, not independent scientific validation or peer review.
+The full dependency index must be present as file content, including in a
+checkout using Git LFS. On Windows, use a short local temporary directory for
+the regression suites if the inherited checkpoint paths exceed the system limit.
+
+## Provenance and preservation
+
+[Edition bindings](PUBLICATION_EDITION.json) identify the source and prior
+manifest hashes. The [previous edition records](registry/history/complete-v1/)
+retain the earlier acquisition history. The [nested recovery reports](registry/history/recovery-05/)
+are historical snapshots. The active API has its own refreshed release manifest,
+checksums, validation report and member list. The top-level manifest seals
+this research copy. Source locations in the evidence may refer to inputs retained offline.
+
+As in the preceding repository edition, [42 inactive API 4.3 files](registry/OMITTED_HISTORICAL_MATERIAL.json)
+remain in the original source archive and workspace. The local source list
+and verifier use the ten installed source documents and the omission record.
+The 14 preserved research checkpoints are independent of this omission.

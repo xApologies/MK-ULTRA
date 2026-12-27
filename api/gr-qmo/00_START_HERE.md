@@ -1,9 +1,9 @@
 # GR/QMO API — complete mathematical object
 
-**Release:** 1.0.0  
+**Release:** COMPLETE v1.0.0; local maintenance aera-native-corridor-geometry-r01  
 **Active API:** General Relativity / Genesis equivalence QMO  
 **Object population:** 2,397 linked mathematical objects  
-**Active graph:** 75,457 typed connections
+**Active graph:** 74,191 typed connections
 
 This is the complete Queryable Mathematical Object supplied in the GR package,
 repaired in place. It is not a summary registry. The canonical mathematics,
@@ -20,10 +20,9 @@ suites remain together.
 - `registry/ENTRYPOINTS.json`
 - `mk43.py`
 
-The old API 4.3 graph is not an active dependency source. The public edition
-omits its separate distribution and historical API directory; original hashes
-are recorded in `registry/OMITTED_HISTORICAL_MATERIAL.json`. Sealed research
-checkpoints retain inactive source evidence as documented in `PUBLICATION.md`.
+The separate API 4.3 distribution is preserved in the historical source workspace.
+Its original hashes are listed in `registry/OMITTED_HISTORICAL_MATERIAL.json`.
+The current graph excludes that distribution. See [Local edition](PUBLICATION.md).
 
 ## Graph repair applied
 
@@ -63,7 +62,7 @@ Rebuild the full SQLite QMO without overwriting the sealed database:
 python tools/rebuild_registry.py --output reruns/GR_QMO.sqlite
 ```
 
-## Preservation boundary
+## Original COMPLETE preservation receipt (historical)
 
 Of the supplied 75,432 parent edge records, 75,419 are unchanged, two direction
 records are corrected, and three stale derived records are retired. The 28 GR
@@ -71,3 +70,41 @@ integration edges produce 75,457 active database edges. All 2,384 inherited
 handles plus 13 integration/imported objects remain present.
 
 No Git staging, commit, push, or remote publication is performed by this package.
+
+## Accepted dependency maintenance (historical operation, preserved)
+
+Revision: aera-native-r02-constraint-dependency-repair-02.
+
+The maintained QMO contains 2,397 mathematical objects and 74,191 active
+typed connections. The five explicit prerequisites of Native Transduction-Constraint
+Closure are aligned with their owner-to-prerequisite source declarations and
+their typed inverse-support records, preserving persistent IDs.
+
+Every affected explicit witness has an individual disposition in
+registry/REVIEWED_EDGE_CHANGES.json. Unsupported generated inferences are retired
+with complete history; source-supported catalogue relationships retain their
+limited reachability meaning. The previous eight-pair repair, 850 retirements,
+four replacement witnesses and prior retirement6918 are preserved.
+
+No mathematical definition, dynamics, manuscript source or frozen publication
+was changed by this QMO-only revision. A_U, sphere modeling and full publication
+embedding remain outside this operation. Historical API4.3 remains provenance.
+
+
+## Accepted configuration-lift maintenance
+
+aera-native-configuration-lift-r01.
+
+The existing @unit_string object now contains the full source-scoped conditional path-induced configuration construction, its six proofs, domains and unresolved native realization requirements. The native geodesic branch is unchanged. A_U is not identified with primitive A_ij. An empty or zero-mass row remains undefined; no default dynamics are inserted.
+
+All 2,397 objects, 74,191 relationships, 14 checkpoints and accepted direction/retirement histories are preserved. Native object @unit_string has one new maintained definition; 116 maintained definition records are queryable. No intended native configuration realization, historical Helicon-operator identity or sphere construction is certified.
+
+
+## Historical configuration-correspondence maintenance
+
+aera-native-configuration-correspondence-r01. The native Unit-String record now also contains an explicit replay construction for a pointed, history-retaining internal-frame sector. Primitive orientation updates assemble successors and incident transports by exact formulas; original path valuation is unchanged. Existing primitive weights are aggregated without selecting a distribution or duplicating histories. The identification of this frame replacement with an intended native Bandwidth action remains a proposed bridge, not an adopted law. Geometry-changing or full native dynamics are not claimed. The prior conditional construction, all mathematical identities and all accepted graph repairs remain intact.
+
+
+## Current corridor geometry
+
+Both local regimes are author-directed: upstream geometry may change; T4 conditionally selects a lock; admitted T5–R7 objects retain their complete specified local geometry. Current native Unit-String and Mass queries contain the source definitions, conditional proofs, strict geometric data and exact remaining interfaces. The retained-frame construction is an intended restricted class, not all native dynamics. The old evaluator remains a historical conditional mechanism and does not authenticate source instances. Accepted lift weights, intrinsic valuation and histories are unchanged. No graph edges or persistent object identities are added.

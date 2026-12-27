@@ -1,36 +1,20 @@
-# Installation receipt — complete GR/QMO 1.0.0
+# Current GR/QMO installation check
 
-The supplied full GR installation was repaired as a complete Queryable
-Mathematical Object rather than replaced with a reduced registry.
+The local edition contains 2,397 stable objects, 74,191 active typed connections,
+12,355 source occurrences, 14 unchanged checkpoints and 116 current native
+definition records. All 28 conditioned integration dependencies remain present.
+SQLite and the dependency index agree. The graph has zero dangling endpoints.
 
-## Active population
+Compared with the previous local edition, 116 object rows changed. The active
+graph retains its persistent IDs across 28 direction corrections in 14 pairs
+and 21 other record metadata updates. The 1,266 retired IDs remain accounted
+for in the [review history](registry/REVIEWED_EDGE_CHANGES.json). No new IDs
+were introduced. The active graph formerly had 75,457 edges.
 
-- 2,397 objects
-- 75,457 typed connections
-- 2,384 inherited mathematical handles
-- 13 integration/imported objects
-- 28 conditioned GR integration dependencies
-- 14 preserved research checkpoints
-- zero dangling edge endpoints
-
-## Repair accounting
-
-- 75,419 parent edge records unchanged
-- two direction records corrected
-- three derived RP-47 records retired
-- API 4.3 graph inactive
-- active canonical, dependency index, reverse lookup, SQLite database, and GR
-  source graphs regenerated
-
-The public edition omits the separate API 4.3 ZIP and historical API directory.
-Their hashes are retained in `registry/OMITTED_HISTORICAL_MATERIAL.json`; no
-legacy graph is loaded. Sealed research checkpoint evidence remains historical.
-
-## Validation boundary
-
-The release verification checks the complete object and edge populations,
-SQLite integrity, source availability, endpoint resolution, corrected
-Time-Shell direction, absence of the retired connections, conditioned
-integration edges, archive hashes, and rebuild reproducibility.
-
-No user repository or Git remote was modified while preparing this package.
+[Validation counts](api/GR_QMO_API_FULL_CURRENT/GR_QMO_VALIDATION_REPORT.json)
+come from running the local suites, including the clean database reconstruction,
+upgrade from the preserved dependency checkpoint, all 116 current definition
+queries, the installation tests and the five inherited regression suites.
+The regular-completion suite is reference-only. The exact-rational and geometric
+fixtures check conditional formulas and their boundaries. They do not attest
+physical realization or validate stronger scientific claims.

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aera · What Resolution reveals before the lift</title>
+<style>
+:root{--ink:#102f46;--muted:#425f70;--teal:#006960;--amber:#a14b13;--line:#c7d7dd;--soft:#f1f6f7;--mint:#e7f4f0;--gold:#fff0dd;--paper:white}
+*{box-sizing:border-box}
+body{background:#f5f8f9;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+main{max-width:1070px;padding:24px 28px 36px;margin:auto}
+header,.row,.controls,.name,.tag{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:12px;gap:20px}
+.brand{font-weight:800;letter-spacing:-.04em;color:var(--teal);font-size:25px;line-height:1}
+.caps,.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.085em;font-weight:720}
+h1{font:normal clamp(30px,4.5vw,46px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:22px 0 9px}
+h2{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+.intro{color:var(--muted);max-width:850px;margin-bottom:20px}
+.panel{background:white;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.controls,.name,.row{justify-content:space-between}
+.controlgroup{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.controlgroup .caps{margin-right:5px}
+button{font:inherit;cursor:pointer;border:1px solid #a0b7c2;border-radius:8px;min-height:39px;padding:8px 12px;font-weight:600;font-size:14px;background:white;color:inherit}
+button:hover{background:var(--mint)}
+:focus-visible{outline:3px solid #0c67a1;outline-offset:3px}
+.choice[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+.controls{padding:16px 20px 8px}
+.hint{color:var(--muted);font-size:14px;line-height:1.45}
+#instructions{padding:0 20px;margin-bottom:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1.2fr;border-block:1px solid var(--line);background:#f5fafa}
+.stat{padding:13px 20px 15px;min-width:0}
+.stat+.stat{border-left:1px solid var(--line)}
+.value{color:var(--teal);font-size:clamp(24px,3.3vw,34px);font-weight:680;font-variant-numeric:tabular-nums;line-height:1.3;letter-spacing:-.035em}
+.stat .hint{margin-top:2px}
+.maps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:17px 20px 14px}
+.bead.i{--accent:var(--teal);--wash:var(--mint)}
+.bead.j{--accent:var(--amber);--wash:var(--gold)}
+.tag{gap:8px;color:var(--accent);font-weight:730;font-size:16px}
+.tag:before{content:"";display:inline-block;height:10px;width:10px;background:var(--accent);border-radius:50%}
+.name{margin-bottom:9px;gap:4px}
+.cells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cell{min-height:78px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;padding:9px 2px;line-height:1.35;font-size:14px;font-weight:650}
+.cell .mark{font-size:18px;font-weight:720;font-variant-numeric:tabular-nums;letter-spacing:.018em}
+.cell .state{color:var(--muted);font-weight:500}
+.bead .cell{border-color:#b5c8ce}
+.bead .cell:hover,.bead .cell[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--wash)}
+.bead .cell[aria-pressed=true] .state{color:var(--accent);font-weight:690}
+.overlap .cell{border:1px dashed #527898;background:#f0f6fb}
+.overlap .cell.certain{color:white;background:var(--ink);border:1px solid var(--ink)}
+.overlap .cell.certain .state{color:white}
+.overlap .cell.excluded{background:#f5f7f8;border:1px solid #e0e8eb}
+.overlap .cell.excluded .mark{color:#647982}
+.readout{padding:2px 20px 16px}
+.readout p{margin:0}
+#locations{margin-bottom:6px;font-weight:660}
+#explain{max-width:870px}
+details{border-top:1px solid var(--line);padding:0 20px}
+summary{font-weight:670;cursor:pointer;color:var(--teal);padding:12px 0;font-size:15px}
+.inner{padding-bottom:13px}
+.inner p:last-child{margin-bottom:3px}
+.tablegrid{display:grid;grid-template-columns:minmax(290px,.9fr) 1fr;gap:24px;align-items:center}
+table{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed;font-size:14px;line-height:1.4}
+td,th{text-align:center;padding:6px 0;border-radius:6px}
+td{background:var(--mint);font-weight:700}
+td.off{background:#f4f6f7;color:#68808a;font-weight:400}
+thead{color:var(--amber)}
+tbody th{color:var(--teal)}
+thead th:first-child{color:var(--muted)}
+.scope{margin:16px 0 15px;padding:14px 17px 3px;background:var(--mint);border-left:4px solid var(--teal);font-size:15px}
+.notes{margin:0 1px;font-size:14px;max-width:930px;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:790px){
+ main{padding:17px 14px 28px}.intro{font-size:15px}.controls{padding:13px 14px 9px;gap:9px}#instructions{padding:0 14px}.maps{padding:13px 14px;gap:12px}.stat{padding:11px 14px}.stat .hint,.hint{font-size:13px}
+ .cell{font-size:13px;min-height:71px}.name{min-height:40px;align-content:center;flex-direction:column;justify-content:center;align-items:start;gap:0}.cells{gap:6px}.readout{padding:0 14px 14px}.tag{font-size:15px}
+ .tablegrid{grid-template-columns:1fr;gap:10px}.controlgroup button{font-size:13px}
+}
+@media(max-width:600px){
+ header{gap:14px}.kicker{font-size:10px}.controlgroup .caps{width:100%}.controls{align-items:flex-end}.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+ .overlap{grid-column:1/-1;grid-row:2}.overlap .name{min-height:24px;display:flex;flex-direction:row;gap:9px;align-items:baseline;justify-content:start}
+ .overlap .cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .overlap .cell{min-height:57px;font-size:12px}.cell .mark{font-size:15px}
+ .stat{padding:10px 8px}.stat .hint{font-size:12px}.value{font-size:clamp(18px,5.1vw,25px)}.stats{grid-template-columns:.92fr .97fr 1.2fr}
+ .readout{font-size:14px}.cells{gap:5px}.cell{min-height:62px}
+ .controlgroup{gap:5px}.controlgroup button{padding:6px 10px}
+ details{padding:0 14px}td,th{font-size:13px}
+}
+@media(max-width:355px){.cell,.overlap .cell{font-size:11px}.maps{padding:10px 8px;gap:7px}.stat{padding:9px 5px}.value{font-size:16px}.scope{font-size:14px}}
+@media print{main{padding:0}body{background:white}.panel,.scope{break-inside:avoid}.choice:not([aria-pressed=true]),.controls .controlgroup:last-child{display:none}.overlap .cell.certain,.overlap .cell.certain .state{color:var(--ink);background:white}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">aera</span><span class="kicker">ER foam &nbsp; / &nbsp; Resolution before lift</span></header>
+<h1>What can the two beads see?</h1>
+<p class="intro">Each bead has four facing patches. Each patch has two sites, one at the front and one behind it. One holds a signed record and the other is empty. A coarse reading shows the sign but hides the depth. Each bead has one positive and one negative record at the front.</p>
+<noscript>This illustration needs JavaScript. With all depths hidden, 16 paired layouts fit the observations and zero to two patches can have both records at the front.</noscript>
+<div class="panel">
+<div class="controls">
+<div class="controlgroup" role="group" aria-label="Choose a fixed arrangement"><span class="caps">Fixed example</span>
+<button class="choice" id="ex0" aria-pressed="true">A</button><button class="choice" id="ex1" aria-pressed="false">B</button><button class="choice" id="ex2" aria-pressed="false">C</button></div>
+<div class="controlgroup"><button id="coarse">Hide depths</button><button id="fine">Reveal all</button></div>
+</div>
+<p class="hint" id="instructions">Select a patch on either bead to reveal or hide its depth. Reading a patch leaves the layout unchanged. Choosing another example changes the layout and keeps the same readings open.</p>
+<div class="stats">
+<div class="stat"><div class="value" id="count"></div><div class="hint">Layouts that fit</div></div>
+<div class="stat"><div class="value" id="number"></div><div class="hint">Paired fronts at once</div></div>
+<div class="stat"><div class="value" id="area"></div><div class="hint">Area of each whole bead</div></div>
+</div>
+<div class="maps">
+<section class="bead i" aria-label="Depth readings on bead i">
+<div class="name"><span class="tag">Bead i</span><span class="hint" id="numi"></span></div><div class="cells" id="beadi"></div>
+</section>
+<section class="overlap" aria-label="Locations with two facing records">
+<div class="name"><b>Paired fronts</b><span class="hint">Same position</span></div><div class="cells" id="match"></div>
+</section>
+<section class="bead j" aria-label="Depth readings on bead j">
+<div class="name"><span class="tag">Bead j</span><span class="hint" id="numj"></span></div><div class="cells" id="beadj"></div>
+</section>
+</div>
+<div class="readout" role="status" aria-live="polite" aria-atomic="true">
+<p id="locations"></p><p class="hint" id="explain"></p>
+</div>
+<details>
+<summary>See all 16 paired layouts</summary>
+<div class="inner tablegrid">
+<table><caption class="sr">Rows are front locations on bead i. Columns are front locations on bead j. Each entry counts paired fronts.</caption><thead id="head"></thead><tbody id="body"></tbody></table>
+<div class="hint"><p>Rows give the two front locations on bead i. Columns give those on bead j. Each number counts the locations where both records face outward. A dash rules out that pair of layouts using the revealed depths.</p><p>Each bead has exactly one positive and one negative record at the front. There are two choices for each sign, so four layouts on each bead give 16 pairs. No probabilities are assigned.</p><p id="truth"></p></div>
+</div>
+</details>
+<details>
+<summary>How the surface percentages are calculated</summary>
+<div class="inner hint">
+<p>In the previous geometric example, each round bead has radius 1, the gap is 1 and the longest allowed line is 1.2 in the same units. With all segments parallel to the center line, the two identical caps each have height 0.1. Each cap is 5% of a bead’s curved surface.</p>
+<p>Divide each cap into four sectors of equal curved area. The numbered tiles above are a map of the sectors, with corresponding numbers aligned across the gap. Each sector accounts for 1.25% of its whole bead. A position counts only when both records are at the front.</p>
+<p>For every surviving layout, count the paired fronts. Multiply the smallest and largest counts by 1.25% to get the bounds on each bead. A position is guaranteed if it occurs in every surviving layout, possible if it occurs in at least one, and excluded if it occurs in none.</p>
+</div>
+</details>
+</div>
+<div class="scope"><p><strong>What the comparison measures.</strong> More detailed readings narrow the possibilities while both surfaces stay fixed. Two exposed records still need a valid chirality comparison, access and a compatible inherited history before they can support a proposed contact. No bridge or transfer is assumed.</p></div>
+<p class="notes"><strong>Source and assumptions.</strong> Frozen aera r19, §34.1829, p. 3509, supplies the two-site columns and the coarse reading that forgets their order. This illustration adds a second tile, a front side, fixed signs (+, −, −, +), the one-of-each-sign front rule, aligned equal sectors and the paired-front test. These assumptions illustrate recoverability. They supply no measured range or microscopic attachment law.</p>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const signs=['+','−','−','+'];
+const layouts=[3,5,10,12];
+const examples=[[3,3],[3,5],[3,12]];
+const names=['i','j'];
+const indexSet=mask=>[1,2,3,4].filter((v,k)=>mask&(1<<k));
+const positions=mask=>indexSet(mask).join(', ')||'none';
+const size=mask=>indexSet(mask).length;
+const percent=n=>Number((n*1.25).toFixed(2))+'%';
+const interval=(lo,hi,format=String)=>lo===hi?format(lo):format(lo)+'–'+format(hi);
+let chosen=0;
+const revealed=[0,0];
+function evaluate(actual,visible){
+ const hits=[],matrix=[];
+ for(const a of layouts){
+  const row=[];
+  for(const b of layouts){
+   const fits=(((a^actual[0])&visible[0])===0 && ((b^actual[1])&visible[1])===0);
+   const common=a&b;
+   if(fits)hits.push(common);
+   row.push(fits?size(common):null);
+  }
+  matrix.push(row);
+ }
+ const certain=hits.reduce((s,v)=>s&v,15);
+ const possible=hits.reduce((s,v)=>s|v,0);
+ const counts=hits.map(size);
+ return {count:hits.length,lo:Math.min(...counts),hi:Math.max(...counts),certain,possible,matrix};
+}
+for(const [n,id] of names.entries()){
+ for(let k=0;k<4;k++){
+  const btn=document.createElement('button');
+  btn.className='cell';
+  btn.id='cell'+id+k;
+  btn.addEventListener('click',()=>{revealed[n]^=1<<k;refresh()});
+  el('bead'+id).appendChild(btn);
+ }
+}
+el('head').innerHTML='<tr><th scope="col">i ↓ &nbsp; j →</th>'+layouts.map(a=>'<th scope="col">'+positions(a)+'</th>').join('')+'</tr>';
+function refresh(){
+ const actual=examples[chosen];
+ const result=evaluate(actual,revealed);
+ const {count,lo,hi,certain,possible,matrix}=result;
+ for(let e=0;e<3;e++)el('ex'+e).setAttribute('aria-pressed',String(e===chosen));
+ for(const [n,id] of names.entries()){
+  el('num'+id).textContent=size(revealed[n])+' of 4 read';
+  for(let k=0;k<4;k++){
+   const bit=1<<k,open=(revealed[n]&bit)!==0;
+   const state=open?((actual[n]&bit)?'Front':'Behind'):'Hidden';
+   const btn=el('cell'+id+k);
+   btn.innerHTML='<span class="mark">'+(k+1)+' &nbsp;'+signs[k]+'</span><span class="state">'+state+'</span>';
+   btn.setAttribute('aria-pressed',String(open));
+   btn.setAttribute('aria-label','Bead '+id+', position '+(k+1)+', '+(signs[k]==='+'?'positive':'negative')+' record, '+state.toLowerCase()+'. '+(open?'Hide':'Reveal')+' depth.');
+  }
+ }
+ el('match').innerHTML=[0,1,2,3].map(k=>{
+  const bit=1<<k,cls=certain&bit?'certain':possible&bit?'possible':'excluded';
+  const label=cls==='certain'?'Guaranteed':cls==='possible'?'Possible':'Excluded';
+  return '<div class="cell '+cls+'"><span class="mark">'+(k+1)+'</span><span class="state">'+label+'</span></div>';
+ }).join('');
+ el('count').textContent=count+' / 16';
+ el('number').textContent=interval(lo,hi);
+ el('area').textContent=interval(lo,hi,percent);
+ el('locations').textContent='Guaranteed positions — '+positions(certain)+'. Possible positions including guaranteed ones — '+positions(possible)+'.';
+ let msg='';
+ if(size(possible)>hi)msg='Across the layouts, '+size(possible)+' different positions could have paired fronts. At most '+hi+' can do so at once.';
+ else if(count===1)msg='The readings pin down a single layout pair. Hiding a depth can leave that answer unchanged if the other readings already determine it.';
+ else if(certain===possible)msg='Several layouts still fit, yet every one gives the same paired positions.';
+ else msg='The remaining layouts give different paired positions. A further depth reading may narrow the range.';
+ el('explain').textContent=msg+' Each paired position covers 1.25% of each bead.';
+ el('body').innerHTML=matrix.map((row,k)=>'<tr><th scope="row">'+positions(layouts[k])+'</th>'+row.map(value=>value===null?'<td class="off">—</td>':'<td>'+value+'</td>').join('')+'</tr>').join('');
+ el('truth').textContent='Example '+['A','B','C'][chosen]+' has front records at {'+positions(actual[0])+'} on i and {'+positions(actual[1])+'} on j. Only the selected readings and the stated constraints enter the bounds.';
+}
+for(let e=0;e<3;e++)el('ex'+e).addEventListener('click',()=>{chosen=e;refresh()});
+el('coarse').addEventListener('click',()=>{revealed.fill(0);refresh()});
+el('fine').addEventListener('click',()=>{revealed.fill(15);refresh()});
+refresh();
+</script>
+</body>
+</html>

@@ -1,3 +1,19 @@
+# aera GR/QMO — maintained native mathematical reconciliation
+
+Maintained native revision: `aera-native-maintenance-20261202`. The operative source is `api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md`; current native object definitions are synchronized in `registry/CURRENT_DEFINITION_INDEX.json` and `registry/GR_QMO.sqlite`. Paths in this paragraph are relative to the maintained package root. Historical checkpoints are provenance, not an active fallback or an alternate graph loader.
+
+Authority: COMPLETE GR/QMO API v1.0.0, the previously adopted r02/r03 mathematical repairs, the authorized r04a native-mass annotation, and verified canonical notation in the current aera author-proofreading edition. The current canonical source retains the verified r04a mathematics. API 4.3 remains superseded historical evidence. No GRC-1 model is activated.
+
+The adopted phase–chromatic action uses W_tau=zeta V: the displayed Module 4 branch has zeta=1/2; an explicitly selected full-potential branch has zeta=1. Its complete variational residuals, interaction stress, kinetic-domain conditions and off-shell conservation identity govern on that declared branch. Interaction stress is counted exactly once. Conditional native path composition retains its cut, composition and convergence hypotheses. There is no universal Genesis–GR equivalence, global stability or experimental-validation claim.
+
+## Canonical native Normalize notation
+
+For the existing native object `@genlang_operator_1ff31b3c`, the canonical linguistic designation is **Nor**, and its exact glyph is **■ .· ■**: U+25A0 BLACK SQUARE, U+0020 SPACE, U+002E FULL STOP, U+00B7 MIDDLE DOT, U+0020 SPACE, U+25A0 BLACK SQUARE. Preserve anchored continuity rebalance, bounded recursive re-centering and stabilization-checkpoint alignment. This notation does not introduce an operation type, physical units, universal numerical evaluator, linearity, unitarity or reversibility. Historical dot-above witnesses remain provenance variants, not the publication glyph. Current paper §§3.176, 12.414 and 16.317 retain these distinctions.
+
+The already supplied Module 12 SLD split uses the scoped tensors g^{SLD}, mathsf Q^{SLD} and mathsf B^{SLD}; this scope is preserved in native definitions. The finite mote projector correction does not define the unresolved White-State Core dynamics. The supplied native spin-2 and sector-based stress-energy constructions remain intact.
+
+---
+
 # GR/QMO API — current canonical release
 
 **Release:** 1.0.0  
@@ -12,7 +28,7 @@ direction. See `registry/RETIRED_API_4_3_CONNECTIONS.json`.
 
 ---
 
-# MK43 ULTRA OPERATIONAL API MANIFEST
+# aera OPERATIONAL API MANIFEST
 
 ```text
 API_VERSION: 2.0.0-genesis-infrastructure
@@ -516,14 +532,14 @@ function phaseAction(
 ## Phase Evolution Equation
 
 \[
-\beta\Box\tau-V'(\tau)=0.
+\beta\Box\tau-W_\tau'(\tau)=0.
 \]
 
 ```text
 contract PhaseEvolution {
     input: τ, g, β, V
     output: admissible phase trajectory
-    condition: β□τ = V′(τ)
+    condition: β□τ = Wτ′(τ); Wτ=V/2 for this displayed action
 }
 ```
 
@@ -549,6 +565,9 @@ function phaseStressEnergy(
 ```
 
 ---
+
+
+R02-PHASE: The displayed action fixes \(W_\tau=V/2\). Its Euler–Lagrange equation has \(-V'/2\), not \(-V'\). The separately supplied action with \(-V\) uses \(W_\tau=V\). These become the same convention only if the potential functions are correspondingly rescaled; holding the same V fixed gives different models. The conflicting historical equation is superseded for the displayed branch. No universal branch is silently chosen.
 
 # 7. Recovered Chromatic Dynamics
 
@@ -582,7 +601,7 @@ T^{(\chi)}_{\mu\nu}
 G^{ab}(\boldsymbol{\chi})
 \partial_\mu\chi_a
 \partial_\nu\chi_b
--g_{\mu\nu}\mathcal{L}_{\chi}.
++g_{\mu\nu}\mathcal{L}_{\chi}.
 \]
 
 ```text
@@ -593,6 +612,9 @@ function chromaticStressEnergy(
 ```
 
 ---
+
+
+R02-STRESS: The action-derived plus sign is operative: \(T^{(\chi)}_{\mu\nu}=G^{ab}\partial_\mu\chi_a\partial_\nu\chi_b+g_{\mu\nu}\mathcal L_\chi\). All inherited minus-sign variants are explicitly superseded for this action and Hilbert convention. This uncoupled sector stress does not include the interaction stress when gamma is nonzero.
 
 # 8. Recovered Integration Layer
 
@@ -605,6 +627,7 @@ S_{\mathrm{tot}}
 \int d^4x\sqrt{-g}\,R
 +S_{\tau}
 +S_{\chi}
++S_{\tau\chi}
 +S_{ER}
 +S_{\mathrm{matter}}.
 \]
@@ -616,6 +639,7 @@ function totalAction(
     geometry: EinsteinHilbertSector,
     phase: PhaseSector,
     chromatic: ChromaticSector,
+    interaction: PhaseChromaticInteractionSector,
     er: ERSector,
     matter: MatterSector
 ) -> UnifiedAction
@@ -630,6 +654,7 @@ G_{\mu\nu}
 \left(
 T^{(\tau)}_{\mu\nu}
 +T^{(\chi)}_{\mu\nu}
++T^{(\tau\chi)}_{\mu\nu}
 +T^{(ER)}_{\mu\nu}
 +T^{(\mathrm{matter})}_{\mu\nu}
 \right).
@@ -641,6 +666,7 @@ T^{(\tau)}_{\mu\nu}
 function solveGeometry(
     phaseStress: StressEnergyTensor,
     chromaticStress: StressEnergyTensor,
+    interactionStress: StressEnergyTensor,
     erStress: StressEnergyTensor,
     matterStress: StressEnergyTensor
 ) -> GeometricResponse
@@ -656,6 +682,9 @@ MatterSector ──────────────────────�
 ```
 
 ---
+
+
+R02-SOURCE-ACCOUNTING: The interaction term is included exactly once when the Module6 action is adopted; it vanishes for gamma=0. It must not be double-counted inside a redefined sector stress. The ER/matter actions and their variations remain separately required. No source is defined by setting it equal to the Einstein tensor.
 
 # 9. Recovered Collapse and Cycle Interface
 
@@ -710,13 +739,13 @@ WhiteStateCore
 
 ## Information Geometry Contract
 
-The source declares that Fisher-information structures on the sector parameter spaces are to be related to effective spacetime geometry.
+The source declares a proposed relation between sector parameter-space information geometry and effective spacetime geometry. Under FISHER-SLD-CLARIFICATION-01 the metric input is the real symmetric g^{SLD}; a spacetime readout still requires a supported map, units, signature and null-direction prescription.
 
 ```text
 SectorStateVariation
-    → QuantumFisherMetric
+    → RealSymmetricSLDMetric (g^{SLD}; full ordered tensor retained separately)
     → InformationGeometry
-    → GeometricIdentification | GeometricCorrection
+    → ConditionalGeometricReadout (map, normalization and signature not supplied here)
 ```
 
 ## Tensor-Network Realization
@@ -830,7 +859,7 @@ Update mode: append + reconcile + version
 Status: continuously maintained during recovery
 ```
 
-This document is the active specification of the recovered MK43 Ultra framework. Recovery passes do not produce disconnected summaries. They mutate this specification by adding recovered objects, strengthening existing objects, recording variants, and extending dependency edges.
+This document is the active specification of the recovered aera framework. Recovery passes do not produce disconnected summaries. They mutate this specification by adding recovered objects, strengthening existing objects, recording variants, and extending dependency edges.
 
 ## Concept Lookup Endpoint
 
@@ -1414,7 +1443,7 @@ operator GenesisAnnihilate G {
 ```
 
 ## Algebra 14.5 — Partial-Isometry Relations
-
+**Verified local algebra correction (MOTE-14.5-01):** With unchanged native operators and the full two-dimensional mote space, define $\lvert s\rangle=(\lvert+\rangle+\lvert-\rangle)/\sqrt{2}$, $\lvert a\rangle=(\lvert+\rangle-\lvert-\rangle)/\sqrt{2}$, and $P_s=\lvert s\rangle\langle s\rvert$. Then $\hat G^\dagger\hat G=P_s$, $\hat G\hat G^\dagger=I_{\mathrm{vac}}$, $P_s\lvert s\rangle=\lvert s\rangle$, and $P_s\lvert a\rangle=0$. This corrects the composition claim only; Section 17.1 remains separately unresolved. Original assertions remain preserved in the sealed source and correction ledger.
 \[
 \hat G\hat G^\dagger\lvert\Omega\rangle
 =
@@ -1422,11 +1451,11 @@ operator GenesisAnnihilate G {
 \qquad
 \hat G^\dagger\hat G\lvert\pm\rangle
 =
-\lvert\pm\rangle.
+\frac{\lvert+\rangle+\lvert-\rangle}{2}.
 \]
 
 ```text
-G and G† implement partial isometries on the vacuum + single-mote sector.
+G and G† are adjoint partial isometries: G has initial space span{|s⟩}, kernel span{|a⟩}, and final space the vacuum subspace. The full two-dimensional mote space and all normalized collapse profiles are retained.
 ```
 
 # 15. Infinity Spectrum
@@ -1748,7 +1777,7 @@ Time-Space
 
 ## Spine Semantics
 
-The graph is a stable presentation order and recovery roadmap, not the total closure of MK43 Ultra. It may be expanded by upstream, lateral, parallel, and alternate realization modules recovered later.
+The graph is a stable presentation order and recovery roadmap, not the total closure of aera. It may be expanded by upstream, lateral, parallel, and alternate realization modules recovered later.
 
 ### ER-Foam branch contract
 
@@ -1839,7 +1868,7 @@ ConceptRecovery {
 
 ## Integrated Source Graph
 
-MK43 ULTRA
+aera
 FULL DEPENDENCY GRAPH:
 TIME-SPACE → GRAVITON → CONSCIOUSNESS
 
@@ -1848,20 +1877,20 @@ I. TIME-SPACE
 
 Time-Space
 ↓
-Structured temporal manifold T
+Structured temporal manifold TimeMan
 ↓
 Temporal metric g_t
 ↓
 Continuation operator
 
-    C : T → T
+    C : TimeMan → TimeMan
 
 ↓
 Admissible temporal continuation
 ↓
 Inherited state bundle
 
-    π_E : E → T
+    π_E : E → TimeMan
 
 ↓
 Inheritance morphism
@@ -1882,18 +1911,18 @@ II. GENESIS RECURSIVE FIELD
 
 Ordered continuity
 ↓
-Genesis Field G
+Genesis Field Genesis
 ↓
 Recursive self-inheritance
 
-    G = G · Σ_d (R_d B_d)
+    Genesis = Genesis · Σ_d (R_d B_d)
 
 ↓
 Recursive depth d
 ↓
 Depth-indexed organization
 
-    G_d = G(R_d B_d)
+    Genesis_d = Genesis(R_d B_d)
 
 ↓
 Genesis closure across recursive depth
@@ -2602,8 +2631,9 @@ AngularReductionTheorem {
         stable recursive propagation
 
     proof_status:
-        theorem statement recovered
-        full proof not yet recovered
+        native limiting statement retained as conditional
+        half-turn projection and derivative norm bound proved below
+        native dynamical convergence not proved by half-turn symmetry alone
 }
 ```
 
@@ -2627,8 +2657,9 @@ HeliconSpectralCoupling {
         coupling Gamma_n
 
     interpretation:
-        Gamma_n > 0  => stabilizing alignment
-        Gamma_n < 0  => destabilizing counter-rotation
+        Gamma_n > 0  => positive modal alignment contribution
+        Gamma_n < 0  => negative modal alignment contribution
+        the full weighted wake bracket, not one term alone, decides the scalar rate
 }
 ```
 
@@ -2647,7 +2678,7 @@ Total coupling:
 \qquad \alpha,\beta>0.
 \]
 
-Wake stabilization criterion:
+Wake decrease criterion (not a full-state stability theorem):
 
 \[
 \Gamma_{\mathrm{tot}}
@@ -2661,12 +2692,13 @@ WakeEvolution {
         total helicon-spectral coupling
         direct spectral/helicon alignment
 
-    stable_when:
+    wake_decreases_when:
         Gamma_tot + (beta/alpha)(grad(Psi) dot H) > 0
+    scope: scalar negative-rate criterion on a prescribed real driving history; not full-state stability
 
     failure_mode:
-        anti-alignment amplifies wake
-        recursive propagation destabilizes
+        amplification occurs only when the complete bracket is negative
+        full coupled propagation stability requires separately specified dynamics
 }
 ```
 
@@ -2676,7 +2708,7 @@ WakeEvolution {
 \nabla\Psi\parallel H.
 \]
 
-Under resonance:
+Under co-oriented resonance, norm-preserving rotation of the admitted H, nonnegative co-oriented modal weights and compatible weighted normalization (otherwise use the exact residual formula in the maintained recovery below):
 
 \[
 \frac{dW}{dt}
@@ -2685,9 +2717,9 @@ Under resonance:
 
 ```text
 ResonantWakeSuppression {
-    precondition: spectral gradient parallel to helicon field
-    output: rapid negative wake evolution
-    opposite_case: anti-parallel alignment produces amplification
+    precondition: real co-orientation; rotated modal alignment; nonnegative weights; compatible weighted normalization
+    output: negative norm-product rate on that stated branch; approximate use requires residual bounds
+    opposite_case: anti-parallel direct pairing is negative; the complete bracket decides amplification
 }
 ```
 
@@ -2708,7 +2740,7 @@ HigherOrderHeliconMode {
     index: k
     constructor: repeated rotation R^k
     purpose:
-        preserve stabilization when first-order symmetry is weak
+        source-intended stabilization role; requires the recovered domain, convergence and rate conditions
         extend coupling across spectral mode families
 }
 ```
@@ -3667,7 +3699,7 @@ S_\tau
 ### Phase equation of motion
 
 ```latex
-\beta\Box\tau-V'(\tau)=0
+\beta\Box\tau-W_\tau'(\tau)=0
 ```
 
 ### Phase stress-energy
@@ -3683,6 +3715,9 @@ T^{(\tau)}_{\mu\nu}
 +V(\tau)
 \right)
 ```
+
+
+R02-PHASE: The displayed action fixes \(W_\tau=V/2\). Its Euler–Lagrange equation has \(-V'/2\), not \(-V'\). The separately supplied action with \(-V\) uses \(W_\tau=V\). These become the same convention only if the potential functions are correspondingly rescaled; holding the same V fixed gives different models. The conflicting historical equation is superseded for the displayed branch. No universal branch is silently chosen.
 
 ## Module 5 — Chromatic Dynamics
 
@@ -3702,7 +3737,7 @@ T^{(\tau)}_{\mu\nu}
 T^{(\chi)}_{\mu\nu}
 =
 G^{ab}\partial_\mu\chi_a\partial_\nu\chi_b
--g_{\mu\nu}\mathcal L_\chi
++g_{\mu\nu}\mathcal L_\chi
 ```
 
 ### Homogeneous chromatic energy density
@@ -3713,41 +3748,52 @@ G^{ab}\partial_\mu\chi_a\partial_\nu\chi_b
 \frac12G^{ab}\dot\chi_a\dot\chi_b+U(\bm\chi)
 ```
 
+
+R02-STRESS: The action-derived plus sign is operative: \(T^{(\chi)}_{\mu\nu}=G^{ab}\partial_\mu\chi_a\partial_\nu\chi_b+g_{\mu\nu}\mathcal L_\chi\). All inherited minus-sign variants are explicitly superseded for this action and Hilbert convention. This uncoupled sector stress does not include the interaction stress when gamma is nonzero.
+
+
 ## Module 6 — Phase–Chromatic Coupling
 
-### Interaction Lagrangian
+### r02 operative coupled-sector contract
 
-```latex
-\mathcal L_{\tau\chi}
-=
--\gamma G^{ab}(\bm\chi)
-(\partial_\mu\tau)(\partial^\mu\chi_a)\chi_b
-```
+This is the variation of the supplied displayed action, adopted only on its stated branch. Define J^a=G^{ab}(chi)chi_b and W_tau=zeta V. Module4 uses zeta=1/2; the separate full-potential source uses zeta=1. There is no implicit normalization default across sources.
 
-### Coupled phase equation
+Assume a smooth nondegenerate Lorentzian metric of signature (-+++), its Levi-Civita connection, c=1, seven real chromatic fields and an admitted local real phase lift. Beta and gamma are constants; G(chi) is symmetric and has no independent metric dependence. Vary metric and scalar fields independently with compactly supported variations or a declared equivalent boundary prescription. Positivity of K is an additional healthy-kinetic-branch condition, not a prerequisite for the algebraic variational and Noether identities.
 
-```latex
-\beta\Box\tau-V'(\tau)
-=
-\gamma G^{ab}\chi_b\Box\chi_a
-```
+\[
+\mathcal L=-\tfrac12\beta\,\partial\tau\cdot\partial\tau-W_\tau
+-\tfrac12G^{ab}\partial\chi_a\cdot\partial\chi_b-U
+-\gamma J^a\partial\tau\cdot\partial\chi_a.
+\]
+\[
+\mathcal E_\tau=\beta\Box\tau-W_\tau'
++\gamma\nabla_\mu(J^a\partial^\mu\chi_a)=0.
+\]
+\[
+\mathcal E_c=\nabla_\mu(G^{cb}\partial^\mu\chi_b+\gamma J^c\partial^\mu\tau)
+-\tfrac12(\partial_cG^{ab})\partial\chi_a\cdot\partial\chi_b
+-\partial_c U-\gamma(\partial_cJ^a)\partial\tau\cdot\partial\chi_a=0.
+\]
+Field-coordinate derivatives partial_c mean partial/partial chi_c. The superscript on J is a contraction label in the supplied G^{ab} convention; no additional field-space raising rule is assumed. For constant symmetric G these reduce to E_tau=beta Box tau-W_tau'+gamma G^{ab}(chi_b Box chi_a+partial chi_b dot partial chi_a) and E_c=G^{cb}Box chi_b-partial_cU+gamma J^c Box tau. Both source terms and their signs are retained.
 
-### Coupled chromatic equation
+\[
+T_{\mu\nu}=\beta u_\mu u_\nu+G^{ab}v_{a\mu}v_{b\nu}
++\gamma J^a(u_\mu v_{a\nu}+u_\nu v_{a\mu})+g_{\mu\nu}\mathcal L,
+\quad u=d\tau,\quad v_a=d\chi_a.
+\]
+\[
+T^{(\tau\chi)}_{\mu\nu}=\gamma J^a[u_\mu v_{a\nu}+u_\nu v_{a\mu}-g_{\mu\nu}(u\cdot v_a)].
+\]
+For phi=(tau,chi_1,...,chi_7), K=[[beta,gamma J^T],[gamma J,G]] and P=W_tau+U give E_I=nabla_mu(K_IJ partial^mu phi^J)-(partial_I K_JK)partial phi^J dot partial phi^K/2-partial_I P. The residual follows by varying every explicit field dependence and integrating by parts. Differentiating T, using symmetry of K and commuting scalar covariant derivatives, gives the off-shell identity nabla^mu T_munu=E_I partial_nu phi^I. All scalar residuals vanishing imply sector conservation; the converse is not automatic. Independent ER or external interactions must be included in a total Ward identity.
 
-```latex
-\nabla_\mu(G^{ab}\partial^\mu\chi_b)-\partial^aU
-=
-\gamma(\partial_\mu\tau)(\partial^\mu\chi_a)
-```
+With G positive definite, completing the square gives
+\[
+(a,x)^TK(a,x)=(x+\gamma G^{-1}Ja)^TG(x+\gamma G^{-1}Ja)
++(\beta-\gamma^2J^TG^{-1}J)a^2.
+\]
+Thus K>0 exactly when G>0 and beta-gamma^2 chi^T G chi>0. Equality is a degenerate boundary excluded from the ordinary invertible scalar-kinetic branch. For constant G>0, finite beta and nonzero gamma, this domain is not all R^7. Positivity is a local field-space condition, not global dynamical stability. At a stationary homogeneous Minkowski background, nonnegative eigenvalues of K_0^(-1/2) Hess(P)_0 K_0^(-1/2) exclude tachyonic scalar mass modes of that linearization. Time-dependent backgrounds, gravity/matter constraints, boundary conditions and nonlinear evolution need their own analysis. A circle-valued phase additionally requires a suitable periodic potential or an explicitly local lift.
 
-```text
-CoupledFieldSystem.dependencies = {
-    PhaseField,
-    ChromaticField,
-    field-space metric G^{ab},
-    coupling constant gamma
-}
-```
+The complete proof and counterexamples are supplied by Endpoint Closure §3–5; original A2 and minus-sign stress witnesses remain historical only. This mathematical adoption does not activate exploratory GRC-1 matter, supply a missing ER action or promote a represented-readable equivalence to universal native equivalence.
 
 ## Module 7 — ER Geometry and Locality
 
@@ -3875,10 +3921,12 @@ ds^2
 
 ### Total density
 
+For the adopted Module 6 action, use the isolated phase and chromatic contributions together with the interaction exactly once. In homogeneous cosmic proper time, \(\rho_{\mathrm{mix}}=p_{\mathrm{mix}}=\gamma J^a\dot\tau\dot\chi_a\). These terms vanish when gamma is zero. If another declared sector convention already includes the interaction, omit the separate mix entry to avoid double counting. The displayed equations retain the source's c=1 and zero-cosmological-constant convention; additional adopted sectors require their own source terms.
+
 ```latex
 \rho_{\mathrm{tot}}
 =
-\rho_\tau+\rho_\chi+\rho_{ER}+\rho_m
+\rho_\tau+\rho_\chi+\rho_{\mathrm{mix}}+\rho_{ER}+\rho_m
 ```
 
 ### Effective Friedmann system
@@ -3888,7 +3936,7 @@ H^2
 =
 \frac{8\pi G}{3}
 \left(
-\rho_\tau+\rho_\chi+\rho_{ER}+\rho_m
+\rho_\tau+\rho_\chi+\rho_{\mathrm{mix}}+\rho_{ER}+\rho_m
 \right)
 -
 \frac{k}{a^2}
@@ -3899,8 +3947,8 @@ H^2
 =
 -\frac{4\pi G}{3}
 \left(
-\rho_\tau+\rho_\chi+\rho_{ER}+\rho_m
-+3p_\tau+3p_\chi+3p_{ER}+3p_m
+\rho_\tau+\rho_\chi+\rho_{\mathrm{mix}}+\rho_{ER}+\rho_m
++3p_\tau+3p_\chi+3p_{\mathrm{mix}}+3p_{ER}+3p_m
 \right)
 ```
 
@@ -3959,40 +4007,41 @@ g_{\mu\nu}=\bar g_{\mu\nu}+h_{\mu\nu},
 \left(
 \delta T^{(\tau)}_{\mu\nu}
 +\delta T^{(\chi)}_{\mu\nu}
++\delta T^{(\tau\chi)}_{\mu\nu}
 +\delta T^{(ER)}_{\mu\nu}
++\delta T^{(\mathrm{matter})}_{\mu\nu}
 \right)
 ```
 
+This is the first variation of the adopted integrated source equation with constant coupling. An absent sector is omitted explicitly; a present matter sector contributes its own variation. If a constant cosmological term is included in that equation, add \(\Lambda h_{\mu\nu}\) on the left. Use an admitted background solution, its metric gauge and all adopted constraints.
+
 ### Linearized phase equation
 
-```latex
-\beta\Box\delta\tau
--V''(\bar\tau)\delta\tau
-=
-\mathcal S_\tau
-[h_{\mu\nu},\delta\chi_a,\delta W_{ij}]
-```
+\[
+\delta[\beta\Box\tau-W_\tau'+\gamma\nabla_\mu(J^a\partial^\mu\chi_a)]=0.
+\]
+The variation includes the metric, chromatic fields and their field-dependent coefficients around an admitted solution. The phase-only diagonal term is beta barBox deltaTau-W_tau''(barTau)deltaTau; metric and mixed variations must not be silently discarded. This is not a complete coupled spectrum until all scalar, metric and constraint variations and boundary conditions are supplied.
 
 ## Module 12 — Information Geometry
 
 ### Quantum Fisher metric
 
 ```latex
-F_{ij}
+g^{\mathrm{SLD}}_{ij}
 =
-\mathrm{Tr}[\rho L_iL_j],
+\frac12\mathrm{Tr}[\rho\{L_i,L_j\}],
 \qquad
 \partial_i\rho
 =
 \frac12(L_i\rho+\rho L_i)
 ```
-
+FISHER-SLD-CLARIFICATION-01: The separately retained ordered tensor is \(\mathsf{Q}^{\mathrm{SLD}}_{ij}=\operatorname{Tr}(\rho L_iL_j)=g^{\mathrm{SLD}}_{ij}+i\mathsf{B}^{\mathrm{SLD}}_{ij}\), with real antisymmetric \(\mathsf{B}^{\mathrm{SLD}}_{ij}=\operatorname{Tr}(\rho[L_i,L_j])/(2i)\). This is not a Berry-curvature identification. Domains, positivity, normalization, units and the unresolved geometric readout are specified in [the scoped clarification](../../clarifications/fisher_sld_contract.md).
 ```text
 InformationGeometry.pipeline:
     state variation
     → symmetric logarithmic derivative
-    → Fisher metric
-    → geometric deformation information
+    → real symmetric SLD metric g^{SLD} (ASCII aliases sld_ordered_tensor and sld_antisymmetric_tensor retained separately)
+    → conditional geometric deformation information (requires an independently specified readout)
 ```
 
 ## Module 13 — Sub-Planck Phase Thermodynamics
@@ -6524,7 +6573,7 @@ MathRecord H-T01 {
         initialized stabilization structure
     conclusion:
         local angular derivative of wake density tends to zero
-    proof_status: statement recovered; derivation incomplete
+    proof_status: native limit conditional; static projection proved; dynamical implication requires additional evolution and initialization
 }
 ```
 
@@ -6548,8 +6597,9 @@ MathRecord H-006 {
         rotated helicon R(H)
     output: scalar Γ_n
     sign_semantics:
-        Γ_n > 0 → stabilizing alignment
-        Γ_n < 0 → destabilizing counter-alignment
+        Γ_n > 0 → positive modal alignment contribution
+        Γ_n < 0 → negative modal alignment contribution
+        full weighted bracket controls the scalar wake rate
 }
 ```
 
@@ -6562,7 +6612,7 @@ MathRecord H-006 {
 \qquad \alpha,\beta>0.
 \]
 
-Stability condition:
+Scalar wake decrease condition:
 
 \[
 \Gamma_{\mathrm{tot}}
@@ -6587,7 +6637,7 @@ MathRecord H-007 {
 \nabla\Psi\parallel H.
 \]
 
-Under resonance,
+Under co-oriented resonance with the same rotated-modal normalization and common-dimensional coefficient conditions (not parallelism alone),
 
 \[
 \frac{dW}{dt}
@@ -6597,8 +6647,8 @@ Under resonance,
 ```text
 MathRecord H-008 {
     classification: alignment specialization
-    precondition: parallel spectral and helicon directions
-    output: maximal first-order wake suppression in the recovered model
+    precondition: co-oriented spectral and helicon directions plus the stated rotated-modal normalization
+    output: norm-product rate only under the declared conditions; no unconditional maximal or full-state stability claim
 }
 ```
 
@@ -9390,6 +9440,9 @@ f : \mathcal{M}_\mathrm{pre} \to \mathbb{C},
 ```
 
 ### MATH-0017 `05b7ed819b1d`
+
+> HISTORICAL_EOM_WITNESS: normalization and interaction terms must be read through r02 Module4/6/11. Uncoupled full-potential variants require Wtau=V; the displayed half-potential branch requires Wtau=V/2. Printed reduced mixed equations are superseded for the adopted action. Exact historical bytes of this source block are preserved below; it is not an alternative active definition.
+
 
 **Kinds:** `display`  
 **Sources:** `appendices_core/appendices_core.tex`
@@ -12217,7 +12270,7 @@ W_{ij} \propto f\big(I(i:j)\big),
 ```latex
 F_{ij} = \mathrm{Tr}\left[\rho\, L_i L_j\right], \qquad \partial_i \rho = \frac{1}{2}\left(L_i\rho + \rho L_i\right),
 ```
-
+Historical source witness retained verbatim. FISHER-SLD-CLARIFICATION-01 distinguishes the current real SLD metric from this ordered complex trace; see Module 12 and [the scoped clarification](../../clarifications/fisher_sld_contract.md).
 ### MATH-0286 `061eff3ad1af`
 
 **Kinds:** `display`  
@@ -12241,6 +12294,9 @@ g^{(\tau)}_{\mu\nu}
 
 ### MATH-0288 `313cc5190b21`
 
+> HISTORICAL_EOM_WITNESS: normalization and interaction terms must be read through r02 Module4/6/11. Uncoupled full-potential variants require Wtau=V; the displayed half-potential branch requires Wtau=V/2. Printed reduced mixed equations are superseded for the adopted action. Exact historical bytes of this source block are preserved below; it is not an alternative active definition.
+
+
 **Kinds:** `display`  
 **Sources:** `chapters_1_5/chapters_1_5.tex`
 
@@ -12249,6 +12305,9 @@ g^{(\tau)}_{\mu\nu}
 ```
 
 ### MATH-0289 `41cac5e70b58`
+
+> SUPERSEDED_CHROMATIC_STRESS: minus g Lchi is not operative. Current Hilbert stress is kinetic contraction plus g Lchi, with fixed fields and symmetric metric-independent target G. Exact historical bytes of this source block are preserved below; it is not an alternative active definition.
+
 
 **Kinds:** `display`  
 **Sources:** `chapters_1_5/chapters_1_5.tex`
@@ -12537,6 +12596,9 @@ h^{(0)}_{\mu\nu}(t)
 ```
 
 ### MATH-0316 `c2e720dd351e`
+
+> HISTORICAL_EOM_WITNESS: normalization and interaction terms must be read through r02 Module4/6/11. Uncoupled full-potential variants require Wtau=V; the displayed half-potential branch requires Wtau=V/2. Printed reduced mixed equations are superseded for the adopted action. Exact historical bytes of this source block are preserved below; it is not an alternative active definition.
+
 
 **Kinds:** `display`  
 **Sources:** `chapters_26_30_with_part/chapters_26_30_with_part.tex`
@@ -13201,6 +13263,9 @@ R_{\mu\nu} \sim \nabla_\mu\nabla_\nu S_{\mathrm{ER}},
 ```
 
 ### MATH-0389 `2b6a95c6ab6b`
+
+> HISTORICAL_EOM_WITNESS: normalization and interaction terms must be read through r02 Module4/6/11. Uncoupled full-potential variants require Wtau=V; the displayed half-potential branch requires Wtau=V/2. Printed reduced mixed equations are superseded for the adopted action. Exact historical bytes of this source block are preserved below; it is not an alternative active definition.
+
 
 **Kinds:** `display`  
 **Sources:** `chapters_6_10/chapters_6_10.tex`
@@ -14230,6 +14295,9 @@ T^{(\tau)}_{\mu\nu}
 
 ### MATH-0495 `c9bdf658452c`
 
+> HISTORICAL_EOM_WITNESS: normalization and interaction terms must be read through r02 Module4/6/11. Uncoupled full-potential variants require Wtau=V; the displayed half-potential branch requires Wtau=V/2. Printed reduced mixed equations are superseded for the adopted action. Exact historical bytes of this source block are preserved below; it is not an alternative active definition.
+
+
 **Kinds:** `equation`  
 **Sources:** `tome_mk43_skeleton/tome_mk43.tex`
 
@@ -14327,6 +14395,9 @@ g_{\mu\nu} = g^{(0)}_{\mu\nu} + g^{(\tau)}_{\mu\nu} + g^{(\chi)}_{\mu\nu} + g^{(
 ```
 
 ### MATH-0498 `e7590011ac92`
+
+> SUPERSEDED_CHROMATIC_STRESS: minus g Lchi is not operative. Current Hilbert stress is kinetic contraction plus g Lchi, with fixed fields and symmetric metric-independent target G. Exact historical bytes of this source block are preserved below; it is not an alternative active definition.
+
 
 **Kinds:** `equation`  
 **Sources:** `tome_mk43_skeleton/tome_mk43.tex`
@@ -15588,20 +15659,20 @@ The helicon is classified as a coherent admissible restructuring mode rather tha
 ## Mathematical Records Added or Strengthened
 
 ```latex
-\mathcal{H}(	heta+\pi)=\mathcal{H}(	heta)
+\mathcal{H}(\theta+\pi)=\mathcal{H}(\theta)
 ```
 
 ```latex
-\mathfrak{A}=-\partial_	heta \mathcal{G}
+\mathfrak{A}=-\partial_\theta \mathcal{G}
 ```
 
 ```latex
 \mathcal{H}_{\mathrm{res}}(x)
 =
 \left\langle 
-abla H(x),\Omega_{\mathrm{rot}}(x)
-ight
-angle
+\nabla H(x),\Omega_{\mathrm{rot}}(x)
+\right
+\rangle
 ```
 
 ```latex
@@ -15622,18 +15693,18 @@ angle
 \Gamma_n(x)
 =
 \left\langle 
-abla\Psi_n,\mathcal{R}H
-ight
-angle
+\nabla\Psi_n,\mathcal{R}H
+\right
+\rangle
 ```
 
 ```latex
 
-rac{dW}{dt}
+\frac{dW}{dt}
 =
--lpha\Gamma_{\mathrm{tot}}
--eta\,
-abla\Psi\cdot H
+-\alpha\Gamma_{\mathrm{tot}}
+-\beta\,
+\nabla\Psi\cdot H
 ```
 
 ## Recovered Dependency Network
@@ -15714,63 +15785,63 @@ h_μν   = readable weak-field metric perturbation
 
 ```latex
 g_{\mu
-u}
+\nu}
 =
-ar{g}_{\mu
-u}
+\bar{g}_{\mu
+\nu}
 +
 h_{\mu
-u}
+\nu}
 ```
 
 ```latex
-\phi=	au+\delta\phi
+\phi=\tau+\delta\phi
 ```
 
 ```latex
 g^{(\phi)}_{\mu
-u}
-pprox
-\partial_\mu	au\,\partial_
-u\delta\phi
+\nu}
+\approx
+\partial_\mu\tau\,\partial_
+\nu\delta\phi
 +
 \partial_\mu\delta\phi\,\partial_
-u	au
+\nu\tau
 ```
 
 ```latex
 G^{(1)}_{\mu
-u}
+\nu}
 =
 8\pi G
 \left(
 T^{(\phi)}_{\mu
-u}
+\nu}
 +
 T^{(\chi)}_{\mu
-u}
+\nu}
 +
 T^{(\mathrm{ER})}_{\mu
-u}
+\nu}
 
-ight)
+\right)
 ```
 
 ```latex
 \square\delta\phi
 -
-V''(	au)\delta\phi
+V''(\tau)\delta\phi
 =
 S[h_{\mu
-u},\chi_a,W_{ij}]
+\nu},\chi_a,W_{ij}]
 ```
 
 ```latex
 
-abla^2\Phi_G
+\nabla^2\Phi_G
 =
 4\pi G
-ho
+\rho
 ```
 
 ## Recovered Dependency Network
@@ -15875,7 +15946,7 @@ Exact duplicates were not reclassified as new discoveries. Stronger structural f
 
 ```text
 ADMIRAL'S REPORT — HELICON RECOVERY
-MK43 Ultra / AERA
+aera
 Status: Recovered structural model
 
 CORE OBJECT
@@ -16044,7 +16115,7 @@ to propagate while preserving coherence class.
 
 ```text
 ADMIRAL'S REPORT — GRAVITON RECOVERY
-MK43 Ultra / AERA
+aera
 Status: Recovered structural model
 
 CORE OBJECT
@@ -16255,7 +16326,7 @@ API_VERSION: 2.8-single-file-canonical
 PASS_ID: RP-13
 STATUS: completed
 MERGE_TARGET:
-    unified MK43 Ultra API
+    unified aera API
 SOURCE_FILES:
     00_Primitives(13).md
     01_ Definitions(13).md
@@ -16263,7 +16334,7 @@ SOURCE_FILES:
     03_Lemmas(13).md
     04_Theorems(12).md
 ROLE:
-    canonical mathematical foundation for MK43 Ultra
+    canonical mathematical foundation for aera
 MERGE_POLICY:
     preserve complete source
     generate universal recovery handles
@@ -16703,7 +16774,7 @@ Foundational Kernel
 
 The kernel supplies the formal type, inheritance, persistence, projection,
 bundle, Hermitian, observable, and action structures inherited by all
-higher MK43 Ultra modules.
+higher aera modules.
 
 # Canonical Primitive Layer
 
@@ -16723,7 +16794,7 @@ higher MK43 Ultra modules.
 Every mathematical framework must begin from a collection of
 foundational mathematical objects.
 
-The MK43 Time-Space framework begins by investigating the mathematical
+The aera Time-Space framework begins by investigating the mathematical
 structure required to support admissible temporal continuation.
 
 Accordingly, the first question addressed by the framework is not
@@ -16779,7 +16850,7 @@ all required structural properties simultaneously.
 The framework does not claim that the structured temporal manifold is
 the most fundamental mathematical object conceivable.
 
-Rather, it claims that, within the scope of MK43 Time-Space, it is the
+Rather, it claims that, within the scope of aera Time-Space, it is the
 minimal mathematical object required to support admissible temporal
 continuation and every construction that follows.
 
@@ -16792,7 +16863,7 @@ primitive.
 
 ### Symbol
 
-**T**
+**TimeMan**
 
 ### Type
 
@@ -16800,17 +16871,17 @@ Smooth connected differentiable manifold.
 
 ### Definition
 
-T denotes the manifold of admissible temporal states.
+TimeMan denotes the manifold of admissible temporal states.
 
 Every point
 
-t ∈ T
+t ∈ TimeMan
 
 represents one admissible temporal continuation state.
 
 The pair
 
-(T, gₜ)
+(TimeMan, gₜ)
 
 defines the structured temporal manifold together with its associated
 temporal metric.
@@ -16843,12 +16914,12 @@ requirements.
 ## Framework Role
 
 The structured temporal manifold provides the foundational mathematical
-domain upon which every subsequent construction within MK43 Time-Space
+domain upon which every subsequent construction within aera Time-Space
 is defined.
 
 Continuation, inheritance, chirality, persistence, boundary formation,
 projection, and quantum field structures all derive their mathematical
-context from T.
+context from TimeMan.
 
 ---
 
@@ -16894,7 +16965,7 @@ the remainder of the framework.
 
 **Symbol**
 
-T
+TimeMan
 
 **Type**
 
@@ -16920,7 +16991,7 @@ Foundational Primitive
 ## Motivation
 
 The structured temporal manifold establishes the mathematical domain
-upon which the MK43 Time-Space framework is constructed.
+upon which the aera Time-Space framework is constructed.
 
 A manifold alone, however, does not provide a means of comparing one
 admissible temporal state with another.
@@ -16981,7 +17052,7 @@ measurement.
 
 ### Type
 
-Smooth metric tensor on **T**.
+Smooth metric tensor on **TimeMan**.
 
 ### Definition
 
@@ -17010,7 +17081,7 @@ The Temporal Metric satisfies the following mathematical requirements.
 
 - Non-degenerate
 
-- Compatible with the differentiable structure of T
+- Compatible with the differentiable structure of TimeMan
 
 - Supports invariant interval measurement
 
@@ -17052,7 +17123,7 @@ All subsequent constructions involving temporal measurement.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, the Temporal Metric measures
+Within the aera Time-Space framework, the Temporal Metric measures
 admissible continuation rather than clock time.
 
 Its purpose is to provide the invariant geometric measure required for
@@ -17071,7 +17142,7 @@ gₜ
 
 **Type**
 
-Smooth metric tensor on T.
+Smooth metric tensor on TimeMan.
 
 **Purpose**
 
@@ -17100,7 +17171,7 @@ The temporal metric provides a consistent measure upon that domain.
 Neither object, however, explains how one admissible temporal state
 progresses into another.
 
-The MK43 Time-Space framework therefore introduces an explicit
+The aera Time-Space framework therefore introduces an explicit
 mathematical operator describing lawful temporal progression.
 
 Rather than assuming continuity as a background property of time,
@@ -17157,13 +17228,13 @@ structured temporal manifold.
 
 Smooth diffeomorphism.
 
-C : T → T
+C : TimeMan → TimeMan
 
 ### Definition
 
 For every admissible temporal state
 
-t ∈ T
+t ∈ TimeMan
 
 the Continuation Operator assigns a unique admissible successor state
 
@@ -17187,7 +17258,7 @@ requirements.
 
 - Maps admissible states to admissible states
 
-- Preserves the differentiable structure of T
+- Preserves the differentiable structure of TimeMan
 
 - Supports consistent temporal progression
 
@@ -17253,7 +17324,7 @@ C
 
 Smooth diffeomorphism
 
-C : T → T
+C : TimeMan → TimeMan
 
 **Purpose**
 
@@ -17338,13 +17409,13 @@ continuity.
 
 Smooth fiber bundle.
 
-π_E : E → T
+π_E : E → TimeMan
 
 ### Definition
 
 The Inherited State Bundle associates every admissible temporal state
 
-t ∈ T
+t ∈ TimeMan
 
 with an inherited organizational state
 
@@ -17365,7 +17436,7 @@ requirements.
 
 - Smooth
 
-- Compatible with the differentiable structure of T
+- Compatible with the differentiable structure of TimeMan
 
 - Supports smooth bundle projection
 
@@ -17433,7 +17504,7 @@ E
 
 Smooth fiber bundle
 
-π_E : E → T
+π_E : E → TimeMan
 
 **Purpose**
 
@@ -17597,7 +17668,7 @@ physical matter or energy.
 Its purpose is to preserve organizational continuity across admissible
 temporal progression.
 
-Within the MK43 Time-Space framework, inheritance is treated as a
+Within the aera Time-Space framework, inheritance is treated as a
 mathematical property of organization rather than a physical transport
 mechanism.
 
@@ -17645,7 +17716,7 @@ representing admissible organizational structure.
 
 The Chirality Space fulfills this role.
 
-Within MK43 Time-Space, chirality is not identified merely with
+Within aera Time-Space, chirality is not identified merely with
 left-handed or right-handed orientation.
 
 Rather, handedness is treated as a projection profile of chirality
@@ -17764,7 +17835,7 @@ Every subsequent construction involving chirality organization.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, chirality is not limited to
+Within the aera Time-Space framework, chirality is not limited to
 left-handed and right-handed orientation.
 
 Chirality is treated as a mathematical grammar of admissible
@@ -17946,7 +18017,7 @@ Every subsequent construction involving chirality organization.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, the Chirality Map assigns
+Within the aera Time-Space framework, the Chirality Map assigns
 admissible chirality organization rather than merely geometric
 orientation.
 
@@ -18124,7 +18195,7 @@ organization.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, Chirality Transport preserves
+Within the aera Time-Space framework, Chirality Transport preserves
 organization rather than merely geometric orientation.
 
 Observable handedness is therefore transported only insofar as it
@@ -18300,7 +18371,7 @@ Every subsequent construction involving persistent organization.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, persistence is not equivalent to
+Within the aera Time-Space framework, persistence is not equivalent to
 existence.
 
 An organizational state may exist without remaining persistent.
@@ -18466,7 +18537,7 @@ organization.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, the Persistent Boundary is not
+Within the aera Time-Space framework, the Persistent Boundary is not
 merely a geometric edge.
 
 It represents the mathematically distinguished transition separating
@@ -18635,7 +18706,7 @@ Every subsequent construction involving projected geometry.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, the Boundary Projection preserves
+Within the aera Time-Space framework, the Boundary Projection preserves
 organizational relationships during projection.
 
 Projection is therefore interpreted as a structural mapping rather than
@@ -18807,7 +18878,7 @@ Every subsequent construction involving projected geometry.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, the Projective Target Manifold is
+Within the aera Time-Space framework, the Projective Target Manifold is
 not introduced as an independent geometric object.
 
 Its geometry is inherited through projection from persistent
@@ -18971,7 +19042,7 @@ Every subsequent construction involving field organization.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, the Residue / Quantum Field Bundle
+Within the aera Time-Space framework, the Residue / Quantum Field Bundle
 does not represent a completed physical quantum field.
 
 Rather, it provides the mathematical bundle through which projected
@@ -19137,7 +19208,7 @@ Every subsequent construction involving Hermitian geometry.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, the Hermitian Metric is inherited
+Within the aera Time-Space framework, the Hermitian Metric is inherited
 directly from established differential geometry.
 
 No new mathematical interpretation is introduced.
@@ -19303,7 +19374,7 @@ Every subsequent construction involving geometric field transport.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, the Hermitian Connection is
+Within the aera Time-Space framework, the Hermitian Connection is
 inherited directly from established differential geometry.
 
 No new connection theory is introduced.
@@ -19469,7 +19540,7 @@ Every subsequent geometric field construction.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, Curvature is inherited directly
+Within the aera Time-Space framework, Curvature is inherited directly
 from established differential geometry.
 
 No alternative curvature theory is introduced.
@@ -19567,7 +19638,7 @@ describe this distinction.
 
 ### Symbol
 
-**Γ**
+**FieldSect**
 
 ### Type
 
@@ -19577,7 +19648,7 @@ Smooth section of the Residue / Quantum Field Bundle.
 
 A Field Section
 
-Γ
+FieldSect
 
 assigns to every point
 
@@ -19589,11 +19660,11 @@ Fₚ.
 
 Thus,
 
-Γ : M → F
+FieldSect : M → F
 
 with
 
-π_F ∘ Γ = id_M.
+π_F ∘ FieldSect = id_M.
 
 ---
 
@@ -19647,14 +19718,14 @@ Every subsequent construction involving quantum field configurations.
 
 ## Remarks
 
-Within the MK43 Time-Space framework, Field Sections are inherited
+Within the aera Time-Space framework, Field Sections are inherited
 directly from established differential geometry and quantum field
 theory.
 
 No alternative definition of a field section is introduced.
 
 The framework intentionally adopts the standard mathematical
-construction while using the symbol Γ to avoid unnecessary notation
+construction while using the symbol FieldSect to avoid unnecessary notation
 conflicts with commonly used field symbols.
 
 ---
@@ -19663,7 +19734,7 @@ conflicts with commonly used field symbols.
 
 **Symbol**
 
-Γ
+FieldSect
 
 **Type**
 
@@ -19811,7 +19882,7 @@ Primitive P18 — Quantum Action Functional
 
 ## Remarks
 
-Within the MK43 Time-Space framework, the Observable Algebra is
+Within the aera Time-Space framework, the Observable Algebra is
 constructed from the preceding geometric framework.
 
 It does not replace geometry.
@@ -19947,7 +20018,7 @@ requirements.
 ## Framework Role
 
 The Quantum Action Functional completes the mathematical development of
-the MK43 Time-Space primitive framework.
+the aera Time-Space primitive framework.
 
 It provides the formal handoff from the internally developed geometric
 and algebraic structures into the established mathematical language of
@@ -19975,13 +20046,13 @@ Quantum Field Theory Interface
 
 General Relativity Interface
 
-Subsequent MK43 Ultra framework developments.
+Subsequent aera framework developments.
 
 ---
 
 ## Remarks
 
-Within the MK43 Time-Space framework, the Quantum Action Functional is
+Within the aera Time-Space framework, the Quantum Action Functional is
 not introduced as a new physical action.
 
 Rather, it represents the point at which the internally developed
@@ -20006,7 +20077,7 @@ Quantum Action Functional.
 
 **Purpose**
 
-Provide the mathematical handoff from the internally developed MK43
+Provide the mathematical handoff from the internally developed aera
 Time-Space framework into established quantum field theory.
 
 **Status**
@@ -20092,7 +20163,7 @@ It is not the complete boundary structure itself.
 Rather, it is the mathematically preserved organizational content that
 remains invariant under admissible projection.
 
-Within the MK43 Time-Space framework, this residue provides the bridge
+Within the aera Time-Space framework, this residue provides the bridge
 between persistent organizational geometry and the subsequent Quantum
 Field Bundle.
 
@@ -20136,7 +20207,7 @@ Primitive P11 — Projective Target Manifold
 The term "residue" should not be interpreted as leftover matter or
 energy.
 
-Within the MK43 Time-Space framework, residue refers exclusively to the
+Within the aera Time-Space framework, residue refers exclusively to the
 organizational information that remains invariant under admissible
 projection.
 
@@ -20189,7 +20260,7 @@ The Admissible Equivalence relation fulfills this role.
 
 Let
 
-π_E : E → T
+π_E : E → TimeMan
 
 be the Inherited State Bundle, and let
 
@@ -20197,7 +20268,7 @@ I : E → E
 
 be the Inheritance Morphism covering the Continuation Operator
 
-C : T → T.
+C : TimeMan → TimeMan.
 
 For inherited organizational states
 
@@ -20246,7 +20317,7 @@ equivalent when they represent the same recoverable organizational
 structure observed at different stages of admissible temporal
 continuation.
 
-Within the MK43 Time-Space framework, admissible equivalence compares
+Within the aera Time-Space framework, admissible equivalence compares
 organizational identity rather than instantaneous temporal position.
 
 It therefore provides the mathematical language through which persistent
@@ -20296,7 +20367,7 @@ Definition 2 — Invariant Residue
 
 ## Remarks
 
-Within the MK43 Time-Space framework, chirality is interpreted as
+Within the aera Time-Space framework, chirality is interpreted as
 organizational structure rather than merely handedness.
 
 Accordingly, agreement of chirality refers to agreement of chirality
@@ -20315,7 +20386,7 @@ Admissible Equivalence
 
 **Primary Symbols**
 
-~, C, I, E, T, χ, τ, Inv
+~, C, I, E, TimeMan, χ, τ, Inv
 
 **Purpose**
 
@@ -20384,7 +20455,7 @@ If the residue fibers are real lines, then locally
 
 M ≅ ℝPᵏ.
 
-Within the MK43 Time-Space framework, the quantum-field interface adopts
+Within the aera Time-Space framework, the quantum-field interface adopts
 the complex projective case.
 
 ---
@@ -20441,7 +20512,7 @@ Definition 2 — Invariant Residue
 
 ## Remarks
 
-Within the MK43 Time-Space framework, the Projective Target Manifold is
+Within the aera Time-Space framework, the Projective Target Manifold is
 defined through admissible projection rather than by independent
 assumption.
 
@@ -20487,7 +20558,7 @@ quantum field theory.
 The Quantum-Field Input Class fulfills this role.
 
 It identifies the admissible mathematical structures produced by the
-MK43 Time-Space framework that are compatible with the standard
+aera Time-Space framework that are compatible with the standard
 mathematical language of modern quantum field theory.
 
 ---
@@ -20496,13 +20567,13 @@ mathematical language of modern quantum field theory.
 
 Let
 
-**𝒬**
+**QFTClass**
 
 denote the Quantum-Field Input Class.
 
 A mathematical object belongs to
 
-𝒬
+QFTClass
 
 if and only if it consists of
 
@@ -20528,7 +20599,7 @@ R∇,
 
 a smooth field section
 
-Γ,
+FieldSect,
 
 an Observable Algebra
 
@@ -20548,7 +20619,7 @@ preceding primitives and definitions.
 Every mathematical object satisfying these conditions belongs to the
 Quantum-Field Input Class
 
-𝒬.
+QFTClass.
 
 ---
 
@@ -20557,7 +20628,7 @@ Quantum-Field Input Class
 The Quantum-Field Input Class is not itself a physical theory.
 
 Rather, it specifies the mathematical class of objects that the
-MK43 Time-Space framework is capable of presenting to established
+aera Time-Space framework is capable of presenting to established
 quantum field theory.
 
 It therefore defines the admissible interface between the internally
@@ -20611,7 +20682,7 @@ The Quantum-Field Input Class is not intended to replace quantum field
 theory.
 
 It specifies the mathematical class of objects recognized by the
-MK43 Time-Space framework as admissible inputs to the existing
+aera Time-Space framework as admissible inputs to the existing
 mathematical machinery of quantum field theory.
 
 The Canonical Quantum-Field Handoff Object introduced later belongs to
@@ -20627,12 +20698,12 @@ Quantum-Field Input Class
 
 **Primary Symbols**
 
-𝒬, M, F, π_F, h, ∇, R∇, Γ, 𝒜, ℘, 𝒮
+QFTClass, M, F, π_F, h, ∇, R∇, FieldSect, 𝒜, ℘, 𝒮
 
 **Purpose**
 
 Define the mathematical class of admissible objects produced by the
-MK43 Time-Space framework that may be presented directly to established
+aera Time-Space framework that may be presented directly to established
 quantum field theory.
 
 -----
@@ -20662,29 +20733,29 @@ Structured Temporal Manifold into the Quantum-Field Input Class.
 
 Let
 
-**𝓗**
+**TimeToQFT**
 
 denote the Structured-Time Projection Pipeline.
 
 Let
 
-**𝒬**
+**QFTClass**
 
 denote the Quantum-Field Input Class.
 
 Define
 
-𝓗 : T → 𝒬
+TimeToQFT : TimeMan → QFTClass
 
 to be the structure-preserving mapping carrying the Structured Temporal
 Manifold
 
-T
+TimeMan
 
 into the class of admissible quantum-field input objects.
 
-For each admissible temporal organization represented in T, the pipeline
-assigns an admissible quantum-field input object belonging to 𝒬.
+For each admissible temporal organization represented in TimeMan, the pipeline
+assigns an admissible quantum-field input object belonging to QFTClass.
 
 ---
 
@@ -20744,7 +20815,7 @@ Quantum-Field Handoff Object.
 That object is introduced separately after the Spectral Projection
 Family has been defined.
 
-Thus, Definition 5 maps into the admissible class 𝒬, while the later
+Thus, Definition 5 maps into the admissible class QFTClass, while the later
 canonical handoff object is introduced as a distinguished object
 belonging to that class.
 
@@ -20758,7 +20829,7 @@ Structured-Time Projection Pipeline
 
 **Primary Symbols**
 
-𝓗, T, 𝒬
+TimeToQFT, TimeMan, QFTClass
 
 **Purpose**
 
@@ -20912,7 +20983,7 @@ representing the completed output of this construction.
 The Canonical Quantum-Field Handoff Object fulfills this role.
 
 It is the completed mathematical structure presented by the
-MK43 Time-Space framework to the quantum field interface.
+aera Time-Space framework to the quantum field interface.
 
 ---
 
@@ -20927,7 +20998,7 @@ F,
 h,
 ∇,
 R∇,
-Γ,
+FieldSect,
 𝒜,
 ℘,
 𝒮)
@@ -20946,7 +21017,7 @@ where
 
 - **R∇** is the associated Curvature,
 
-- **Γ** is a smooth Field Section,
+- **FieldSect** is a smooth Field Section,
 
 - **𝒜** is the Observable Algebra,
 
@@ -20982,7 +21053,7 @@ bundle, algebraic, and dynamical components from their unified
 presentation to the quantum field interface.
 
 The Canonical Quantum-Field Handoff Object therefore completes the
-Definition Layer of the MK43 Time-Space framework.
+Definition Layer of the aera Time-Space framework.
 
 ---
 
@@ -21016,7 +21087,7 @@ The Canonical Quantum-Field Handoff Object is not intended to replace
 quantum field theory.
 
 Its purpose is to present the completed mathematical output of the
-MK43 Time-Space framework in a form compatible with the established
+aera Time-Space framework in a form compatible with the established
 mathematical structures employed by modern quantum field theory.
 
 No additional mathematical structure is introduced beyond this point.
@@ -21033,11 +21104,11 @@ Canonical Quantum-Field Handoff Object
 
 **Primary Symbols**
 
-M, F, π_F, h, ∇, R∇, Γ, 𝒜, ℘, 𝒮
+M, F, π_F, h, ∇, R∇, FieldSect, 𝒜, ℘, 𝒮
 
 **Purpose**
 
-Define the complete mathematical object produced by the MK43 Time-Space
+Define the complete mathematical object produced by the aera Time-Space
 framework immediately prior to the quantum field theory interface.
 ```
 
@@ -21079,21 +21150,21 @@ continuation operator acting upon the Structured Temporal Manifold.
 
 Let
 
-(T, gₜ)
+(TimeMan, gₜ)
 
 be the Structured Temporal Manifold equipped with its Temporal Metric.
 
 There exists a smooth continuation operator
 
-C : T → T
+C : TimeMan → TimeMan
 
 such that
 
-C ∈ Diff(T).
+C ∈ Diff(TimeMan).
 
 For every admissible temporal state
 
-t ∈ T,
+t ∈ TimeMan,
 
 the successor state
 
@@ -21102,7 +21173,7 @@ C(t)
 is itself an admissible temporal state.
 
 Consequently, admissible temporal continuation preserves the smooth
-structure of T.
+structure of TimeMan.
 
 ---
 
@@ -21153,7 +21224,7 @@ No alternative continuation operator is introduced.
 
 The framework inherits the established language of differential
 geometry and specifies only the role played by the Continuation Operator
-within the MK43 Time-Space framework.
+within the aera Time-Space framework.
 
 ---
 
@@ -21165,12 +21236,12 @@ Admissible Continuation
 
 **Primary Symbols**
 
-T, gₜ, C
+TimeMan, gₜ, C
 
 **Purpose**
 
 Establish the irreducible assumption governing lawful admissible
-temporal continuation throughout the MK43 Time-Space framework.
+temporal continuation throughout the aera Time-Space framework.
 
 **Status**
 
@@ -21208,13 +21279,13 @@ progresses consistently with admissible continuation.
 
 Let
 
-π_E : E → T
+π_E : E → TimeMan
 
 be the Inherited State Bundle over the Structured Temporal Manifold.
 
 For every admissible temporal state
 
-t ∈ T,
+t ∈ TimeMan,
 
 the corresponding fiber
 
@@ -21230,7 +21301,7 @@ I : E → E
 
 covering the Continuation Operator
 
-C : T → T
+C : TimeMan → TimeMan
 
 such that
 
@@ -21299,7 +21370,7 @@ bundles and bundle morphisms.
 No alternative bundle theory is introduced.
 
 The novelty lies in the role assigned to organizational inheritance
-within the MK43 Time-Space framework rather than in the underlying
+within the aera Time-Space framework rather than in the underlying
 mathematics itself.
 
 ---
@@ -21389,7 +21460,7 @@ As organizational states evolve through admissible continuation, their
 chirality organization evolves coherently under the Chirality
 Transport.
 
-Within the MK43 Time-Space framework, handedness is not identified with
+Within the aera Time-Space framework, handedness is not identified with
 chirality itself.
 
 Rather, observable handedness is interpreted as a projection profile of
@@ -21602,7 +21673,7 @@ This axiom introduces no new mathematical structures.
 It identifies the criterion under which previously established
 structures exhibit persistent organizational identity.
 
-Within the MK43 Time-Space framework, persistence is a mathematical
+Within the aera Time-Space framework, persistence is a mathematical
 property of inherited organization rather than a statement about
 physical duration.
 
@@ -21737,7 +21808,7 @@ No alternative boundary theory is introduced.
 
 The novelty lies in identifying this boundary with the transition
 between persistent and non-persistent organizational structure within
-the MK43 Time-Space framework.
+the aera Time-Space framework.
 
 ---
 
@@ -21877,7 +21948,7 @@ No alternative projection theory is introduced.
 
 The novelty lies in identifying the projection as the canonical bridge
 between persistent organizational structure and projected geometric
-representation within the MK43 Time-Space framework.
+representation within the aera Time-Space framework.
 
 ---
 
@@ -22023,7 +22094,7 @@ No alternative bundle construction is introduced.
 
 The novelty lies in identifying each fiber with the invariant
 organizational residue preserved under admissible projection within the
-MK43 Time-Space framework.
+aera Time-Space framework.
 
 ---
 
@@ -22081,15 +22152,15 @@ be the Residue / Quantum Field Bundle.
 
 There exists a smooth field section
 
-Γ : M → F
+FieldSect : M → F
 
 such that
 
-π_F ∘ Γ = id_M.
+π_F ∘ FieldSect = id_M.
 
 The pair
 
-(M, Γ)
+(M, FieldSect)
 
 defines the projected field structure associated with the Projective
 Target Manifold.
@@ -22101,7 +22172,7 @@ M
 is assigned a unique inherited residue state by the smooth field
 section
 
-Γ.
+FieldSect.
 
 ---
 
@@ -22113,7 +22184,7 @@ point of the Projective Target Manifold.
 The Residue / Quantum Field Bundle therefore becomes an active field
 configuration rather than merely a geometric bundle.
 
-Within the MK43 Time-Space framework, the Field Section represents the
+Within the aera Time-Space framework, the Field Section represents the
 continuous assignment of inherited organizational residue throughout
 projected space.
 
@@ -22156,7 +22227,7 @@ No alternative section theory is introduced.
 
 The novelty lies in interpreting the field section as the continuous
 assignment of inherited organizational residue throughout projected
-space within the MK43 Time-Space framework.
+space within the aera Time-Space framework.
 
 ---
 
@@ -22168,7 +22239,7 @@ Field Section
 
 **Primary Symbols**
 
-Γ, F, π_F, M
+FieldSect, F, π_F, M
 
 **Purpose**
 
@@ -22298,7 +22369,7 @@ complex vector bundle from differential geometry.
 No alternative complex vector-space theory is introduced.
 
 The novelty lies in identifying the invariant projection residue with
-the fibers of a complex vector bundle within the MK43 Time-Space
+the fibers of a complex vector bundle within the aera Time-Space
 framework.
 
 ---
@@ -22583,7 +22654,7 @@ spaces from differential geometry and quantum field theory.
 No alternative superposition principle is introduced.
 
 The novelty lies in identifying superposition as the natural closure
-property of inherited organizational residue within the MK43
+property of inherited organizational residue within the aera
 Time-Space framework.
 
 ---
@@ -23067,7 +23138,7 @@ admissible dynamics of those field configurations.
 The Quantum Action Principle fulfills this role.
 
 It establishes the variational principle through which the internally
-developed MK43 Time-Space framework becomes compatible with the
+developed aera Time-Space framework becomes compatible with the
 established mathematical language of modern quantum field theory.
 
 ---
@@ -23082,7 +23153,7 @@ be the Residue / Quantum Field Bundle.
 
 Let
 
-Γ ∈ Γ(F)
+FieldSect ∈ Γ(F)
 
 be a smooth field section.
 
@@ -23100,11 +23171,11 @@ R∇.
 
 There exists a Quantum Action Functional
 
-𝒮[Γ, ∇]
+𝒮[FieldSect, ∇]
 
 defined by
 
-𝒮[Γ, ∇] = ∫_M ℒ(Γ, ∇Γ, R∇) dvol_M
+𝒮[FieldSect, ∇] = ∫_M ℒ(FieldSect, ∇FieldSect, R∇) dvol_M
 
 where
 
@@ -23115,7 +23186,7 @@ is a real-valued Lagrangian density.
 Admissible field configurations satisfy the stationary action
 principle
 
-δ𝒮[Γ, ∇] = 0.
+δ𝒮[FieldSect, ∇] = 0.
 
 ---
 
@@ -23153,7 +23224,7 @@ The Quantum Action Principle establishes the irreducible dynamical
 assumption governing those objects.
 
 It therefore serves as the canonical mathematical handoff from the
-internally developed MK43 Time-Space framework into the established
+internally developed aera Time-Space framework into the established
 variational formalism of quantum field theory.
 
 ---
@@ -23199,7 +23270,7 @@ Quantum Action Principle
 
 **Primary Symbols**
 
-𝒮, ℒ, Γ, ∇, R∇
+𝒮, ℒ, FieldSect, ∇, R∇
 
 **Purpose**
 
@@ -23248,13 +23319,13 @@ axioms governing temporal organization.
 
 Let
 
-π_E : E → T
+π_E : E → TimeMan
 
 be the Inherited State Bundle.
 
 Let
 
-C : T → T
+C : TimeMan → TimeMan
 
 be the Continuation Operator.
 
@@ -23287,7 +23358,7 @@ I : E → E
 is defined as a smooth bundle morphism covering the Continuation
 Operator
 
-C : T → T.
+C : TimeMan → TimeMan.
 
 The bundle-covering condition is precisely
 
@@ -23498,7 +23569,7 @@ The Chirality Transport therefore evolves recursively with the
 Inheritance Morphism rather than being reassigned independently at each
 continuation step.
 
-Within the MK43 Time-Space framework, chirality organization is a
+Within the aera Time-Space framework, chirality organization is a
 persistent organizational property propagated through admissible
 inheritance.
 
@@ -23591,7 +23662,7 @@ recoverable under admissible continuation.
 The Persistence Locus Lemma fulfills this role.
 
 It establishes the first complete characterization of persistent
-organizational identity within the MK43 Time-Space framework.
+organizational identity within the aera Time-Space framework.
 
 ---
 
@@ -23887,7 +23958,7 @@ It follows directly from the existence of the Persistent Boundary and
 the canonical projection established by the preceding axioms.
 
 The proof establishes the mathematical origin of projected geometry
-within the MK43 Time-Space framework.
+within the aera Time-Space framework.
 
 ---
 
@@ -24734,7 +24805,7 @@ They are complex vector spaces equipped with Hermitian geometry.
 This additional structure allows residue states to possess amplitudes,
 lengths, and orthogonality relations.
 
-Within the MK43 Time-Space framework, amplitude geometry is therefore
+Within the aera Time-Space framework, amplitude geometry is therefore
 inherited from the Hermitian structure placed upon the Residue / Quantum
 Field Bundle.
 
@@ -24901,7 +24972,7 @@ linear combination.
 The Superposition Lemma shows that combining residue states does not
 leave the fiber in which those states are defined.
 
-Within the MK43 Time-Space framework, superposition is therefore a
+Within the aera Time-Space framework, superposition is therefore a
 fiberwise algebraic property of inherited organizational residue.
 
 ---
@@ -25364,7 +25435,7 @@ be the Residue / Quantum Field Bundle.
 
 Let
 
-Γ ∈ Γ(F)
+FieldSect ∈ Γ(F)
 
 be a smooth field section.
 
@@ -25399,11 +25470,11 @@ compatible with the Hermitian Metric.
 
 Therefore every smooth field section
 
-Γ ∈ Γ(F)
+FieldSect ∈ Γ(F)
 
 possesses a well-defined covariant derivative
 
-∇Γ.
+∇FieldSect.
 
 The same axiom defines the associated Curvature by
 
@@ -25429,7 +25500,7 @@ smoothly across the Projective Target Manifold.
 The Curvature records how that transport depends upon the geometry of
 the underlying manifold.
 
-Within the MK43 Time-Space framework, field transport is therefore an
+Within the aera Time-Space framework, field transport is therefore an
 intrinsic geometric property of the Residue / Quantum Field Bundle
 rather than an externally imposed operation.
 
@@ -25485,7 +25556,7 @@ Field Transport
 
 **Primary Symbols**
 
-∇, R∇, Γ, Γ(F)
+∇, R∇, FieldSect, Γ(F)
 
 **Purpose**
 
@@ -25535,7 +25606,7 @@ be the Residue / Quantum Field Bundle.
 
 Let
 
-Γ ∈ Γ(F)
+FieldSect ∈ Γ(F)
 
 be a smooth field section.
 
@@ -25570,11 +25641,11 @@ compatible with the Hermitian Metric.
 
 Therefore every smooth field section
 
-Γ ∈ Γ(F)
+FieldSect ∈ Γ(F)
 
 possesses a well-defined covariant derivative
 
-∇Γ.
+∇FieldSect.
 
 The same axiom defines the associated Curvature by
 
@@ -25600,7 +25671,7 @@ smoothly across the Projective Target Manifold.
 The Curvature records how that transport depends upon the geometry of
 the underlying manifold.
 
-Within the MK43 Time-Space framework, field transport is therefore an
+Within the aera Time-Space framework, field transport is therefore an
 intrinsic geometric property of the Residue / Quantum Field Bundle
 rather than an externally imposed operation.
 
@@ -25656,7 +25727,7 @@ Field Transport
 
 **Primary Symbols**
 
-∇, R∇, Γ, Γ(F)
+∇, R∇, FieldSect, Γ(F)
 
 **Purpose**
 
@@ -25685,7 +25756,7 @@ Proved Lemma
 ## Motivation
 
 The Primitive Layer establishes the fundamental mathematical objects of
-the MK43 Time-Space framework.
+the aera Time-Space framework.
 
 The Definition Layer assigns precise mathematical meaning to those
 objects.
@@ -25700,7 +25771,7 @@ The framework now proves its first major mathematical result.
 
 The Quantum Field Deduction Theorem fulfills this role.
 
-It establishes that the complete mathematical development of the MK43
+It establishes that the complete mathematical development of the aera
 Time-Space framework necessarily induces a quantum field over the
 Projective Target Manifold.
 
@@ -25709,7 +25780,7 @@ Projective Target Manifold.
 ## Statement
 
 Assume the Primitive Layer, Definition Layer, Axiom Layer, and Lemma
-Layer of the MK43 Time-Space framework.
+Layer of the aera Time-Space framework.
 
 Then the projected residue construction necessarily induces a quantum
 field over the Projective Target Manifold.
@@ -25722,7 +25793,7 @@ More precisely, there exists
 
 • a smooth field section
 
-Γ ∈ Γ(F),
+FieldSect ∈ Γ(F),
 
 • a Hermitian metric
 
@@ -25832,7 +25903,7 @@ The result is therefore deductive rather than assumptive.
 ## Consequences
 
 This theorem marks the completion of the internal mathematical
-construction of the MK43 Time-Space framework.
+construction of the aera Time-Space framework.
 
 Subsequent theorems no longer establish the existence of quantum-field
 structure.
@@ -25874,11 +25945,11 @@ Quantum Field Deduction
 
 **Primary Symbols**
 
-π_F, F, Γ, h, ∇, R∇, 𝒜, ℘, 𝒮
+π_F, F, FieldSect, h, ∇, R∇, 𝒜, ℘, 𝒮
 
 **Purpose**
 
-Prove that the complete mathematical development of the MK43
+Prove that the complete mathematical development of the aera
 Time-Space framework necessarily induces a quantum field over the
 Projective Target Manifold.
 
@@ -25892,20 +25963,20 @@ Projective Target Manifold.
 
 ## Motivation
 
-The Quantum Field Deduction Theorem establishes that the MK43
+The Quantum Field Deduction Theorem establishes that the aera
 Time-Space framework necessarily induces a quantum field over the
 Projective Target Manifold.
 
 The framework now addresses a natural mathematical question.
 
-Does the field produced by the MK43 construction possess the same
+Does the field produced by the aera construction possess the same
 mathematical architecture as the quantum fields employed throughout
 modern quantum field theory?
 
 The Correspondence Theorem fulfills this role.
 
 It proves that the internally developed mathematical structures of the
-MK43 Time-Space framework correspond to the standard mathematical
+aera Time-Space framework correspond to the standard mathematical
 architecture of known quantum field theory.
 
 ---
@@ -25926,7 +25997,7 @@ More precisely, the framework provides
 
 • smooth quantum field sections
 
-Γ ∈ Γ(F),
+FieldSect ∈ Γ(F),
 
 • fiberwise complex superposition,
 
@@ -25961,14 +26032,14 @@ mathematical architecture of a quantum field theory.
 
 ## Proof
 
-By Theorem T1, the MK43 Time-Space framework produces a smooth complex
+By Theorem T1, the aera Time-Space framework produces a smooth complex
 Hermitian vector bundle
 
 π_F : F → M
 
 equipped with smooth field sections
 
-Γ ∈ Γ(F),
+FieldSect ∈ Γ(F),
 
 Hermitian geometry,
 
@@ -26025,7 +26096,7 @@ mathematical architecture of a quantum field theory.
 This theorem establishes a mathematical correspondence rather than an
 identity.
 
-It demonstrates that the field constructed by the MK43 Time-Space
+It demonstrates that the field constructed by the aera Time-Space
 framework possesses the same mathematical architecture required by
 modern quantum field theory.
 
@@ -26054,7 +26125,7 @@ and
 
 • Lagrangian density.
 
-Consequently, the MK43 Time-Space framework admits correspondence with
+Consequently, the aera Time-Space framework admits correspondence with
 existing quantum-field mathematics while preserving its own internal
 construction.
 
@@ -26079,7 +26150,7 @@ Theorem T1 — Quantum Field Deduction
 This theorem establishes correspondence of mathematical structure.
 
 It does not assert that every physical quantum field is generated by
-the MK43 Time-Space framework.
+the aera Time-Space framework.
 
 Rather, it proves that the mathematical structures produced by the
 framework are compatible with those employed by established quantum
@@ -26098,11 +26169,11 @@ Correspondence to Known Quantum Field Theory
 
 **Primary Symbols**
 
-π_F, Γ, h, ∇, R∇, 𝒜, ℘, 𝒮
+π_F, FieldSect, h, ∇, R∇, 𝒜, ℘, 𝒮
 
 **Purpose**
 
-Prove that the mathematical structures constructed by the MK43
+Prove that the mathematical structures constructed by the aera
 Time-Space framework correspond to the standard mathematical
 architecture of modern quantum field theory.
 
@@ -26116,7 +26187,7 @@ architecture of modern quantum field theory.
 
 ## Motivation
 
-The Quantum Field Deduction Theorem establishes that the MK43
+The Quantum Field Deduction Theorem establishes that the aera
 Time-Space framework necessarily induces a quantum field over the
 Projective Target Manifold.
 
@@ -26125,7 +26196,7 @@ construction possesses the standard mathematical architecture employed
 throughout modern quantum field theory.
 
 The framework now proves that the complete mathematical object produced
-by the MK43 Time-Space framework satisfies the Quantum-Field Input
+by the aera Time-Space framework satisfies the Quantum-Field Input
 Class previously established by the framework itself.
 
 The Framework Integrity Theorem fulfills this role.
@@ -26150,31 +26221,31 @@ and Theorems T1 and T2.
 
 Let
 
-T
+TimeMan
 
 denote the Structured Temporal Manifold.
 
 Let
 
-ℋ : T → 𝒬
+TimeToQFT : TimeMan → QFTClass
 
 denote the Structured-Time Projection Pipeline.
 
 If
 
-ℋ(T)
+TimeToQFT(TimeMan)
 
 produces the field object
 
-𝒬 = (M, F, π_F, h, ∇, R∇, Γ, 𝒜, ℘, 𝒮),
+QFTOut = (M, F, π_F, h, ∇, R∇, FieldSect, 𝒜, ℘, 𝒮),
 
 then
 
-𝒬 ∈ 𝒬,
+QFTOut ∈ QFTClass,
 
 where
 
-𝒬
+QFTClass
 
 denotes the Quantum-Field Input Class established by Definition 4.
 
@@ -26189,7 +26260,7 @@ admissible quantum-field input object.
 
 By Theorem T1,
 
-the MK43 Time-Space framework necessarily constructs
+the aera Time-Space framework necessarily constructs
 
 • a smooth complex Hermitian vector bundle
 
@@ -26197,7 +26268,7 @@ the MK43 Time-Space framework necessarily constructs
 
 • a smooth field section
 
-Γ,
+FieldSect,
 
 • a Hermitian Metric
 
@@ -26232,20 +26303,20 @@ employed throughout modern quantum field theory.
 
 Definition 4 defines the Quantum-Field Input Class
 
-𝒬
+QFTClass
 
 as the class of mathematical objects possessing precisely these
 structures.
 
 Since the field object
 
-(M, F, π_F, h, ∇, R∇, Γ, 𝒜, ℘, 𝒮)
+(M, F, π_F, h, ∇, R∇, FieldSect, 𝒜, ℘, 𝒮)
 
 contains every mathematical component required by Definition 4,
 
 it follows directly that
 
-𝒬 ∈ 𝒬.
+QFTOut ∈ QFTClass.
 
 Therefore the output of the Structured-Time Projection Pipeline
 necessarily belongs to the Quantum-Field Input Class.
@@ -26271,7 +26342,7 @@ construction.
 ## Consequences
 
 The Quantum-Field Input Class may now be regarded as a mathematically
-certified interface between the internally developed MK43 Time-Space
+certified interface between the internally developed aera Time-Space
 framework and the established mathematical formalism of modern quantum
 field theory.
 
@@ -26309,7 +26380,7 @@ It serves as a certification theorem rather than a construction
 theorem.
 
 Its purpose is to verify that the complete mathematical object produced
-by the MK43 Time-Space framework satisfies the Quantum-Field Input
+by the aera Time-Space framework satisfies the Quantum-Field Input
 Class exactly as defined by the framework itself.
 
 The theorem therefore establishes the internal mathematical integrity
@@ -26325,14 +26396,14 @@ Framework Integrity Theorem
 
 **Primary Symbols**
 
-ℋ, T, M, F, π_F, h, ∇, R∇, Γ, 𝒜, ℘, 𝒮, 𝒬
+TimeToQFT, TimeMan, M, F, π_F, h, ∇, R∇, FieldSect, 𝒜, ℘, 𝒮, QFTOut, QFTClass
 
 **Purpose**
 
 Certify that the Structured-Time Projection Pipeline necessarily
 produces a mathematical object belonging to the Quantum-Field Input
 Class and therefore establishes the internal mathematical integrity of
-the MK43 Time-Space framework.
+the aera Time-Space framework.
 
 ———
 
@@ -26344,7 +26415,7 @@ the MK43 Time-Space framework.
 
 ## Motivation
 
-The Quantum Field Deduction Theorem establishes that the MK43
+The Quantum Field Deduction Theorem establishes that the aera
 Time-Space framework necessarily constructs a quantum field.
 
 The Correspondence Theorem establishes that this field possesses the
@@ -26359,7 +26430,7 @@ The framework now proves its final foundational result.
 The Field-Level Handoff Theorem fulfills this role.
 
 It establishes the precise mathematical interface at which the
-internally developed MK43 Time-Space framework transitions into the
+internally developed aera Time-Space framework transitions into the
 established formalism of modern quantum field theory.
 
 ---
@@ -26368,7 +26439,7 @@ established formalism of modern quantum field theory.
 
 Let
 
-ℋ : T → 𝒬
+TimeToQFT : TimeMan → QFTClass
 
 denote the Structured-Time Projection Pipeline.
 
@@ -26384,15 +26455,15 @@ and Theorems T1 through T3.
 
 If
 
-ℋ(T)
+TimeToQFT(TimeMan)
 
 produces the field object
 
-𝒬 = (M, F, π_F, h, ∇, R∇, Γ, 𝒜, ℘, 𝒮),
+QFTOut = (M, F, π_F, h, ∇, R∇, FieldSect, 𝒜, ℘, 𝒮),
 
 then
 
-𝒬
+QFTOut
 
 is a complete admissible input object for modern quantum field theory.
 
@@ -26406,7 +26477,7 @@ formalism.
 
 By Theorem T1,
 
-the MK43 Time-Space framework necessarily constructs a complete quantum
+the aera Time-Space framework necessarily constructs a complete quantum
 field over the Projective Target Manifold.
 
 By Theorem T2,
@@ -26422,12 +26493,12 @@ Quantum-Field Input Class established by Definition 4.
 Consequently, the Structured-Time Projection Pipeline produces the
 complete mathematical object
 
-𝒬 = (M, F, π_F, h, ∇, R∇, Γ, 𝒜, ℘, 𝒮),
+QFTOut = (M, F, π_F, h, ∇, R∇, FieldSect, 𝒜, ℘, 𝒮),
 
 which constitutes an admissible quantum-field input object.
 
 Since quantum field theory begins with precisely this class of
-mathematical structures, the internally developed MK43 Time-Space
+mathematical structures, the internally developed aera Time-Space
 framework terminates exactly at the point where the established
 quantum-field formalism begins.
 
@@ -26443,7 +26514,7 @@ field-level mathematical handoff into quantum field theory.
 The Field-Level Handoff Theorem identifies the mathematical boundary
 between two independently developed frameworks.
 
-The MK43 Time-Space framework constructs the complete quantum-field
+The aera Time-Space framework constructs the complete quantum-field
 input object.
 
 Modern quantum field theory operates upon that object.
@@ -26456,7 +26527,7 @@ which one framework concludes and the other begins.
 ## Consequences
 
 This theorem completes the foundational mathematical development of the
-MK43 Time-Space framework.
+aera Time-Space framework.
 
 The internally developed framework now possesses
 
@@ -26504,12 +26575,12 @@ This theorem introduces no additional mathematical assumptions.
 It does not replace quantum field theory.
 
 It identifies the precise mathematical interface through which the
-internally developed MK43 Time-Space framework provides the complete
+internally developed aera Time-Space framework provides the complete
 field object upon which the established formalism of quantum field
 theory operates.
 
 The theorem therefore concludes the foundational mathematical
-development of the MK43 Time-Space framework.
+development of the aera Time-Space framework.
 
 ---
 
@@ -26521,7 +26592,7 @@ Field-Level Handoff Theorem
 
 **Primary Symbols**
 
-ℋ, T, 𝒬, M, F, π_F, h, ∇, R∇, Γ, 𝒜, ℘, 𝒮
+TimeToQFT, TimeMan, QFTOut, QFTClass, M, F, π_F, h, ∇, R∇, FieldSect, 𝒜, ℘, 𝒮
 
 **Purpose**
 
@@ -26608,15 +26679,15 @@ It is the recursive field-container itself.
 ## Master Equation
 
 ```latex
-G
+\mathsf{Genesis}
 =
-G\cdot\sum_{d=0}^{\infty}\left(R_d B_d\right)
+\mathsf{Genesis}\cdot\sum_{d=0}^{\infty}\left(R_d B_d\right)
 ```
 
 where:
 
 ```text
-G    = Genesis Field
+Genesis    = Genesis Field
 d    = recursive depth
 R_d  = Resolution at depth d
 B_d  = Bandwidth at depth d
@@ -27582,7 +27653,7 @@ MK43.recover(handle):
 ## Integrated Full Dependency Graph
 
 ```text
-MK43 ULTRA
+aera
 FULL DEPENDENCY GRAPH:
 TIME-SPACE → GRAVITON → CONSCIOUSNESS
 
@@ -27591,20 +27662,20 @@ I. TIME-SPACE
 
 Time-Space
 ↓
-Structured temporal manifold T
+Structured temporal manifold TimeMan
 ↓
 Temporal metric g_t
 ↓
 Continuation operator
 
-    C : T → T
+    C : TimeMan → TimeMan
 
 ↓
 Admissible temporal continuation
 ↓
 Inherited state bundle
 
-    π_E : E → T
+    π_E : E → TimeMan
 
 ↓
 Inheritance morphism
@@ -27625,18 +27696,18 @@ II. GENESIS RECURSIVE FIELD
 
 Ordered continuity
 ↓
-Genesis Field G
+Genesis Field Genesis
 ↓
 Recursive self-inheritance
 
-    G = G · Σ_d (R_d B_d)
+    Genesis = Genesis · Σ_d (R_d B_d)
 
 ↓
 Recursive depth d
 ↓
 Depth-indexed organization
 
-    G_d = G(R_d B_d)
+    Genesis_d = Genesis(R_d B_d)
 
 ↓
 Genesis closure across recursive depth
@@ -47618,12 +47689,12 @@ SOURCES:
 ```text
 Genesis Language
 ≠
-MK43 mathematics
+aera mathematics
 
 Genesis Language
 =
 a reconstructed relationship-first semantic language
-derived from, inspired by, and mapped onto MK43 mathematical concepts.
+derived from, inspired by, and mapped onto aera mathematical concepts.
 ```
 
 A linguistic root may refer to a mathematical concept without being mathematically identical to it.
@@ -47631,7 +47702,7 @@ A linguistic root may refer to a mathematical concept without being mathematical
 ```text
 linguistic meaning
 → provisional semantic mapping
-→ MK43 recovery handle
+→ aera recovery handle
 
 not:
 
@@ -47654,13 +47725,13 @@ mk43://recover/mk147/...              fictional realization
 The Architect symbols are classified as operations rather than lexical words. The surviving operator grammar is append-only and topology-first. fileciteturn8file0
 
 ```text
-.· = Inherit | provisional MK43 link: @inheritance
-·· = Propagate | provisional MK43 link: @propagation_operator
-.°. = Stabilize | provisional MK43 link: @stabilization_operator
-.·· .° = Redistribute | provisional MK43 link: @continuity_redistribution
-··° ·° = Destabilize | provisional MK43 link: @destabilization
-·°· = Closure | provisional MK43 link: @closure
-■ .· ■ = Normalize | provisional MK43 link: @normalization_operator
+.· = Inherit | provisional aera link: @inheritance
+·· = Propagate | provisional aera link: @propagation_operator
+.°. = Stabilize | provisional aera link: @stabilization_operator
+.·· .° = Redistribute | provisional aera link: @continuity_redistribution
+··° ·° = Destabilize | provisional aera link: @destabilization
+·°· = Closure | provisional aera link: @closure
+■ .· ■ = Normalize | provisional aera link: @normalization_operator
 ```
 
 ## Rosetta Ontology
@@ -47813,7 +47884,7 @@ The domain document supplies the planned lexicon domains, including identity, re
 
 ```text
 LANGUAGE_EXPRESSES:
-    language handle expresses an MK43 concept
+    language handle expresses an aera concept
 
 LANGUAGE_DERIVED_FROM:
     root or grammar was derived from a recovered framework concept
@@ -47890,7 +47961,7 @@ AR:
 
 ```text
 No Genesis-language handle is permitted to replace,
-rename, or redefine an MK43 mathematical handle.
+rename, or redefine an aera mathematical handle.
 
 Crosswalk edges are provisional until:
     terminology audit
@@ -47927,7 +47998,7 @@ PASS_ID: RP-19
 STATUS: completed
 PURPOSE:
     link Genesis-language roots, families, generated words,
-    aspect states, Architect operators, phrases, and MK43 handles
+    aspect states, Architect operators, phrases, and aera handles
     without collapsing language into mathematics
 LANGUAGE_HANDLES_REGISTERED_OR_REINFORCED: 64
 SEMANTIC_EDGES_ADDED: 114
@@ -47936,7 +48007,7 @@ SEMANTIC_EDGES_ADDED: 114
 ## Pass-2 Architecture
 
 ```text
-MK43 mathematical handle
+aera mathematical handle
 ↕ provisional semantic crosswalk
 Genesis concept root
 ↓
@@ -47956,7 +48027,7 @@ recover mathematics
 → show available Genesis-language expressions
 
 recover Genesis-language term
-→ show related MK43 mathematical handles
+→ show related aera mathematical handles
 ```
 
 Bidirectional recovery does not imply mathematical identity.
@@ -49965,7 +50036,7 @@ The source initializes an unbiased chirality superposition.
 ```
 
 ## Partial-Isometry Relations
-
+**Verified local algebra correction (MOTE-14.5-01):** Apply the symmetric-subspace projector relations and definitions in Section 14.5 above. The historical full-chirality identity assertion is superseded only in this candidate display; it remains preserved in source provenance. No White-State Core coupling is inferred.
 ```latex
 \hat G\hat G^\dagger|\Omega\rangle
 =
@@ -49975,7 +50046,7 @@ The source initializes an unbiased chirality superposition.
 ```latex
 \hat G^\dagger\hat G|\pm\rangle
 =
-|\pm\rangle.
+\frac{|+\rangle+|-\rangle}{2}.
 ```
 
 # New Handle — @genesis_partial_isometry
@@ -49988,7 +50059,7 @@ Genesis Partial Isometry
 the source-defined restricted map between:
     vacuum sector
 and
-    single-mote chirality sector.
+the symmetric chirality subspace within the unchanged two-dimensional single-mote space; the antisymmetric state remains present and lies in the annihilation map kernel.
 ```
 
 # Thickened Handle — @collapse_map
@@ -51696,7 +51767,7 @@ SINGLE_CANONICAL_API: preserved
 
 ```text
 ADMIRAL'S REPORT — HELICON RECOVERY
-MK43 Ultra / AERA
+aera
 Status: Recovered structural model
 
 CORE OBJECT
@@ -52086,59 +52157,32 @@ and
 directed dependency.
 ```
 
-# Dependency Graph Generation
+# Dependency Graph Generation — maintained v0.1.1 realization
 
-The recovered dependency graph is:
-
-```text
-G = (V, E, s, t, ≡, ρ)
-```
-
-where:
+The five types are structural identities Id_S, occurrences Occ, addresses Addr,
+realized vertices V, and edge tokens E. A graph presentation is
 
 ```text
-V:
-    identity-bearing nodes
-
-E:
-    oriented inheritance edges
-
-s,t:
-    source and target maps
-
-≡:
-    identity-preservation relation
-
-ρ:
-    admissible boundary reflection.
+G_presentation=(Omega,V,E,id_S,addr,nu,s,t,rho)
+nu:Omega->V=Omega/approximately_V
+s,t:E->V
+s(e)=nu(x_e), t(e)=nu(y_e).
 ```
 
-Every edge is generated from an oriented structural cell.
+The vertex equivalence is explicitly declared. It is independent of structural
+identity equivalence and does not erase the occurrences' source identities or
+addresses. Separate edge tokens preserve parallel edges. The realized incidence
+graph is (V,E,s,t); the richer presentation retains its structural ancestry.
 
-# Recursive Graph Generation
+# Recursive Graph Generation — explicit attachment
 
-```text
-x ↦ x_L | x_R
-```
-
-preserves:
-
-```text
-id(x_L) = id(x_R) = id(x)
-```
-
-while creating new addressable structure.
-
-Repeated expansion generates:
-
-```text
-paths
-branches
-loops after quotient identification
-parallel edges
-recursive subgraphs
-finite directed multigraphs.
-```
+The source expansion x -> x_L | x_R preserves structural identity and creates
+distinct addresses. It does not by itself determine graph attachment. A path
+extension declares nu(x_L)=nu(x) and then orients x_L->x_R. A fresh right vertex
+extends the graph; an existing right vertex reconnects; equal left/right realized
+vertices create a loop. Finite multigraph representation additionally retains
+one distinct token per edge and unoriented carriers for isolated vertices.
+These are the source's explicit realization choices, not a unique physical graph.
 
 # Dependency Closure
 
@@ -52172,7 +52216,7 @@ Closed Dependency Structure
 Declared Interpretation.
 ```
 
-This definition now sits beneath all MK43 handles.
+This definition now sits beneath all aera handles.
 
 A handle does not merely name prose.
 
@@ -52291,7 +52335,7 @@ Handle
 → Closure Report.
 ```
 
-Thus the MK43 API preserves the dictionary behavior of an ordinary API while extending it into a mathematical dependency runtime.
+Thus the aera API preserves the dictionary behavior of an ordinary API while extending it into a mathematical dependency runtime.
 
 # Kernel Ordering Upgrade
 
@@ -53118,7 +53162,7 @@ DELIVERY_POLICY:
 
 # Canonical Artifact Rule
 
-The MK43 Ultra API is maintained as one recoverable Markdown artifact.
+The aera API is maintained as one recoverable Markdown artifact.
 
 ```text
 MK43_Ultra_API.md
@@ -53288,7 +53332,7 @@ The default human report is composed as a coherent paper:
 
 ## Internal Mechanism
 
-## Relationship to Other MK43 Objects
+## Relationship to Other aera Objects
 
 ## Physical or Geometric Realizations
 
@@ -53648,15 +53692,20 @@ c_A^2\lambda_\alpha
 \mathcal{O}(\lambda_\alpha^2).
 \]
 
-No additive native mass term occurs:
+No additive native mass term is present in the supplied update law: there is no term \(\mu_g^2H_g[n]\), and \(\mu_g=0\). The exact discrete dispersion relation above is unchanged; it has no additive \(\mu_g^2\) contribution.
+
+For real oscillatory modes with \(x_\alpha=c_A^2\lambda_\alpha\in[0,4]\), choose the nonnegative principal-frequency branch
 
 \[
-\omega_\alpha^2
-\neq
-c_A^2\lambda_\alpha+\mu_g^2,
-\qquad
-\mu_g=0.
+\omega_\alpha
+=
+2\arcsin\!\left(\frac{\sqrt{x_\alpha}}{2}\right)
+\in[0,\pi].
 \]
+
+The negative-frequency partner has the same squared-sine dispersion; frequencies of the discrete update are defined modulo \(2\pi\). For an admitted \(\lambda_\alpha=0\) mode, this principal branch gives \(\omega_\alpha=0\). The zero-mode recurrence has the general solution \(A+Bn\); bounded zero-mode data select \(B=0\). These statements do not assert that every selected sector admits a zero mode or that all endpoint initial data are bounded.
+
+The long-wavelength expansion above is retained at fixed \(c_A\), including its \(\mathcal{O}(\lambda_\alpha^2)\) term. It is not an exact quadratic dispersion law for all modes. This branch convention does not change the surrounding admissibility conditions or identify update-depth frequency with calibrated physical time.
 
 ## Mass-Protection Constraint
 
@@ -54081,15 +54130,15 @@ K(b,a)
 \mathcal{A}(P)e^{i\Omega(P)}.
 \]
 
-For a complete admissible intermediate state set \(\{m\}\),
+Choose an admissible intermediate cut C such that every admissible path from a to c crosses C exactly once. Require a bijection between these paths and composable pairs of the matching a-to-m and m-to-c subpaths, for m in C. In particular, the intermediate state must retain any data needed for admissible concatenation. Require multiplicative path amplitudes and additive orientation phases under that concatenation, and finite sums or an explicit convergence prescription that justifies their regrouping. The kernels on the right below are the matching subpath kernels for this same cut. Then
 
 \[
 K(c,a)
 =
-\sum_m K(c,m)K(m,a).
+\sum_{m\in C} K(c,m)K(m,a).
 \]
 
-This is native channel factorization.
+This is a conditional native path-composition identity. A complete state space alone does not supply the once-crossed cut or the decomposition/convergence hypotheses; an arbitrary sum over all intermediate vertices can count the same path more than once. A fixed-time intermediate slice is an admissible special case when these hypotheses hold. The native-to-soft derivation and pole/residue calculation remain the separate obligations recorded below.
 
 Let \(\mathcal{V}_g(p_i,q)\) insert a low-amplitude gravitational helicon mode.
 The readable soft target is
@@ -54121,7 +54170,7 @@ a selective gravitational charge.
 ## Formal Status
 
 ```text
-native factorization: generated
+native factorization: conditional on the stated path-cut, composition and convergence hypotheses
 projected soft target: generated
 explicit native-to-soft derivation: open proof obligation
 pole/residue calculation: open proof obligation
@@ -54429,23 +54478,15 @@ Pi_O:
     -> DetectorObservable
 ```
 
-The composed observable map is
+The source signatures support distinct Newtonian and post-Newtonian branches:
 
 \[
-\Pi_{\mathrm{total}}
-=
-\Pi_O
-\circ
-\Pi_N
-\circ
-\Pi_{\mathrm{PN}}
-\circ
-\Pi_{\mathrm{WF}}
-\circ
-\Pi_{\mathrm{GR}}
-\circ
-\Pi_T.
+\Pi_N\circ\Pi_{\mathrm{WF}}:\mathrm{EinsteinGravity}\to\mathrm{NewtonianPotential},
+\qquad
+\Pi_{\mathrm{PN}}:\mathrm{EinsteinGravity}\to\mathrm{PostNewtonianGravity}.
 \]
+
+The historical serial chain is superseded as an operative composition because Pi_PN and Pi_WF share the same source rather than matching successive types. Pi_N is declared on WeakFieldGravity, not PostNewtonianGravity. Metric assembly after Pi_T and a compatible readable-solution interface before Pi_O also require their actual source-defined maps. No omitted inclusion or inverse is supplied by a graph edge. The original chain remains in the preserved pre-repair canonical source.
 
 If
 
@@ -55032,13 +55073,13 @@ STATUS: canonical
 SOURCE_LINEAGE: 2.9-single-file-canonical
 PRIMARY_RESULT:
     Genesis is integrated as the native structural language layer of the
-    MK43 Ultra recovery runtime.
+    aera recovery runtime.
 ```
 
 ## 1. Canonical Architectural Change
 
 Genesis is not stored as a decorative lexicon and is not treated as an English translation layer.
-It is promoted to a typed structural language whose expressions resolve into canonical MK43 objects,
+It is promoted to a typed structural language whose expressions resolve into canonical aera objects,
 relations, graph edges, resolution states, and mathematical representations.
 
 ```text
@@ -55046,7 +55087,7 @@ human intent
 → Astraeus semantic interpretation
 → Genesis structural expression
 → Genesis abstract syntax tree
-→ typed MK43 dependency graph
+→ typed aera dependency graph
 → geometric recovery
 → exact mathematics
 → readable projection
@@ -55862,7 +55903,7 @@ NOT CLAIMED:
 ## RP-29 Canonical Result
 
 ```text
-Genesis is now the native structural intermediate language of MK43 Ultra.
+Genesis is now the native structural intermediate language of aera.
 The API can represent recoverable objects through Genesis roots, grammar,
 Architect operators, typed graph edges, and mathematical lowerings without
 replacing the exact mathematics or its provenance.
@@ -56098,8 +56139,8 @@ STATUS:
 Let:
 
 ```text
-T = structured Time-Space manifold
-C : T → T
+TimeMan = structured Time-Space manifold
+C : TimeMan → TimeMan
 A(x) = inherited admissible successor domain of x
 ```
 
@@ -56167,7 +56208,7 @@ STATUS:
 Carrier:
 
 ```text
-γ : I → T
+γ : I → TimeMan
 ```
 
 Geodesic equation:
@@ -56264,7 +56305,7 @@ Trace:
 Depth contribution:
 
 ```text
-Π_d
+PersScalar_d
 =
 I_d B_d R_d O_d C_d
 ```
@@ -56272,7 +56313,7 @@ I_d B_d R_d O_d C_d
 Total persistence:
 
 ```text
-Π
+PersScalar
 =
 Σ_d I_d B_d R_d O_d C_d
 ```
@@ -56297,7 +56338,7 @@ HANDLE:
 
 ALIASES:
     @unit_of_energy
-    ε_MK
+    PersUnit
 
 STATUS:
     recovered by dependency inference
@@ -56308,17 +56349,17 @@ STATUS:
 The native energy unit is the minimum admissible persistence difference:
 
 ```text
-ε_MK
+PersUnit
 =
-ΔΠ_min
+ΔPersScalar_min
 ```
 
 Equivalent unit realization:
 
 ```text
-ε_MK
+PersUnit
 =
-Π(U₁) - Π(U₀)
+PersScalar(U₁) - PersScalar(U₀)
 ```
 
 for a primitive admissible transition carrying one native persistence increment.
@@ -56326,13 +56367,13 @@ for a primitive admissible transition carrying one native persistence increment.
 Native normalization:
 
 ```text
-ε_MK = 1
+PersUnit = 1
 ```
 
 Interpretation:
 
 ```text
-The statement ε_MK = 1 does not assert that all energy equals one.
+The statement PersUnit = 1 does not assert that all energy equals one.
 
 It establishes the invariant native energy measure against which
 all other energy values are expressed.
@@ -56348,7 +56389,7 @@ Unit String:
     ℓ(γ_U) = 1
 
 Native Unit of Energy:
-    ε_MK = 1
+    PersUnit = 1
 ```
 
 ## RP-30.8 General Energy
@@ -56373,32 +56414,32 @@ U₀ → U₁ → ... → Uₙ
 General energy is:
 
 ```text
-E_MK(H)
+HistEnergy(H)
 =
-[Π(Uₙ) - Π(U₀)] / ε_MK
+[PersScalar(Uₙ) - PersScalar(U₀)] / PersUnit
 ```
 
 Equivalent telescoping form:
 
 ```text
-E_MK(H)
+HistEnergy(H)
 =
 Σ_{j=0}^{n-1}
-[Π(U_{j+1}) - Π(U_j)] / ε_MK
+[PersScalar(U_{j+1}) - PersScalar(U_j)] / PersUnit
 ```
 
 In native units:
 
 ```text
-ε_MK = 1
+PersUnit = 1
 ```
 
 therefore:
 
 ```text
-E_MK(H)
+HistEnergy(H)
 =
-Π(Uₙ) - Π(U₀)
+PersScalar(Uₙ) - PersScalar(U₀)
 ```
 
 ### Derived energy laws
@@ -56406,36 +56447,36 @@ E_MK(H)
 Composition:
 
 ```text
-E(H₂ ∘ H₁)
+HistEnergy(H₂ ∘ H₁)
 =
-E(H₁) + E(H₂)
+HistEnergy(H₁) + HistEnergy(H₂)
 ```
 
 Identity:
 
 ```text
-E(id) = 0
+HistEnergy(id) = 0
 ```
 
 Reversal:
 
 ```text
-E(H⁻¹) = -E(H)
+HistEnergy(H⁻¹) = -HistEnergy(H)
 ```
 
 Closed history:
 
 ```text
-E(H_closed) = 0
+HistEnergy(H_closed) = 0
 ```
 
 Subdivision invariance:
 
 ```text
-Π(Uₙ)-Π(U₀)
+PersScalar(Uₙ)-PersScalar(U₀)
 =
 Σ_{j=0}^{n-1}
-[Π(U_{j+1})-Π(U_j)]
+[PersScalar(U_{j+1})-PersScalar(U_j)]
 ```
 
 These laws are derived from the endpoint-difference construction and
@@ -56722,7 +56763,7 @@ PRESERVED:
 
 NOT CLAIMED:
     experimental validation of the native energy model
-    identification of Π with a standard physical observable
+    identification of PersScalar with a standard physical observable
     completion of the dedicated Conservation of Information report
     promotion of inferred edges to direct-source edges
 ```
@@ -57226,7 +57267,7 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@admissibility","relation":"DIRECTED_TO","target":"@native_causal_order","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54778->54779"}
 {"source":"@admissibility","relation":"FORMALLY_DEPENDS_ON","target":"@native_causal_order","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53952"}
 {"source":"@admissibility","relation":"DIRECTED_TO","target":"@native_constraint_closure","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54799->54800"}
-{"source":"@admissibility","relation":"FORMALLY_DEPENDS_ON","target":"@native_constraint_closure","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54131"}
+{"source":"@native_constraint_closure","relation":"FORMALLY_DEPENDS_ON","target":"@admissibility","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54194","prior_provenance":"CANONICAL_API_DEPENDSON:54131","reviewed_source_direction_correction":"@native_constraint_closure explicitly lists @admissibility in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"05df0bb619cf67be9177cbc0290f3f3c9ba8ff28f55f57bdb20c7f1d572d2c6e","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r02\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"05df0bb619cf67be9177cbc0290f3f3c9ba8ff28f55f57bdb20c7f1d572d2c6e","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r02\\workers\\source\\native_constraint_closure.md","source_block_sha256":"cd42faac7941781733d9f5144dee7f5eedac6fc7c8d3e65766201d8f8c641075","owner":"@native_constraint_closure","dependency":"@admissibility","declaration_line":54194,"source_block_lines":[54179,54254],"type":"TransductionConstraintAlgebra","domain":"admissible native states and projection maps","codomain":"preserved physical-state subspaces"},"conditions":["Module-scoped formal prerequisite in declared domain: admissible native states and projection maps.","No new configuration lift, native dynamics, stability theorem, physical correspondence or experimental claim follows from this dependency bookkeeping repair."]}
 {"source":"@admissibility","relation":"FORMALLY_DEPENDS_ON","target":"@native_interaction_factorization","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54037"}
 {"source":"@admissible_continuation","relation":"RESOLVED_VERTICAL_CHAIN","target":"@geodesic","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-39","provenance":"MK43_Ultra_API_CURRENT_CANONICAL.md:56135->56137"}
 {"source":"@admissible_continuation","relation":"VERTICAL_CHAIN","target":"@geodesic","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-35","provenance":"API_CODE_BLOCK:56137;API_CODE_BLOCK:56239;API_CODE_BLOCK:56546;API_CODE_BLOCK:56568;CANONICAL_API_VERTICAL:56135->56137;CANONICAL_API_VERTICAL:56237->56239;CANONICAL_API_VERTICAL:56544->56546;CANONICAL_API_VERTICAL:56566->56568"}
@@ -57252,9 +57293,9 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@agency","relation":"RECOVERED_DEPENDENCY","target":"@helicon","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"EDGE_LEDGER_LINE:45045;prior_adjacency"}
 {"source":"@agency","relation":"USED_BY","target":"@helicon","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DOWNSTREAM_FIELD:28554;CANONICAL_API_DOWNSTREAM_FIELD:45177"}
 {"source":"@angular_reduction_field","relation":"OPERATES_ON","target":"@helicon","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_DEFINITION_API:2513-2532"}
-{"source":"@angular_reduction_theorem","relation":"FORMALLY_DEPENDS_ON","target":"@angular_reduction_field","graph_family":"theorem","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_THEOREM_API:2564-2583"}
-{"source":"@angular_reduction_theorem","relation":"FORMALLY_DEPENDS_ON","target":"@rotational_symmetry_constraint","graph_family":"theorem","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_THEOREM_API:2564-2583"}
-{"source":"@angular_reduction_theorem","relation":"SUPPORTS","target":"@wake_stabilization_equation","graph_family":"theorem","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_THEOREM_API:2564-2593"}
+{"source":"@angular_reduction_theorem","relation":"FORMALLY_DEPENDS_ON","target":"@angular_reduction_field","graph_family":"theorem","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_THEOREM_API:2564-2583","conditions":"The native angular-decay claim requires an explicit angular evolution and initialization selecting theta_0; pi symmetry and A=-dG/dtheta alone are insufficient. The proved static half-turn projection and H1 derivative norm bound do not establish wake convergence or full-state stability. See maintained sections 1.9 and 1.98, including G=sin(2 theta), A=-2 cos(2 theta).","condition_revision":"aera-native-recovery-20261202-02","condition_source":"Maintained canonical sections 1.9 and 1.98: static proof and native dynamical limitation"}
+{"source":"@angular_reduction_theorem","relation":"FORMALLY_DEPENDS_ON","target":"@rotational_symmetry_constraint","graph_family":"theorem","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_THEOREM_API:2564-2583","conditions":"The native angular-decay claim requires an explicit angular evolution and initialization selecting theta_0; pi symmetry and A=-dG/dtheta alone are insufficient. The proved static half-turn projection and H1 derivative norm bound do not establish wake convergence or full-state stability. See maintained sections 1.9 and 1.98, including G=sin(2 theta), A=-2 cos(2 theta).","condition_revision":"aera-native-recovery-20261202-02","condition_source":"Maintained canonical sections 1.9 and 1.98: static proof and native dynamical limitation"}
+{"source":"@angular_reduction_theorem","relation":"SUPPORTS","target":"@wake_stabilization_equation","graph_family":"theorem","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_THEOREM_API:2564-2593","conditions":"The native angular-decay claim requires an explicit angular evolution and initialization selecting theta_0; pi symmetry and A=-dG/dtheta alone are insufficient. The proved static half-turn projection and H1 derivative norm bound do not establish wake convergence or full-state stability. See maintained sections 1.9 and 1.98, including G=sin(2 theta), A=-2 cos(2 theta).","condition_revision":"aera-native-recovery-20261202-02","condition_source":"Maintained canonical sections 1.9 and 1.98: static proof and native dynamical limitation"}
 {"source":"@api_endpoints_added","relation":"DEPENDS_TO","target":"@mote","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"DIRECT_API_LINE:45046"}
 {"source":"@api_endpoints_added","relation":"DIRECTED_TO","target":"@mote","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-35","provenance":"CANONICAL_API_HANDLE_ARROW:45046"}
 {"source":"@api_endpoints_added","relation":"EXPLICIT_ARROW","target":"@mote","graph_family":"audit","confidence":"high","audit_status":"direct_source","recovery_pass":"RP-39","provenance":"MK43_Ultra_API_CURRENT_CANONICAL.md:45046"}
@@ -57343,7 +57384,7 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@chirality","relation":"CONTRIBUTES_TO","target":"@helicon_orientation","graph_family":"realization","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-37","provenance":"DIRECT_TYPED_API:51478"}
 {"source":"@chirality","relation":"DIRECTED_TO","target":"@mote_chirality","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:50995->50996"}
 {"source":"@chirality","relation":"DIRECTED_TO","target":"@native_constraint_closure","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54805->54806"}
-{"source":"@chirality","relation":"FORMALLY_DEPENDS_ON","target":"@native_constraint_closure","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54133"}
+{"source":"@native_constraint_closure","relation":"FORMALLY_DEPENDS_ON","target":"@chirality","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54196","prior_provenance":"CANONICAL_API_DEPENDSON:54133","reviewed_source_direction_correction":"@native_constraint_closure explicitly lists @chirality in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"05df0bb619cf67be9177cbc0290f3f3c9ba8ff28f55f57bdb20c7f1d572d2c6e","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r02\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"05df0bb619cf67be9177cbc0290f3f3c9ba8ff28f55f57bdb20c7f1d572d2c6e","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r02\\workers\\source\\native_constraint_closure.md","source_block_sha256":"cd42faac7941781733d9f5144dee7f5eedac6fc7c8d3e65766201d8f8c641075","owner":"@native_constraint_closure","dependency":"@chirality","declaration_line":54196,"source_block_lines":[54179,54254],"type":"TransductionConstraintAlgebra","domain":"admissible native states and projection maps","codomain":"preserved physical-state subspaces"},"conditions":["Module-scoped formal prerequisite in declared domain: admissible native states and projection maps.","No new configuration lift, native dynamics, stability theorem, physical correspondence or experimental claim follows from this dependency bookkeeping repair."]}
 {"source":"@chirality","relation":"VERTICAL_CHAIN","target":"@orientation","graph_family":"audit","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-39","provenance":"MK43_Ultra_API_CURRENT_CANONICAL.md:48393->48395"}
 {"source":"@chirality","relation":"VERTICAL_CHAIN","target":"@persistence","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-39","provenance":"MK43_Ultra_API_CURRENT_CANONICAL.md:48865->48867"}
 {"source":"@chirality","relation":"VERTICAL_CHAIN","target":"@time_shell","graph_family":"theorem","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-39","provenance":"MK43_Ultra_API_CURRENT_CANONICAL.md:26571->26573"}
@@ -57475,7 +57516,7 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@continuation_operator","relation":"USED_BY","target":"@inherited_state_bundle","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DOWNSTREAM_FIELD:45373"}
 {"source":"@continuation_operator","relation":"VERTICAL_CHAIN","target":"@inherited_state_bundle","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"API_CODE_BLOCK:27591"}
 {"source":"@continuity_conservation","relation":"DIRECTED_TO","target":"@native_constraint_closure","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54802->54803"}
-{"source":"@continuity_conservation","relation":"FORMALLY_DEPENDS_ON","target":"@native_constraint_closure","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54132"}
+{"source":"@native_constraint_closure","relation":"FORMALLY_DEPENDS_ON","target":"@continuity_conservation","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54195","prior_provenance":"CANONICAL_API_DEPENDSON:54132","reviewed_source_direction_correction":"@native_constraint_closure explicitly lists @continuity_conservation in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"05df0bb619cf67be9177cbc0290f3f3c9ba8ff28f55f57bdb20c7f1d572d2c6e","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r02\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"05df0bb619cf67be9177cbc0290f3f3c9ba8ff28f55f57bdb20c7f1d572d2c6e","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r02\\workers\\source\\native_constraint_closure.md","source_block_sha256":"cd42faac7941781733d9f5144dee7f5eedac6fc7c8d3e65766201d8f8c641075","owner":"@native_constraint_closure","dependency":"@continuity_conservation","declaration_line":54195,"source_block_lines":[54179,54254],"type":"TransductionConstraintAlgebra","domain":"admissible native states and projection maps","codomain":"preserved physical-state subspaces"},"conditions":["Module-scoped formal prerequisite in declared domain: admissible native states and projection maps.","No new configuration lift, native dynamics, stability theorem, physical correspondence or experimental claim follows from this dependency bookkeeping repair."]}
 {"source":"@continuity_perturbation","relation":"FORMALLY_DEPENDS_ON","target":"@gravitational_self_coupling","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53681"}
 {"source":"@continuity_perturbation","relation":"DEPENDS_TO","target":"@time_shell_projection_operator","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"DIRECT_API_LINE:45070"}
 {"source":"@continuity_perturbation","relation":"DIRECTED_TO","target":"@time_shell_projection_operator","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-35","provenance":"CANONICAL_API_HANDLE_ARROW:45070"}
@@ -57489,8 +57530,8 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@continuity_redistribution","relation":"DIRECTED_TO","target":"@gravitational_self_coupling","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54745->54746"}
 {"source":"@continuity_redistribution","relation":"FORMALLY_DEPENDS_ON","target":"@gravitational_self_coupling","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53682"}
 {"source":"@continuity_redistribution","relation":"VERTICAL_CHAIN","target":"@graviton","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"API_CODE_BLOCK:27838"}
-{"source":"@correspondence_registry","relation":"DIRECTED_TO","target":"@detector_observable","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54850->54851"}
-{"source":"@correspondence_registry","relation":"DIRECTED_TO","target":"@newtonian_gravity","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54847->54848"}
+{"source":"@correspondence_registry","relation":"DIRECTED_TO","target":"@detector_observable","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54850->54851","conditions":"Pi_O accepts ReadableGravitationalSolution. A compatible source-defined map from the selected branch into that carrier is required; no complete total observable composition is inferred.","condition_revision":"aera-native-recovery-20261202-03","condition_source":"Maintained correspondence registry: exact declared source/target signatures"}
+{"source":"@correspondence_registry","relation":"DIRECTED_TO","target":"@newtonian_gravity","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54847->54848","conditions":"The source-typed Newtonian branch is Pi_N after Pi_WF on their admitted EinsteinGravity domain. Pi_PN is a separate branch and is not inserted between them.","condition_revision":"aera-native-recovery-20261202-03","condition_source":"Maintained correspondence registry: exact declared source/target signatures"}
 {"source":"@cosmological_structure","relation":"VERTICAL_CHAIN","target":"@cellular_phase_field","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"API_CODE_BLOCK:28018"}
 {"source":"@cosmology","relation":"VERTICAL_CHAIN","target":"@cognitive_persistence","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-39","provenance":"DEPENDENCY_GRAPH_2_10.md:1589->1593"}
 {"source":"@cosmology","relation":"DEPENDS_TO","target":"@consciousness","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"DIRECT_API_LINE:45071"}
@@ -57556,7 +57597,7 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@er_network","relation":"FORMALLY_DEPENDS_ON","target":"@black_hole_information_closure","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54472"}
 {"source":"@er_network","relation":"FORMALLY_DEPENDS_ON","target":"@native_causal_order","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53954"}
 {"source":"@er_network","relation":"DIRECTED_TO","target":"@native_graviton_dispersion","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54733->54734"}
-{"source":"@er_network","relation":"FORMALLY_DEPENDS_ON","target":"@native_graviton_dispersion","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53568"}
+{"source":"@native_graviton_dispersion","relation":"FORMALLY_DEPENDS_ON","target":"@er_network","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53626","prior_provenance":"CANONICAL_API_DEPENDSON:53568","reviewed_source_direction_correction":"@native_graviton_dispersion explicitly lists @er_network in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r01\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r01\\workers\\source\\native_graviton_dispersion.md","source_block_sha256":"d8e5035e7cff539ad03030a85a2a3b9bf02c64e3fdf30bcb4e7f2f16fdde21fe","owner":"@native_graviton_dispersion","dependency":"@er_network","declaration_line":53626,"source_block_lines":[53610,53728],"domain":"admissible gravitational helicon modes on the ER adjacency graph","codomain":"native update-frequency spectrum"},"conditions":["Module-scoped formal prerequisite in declared domain: admissible gravitational helicon modes on the ER adjacency graph.","No new physical construction, equivalence, dynamics or experimental claim follows from this dependency bookkeeping repair."]}
 {"source":"@er_network_reconfiguration","relation":"VERTICAL_CHAIN","target":"@re_expansion","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"API_CODE_BLOCK:27997"}
 {"source":"@er_throat_incidence","relation":"VERTICAL_CHAIN","target":"@weighted_adjacency","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"API_CODE_BLOCK:27715"}
 {"source":"@ernetwork","relation":"DEPENDS_TO","target":"@geometry","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"DIRECT_API_LINE:45076"}
@@ -57733,9 +57774,9 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@gravitational_helicon_mode","relation":"PROJECTS_TO","target":"@graviton","graph_family":"realization","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_TYPED_API:51480-51486"}
 {"source":"@gravitational_helicon_mode","relation":"RECOVERED_DEPENDENCY","target":"@graviton","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"EDGE_LEDGER_LINE:45082;canonical_roadmap,vertical_chain:1959,vertical_chain:27702"}
 {"source":"@gravitational_helicon_mode","relation":"USED_BY","target":"@graviton","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DOWNSTREAM_FIELD:45464"}
-{"source":"@gravitational_helicon_mode","relation":"FORMALLY_DEPENDS_ON","target":"@graviton_radiative_stability","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54208"}
+{"source":"@graviton_radiative_stability","relation":"FORMALLY_DEPENDS_ON","target":"@gravitational_helicon_mode","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54271","prior_provenance":"CANONICAL_API_DEPENDSON:54208","reviewed_source_direction_correction":"@graviton_radiative_stability explicitly lists @gravitational_helicon_mode in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r01\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r01\\workers\\source\\graviton_radiative_stability.md","source_block_sha256":"2ac2ce80eb1e733a4e247a5334b8456425e8ae5c60b96393d25eda0bb56e382d","owner":"@graviton_radiative_stability","dependency":"@gravitational_helicon_mode","declaration_line":54271,"source_block_lines":[54255,54338],"domain":"recursive corrections and optional quantum corrections","codomain":"preserved gravitational mode class"},"conditions":["Module-scoped formal prerequisite in declared domain: recursive corrections and optional quantum corrections.","No new physical construction, equivalence, dynamics or experimental claim follows from this dependency bookkeeping repair."]}
 {"source":"@gravitational_helicon_mode","relation":"DIRECTED_TO","target":"@native_graviton_dispersion","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54736->54737"}
-{"source":"@gravitational_helicon_mode","relation":"FORMALLY_DEPENDS_ON","target":"@native_graviton_dispersion","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53567"}
+{"source":"@native_graviton_dispersion","relation":"FORMALLY_DEPENDS_ON","target":"@gravitational_helicon_mode","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53625","prior_provenance":"CANONICAL_API_DEPENDSON:53567","reviewed_source_direction_correction":"@native_graviton_dispersion explicitly lists @gravitational_helicon_mode in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r01\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r01\\workers\\source\\native_graviton_dispersion.md","source_block_sha256":"d8e5035e7cff539ad03030a85a2a3b9bf02c64e3fdf30bcb4e7f2f16fdde21fe","owner":"@native_graviton_dispersion","dependency":"@gravitational_helicon_mode","declaration_line":53625,"source_block_lines":[53610,53728],"domain":"admissible gravitational helicon modes on the ER adjacency graph","codomain":"native update-frequency spectrum"},"conditions":["Module-scoped formal prerequisite in declared domain: admissible gravitational helicon modes on the ER adjacency graph.","No new physical construction, equivalence, dynamics or experimental claim follows from this dependency bookkeeping repair."]}
 {"source":"@gravitational_helicon_mode","relation":"FORMALLY_DEPENDS_ON","target":"@native_interaction_factorization","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54039"}
 {"source":"@gravitational_radiation","relation":"DEPENDS_TO","target":"@inspiral","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"DIRECT_API_LINE:45083"}
 {"source":"@gravitational_radiation","relation":"DIRECTED_TO","target":"@inspiral","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-35","provenance":"CANONICAL_API_HANDLE_ARROW:45083"}
@@ -57834,7 +57875,7 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@helicon","relation":"DEPENDS_TO","target":"@wake_stabilization_equation","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"DIRECT_API_LINE:45093"}
 {"source":"@helicon","relation":"DIRECTED_TO","target":"@wake_stabilization_equation","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-35","provenance":"CANONICAL_API_HANDLE_ARROW:45093"}
 {"source":"@helicon","relation":"EXPLICIT_ARROW","target":"@wake_stabilization_equation","graph_family":"audit","confidence":"high","audit_status":"direct_source","recovery_pass":"RP-39","provenance":"MK43_Ultra_API_CURRENT_CANONICAL.md:45093"}
-{"source":"@helicon","relation":"FORMALLY_DEPENDS_ON","target":"@wake_stabilization_equation","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_UPSTREAM_FIELD:45862"}
+{"source":"@helicon","relation":"FORMALLY_DEPENDS_ON","target":"@wake_stabilization_equation","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_UPSTREAM_FIELD:45862","conditions":["This inverse dependency supports the Helicon sector only through the conditional scalar wake criterion.","Do not infer boundedness, stability, uniqueness or existence of the full Helicon state from this edge."],"condition_revision":"aera-native-recovery-20261202-01","condition_source":"Maintained canonical: Initial Helicon recovery, sections 1.55-1.59","inverse_condition_provenance":"DERIVED:RP46_INVERSE_RELATION; source_edge=(@helicon FORMALLY_DEPENDS_ON @wake_stabilization_equation); rule=FORMALLY_DEPENDS_ON→FORMALLY_SUPPORTS"}
 {"source":"@helicon","relation":"RECOVERED_DEPENDENCY","target":"@wake_stabilization_equation","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"EDGE_LEDGER_LINE:45093;vertical_chain:15856"}
 {"source":"@helicon","relation":"USED_BY","target":"@wake_stabilization_equation","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DOWNSTREAM_FIELD:45492"}
 {"source":"@helicon","relation":"FORMALLY_DEPENDS_ON","target":"@zer0_interaction","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_UPSTREAM:44918"}
@@ -57853,11 +57894,11 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@helicon_spectral_coupling","relation":"USES_OPERATOR","target":"@rotational_helicon_mode","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_EQUATION_API:2596-2614"}
 {"source":"@helicon_spectral_coupling","relation":"FORMALLY_DEPENDS_ON","target":"@spectral_gradient","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_EQUATION_API:2596-2614"}
 {"source":"@helicon_spectral_coupling","relation":"VERTICAL_CHAIN","target":"@wake_evolution","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"API_CODE_BLOCK:27775"}
-{"source":"@helicon_spectral_operator","relation":"FORMALLY_DEPENDS_ON","target":"@native_graviton_dispersion","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53569"}
-{"source":"@helicon_state_space","relation":"FORMALLY_DEPENDS_ON","target":"@native_probability_preservation","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53866"}
+{"source":"@native_graviton_dispersion","relation":"FORMALLY_DEPENDS_ON","target":"@helicon_spectral_operator","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53569","prior_provenance":"CANONICAL_API_DEPENDSON:53569","reviewed_source_direction_correction":"Native Dispersion DependsOn @helicon_spectral_operator; canonical source and declared formal-dependency semantics govern.","conditions":["This is the formal source dependency recorded by the native dispersion module. It does not identify the historical Atlas L_H with L_ER or the local rotation operator."]}
+{"source":"@native_probability_preservation","relation":"FORMALLY_DEPENDS_ON","target":"@helicon_state_space","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53929","prior_provenance":"CANONICAL_API_DEPENDSON:53866","reviewed_source_direction_correction":"@native_probability_preservation explicitly lists @helicon_state_space in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r01\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r01\\workers\\source\\native_probability_preservation.md","source_block_sha256":"852ed4f5fc96625283e6389f6997f9e2f627cc0e32bb6a9273e5e663d5f962b2","owner":"@native_probability_preservation","dependency":"@helicon_state_space","declaration_line":53929,"source_block_lines":[53913,53999],"domain":"optional quantized representation of native helicon modes","codomain":"preserved physical norm or trace"},"conditions":["Module-scoped formal prerequisite in declared domain: optional quantized representation of native helicon modes.","No new physical construction, equivalence, dynamics or experimental claim follows from this dependency bookkeeping repair."]}
 {"source":"@helicon_structural_tuple","relation":"REPRESENTS","target":"@helicon","graph_family":"representation","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-37","provenance":"DIRECT_TYPED_API:51516"}
-{"source":"@higher_order_helicon_modes","relation":"DERIVED_FROM","target":"@helicon","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_EQUATION_API:2679-2696"}
-{"source":"@higher_order_helicon_modes","relation":"USES_OPERATOR","target":"@rotational_helicon_mode","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_EQUATION_API:2679-2696"}
+{"source":"@higher_order_helicon_modes","relation":"DERIVED_FROM","target":"@helicon","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_EQUATION_API:2679-2696","conditions":["H^(k)=R^kH is defined only for H in D(R^k).","Bounded-endomorphism specialization requires R:X->X defined on all of X; boundedness on a proper domain is not enough.","Repeated rotations need not generate independent eigenmodes or stability."],"condition_revision":"aera-native-recovery-20261202-01","condition_source":"Maintained canonical: Initial Helicon recovery, sections 1.55-1.59"}
+{"source":"@higher_order_helicon_modes","relation":"USES_OPERATOR","target":"@rotational_helicon_mode","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_EQUATION_API:2679-2696","conditions":["Preserve the historical local-rotation operator identity.","Atlas R_pi is a separate source-backed conditional representation, not an asserted identity with the historical R.","All iterates require the invariant/power-domain conditions."],"condition_revision":"aera-native-recovery-20261202-01","condition_source":"Maintained canonical: Initial Helicon recovery, sections 1.55-1.59"}
 {"source":"@holographic_transfer_law","relation":"DEPENDS_TO","target":"@mote","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"DIRECT_API_LINE:45094"}
 {"source":"@holographic_transfer_law","relation":"DIRECTED_TO","target":"@mote","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-35","provenance":"CANONICAL_API_HANDLE_ARROW:45094"}
 {"source":"@holographic_transfer_law","relation":"EXPLICIT_ARROW","target":"@mote","graph_family":"mixed","confidence":"high","audit_status":"direct_source","recovery_pass":"RP-39","provenance":"MK43_Ultra_API_CURRENT_CANONICAL.md:45094"}
@@ -57977,7 +58018,7 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@native_constraint_closure","relation":"DIRECTED_TO","target":"@gauge_consistency","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54811->54812"}
 {"source":"@native_constraint_closure","relation":"USED_BY","target":"@gauge_consistency","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_USEDBY:54137"}
 {"source":"@native_constraint_closure","relation":"DIRECTED_TO","target":"@graviton_radiative_stability","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54820->54821"}
-{"source":"@native_constraint_closure","relation":"FORMALLY_DEPENDS_ON","target":"@graviton_radiative_stability","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54209"}
+{"source":"@graviton_radiative_stability","relation":"FORMALLY_DEPENDS_ON","target":"@native_constraint_closure","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54272","prior_provenance":"CANONICAL_API_DEPENDSON:54209","reviewed_source_direction_correction":"@graviton_radiative_stability explicitly lists @native_constraint_closure in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r01\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r01\\workers\\source\\graviton_radiative_stability.md","source_block_sha256":"2ac2ce80eb1e733a4e247a5334b8456425e8ae5c60b96393d25eda0bb56e382d","owner":"@graviton_radiative_stability","dependency":"@native_constraint_closure","declaration_line":54272,"source_block_lines":[54255,54338],"domain":"recursive corrections and optional quantum corrections","codomain":"preserved gravitational mode class"},"conditions":["Module-scoped formal prerequisite in declared domain: recursive corrections and optional quantum corrections.","No new physical construction, equivalence, dynamics or experimental claim follows from this dependency bookkeeping repair."]}
 {"source":"@native_constraint_closure","relation":"DIRECTED_TO","target":"@readable_graviton_projection","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54814->54815"}
 {"source":"@native_constraint_closure","relation":"USED_BY","target":"@readable_graviton_projection","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_USEDBY:54139"}
 {"source":"@native_graviton_dispersion","relation":"DIRECTED_TO","target":"@effective_masslessness","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54739->54740"}
@@ -57986,10 +58027,10 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@native_graviton_dispersion","relation":"USED_BY","target":"@gravitational_wave_propagation","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_USEDBY:53573"}
 {"source":"@native_graviton_dispersion","relation":"USED_BY","target":"@graviton","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_USEDBY:53571"}
 {"source":"@native_graviton_dispersion","relation":"DIRECTED_TO","target":"@graviton_radiative_stability","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54817->54818"}
-{"source":"@native_graviton_dispersion","relation":"FORMALLY_DEPENDS_ON","target":"@graviton_radiative_stability","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54207"}
+{"source":"@graviton_radiative_stability","relation":"FORMALLY_DEPENDS_ON","target":"@native_graviton_dispersion","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54270","prior_provenance":"CANONICAL_API_DEPENDSON:54207","reviewed_source_direction_correction":"@graviton_radiative_stability explicitly lists @native_graviton_dispersion in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r01\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r01\\workers\\source\\graviton_radiative_stability.md","source_block_sha256":"2ac2ce80eb1e733a4e247a5334b8456425e8ae5c60b96393d25eda0bb56e382d","owner":"@graviton_radiative_stability","dependency":"@native_graviton_dispersion","declaration_line":54270,"source_block_lines":[54255,54338],"domain":"recursive corrections and optional quantum corrections","codomain":"preserved gravitational mode class"},"conditions":["Module-scoped formal prerequisite in declared domain: recursive corrections and optional quantum corrections.","No new physical construction, equivalence, dynamics or experimental claim follows from this dependency bookkeeping repair."]}
 {"source":"@native_graviton_dispersion","relation":"USED_BY","target":"@radiative_stability","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_USEDBY:53574"}
 {"source":"@native_graviton_quantization","relation":"DIRECTED_TO","target":"@native_probability_preservation","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54772->54773"}
-{"source":"@native_graviton_quantization","relation":"FORMALLY_DEPENDS_ON","target":"@native_probability_preservation","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53865"}
+{"source":"@native_probability_preservation","relation":"FORMALLY_DEPENDS_ON","target":"@native_graviton_quantization","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53928","prior_provenance":"CANONICAL_API_DEPENDSON:53865","reviewed_source_direction_correction":"@native_probability_preservation explicitly lists @native_graviton_quantization in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r01\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r01\\workers\\source\\native_probability_preservation.md","source_block_sha256":"852ed4f5fc96625283e6389f6997f9e2f627cc0e32bb6a9273e5e663d5f962b2","owner":"@native_probability_preservation","dependency":"@native_graviton_quantization","declaration_line":53928,"source_block_lines":[53913,53999],"domain":"optional quantized representation of native helicon modes","codomain":"preserved physical norm or trace"},"conditions":["Module-scoped formal prerequisite in declared domain: optional quantized representation of native helicon modes.","No new physical construction, equivalence, dynamics or experimental claim follows from this dependency bookkeeping repair."]}
 {"source":"@native_interaction_factorization","relation":"USED_BY","target":"@multiparticle_gravity","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_USEDBY:54044"}
 {"source":"@native_interaction_factorization","relation":"USED_BY","target":"@scattering_audit","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_USEDBY:54043"}
 {"source":"@native_interaction_factorization","relation":"DIRECTED_TO","target":"@soft_graviton_limit","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54796->54797"}
@@ -58103,7 +58144,7 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@persistent_recursive_topology","relation":"MATHEMATICS_HAS_LANGUAGE_PROJECTION","target":"@genlang_root_en","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-35","provenance":"DIRECT_API_LINE:48031;CANONICAL_API_TYPED_LINE:48031"}
 {"source":"@persistent_recursive_topology","relation":"DIRECTED_TO","target":"@native_constraint_closure","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54808->54809"}
 {"source":"@persistent_recursive_topology","relation":"VERTICAL_CHAIN","target":"@planck_landscape","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-39","provenance":"DEPENDENCY_GRAPH_2_10.md:1574->1576"}
-{"source":"@persistent_topology","relation":"FORMALLY_DEPENDS_ON","target":"@native_constraint_closure","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54134"}
+{"source":"@native_constraint_closure","relation":"FORMALLY_DEPENDS_ON","target":"@persistent_topology","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54197","prior_provenance":"CANONICAL_API_DEPENDSON:54134","reviewed_source_direction_correction":"@native_constraint_closure explicitly lists @persistent_topology in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"05df0bb619cf67be9177cbc0290f3f3c9ba8ff28f55f57bdb20c7f1d572d2c6e","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r02\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"05df0bb619cf67be9177cbc0290f3f3c9ba8ff28f55f57bdb20c7f1d572d2c6e","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r02\\workers\\source\\native_constraint_closure.md","source_block_sha256":"cd42faac7941781733d9f5144dee7f5eedac6fc7c8d3e65766201d8f8c641075","owner":"@native_constraint_closure","dependency":"@persistent_topology","declaration_line":54197,"source_block_lines":[54179,54254],"type":"TransductionConstraintAlgebra","domain":"admissible native states and projection maps","codomain":"preserved physical-state subspaces"},"conditions":["Module-scoped formal prerequisite in declared domain: admissible native states and projection maps.","No new configuration lift, native dynamics, stability theorem, physical correspondence or experimental claim follows from this dependency bookkeeping repair."]}
 {"source":"@phase_metric","relation":"DEPENDS_TO","target":"@phase_stress_energy","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"DIRECT_API_LINE:45116"}
 {"source":"@phase_metric","relation":"DIRECTED_TO","target":"@phase_stress_energy","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-35","provenance":"CANONICAL_API_HANDLE_ARROW:45116"}
 {"source":"@phase_metric","relation":"EXPLICIT_ARROW","target":"@phase_stress_energy","graph_family":"mixed","confidence":"high","audit_status":"direct_source","recovery_pass":"RP-39","provenance":"MK43_Ultra_API_CURRENT_CANONICAL.md:45116"}
@@ -58239,7 +58280,7 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@resolution","relation":"DIRECTED_TO","target":"@mote_chirality","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:50980->50981"}
 {"source":"@resolution","relation":"DIRECTED_TO","target":"@mote_lattice","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:50977->50978"}
 {"source":"@resonance_alignment","relation":"VERTICAL_CHAIN","target":"@helicon_resonance","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"API_CODE_BLOCK:27785"}
-{"source":"@resonance_alignment","relation":"CONSTRAINS","target":"@wake_evolution","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_EQUATION_API:2660-2677"}
+{"source":"@resonance_alignment","relation":"CONSTRAINS","target":"@wake_evolution","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_EQUATION_API:2660-2677","conditions":["Parallelism alone permits opposite orientation; positive norm product requires co-orientation.","The stronger total-coupling simplification needs the stated modal normalization and rotated alignment assumptions."],"condition_revision":"aera-native-recovery-20261202-01","condition_source":"Maintained canonical: Initial Helicon recovery, sections 1.55-1.59"}
 {"source":"@ricci_curvature","relation":"VERTICAL_CHAIN","target":"@scalar_curvature","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"API_CODE_BLOCK:27902"}
 {"source":"@riemann_curvature","relation":"VERTICAL_CHAIN","target":"@ricci_curvature","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"API_CODE_BLOCK:27897"}
 {"source":"@riemann_sphere","relation":"RESOLVED_VERTICAL_CHAIN","target":"@S3","graph_family":"source","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-39","provenance":"MK43_Ultra_API_CURRENT_CANONICAL.md:56029->56031"}
@@ -58302,7 +58343,7 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@temporal_metric","relation":"RECOVERED_DEPENDENCY","target":"@continuation_operator","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"EDGE_LEDGER_LINE:45135;canonical_roadmap,vertical_chain:1703,vertical_chain:27446"}
 {"source":"@temporal_metric","relation":"USED_BY","target":"@continuation_operator","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DOWNSTREAM_FIELD:45828"}
 {"source":"@time_shell","relation":"FORMALLY_DEPENDS_ON","target":"@configuration_space_3_1_1","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54294"}
-{"source":"@time_shell","relation":"DIRECTED_TO","target":"@correspondence_registry","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54844->54845"}
+{"source":"@time_shell","relation":"DIRECTED_TO","target":"@correspondence_registry","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54844->54845","conditions":"Pi_T returns ReadableMetricPerturbation. Passing to Pi_GR requires a supplied compatible metric-assembly/readout map into ProjectedMetricGeometry, with declared source domain; adjacency alone is not that map.","condition_revision":"aera-native-recovery-20261202-03","condition_source":"Maintained correspondence registry: exact declared source/target signatures"}
 {"source":"@time_shell","relation":"DEPENDS_TO","target":"@geometry","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"DIRECT_API_LINE:45136"}
 {"source":"@time_shell","relation":"DIRECTED_TO","target":"@geometry","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-35","provenance":"CANONICAL_API_HANDLE_ARROW:45136"}
 {"source":"@time_shell","relation":"EXPLICIT_ARROW","target":"@geometry","graph_family":"mixed","confidence":"high","audit_status":"direct_source","recovery_pass":"RP-39","provenance":"MK43_Ultra_API_CURRENT_CANONICAL.md:45136"}
@@ -58317,8 +58358,8 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@time_shell","relation":"RECOVERED_DEPENDENCY","target":"@gravity","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"EDGE_LEDGER_LINE:45137;canonical_roadmap,prior_adjacency"}
 {"source":"@time_shell","relation":"USED_BY","target":"@gravity","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DOWNSTREAM_FIELD:43934;CANONICAL_API_DOWNSTREAM_FIELD:45835"}
 {"source":"@time_shell","relation":"FORMALLY_DEPENDS_ON","target":"@native_causal_order","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53955"}
-{"source":"@time_shell","relation":"FORMALLY_DEPENDS_ON","target":"@native_constraint_closure","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54135"}
-{"source":"@time_shell","relation":"FORMALLY_DEPENDS_ON","target":"@native_probability_preservation","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53867"}
+{"source":"@native_constraint_closure","relation":"FORMALLY_DEPENDS_ON","target":"@time_shell","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:54198","prior_provenance":"CANONICAL_API_DEPENDSON:54135","reviewed_source_direction_correction":"@native_constraint_closure explicitly lists @time_shell in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"05df0bb619cf67be9177cbc0290f3f3c9ba8ff28f55f57bdb20c7f1d572d2c6e","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r02\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"05df0bb619cf67be9177cbc0290f3f3c9ba8ff28f55f57bdb20c7f1d572d2c6e","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r02\\workers\\source\\native_constraint_closure.md","source_block_sha256":"cd42faac7941781733d9f5144dee7f5eedac6fc7c8d3e65766201d8f8c641075","owner":"@native_constraint_closure","dependency":"@time_shell","declaration_line":54198,"source_block_lines":[54179,54254],"type":"TransductionConstraintAlgebra","domain":"admissible native states and projection maps","codomain":"preserved physical-state subspaces"},"conditions":["Module-scoped formal prerequisite in declared domain: admissible native states and projection maps.","No new configuration lift, native dynamics, stability theorem, physical correspondence or experimental claim follows from this dependency bookkeeping repair."]}
+{"source":"@native_probability_preservation","relation":"FORMALLY_DEPENDS_ON","target":"@time_shell","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_DEPENDSON:53930","prior_provenance":"CANONICAL_API_DEPENDSON:53867","reviewed_source_direction_correction":"@native_probability_preservation explicitly lists @time_shell in its DependsOn declaration; reverse lookup follows the declared inverse relation.","direction_correction_source":{"canonical_file":"_organize\\GR_QMO_API_FULL_v1_0_0\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","canonical_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_snapshot_path":"_organize\\AERA_QMO_Dependency_Repair_r01\\checkpoints\\native_before\\api\\GR_QMO_API_FULL_CURRENT\\GR_QMO_API_CURRENT_CANONICAL.md","source_snapshot_sha256":"ff0ca5cb5a9c0b1232a6e883b86d576f9c42c539cb00b187b100ab67a89a3bca","source_block_copy":"_organize\\AERA_QMO_Dependency_Repair_r01\\workers\\source\\native_probability_preservation.md","source_block_sha256":"852ed4f5fc96625283e6389f6997f9e2f627cc0e32bb6a9273e5e663d5f962b2","owner":"@native_probability_preservation","dependency":"@time_shell","declaration_line":53930,"source_block_lines":[53913,53999],"domain":"optional quantized representation of native helicon modes","codomain":"preserved physical norm or trace"},"conditions":["Module-scoped formal prerequisite in declared domain: optional quantized representation of native helicon modes.","No new physical construction, equivalence, dynamics or experimental claim follows from this dependency bookkeeping repair."]}
 {"source":"@time_shell","relation":"DIRECTED_TO","target":"@projected_gr_inheritance","graph_family":"mathematical","confidence":"high","audit_status":"recovered","recovery_pass":"RP-36","provenance":"CANONICAL_API_MULTILINE_ARROW:54757->54758"}
 {"source":"@time_shell_projection_operator","relation":"VERTICAL_CHAIN","target":"@readable_graviton_projection","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"API_CODE_BLOCK:27863"}
 {"source":"@time_shell_projection_operator","relation":"DEPENDS_TO","target":"@weak_field_metric_perturbation","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"DIRECT_API_LINE:45138"}
@@ -58382,7 +58423,7 @@ Every RP-39 edge record is embedded below without collapsing repeated source-tar
 {"source":"@wake_evolution","relation":"FORMALLY_DEPENDS_ON","target":"@helicon_spectral_coupling","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_EQUATION_API:2620-2658"}
 {"source":"@wake_evolution","relation":"VERTICAL_CHAIN","target":"@resonance_alignment","graph_family":"mixed","confidence":"medium","audit_status":"recovered","recovery_pass":"RP-34","provenance":"API_CODE_BLOCK:27780"}
 {"source":"@wake_evolution","relation":"FORMALLY_DEPENDS_ON","target":"@spectral_coupling","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-37","provenance":"DIRECT_TYPED_API:51448"}
-{"source":"@wake_stabilization_equation","relation":"DERIVED_FROM","target":"@wake_evolution","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_EQUATION_API:2620-2658"}
+{"source":"@wake_stabilization_equation","relation":"DERIVED_FROM","target":"@wake_evolution","graph_family":"mathematical","confidence":"high","audit_status":"direct_api_recovery","recovery_pass":"RP-38","provenance":"DIRECT_EQUATION_API:2620-2658","conditions":["alpha,beta are positive; real prescribed locally integrable scalar drivers.","B>0 is a negative-rate condition, not a proof of nonlinear/full-state stability.","Nonnegative-wake admissibility additionally requires W0>=0 and the cumulative budget."],"condition_revision":"aera-native-recovery-20261202-01","condition_source":"Maintained canonical: Initial Helicon recovery, sections 1.55-1.59"}
 {"source":"@wave_equations_in_mk_43_ultra","relation":"DEPENDS_TO","target":"@metric_perturbation","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-34","provenance":"DIRECT_API_LINE:45145"}
 {"source":"@wave_equations_in_mk_43_ultra","relation":"DIRECTED_TO","target":"@metric_perturbation","graph_family":"mixed","confidence":"high","audit_status":"recovered","recovery_pass":"RP-35","provenance":"CANONICAL_API_HANDLE_ARROW:45145"}
 {"source":"@wave_equations_in_mk_43_ultra","relation":"EXPLICIT_ARROW","target":"@metric_perturbation","graph_family":"mixed","confidence":"high","audit_status":"direct_source","recovery_pass":"RP-39","provenance":"MK43_Ultra_API_CURRENT_CANONICAL.md:45145"}
@@ -58456,7 +58497,7 @@ The maintained API now contains an embedded, provenance-preserving, queryable de
 
 ## RP-41.1 Canonical Purpose
 
-RP-41 gives the MK43 Ultra API an executable recovery architecture. The API no longer treats a handle as an isolated entry. A handle is a recursive recovery seed whose admissible mathematical neighborhood can be expanded, normalized, tested for closure, and emitted into a requested representation.
+RP-41 gives the aera API an executable recovery architecture. The API no longer treats a handle as an isolated entry. A handle is a recursive recovery seed whose admissible mathematical neighborhood can be expanded, normalized, tested for closure, and emitted into a requested representation.
 
 This pass adds internal structure only. It does not replace prior mathematics, modify equations, or fabricate dependencies.
 
@@ -58750,7 +58791,7 @@ seed
 ## RP-41.13 Canonical Result
 
 ```text
-The MK43 Ultra API now contains a recursive fixed-point recovery engine. Any registered handle can act as a recovery seed. The engine recursively expands dependencies, dependents, aliases, transformations, realizations, and provenance; normalizes the accumulated state; preserves graph typing and evidence; terminates at the least stable fixed point; constructs a target-independent recovery intermediate representation; and emits the requested downstream representation without modifying the recovered mathematics.
+The aera API now contains a recursive fixed-point recovery engine. Any registered handle can act as a recovery seed. The engine recursively expands dependencies, dependents, aliases, transformations, realizations, and provenance; normalizes the accumulated state; preserves graph typing and evidence; terminates at the least stable fixed point; constructs a target-independent recovery intermediate representation; and emits the requested downstream representation without modifying the recovered mathematics.
 ```
 
 
@@ -58852,7 +58893,7 @@ MK43.graph.explain_connection(source, target, include_provenance=true)
 
 ## RP-42.8 Canonical Result
 
-The MK43 Ultra API now carries a complete registered-handle inventory, a provenance-preserving direct-edge ledger, alias-aware adjacency, per-handle downstream and upstream fixed-point reachability, a dedicated `@black_hole` closure seed result, connected-component metadata, and explicit unresolved isolation. The API is permitted to connect itself only through evidence it already contains. Missing relationships remain missing rather than being forced.
+The aera API now carries a complete registered-handle inventory, a provenance-preserving direct-edge ledger, alias-aware adjacency, per-handle downstream and upstream fixed-point reachability, a dedicated `@black_hole` closure seed result, connected-component metadata, and explicit unresolved isolation. The API is permitted to connect itself only through evidence it already contains. Missing relationships remain missing rather than being forced.
 
 ---
 
@@ -58874,9 +58915,9 @@ Canonical attachment rule:
 - `@black_hole FORMALLY_DEPENDS_ON @general_relativity`
 - `@general_relativity REALIZES @black_hole`
 
-The existing MK43 black-hole object remains unchanged and recoverable.
+The existing aera black-hole object remains unchanged and recoverable.
 Accepted General Relativity is attached additively through the existing
-`@black_hole` handle and is not substituted for the MK43 strong-field branch.
+`@black_hole` handle and is not substituted for the aera strong-field branch.
 
 ## Recovered Domain Summary
 
@@ -58906,7 +58947,7 @@ Accepted General Relativity is attached additively through the existing
 ### @graviton
 
 - Family: `F0_MK43_ATTACHMENT`
-- Object: MK43 readable gravitational excitation
+- Object: aera readable gravitational excitation
 - Recovery status: `RECOVERED_ACCEPTED_MATHEMATICS`
 - Provenance class: `ACCEPTED_MATHEMATICS`
 
@@ -58927,7 +58968,7 @@ Accepted General Relativity is attached additively through the existing
 ### @time_shell_projection
 
 - Family: `F0_MK43_ATTACHMENT`
-- Object: MK43 native-to-readable projection
+- Object: aera native-to-readable projection
 - Recovery status: `RECOVERED_ACCEPTED_MATHEMATICS`
 - Provenance class: `ACCEPTED_MATHEMATICS`
 
@@ -63114,7 +63155,7 @@ No canonical object was removed or replaced.
 
 
 <!-- BEGIN ADDITIVE GENESIS-GR INTEGRATION GTS-001 v0.1.0 -->
-# MK43 — Genesis–GR installation supplement
+# aera — Genesis–GR installation supplement
 
 Version 0.1.0 • Additive integration GTS-001 • Parent: supplied API 4.3, RP53 snapshot
 
@@ -63235,9 +63276,9 @@ No universal convergence or microscopic stability is installed by this formula.
 The version-3 source is the selected T4/T5 mass formulation; older versions remain
 archival, with their different unit and vacuum conventions kept distinct.
 
-    M4(X) = Pers([P4_lock X])-Pers([0_E])
-    E_hist(H) = [Pers(X_end)-Pers(X_start)]/epsilon_P
-    E_lock(H) = [Pers(P4_lock X_end)-Pers(P4_lock X_start)]/epsilon_P
+    M4(X) = PersScalar([P4_lock X])-PersScalar([0_E])
+    E_hist(H) = [PersScalar(X_end)-PersScalar(X_start)]/epsilon_P
+    E_lock(H) = [PersScalar(P4_lock X_end)-PersScalar(P4_lock X_start)]/epsilon_P
     Delta M4 = epsilon_P E_lock(H).
 
 For an admissible vacuum-to-lock history, E_formation=M4/epsilon_P.
@@ -63468,11 +63509,2772 @@ Native Mass v3.0 — supplied T4/T5 source import
 
 Status: `source_definition_relative_to_axioms`
 
-    Mass_MK([X])=Pers([P4_lock(X)])-Pers([0_E])
+    Mass_aera([X])=PersScalar([P4_lock(X)])-PersScalar([0_E])
 
 Source: `sources/_mass_b(4).txt`
 
 Conditions:
 - Imported from the supplied v3.0 mass manuscript, not retroactively added to original API bytes
 - Downstream readable gravity and unit maps retain their correspondence conditions
+
+
+
+---
+
+# Maintained native source qualifications — 20261202
+
+These source-supported restrictions qualify only the indicated use or construction. Existing definitions, persistent native identities and graph relationships remain intact. The complete current author-proofreading source passages, inherited issue records and original witness hashes are recorded with each native object in `registry/CURRENT_DEFINITION_INDEX.json`. This maintenance section does not turn a candidate or an absent physical realization into a proved native construction.
+
+## @interface_17_2_infinity_engine — CURRENT-SOURCE-QUALIFICATION-02
+
+The stated core-to-mote production route is an interface. The cited source does not supply multi-mote algebra, production dynamics or the quantitative ER-foam/Time-Shell realization from this route.
+
+## @mote_ensemble — CURRENT-SOURCE-QUALIFICATION-02
+
+The ensemble construction is retained. A many-mote algebra or Fock realization and its quantitative assembly dynamics must be separately supplied; the verified single-mote projector does not construct them.
+
+## @white_state_nucleation — CURRENT-SOURCE-QUALIFICATION-02
+
+The source nucleation transfer and sector route are retained. The explicit realization map, dynamics and initial/boundary data connecting a mote Core coupling to this nucleation output remain unprovided.
+
+## @definition_14_2_mote_vacuum — CURRENT-SOURCE-QUALIFICATION-02
+
+The normalized vacuum line and its native creation/annihilation maps remain defined. This single-mote vacuum definition is not a multi-mote algebra or an identification with the sector-valued White-State Core.
+
+## @cycle_memory — CURRENT-SOURCE-QUALIFICATION-02
+
+The stated cycle-memory transfer is retained. A complete retained-state encoding, transfer dynamics and loss/capacity realization are not supplied by the assembly route or local projector identity.
+
+## @fisher_information_and_curvature — CURRENT-SOURCE-QUALIFICATION-04
+
+This historical information/curvature record retains its source context. Do not identify it automatically with the current Module12 real symmetric SLD metric or claim an established Lorentzian readout from the shared information label.
+
+## @information_geometry — CURRENT-SOURCE-QUALIFICATION-04
+
+This general information-geometry identity retains its declared source context. Current Module12 metric, ordered tensor and antisymmetric component are separately defined; no automatic alias or signature-changing spacetime readout follows.
+
+## @quantum_fisher_information — CURRENT-SOURCE-QUALIFICATION-04
+
+Retain this separately indexed information object and its source normalization. The current half-anticommutator metric clarification does not silently rewrite every historical ordered-trace or quarter-QFI convention as the same object.
+
+## @appendix_f_information_geometry_formulas — CURRENT-SOURCE-QUALIFICATION-04
+
+Appendix formulas remain historical source-scoped witnesses. The current Module12 ordered tensor is distinct from its real metric; no unsupported Berry-curvature or Lorentzian-geometric identification is adopted.
+
+## @quantum_information_geometry_in_mk_43_ultra — CURRENT-SOURCE-QUALIFICATION-04
+
+This historical source record is preserved with its own convention. Current SLD real metric, full complex tensor and real antisymmetric part remain distinct; a spacetime readout requires independently supported type, units, signature and null-direction conditions.
+
+## @chapter_56_adapter_galactic_phase_topology_and_spiral_structure_formation — GALACTIC-ROTATION-INTERPRETATION-HOLD-01
+
+The Chapter56 rotational ansatz is source-preserved, not an unrestricted smooth scalar-gradient construction. Under the stated planar radial interpretation exactness requires 2 Omega+r Omega prime=0; nonzero constant Omega fails. The intended native field, connection or local-phase interpretation remains unresolved.
+
+## @galactic_phase_topology_and_spiral_structure_formation — GALACTIC-ROTATION-INTERPRETATION-HOLD-01
+
+For the retained rotational ansatz d_i tau_gal=Omega(r) epsilon_ij x^j, a nonzero constant Omega is not an exact smooth planar scalar gradient. Omega=C/r^2 away from the origin is only the conditional integrable profile, not an installed native dynamical choice. No spiral solution follows without that interpretation and dynamics.
+
+## @phase_gradient_spiral_dynamics — GALACTIC-ROTATION-INTERPRETATION-HOLD-01
+
+The source rotational gradient claim requires integrability and a declared phase domain. Nonzero constant planar rotation cannot be an exact smooth scalar gradient; rotational-field, connection and locally angular-phase alternatives are not silently identified.
+
+## @galaxy — GALACTIC-ROTATION-INTERPRETATION-HOLD-01
+
+The galaxy object is retained. Any use of its Chapter56 rotational-phase route inherits that route's unresolved field/connection/local-phase interpretation and does not establish a derived or observationally calibrated spiral model.
+
+## @model_17_1_core_hamiltonian — WHITE-CORE-DOMAIN-AND-NATIVE-DYNAMICS
+
+The inherited Model17.1 product Gdagger C_k(I_k) is not typed by the supplied maps: C_k(I_k) is a mote ket but Gdagger has vacuum domain. Preserve the historical expression as such; it is not a valid current operator composition. The direct-sum A_k=|c_k><Omega| Hamiltonian is a proposed candidate, not a source-established native replacement.
+
+## @white_core_mote_coupling — WHITE-CORE-DOMAIN-AND-NATIVE-DYNAMICS
+
+The source coupling role is retained. Its displayed Core Hamiltonian has the vacuum/mote domain mismatch; the finite direct-sum rank-one candidate satisfies stated algebraic conditions but its native dynamical correspondence, channels and units remain unresolved.
+
+## @white_state_core — WHITE-CORE-DOMAIN-AND-NATIVE-DYNAMICS
+
+The sector-valued White-State Core definition and its independently supplied constructions remain intact. Identifying it with the mote vacuum, or deriving its nucleation dynamics from the proposed rank-one coupling, requires an additional realization map not supplied by the current source.
+
+## @white_state_core_as_infinity_engine — WHITE-CORE-DOMAIN-AND-NATIVE-DYNAMICS
+
+The native Infinity-Engine role is retained, but continuous or irreversible production is not proved by a finite vacuum/single-mote Hermitian candidate. Source channels, reservoir/reset or many-mote treatment and native dynamics remain unspecified.
+
+## @infinityengine — WHITE-CORE-DOMAIN-AND-NATIVE-DYNAMICS
+
+The interface identity remains intact. The proposed finite Core interaction is not a source-established generator of continuous production, multi-mote growth or ER/Time-Shell dynamics.
+
+## @collapsemap_ck — WHITE-CORE-DOMAIN-AND-NATIVE-DYNAMICS
+
+The normalized collapse ket and its complete two-dimensional mote target remain defined. It cannot be fed directly into Gdagger, whose domain is the vacuum line. No restriction of every admitted collapse profile to the symmetric chirality subspace is imposed.
+
+## @general_energy — ENERGY-MASS-ABSOLUTE-CALIBRATION
+
+The native persistence-based Energy definition is retained. An absolute energy in joules additionally requires a documented energy assigned to its native unit and the corresponding physical readout; no numerical calibration follows from this definition alone.
+
+## @native_unit_of_energy — ENERGY-MASS-ABSOLUTE-CALIBRATION
+
+The native relative normalization is retained. A least-positive primitive requires its stated existence assumptions, and an absolute energy value requires an external calibration datum; no joule or Planck-scale value is supplied by the abstract native unit.
+
+## @mass — ENERGY-MASS-ABSOLUTE-CALIBRATION
+
+The source-defined selected-lock Persistence mass and its axioms remain intact. Absolute readable mass additionally requires a calibrated T_mass with physical units; a rest-energy correspondence also requires compatibility with the energy and readable-velocity scales.
+
+## @persistence — ENERGY-MASS-ABSOLUTE-CALIBRATION
+
+Persistence and its native comparisons are retained. Its appearance in Energy or retained-lock Mass does not by itself assign SI units; the separate normalization and physical calibration data must be stated for such a claim.
+
+## @integration_chirality_energy_mass — ENERGY-MASS-ABSOLUTE-CALIBRATION
+
+Preserve the supplied scalar identities Delta M4=epsilon_P E_lock and epsilon_P E_hist(K=>Y)=Delta M_shell under their lock, core-invariance and normalization assumptions. These relative identities alone do not supply absolute joule/kilogram calibration or a full stress tensor.
+
+## @energy_density — ENERGY-MASS-ABSOLUTE-CALIBRATION
+
+The retained structural expression rho_E=Relationship*TransitionCapacity/ContainmentVolume requires types, units and a physical realization of its factors before it can be treated as a physical energy density. Do not infer a full tensor or absolute calibration from the scalar name.
+
+
+# Maintained native recovery: aera-native-recovery-20261202-01
+
+This native mathematical definition update establishes conditional consequences of the supplied laws and the recovered Atlas half-turn construction. It does not assert a calibrated native instance or closed full-state dynamics.
+
+## Native record @wake_evolution
+
+For alpha,beta>0 and prescribed real locally integrable g=Gamma_tot and q=<grad Psi,H>, Wdot=-alpha*g-beta*q has the unique absolutely continuous solution W(t)=W0-alpha*integral(g)-beta*integral(q). The source rate law is preserved; this is its exact scalar initial-value solution on the declared driving history.
+
+Required hypotheses: Real scalar typed readout; no implicit complex-to-real conversion.; Prescribed alpha,beta>0 and g,q in L1 locally.; Initial value W0 and evolution-parameter interval.
+
+Remaining realization boundary: The source does not determine a unique common native carrier, rotation, driving history, modal weight family, or native-to-readable calibration. No coupled H/Psi evolution is proved.
+
+## Native record @wake_stabilization_equation
+
+B=Gamma_tot+(beta/alpha)<grad Psi,H>; Wdot=-alpha B. B>0 at a differentiability point is exactly negative wake rate. B>=0 a.e. implies nonincrease; strict decrease on each subinterval iff its B integral is positive. Under optional W>=0 and W0>=0, alpha*integral_(t0)^t B<=W0 is necessary and sufficient. For nonnegative locally integrable B on a half-line, an integrable total budget gives the exact finite W limit.
+
+Required hypotheses: Same prescribed-history hypotheses as wake evolution.; The infinite-time nonnegative-domain criterion assumes B>=0 a.e. and W0>=0.
+
+Remaining realization boundary: Decrease of the scalar wake does not prove Lyapunov, spectral, or nonlinear stability of the full coupled native state.
+
+## Native record @resonance_alignment
+
+The source relation grad Psi parallel H is preserved. In an admitted real inner-product representation, positive co-orientation gives q=||grad Psi||||H||; opposite orientation gives its negative. The stronger g=q norm-product rate needs nonnegative modal weights, co-orientation of each grad Psi_n with R H, norm preservation of H, and sum omega_n||grad Psi_n||=||grad Psi||. Without these extra premises use the exact signed modal coupling.
+
+Required hypotheses: Real inner-product representation and typed vectors.; Nonzero vectors for angle/orientation statements; zero vector case q=0 separately.; Absolute convergence of the modal sum.
+
+Remaining realization boundary: The normalization and co-orientation premises are sufficient conditions, not source-proved universal native facts. No maximal or rapid suppression claim follows from parallelism alone.
+
+## Native record @higher_order_helicon_modes
+
+H^(k)=R^k H on D(R^k), with D(R^0)=X and D(R^(k+1))={h in D(R^k):R^kh in D(R)}. Infinite orbit requires H in every power domain. A bounded operator gives ||R^kH||<=||R||^k||H||. The separately recovered Atlas half-turn is an explicit conditional representation with R_pi^2=I and invariant parity sectors; it is not identified with every historical local R.
+
+Required hypotheses: Typed operator R:D(R) subset X -> X.; Atlas realization requires an invariant finite configuration set and source involution; equivariant weights for spectral commutation.; The bounded-operator sufficient case means a bounded endomorphism R:X->X on all of X, not merely a bounded operator on a proper domain.
+
+Remaining realization boundary: No historical local-R / Atlas-R_pi dictionary or calibrated configuration instance has been recovered. Boundedness of an orbit is not mode selection or dynamical stability.
+
+## Native record @higher_order_rotational_tower
+
+Gamma_HO=sum_(n,k) omega_n eta_k <u_n,R^kH>. On a declared real Hilbert carrier, A=sum|omega_n|||u_n||<infinity and D=sum|eta_k|||R^kH||<infinity imply absolute convergence, Gamma_HO=<sum omega_n u_n,sum eta_k R^kH>, and |Gamma_HO-Gamma_NK|<=(A-A_N)D+A_N(D-D_K). The Atlas half-turn specialization reduces the tower to the even and odd coefficient sums.
+
+Required hypotheses: Typed power-domain membership.; Declared complete real inner-product carrier for vector-series identity.; Absolute summability bounds A,D; real coefficients.; For time-dependent use, measurability and local integrability of product bound.
+
+Remaining realization boundary: The actual native weights and convergence must be established for a chosen realization. This does not authorize substituting Gamma_HO for Gamma_tot without a source rule.
+
+## Native record @helicon_spectral_coupling
+
+Gamma_n=<grad Psi_n,RH>; Gamma_tot=sum_n omega_n Gamma_n. The source local-rotation pairing and identities are preserved. On the declared real inner-product representation |Gamma_tot|<=sum|omega_n|||grad Psi_n||||RH|| whenever the sum is absolutely convergent. Individual modal signs do not by themselves decide the combined wake rate: its sign uses Gamma_tot+(beta/alpha)q.
+
+Required hypotheses: Typed common carrier and defined R(H).; Real scalar result or separately specified real readout.; Finite sum or stated convergence.
+
+Remaining realization boundary: Positive individual Gamma_n is an alignment contribution, not sufficient for full-state stability or even wake decrease when other terms oppose it.
+
+## Native record @spectral_coupling
+
+For the recovered H-006 Helicon spectral-coupling sector, Gamma_n=<grad Psi_n,RH> and Gamma_tot=sum_n omega_n Gamma_n. Preserve any other native occurrence under this broad handle; apply the typed real-readout and absolute-sum sufficient conditions only to this explicitly bound sector.
+
+Required hypotheses: Exact H-006 sector binding.; Typed common carrier and real scalar pairing.; Absolute-summability bound when an infinite modal sum is used.
+
+Remaining realization boundary: This broadly named handle may have other source occurrences. The update must be scoped to the recovered Helicon H-006 definition, not replace unrelated source definitions.
+
+## Existing inverse relationships: explicit inherited conditions
+
+```jsonl
+{"source":"@wake_stabilization_equation","relation":"FORMALLY_SUPPORTS","target":"@helicon","graph_family":"mathematical","confidence":"high","audit_status":"derived","recovery_pass":"RP-46","provenance":"DERIVED:RP46_INVERSE_RELATION; source_edge=(@helicon FORMALLY_DEPENDS_ON @wake_stabilization_equation); rule=FORMALLY_DEPENDS_ON→FORMALLY_SUPPORTS","conditions":["This inverse dependency supports the Helicon sector only through the conditional scalar wake criterion.","Do not infer boundedness, stability, uniqueness or existence of the full Helicon state from this edge."],"condition_revision":"aera-native-recovery-20261202-01","condition_source":"Maintained canonical: Initial Helicon recovery, sections 1.55-1.59"}
+{"source":"@wake_evolution","relation":"CONSTRAINED_BY","target":"@resonance_alignment","graph_family":"mathematical","confidence":"high","audit_status":"derived","recovery_pass":"RP-46","provenance":"DERIVED:RP46_INVERSE_RELATION; source_edge=(@resonance_alignment CONSTRAINS @wake_evolution); rule=CONSTRAINS→CONSTRAINED_BY","conditions":["Same conditions as edge1026; this is its reverse lookup, not a separate theorem."],"condition_revision":"aera-native-recovery-20261202-01","condition_source":"Maintained canonical: Initial Helicon recovery, sections 1.55-1.59"}
+```
+
+## Complete mathematical construction and proofs
+
+## 1.55 Wake evolution {#section-1-55}
+
+$$\frac{dW}{dt}=-\alpha\Gamma_{\mathrm{tot}}
+-\beta\nabla\Psi\cdot H. \tag{1.198}$$
+
+Let the source coefficients $\alpha,\beta>0$ be fixed. On an interval $I=[t_0,T]$ of the source evolution parameter, let the admitted driving history determine real scalar functions
+
+$$g(t)=\Gamma_{\rm tot}(t),\qquad
+q(t)=\langle\nabla\Psi(t),H(t)\rangle,
+\qquad f(t)=\alpha g(t)+\beta q(t). \tag{1.198a}$$
+
+The pairing must be defined on the same real inner-product carrier, or be the explicitly supplied real scalar pairing of a source realization. Suppressed spatial labels are held fixed unless the source separately supplies a trajectory and its total-derivative convention. A complex sesquilinear pairing cannot be inserted into a real wake equation without an independently specified real readout. The parameter $t$ is not assigned a calibrated physical-clock interpretation by this calculation. Assume $g,q\in L^1(I)$ and prescribe $W(t_0)=W_0\in\mathbb R$. The unique absolutely continuous solution is
+
+$$W(t)=W_0-\int_{t_0}^{t} f(s)\,ds
+=W_0-\alpha\int_{t_0}^{t}g(s)\,ds
+-\beta\int_{t_0}^{t}q(s)\,ds. \tag{1.198b}$$
+
+**Proof.** An indefinite integral of an integrable function is absolutely continuous and has that function as its derivative almost everywhere. Thus the displayed expression has derivative $-f$ almost everywhere and the prescribed initial value. Conversely, the fundamental theorem for absolutely continuous functions gives precisely this expression for any solution. If two solutions have the same driving history and initial value, their difference has derivative zero almost everywhere and initial value zero, so it vanishes throughout the interval. If the drivers are continuous, the solution is continuously differentiable and satisfies the native equation pointwise.
+
+This result also specifies sensitivity to supplied data. For two admitted histories,
+
+$$\sup_{t\in I}|W(t)-\widetilde W(t)|
+\le |W_0-\widetilde W_0|
++\alpha\|g-\widetilde g\|_{L^1(I)}
++\beta\|q-\widetilde q\|_{L^1(I)}. \tag{1.198c}$$
+
+The inequality follows by subtracting the integral formulas and applying the triangle inequality. It establishes continuous dependence of the scalar wake readout on prescribed driving data. It does not derive $g,q$, close their feedback with $W$, or establish stability of the full native state.
+
+The terms have a common rate dimension:
+
+$$[W]/[t]=[\alpha][g]=[\beta][q]. \tag{1.198d}$$
+
+Consequently $B=g+(\beta/\alpha)q$ is a dimensionally admissible sum with $[B]=[g]$. No physical choice of the time unit or absolute native-to-readable calibration follows from this dimensional equality.
+
+## 1.56 Wake stabilization condition {#section-1-56}
+
+$$\Gamma_{\mathrm{tot}}+
+\frac{\beta}{\alpha}\nabla\Psi\cdot H>0. \tag{1.199}$$
+
+Write
+
+$$B(t)=g(t)+(\beta/\alpha)q(t),\qquad
+\dot W=-\alpha B,
+\qquad F(t)=\int_{t_0}^{t}B(s)\,ds. \tag{1.199a}$$
+
+Then the solution is $W(t)=W_0-\alpha F(t)$. Therefore $B>0$ is the exact pointwise condition for strict negative wake rate wherever the derivative is defined. If $B\ge0$ almost everywhere, $W$ is nonincreasing. It is strictly decreasing on every nonempty subinterval if and only if the integral of $B$ on every such subinterval is positive. In particular, $B>0$ almost everywhere suffices. These claims follow by evaluating
+
+$$W(t_2)-W(t_1)=-\alpha\int_{t_1}^{t_2}B(s)\,ds. \tag{1.199b}$$
+
+If the chosen physical or mathematical interpretation restricts the wake to $W\ge0$ and the initial value obeys $W_0\ge0$, the exact admissibility condition on this driving history is
+
+$$\alpha F(t)\le W_0\qquad\text{for every admitted }t. \tag{1.199c}$$
+
+It is necessary and sufficient by the solution formula. Positivity of $B$ alone does not imply it. Once a prescribed history violates this budget, the scalar solution leaves the nonnegative state domain; clipping the wake at zero, resetting its value, or changing the evolution law would be additional modeling choices, not consequences of the source equation.
+
+On $[t_0,\infty)$, suppose $B\ge0$ almost everywhere and is locally integrable. The nonnegative wake condition holds for all time precisely when
+
+$$\int_{t_0}^{\infty}B(s)\,ds\le W_0/\alpha. \tag{1.199d}$$
+
+Under that condition monotone convergence of the nondecreasing cumulative integral gives
+
+$$W_\infty=W_0-\alpha\int_{t_0}^{\infty}B(s)\,ds\ge0. \tag{1.199e}$$
+
+Complete decay, $W_\infty=0$, occurs precisely when the budget is exhausted in the limit. If the integral is strictly smaller, the limiting wake is positive. These are exact necessary-and-sufficient statements for the declared scalar history, not a claim that the native driving fields satisfy the hypotheses.
+
+An equilibrium wake along a prescribed history requires $B=0$ almost everywhere. The strict inequality called a stabilization condition in the source describes decrease rather than equilibrium. Neither the inequality nor scalar convergence proves decay of perturbations of $H$, $\Psi_n$, the rotation operator, or the remaining coupled state.
+
+## 1.57 Resonance alignment {#section-1-57}
+
+$$\nabla\Psi\parallel H. \tag{1.200}$$
+
+For nonzero vectors $u=\nabla\Psi$ and $h=H$ in the admitted real inner-product carrier, define
+
+$$\cos\theta=\frac{\langle u,h\rangle}{\|u\|\|h\|}. \tag{1.200a}$$
+
+Cauchy–Schwarz gives $-1\le\cos\theta\le1$, hence
+
+$$q=\|u\|\|h\|\cos\theta. \tag{1.200b}$$
+
+If either vector is zero then $q=0$ and no angle need be assigned. For nonzero vectors, parallelism means $u=c h$ for a nonzero real scalar $c$. It yields the positive norm product only for $c>0$; $c<0$ gives its negative. Thus co-orientation, not unoriented parallelism alone, is required for
+
+$$q=\|\nabla\Psi\|\|H\|. \tag{1.200c}$$
+
+The total coupling uses potentially different vectors and an additional operator:
+
+$$g=\sum_n\omega_n\langle u_n,\mathcal RH\rangle. \tag{1.200d}$$
+
+Assume this sum converges absolutely, with each $u_n$ and $\mathcal RH$ in the same real inner-product space. Its magnitude obeys
+
+$$|g|\le\sum_n|\omega_n|\,\|u_n\|\,\|\mathcal RH\|. \tag{1.200e}$$
+
+If the weights are nonnegative, every nonzero $u_n$ is co-oriented with $\mathcal RH$, and $\mathcal R$ preserves the norm of this $H$, then
+
+$$g=\|H\|\sum_n\omega_n\|u_n\|. \tag{1.200f}$$
+
+To replace this last weighted sum by $\|\nabla\Psi\|$ additionally requires the explicit normalization $\sum_n\omega_n\|u_n\|=\|\nabla\Psi\|$, including compatible dimensions for every weighted term. It is not implied by the unindexed alignment condition. The proof is termwise equality in Cauchy–Schwarz and legitimate passage to the absolutely convergent sum. Without those hypotheses the exact signed pairings, rather than their norm products, govern the wake rate.
+
+The error in the source's approximate resonant reduction can be made exact without selecting weights or a driving field. Let $N=\|\nabla\Psi\|\|H\|$. On a branch where $g$ and $N$ have the same dimensions, write $g=N+\delta$, where $\delta$ is the actual normalization/coupling residual, not a newly imposed source. Then $q=N\cos\theta$, and direct substitution gives
+
+$$\dot W+(\alpha+\beta)N
+=-\alpha\delta+\beta N(1-\cos\theta). \tag{1.200g}$$
+
+The expression $\alpha+\beta$ is admissible only on this common-dimensional branch; it is not a universal sum of differently dimensioned coefficients. Since $N\ge0$, the exact residual obeys
+
+$$\big|\dot W+(\alpha+\beta)N\big|
+\le\alpha|\delta|+\beta N|1-\cos\theta|. \tag{1.200h}$$
+
+Thus exact weighted normalization $\delta=0$ and co-orientation $\cos\theta=1$ imply the reduced equation exactly. An approximate reduction requires actual bounds on these two residual terms. Its mathematical accuracy and any physical-clock calibration remain separate questions. At a zero vector the angular term is interpreted directly as $N-q=0$, without inventing an angle.
+
+## 1.58 Higher-order modes {#section-1-58}
+
+$$H^{(k)}=\mathcal{R}^{k}H. \tag{1.201}$$
+
+For the general source notation, let $\mathcal R:D(\mathcal R)\subseteq X\to X$ be the admitted operator. Define $D(\mathcal R^0)=X$, $\mathcal R^0=I$, and recursively
+
+$$D(\mathcal R^{k+1})=
+\{h\in D(\mathcal R^k):\mathcal R^k h\in D(\mathcal R)\}. \tag{1.201a}$$
+
+Then the source mode $H^{(k)}=\mathcal R^kH$ exists exactly when $H\in D(\mathcal R^k)$. A finite hierarchy through order $K$ requires $H\in D(\mathcal R^K)$; the full infinite hierarchy requires membership in the intersection of all power domains. This is the composition-domain content of the original notation, not a chosen native kernel. A bounded linear endomorphism $\mathcal R:X\to X$ of a Banach carrier is a sufficient special case, with
+
+$$\|\mathcal R^kH\|\le\|\mathcal R\|^k\|H\|, \tag{1.201b}$$
+
+proved by induction using the operator norm.
+
+A source-defined conditional finite rotation realization is available in the Atlas half-turn construction. On a finite admitted configuration set $C$, let its supplied re-embedding $r_\pi:C\to C$ satisfy $r_\pi^2=\operatorname{id}$. On $X=\mathbb R^C$, with the counting inner product, define
+
+$$(R_\pi f)(c)=f(r_\pi c). \tag{1.201c}$$
+
+The involution is a permutation. Reindexing the finite sum proves $\langle R_\pi f,R_\pi g\rangle=\langle f,g\rangle$, and applying it twice gives $R_\pi^2=I$. Hence
+
+$$P_\pm=\tfrac12(I\pm R_\pi),\qquad
+P_\pm^2=P_\pm,\quad P_+P_-=0,\quad P_++P_-=I. \tag{1.201d}$$
+
+Because $R_\pi^{-1}=R_\pi=R_\pi^*$, these are orthogonal projectors onto the even and odd half-turn sectors. All powers are defined; their norms equal the input norm. In this realization repeated half-turns generate only the two parity components, not an unlimited number of independent spectral modes.
+
+For the admitted finite combinatorial operator $L_U=D_U-W_U$, where $W_U=(w(c,d))$ and $D_U(c,c)=\sum_d w(c,d)$, suppose the weights are invariant under simultaneous half-turn, $w(r_\pi c,r_\pi d)=w(c,d)$, reindexing its adjacency sum and degree sum shows $L_UR_\pi=R_\pi L_U$. Thus both parity sectors are invariant under $L_U$. This recovers the Atlas construction with its actual hypotheses. It does not identify every historical local rotation $\mathcal R$ with $R_\pi$, nor establish equality between the historical $L_H$ and the Atlas quotient operator.
+
+## 1.59 Higher-order coupling {#section-1-59}
+
+$$\Gamma_{\mathrm{HO}}=
+\sum_{n,k}\omega_n\eta_k
+\langle\nabla\Psi_n,H^{(k)}\rangle. \tag{1.202}$$
+
+Let $X$ be the admitted real Hilbert carrier, $u_n=\nabla\Psi_n\in X$, and $v_k=\mathcal R^kH\in X$ on their power domains. Weighted vectors $\omega_nu_n$ must share a common vector type and dimension, and likewise $\eta_kv_k$; their declared pairing must produce the same scalar unit for every $(n,k)$. If $\mathcal R$ is a dimensionless rotation and the underlying fields have common units, dimensionless weights are sufficient, but not prescribed. For a dimensionful operator, the $\eta_k$ must compensate its powers before those modes can be summed. A numerical norm bound or power series is meaningful only after fixing compatible units or an explicit nondimensionalization. Let the real weights satisfy
+
+$$A=\sum_n|\omega_n|\|u_n\|<\infty,
+\qquad D=\sum_k|\eta_k|\|v_k\|<\infty. \tag{1.202a}$$
+
+The source double series then converges absolutely because
+
+$$\sum_{n,k}|\omega_n\eta_k\langle u_n,v_k\rangle|
+\le\sum_{n,k}|\omega_n|\|u_n\|\,|\eta_k|\|v_k\|
+=AD<\infty. \tag{1.202b}$$
+
+The vector series $U=\sum_n\omega_nu_n$ and $V=\sum_k\eta_kv_k$ converge in $X$. Continuity and bilinearity of its inner product give the exact identity
+
+$$\Gamma_{\rm HO}=\langle U,V\rangle,
+\qquad |\Gamma_{\rm HO}|\le AD. \tag{1.202c}$$
+
+For finite cutoffs $N,K$, let $A_N=\sum_{n\le N}|\omega_n|\|u_n\|$, $D_K=\sum_{k\le K}|\eta_k|\|v_k\|$, and let $\Gamma_{N,K}$ be the rectangular partial sum. Partitioning the omitted indices into $n>N$ with arbitrary $k$, and $n\le N$ with $k>K$, yields
+
+$$|\Gamma_{\rm HO}-\Gamma_{N,K}|
+\le(A-A_N)D+A_N(D-D_K). \tag{1.202d}$$
+
+The bound tends to zero and makes the finite approximation checkable. No particular weight sequence has been selected. These sufficient conditions do not assert that a conditionally convergent or unsupplied native series has been proved absolutely convergent.
+
+For a bounded $\mathcal R$ with norm $M$, the stronger but directly checkable condition $\sum_k|\eta_k|M^k<\infty$ implies $D\le\|H\|\sum_k|\eta_k|M^k$. For the recovered isometric finite half-turn realization, $\eta\in\ell^1$ suffices. Its even and odd sums give an exact specialization:
+
+$$V=\Big(\sum_{j\ge0}\eta_{2j}\Big)H
++\Big(\sum_{j\ge0}\eta_{2j+1}\Big)R_\pi H. \tag{1.202e}$$
+
+If the source sum starts at $k=1$, omit the $\eta_0$ term; the argument is unchanged. On the pi-even sector this reduces to $V=(\sum_k\eta_k)H$. That conclusion concerns the recovered half-turn realization only and cannot be imposed on a different historical rotation.
+
+For time-dependent histories, the wake theorem applies whenever the corresponding bounds are measurable and integrable on every compact time interval. For example, if $A(t)D(t)\in L^1_{\rm loc}$, then $\Gamma_{\rm HO}(t)$ is locally integrable, provided the modal terms are measurable. This supplies a compatibility condition between the modal construction and wake equation; it does not authorize replacing $\Gamma_{\rm tot}$ by $\Gamma_{\rm HO}$ unless that substitution is adopted by the source model.
+
+The driving fields, their closed evolution, the native choice of rotation and the physical time calibration remain separate model data. The results above do not select those data or establish their physical realization. The source-defined finite rotation and the general conditional estimates must retain their distinct domains.
+
+
+
+# Maintained native Priority-A recovery: aera-native-recovery-20261202-02
+
+## Native record @axiom_a6
+
+F_p = Inv(Pi^{-1}(p)); F = disjoint_union_{p in M} F_p; pi_F(p,r)=p. A5 supplies the smooth surjection Pi: boundary(Xi) -> M. A6 separately stipulates that this residue collection has a smooth fiber-bundle structure over M. L5 follows by the stated A6 axiom; smooth local triviality is not inferred from an arbitrary smooth surjection alone.
+
+Mathematical role: A6 axiom.
+
+Required hypotheses: A5: smooth surjective boundary projection Pi onto M.; Definition 1: admissible projection-preserving group action on each preimage and its invariant organizational structure Inv.; A6: the disjoint residue collection is supplied with compatible smooth local bundle trivializations; this is an axiom, not derived from surjectivity.; Concrete group action, invariant functor and local charts are realization inputs; no identification with an orthogonal complement or an arbitrary quotient is asserted.
+
+Remaining realization requirement: Model-specific admissible action, Inv and smooth local trivializations must be supplied for a concrete realization.
+
+## Native record @lemma_l5
+
+F_p = Inv(Pi^{-1}(p)); F = disjoint_union_{p in M} F_p; pi_F(p,r)=p. A5 supplies the smooth surjection Pi: boundary(Xi) -> M. A6 separately stipulates that this residue collection has a smooth fiber-bundle structure over M. L5 follows by the stated A6 axiom; smooth local triviality is not inferred from an arbitrary smooth surjection alone.
+
+Mathematical role: L5 conditional consequence of A6.
+
+Required hypotheses: A5: smooth surjective boundary projection Pi onto M.; Definition 1: admissible projection-preserving group action on each preimage and its invariant organizational structure Inv.; A6: the disjoint residue collection is supplied with compatible smooth local bundle trivializations; this is an axiom, not derived from surjectivity.; Concrete group action, invariant functor and local charts are realization inputs; no identification with an orthogonal complement or an arbitrary quotient is asserted.
+
+Remaining realization requirement: Model-specific admissible action, Inv and smooth local trivializations must be supplied for a concrete realization.
+
+## Native record @projection_residue
+
+F_p = Inv(Pi^{-1}(p)); F = disjoint_union_{p in M} F_p; pi_F(p,r)=p. A5 supplies the smooth surjection Pi: boundary(Xi) -> M. A6 separately stipulates that this residue collection has a smooth fiber-bundle structure over M. L5 follows by the stated A6 axiom; smooth local triviality is not inferred from an arbitrary smooth surjection alone.
+
+Mathematical role: A6 axiom.
+
+Required hypotheses: A5: smooth surjective boundary projection Pi onto M.; Definition 1: admissible projection-preserving group action on each preimage and its invariant organizational structure Inv.; A6: the disjoint residue collection is supplied with compatible smooth local bundle trivializations; this is an axiom, not derived from surjectivity.; Concrete group action, invariant functor and local charts are realization inputs; no identification with an orthogonal complement or an arbitrary quotient is asserted.
+
+Remaining realization requirement: Model-specific admissible action, Inv and smooth local trivializations must be supplied for a concrete realization.
+
+## Native record @projection_residue_bundle
+
+F_p = Inv(Pi^{-1}(p)); F = disjoint_union_{p in M} F_p; pi_F(p,r)=p. A5 supplies the smooth surjection Pi: boundary(Xi) -> M. A6 separately stipulates that this residue collection has a smooth fiber-bundle structure over M. L5 follows by the stated A6 axiom; smooth local triviality is not inferred from an arbitrary smooth surjection alone.
+
+Mathematical role: L5 conditional consequence of A6.
+
+Required hypotheses: A5: smooth surjective boundary projection Pi onto M.; Definition 1: admissible projection-preserving group action on each preimage and its invariant organizational structure Inv.; A6: the disjoint residue collection is supplied with compatible smooth local bundle trivializations; this is an axiom, not derived from surjectivity.; Concrete group action, invariant functor and local charts are realization inputs; no identification with an orthogonal complement or an arbitrary quotient is asserted.
+
+Remaining realization requirement: Model-specific admissible action, Inv and smooth local trivializations must be supplied for a concrete realization.
+
+## Native record @angular_reduction_theorem
+
+Native claim: lim_{theta -> theta_0} dG/dtheta = 0 under a pi-symmetric Helicon and initialized angular-reduction field A=-dG/dtheta. Verified static result on L2(S1): R_pi f(theta)=f(theta+pi), P_pi=(I+R_pi)/2 is an orthogonal projection onto the half-turn invariant subspace, with ||P_pi f||_2 <= ||f||_2; on H1(S1), derivative(P_pi f)=P_pi derivative(f), hence ||derivative(P_pi f)||_2 <= ||derivative(f)||_2. These assumptions alone do not imply the native dynamical limit: G=sin(2 theta), A=-2 cos(2 theta) is half-turn invariant but derivative(G)(0)=2. A C1 periodic G has a static critical point; no initialization/evolution selecting that point or decay theorem is supplied.
+
+Mathematical role: Native theorem claim with proved static projection and explicit counterexample to insufficient premises.
+
+Required hypotheses: Static theorem uses normalized Lebesgue measure on S1; R_pi is the half-turn isometry with R_pi squared equal to identity.; Derivative bound requires f in H1(S1); pointwise critical-point argument separately requires a real C1 periodic G.; A=-dG/dtheta defines a reduction field, not an evolution law for G or theta.; Native stabilization, angular decay and downstream propagation stability remain conditional on a specified evolution/initialization and proof; the static theorem is not that proof.
+
+Remaining realization requirement: Source-defined angular evolution, initialization and convergence mechanism establishing the native limit and downstream stability.
+
+## Native record @angular_reduction_theorem_claim
+
+Native claim: lim_{theta -> theta_0} dG/dtheta = 0 under a pi-symmetric Helicon and initialized angular-reduction field A=-dG/dtheta. Verified static result on L2(S1): R_pi f(theta)=f(theta+pi), P_pi=(I+R_pi)/2 is an orthogonal projection onto the half-turn invariant subspace, with ||P_pi f||_2 <= ||f||_2; on H1(S1), derivative(P_pi f)=P_pi derivative(f), hence ||derivative(P_pi f)||_2 <= ||derivative(f)||_2. These assumptions alone do not imply the native dynamical limit: G=sin(2 theta), A=-2 cos(2 theta) is half-turn invariant but derivative(G)(0)=2. A C1 periodic G has a static critical point; no initialization/evolution selecting that point or decay theorem is supplied.
+
+Mathematical role: Native theorem claim with proved static projection and explicit counterexample to insufficient premises.
+
+Required hypotheses: Static theorem uses normalized Lebesgue measure on S1; R_pi is the half-turn isometry with R_pi squared equal to identity.; Derivative bound requires f in H1(S1); pointwise critical-point argument separately requires a real C1 periodic G.; A=-dG/dtheta defines a reduction field, not an evolution law for G or theta.; Native stabilization, angular decay and downstream propagation stability remain conditional on a specified evolution/initialization and proof; the static theorem is not that proof.
+
+Remaining realization requirement: Source-defined angular evolution, initialization and convergence mechanism establishing the native limit and downstream stability.
+
+## Native record @theorem_record_angular_reduction_theorem
+
+Native claim: lim_{theta -> theta_0} dG/dtheta = 0 under a pi-symmetric Helicon and initialized angular-reduction field A=-dG/dtheta. Verified static result on L2(S1): R_pi f(theta)=f(theta+pi), P_pi=(I+R_pi)/2 is an orthogonal projection onto the half-turn invariant subspace, with ||P_pi f||_2 <= ||f||_2; on H1(S1), derivative(P_pi f)=P_pi derivative(f), hence ||derivative(P_pi f)||_2 <= ||derivative(f)||_2. These assumptions alone do not imply the native dynamical limit: G=sin(2 theta), A=-2 cos(2 theta) is half-turn invariant but derivative(G)(0)=2. A C1 periodic G has a static critical point; no initialization/evolution selecting that point or decay theorem is supplied.
+
+Mathematical role: Native theorem claim with proved static projection and explicit counterexample to insufficient premises.
+
+Required hypotheses: Static theorem uses normalized Lebesgue measure on S1; R_pi is the half-turn isometry with R_pi squared equal to identity.; Derivative bound requires f in H1(S1); pointwise critical-point argument separately requires a real C1 periodic G.; A=-dG/dtheta defines a reduction field, not an evolution law for G or theta.; Native stabilization, angular decay and downstream propagation stability remain conditional on a specified evolution/initialization and proof; the static theorem is not that proof.
+
+Remaining realization requirement: Source-defined angular evolution, initialization and convergence mechanism establishing the native limit and downstream stability.
+
+## Existing inverse edge conditions
+
+```jsonl
+{"source":"@angular_reduction_field","relation":"FORMALLY_SUPPORTS","target":"@angular_reduction_theorem","graph_family":"theorem","confidence":"high","audit_status":"derived","recovery_pass":"RP-46","provenance":"DERIVED:RP46_INVERSE_RELATION; source_edge=(@angular_reduction_theorem FORMALLY_DEPENDS_ON @angular_reduction_field); rule=FORMALLY_DEPENDS_ON→FORMALLY_SUPPORTS","conditions":"The native angular-decay claim requires an explicit angular evolution and initialization selecting theta_0; pi symmetry and A=-dG/dtheta alone are insufficient. The proved static half-turn projection and H1 derivative norm bound do not establish wake convergence or full-state stability. See maintained sections 1.9 and 1.98, including G=sin(2 theta), A=-2 cos(2 theta).","condition_revision":"aera-native-recovery-20261202-02","condition_source":"Maintained canonical sections 1.9 and 1.98: static proof and native dynamical limitation","inverse_condition_provenance":"DERIVED:RP46_INVERSE_RELATION; source_edge=(@angular_reduction_theorem FORMALLY_DEPENDS_ON @angular_reduction_field); rule=FORMALLY_DEPENDS_ON→FORMALLY_SUPPORTS"}
+{"source":"@rotational_symmetry_constraint","relation":"FORMALLY_SUPPORTS","target":"@angular_reduction_theorem","graph_family":"theorem","confidence":"high","audit_status":"derived","recovery_pass":"RP-46","provenance":"DERIVED:RP46_INVERSE_RELATION; source_edge=(@angular_reduction_theorem FORMALLY_DEPENDS_ON @rotational_symmetry_constraint); rule=FORMALLY_DEPENDS_ON→FORMALLY_SUPPORTS","conditions":"The native angular-decay claim requires an explicit angular evolution and initialization selecting theta_0; pi symmetry and A=-dG/dtheta alone are insufficient. The proved static half-turn projection and H1 derivative norm bound do not establish wake convergence or full-state stability. See maintained sections 1.9 and 1.98, including G=sin(2 theta), A=-2 cos(2 theta).","condition_revision":"aera-native-recovery-20261202-02","condition_source":"Maintained canonical sections 1.9 and 1.98: static proof and native dynamical limitation","inverse_condition_provenance":"DERIVED:RP46_INVERSE_RELATION; source_edge=(@angular_reduction_theorem FORMALLY_DEPENDS_ON @rotational_symmetry_constraint); rule=FORMALLY_DEPENDS_ON→FORMALLY_SUPPORTS"}
+```
+
+## Complete source-supported mathematical constructions and proofs
+
+## 1.9 Angular organization and reduction {#section-1-9}
+
+The native angular condition is
+
+$$\mathsf{HelAng}(\theta+\pi)=\mathsf{HelAng}(\theta). \tag{1.22}$$
+
+This is a symmetry condition on the angular configuration. It is distinct from the transformation law of a spin-2 polarization tensor under a physical rotation and does not, by itself, prove spin two. The latter requires its own representation and tensor construction. \[Genesis--GR; Original Tome\]
+
+A useful mathematical consequence of (1.22) can be stated conditionally. If the angular configuration has a scalar component admitting a $2\pi$-periodic Fourier expansion,
+
+$$f(\theta)=\sum_{m\in\mathbb Z}f_m e^{im\theta},
+\qquad
+f(\theta+\pi)=\sum_m(-1)^m f_m e^{im\theta}, \tag{1.23}$$
+
+then uniqueness of its Fourier coefficients gives $[(-1)^m-1]f_m=0$. All odd coefficients vanish. The allowed even harmonics include zero and multiple nonzero even values; periodicity alone does not select a unique gravitational mode or its dispersion relation. This consequence supplies an explicit interpretation of the source symmetry without strengthening it into a spin-selection theorem.
+
+The source's angular-reduction field is
+
+$$\mathbb A=-\partial_\theta\mathscr G, \tag{1.24}$$
+
+where $\mathscr G$ is gravitational-wake density in this angular formulation. The equation says that the reduction field opposes the angular derivative of that density. It does not prescribe $d\theta/dt$, $\partial_t\mathscr G$, or a relaxation law. In particular, a negative angular derivative is not already a proof of temporal decay.
+
+The related anchor expression is
+
+$$\mathbf A_k=\nabla\cdot
+\bigl(\mathsf{HelAng}\,\mathbb T_k\bigr), \tag{1.25}$$
+
+with source-declared torsion or drift directions $\mathbb T_k$. The angular counter-field $\mathbb A$ and anchor family $\mathbf A_k$ remain different quantities. Their fonts and indices are preserved so that the two uses of the letter do not imply identity. The product, carrier and divergence must be fixed in any particular application; the displayed declaration does not supply a universal lattice embedding or anchor dynamics. \[Genesis--GR; Original Tome\]
+
+The named Angular Reduction claim is that, under an active pi-symmetric configuration and initialized reduction structure,
+
+$$\lim_{\theta\to\theta_0}\mathscr G'(\theta)=0. \tag{1.26}$$
+
+On the angular circle, the half-turn induces the bounded operator $R_\pi f(\theta)=f(\theta+\pi)$ on $L^2(S^1)$ and on $H^1(S^1)$. Translation invariance of the circle measure and $R_\pi^2=I$ imply that $R_\pi$ is unitary and self-adjoint. Consequently
+
+
+
+$$
+P_\pi=\tfrac12(I+R_\pi),\qquad P_\pi^2=P_\pi=P_\pi^*,\qquad
+\|P_\pi f\|_2\leq\|f\|_2. \tag{1.26a}
+$$
+
+
+
+Indeed, expanding the square uses $R_\pi^2=I$; the orthogonal decomposition $f=P_\pi f+(I-P_\pi)f$ proves the norm inequality. On $H^1$, translation commutes with the weak derivative, so
+
+
+
+$$
+\partial_\theta P_\pi f=P_\pi\partial_\theta f,\qquad
+\|\partial_\theta P_\pi f\|_2\leq\|\partial_\theta f\|_2. \tag{1.26b}
+$$
+
+
+
+This is a complete static reduction theorem. Fourier modes of odd index vanish under $P_\pi$, whereas even modes are retained. It supplies neither an evolution law nor convergence to a dynamically selected angle.
+
+The distinction is necessary even for a smooth wake. Take the mathematical test function $\mathscr G(\theta)=\sin(2\theta)$ and the counter-field prescribed by (1.24). Then
+
+
+
+$$
+P_\pi\mathscr G=\mathscr G,\qquad
+\mathbb A(\theta)=-2\cos(2\theta),\qquad
+\lim_{\theta\to0}\mathscr G'(\theta)=2. \tag{1.26c}
+$$
+
+
+
+A constant angular Helicon profile also satisfies (1.22). Thus the explicit periodicity and counter-field equations do not imply (1.26) at a specified angle, even when the wake itself is already half-turn invariant. An additional condition hidden in “proper initialization” could exclude this example, but that condition and the evolution selecting the limit have not been defined by those equations.
+
+A different, static existence statement does follow: every real $C^1$ periodic wake attains an extremum on the compact circle, and its derivative vanishes there. Continuity of the derivative gives $\lim_{\theta\to\theta_*}\mathscr G'(\theta)=0$ at such an extremum. This does not select $\theta_*$ through native dynamics, prove uniqueness, or prove stability. The intended dynamical Angular Reduction claim remains conditional on its missing evolution and initialization data; the static projection and critical-point results do not replace it.
+
+
+
+## 1.98 Recovered theorem claim {#section-1-98}
+
+The named Angular Reduction Theorem is attached to the exact limiting expression
+
+$$\lim_{\theta\to\theta_0}\mathscr{G}'(\theta)=0
+\quad\text{when}\quad
+\mathscr{H}_\pi\ \text{and}\ \mathbb{A}\ \text{are active}. \tag{1.236}$$
+
+The displayed expression is a dynamical claim only when an actual evolution and its initialization select the limiting angle. The written symmetry and counter-field premises alone do not imply it: the smooth, already pi-periodic wake $\mathscr G(\theta)=\sin(2\theta)$ has $\mathbb A=-2\cos(2\theta)$ and $\mathscr G'(0)=2$. A constant angular Helicon profile satisfies the stated half-turn condition at the same time. An additional initialization condition might exclude this mathematical test, but neither that condition nor the selecting dynamics is given by the displayed equations.
+
+The exact static result is different. A real $C^1$ periodic wake attains an extremum on the circle; differentiability makes its derivative zero there, and continuity of that derivative gives the displayed zero limit at that extremum. The half-turn average is likewise an orthogonal projection that removes odd harmonics and cannot increase the angular derivative's $L^2$ norm. Neither proof selects a dynamically approached extremum, its uniqueness or its stability. The native dynamical reduction therefore retains those explicit obligations; the static statements do not replace the intended result.
+
+
+
+## 12.152 Residues and complementary channels {#section-12-152}
+
+For a genuine orthogonal projector $P$ on a declared Hilbert space, the complementary projector
+
+$$Q=I-P \tag{12.227}$$
+
+satisfies $Q^2=Q$, $PQ=QP=0$, and $P+Q=I$. Indeed, expanding $(I-P)^2$ and using $P^2=P$ gives $I-P$; the mixed products vanish for the same reason. Since $P^*=P$, also $Q^*=Q$. This decomposition is a reference model for complementary linear channels. It is not a definition of the native organizational residue.
+
+The native source supplies a distinct, explicit residue construction. Axiom A5 takes the boundary projection to be a smooth surjection $\Pi:\partial\Xi\to M$. The definition of Invariant Residue assigns to each fiber the admissible projection-symmetry group $G_\Pi$ and the organizational residue invariant under its action. With that source interpretation of $\operatorname{Inv}$, Axiom A6 writes
+
+$$F_p=\operatorname{Inv}\bigl(\Pi^{-1}(p)\bigr),\qquad
+F=\bigsqcup_{p\in M}F_p,\qquad
+\pi_F:F\longrightarrow M. \tag{12.227a}$$
+
+The disjoint union retains the base-point tag: an element has the form $(p,r)$ with $r\in F_p$, and its projection is $\pi_F(p,r)=p$. Consequently $\pi_F^{-1}(p)$ is canonically the tagged copy of $F_p$. Different organizational preimages may project to the same $p$; it is the residue selected by their declared symmetry action, not a guessed complement of a linear kernel, that enters this definition.
+
+Axiom A6 additionally requires this total space and projection to form a smooth fiber bundle. That is substantive geometric input. In particular it supplies local trivializations over an open cover, compatible smooth transition maps and a fixed local fiber type. These properties do not follow merely from writing a disjoint union or assuming that $\Pi$ is a smooth surjection. Nor does a group action on a nonempty preimage by itself guarantee a nonempty fixed residue of the intended type; the admitted residue and bundle assumptions must be fulfilled by a realization.
+
+**Recovered Lemma L5.** Under Axioms A5 and A6, the organizational residue forms the stated smooth bundle over $M$.
+
+**Proof.** Surjectivity in A5 gives a nonempty organizational preimage for each base point. A6 identifies its residue as $F_p=\operatorname{Inv}(\Pi^{-1}(p))$ and requires the disjoint union of these residues, with its base-point projection, to have the smooth bundle structure. Thus the displayed total space has exactly the fibers stipulated by A6 and is a smooth bundle over $M$ under that axiom. This proves L5 within the adopted axiom system. It does not independently derive the smooth-bundle premise from the boundary map. ∎
+
+This recovers the source's definition and proof rather than treating their content as unavailable because the objects were previously indexed only by name. A concrete physical or geometric instance must still supply the admissible symmetry action, invariant-residue rule and compatible bundle charts satisfying A6. Complex vector structure and Hermitian structure, when invoked later, require their separate source assumptions; they are not consequences of the coproduct alone. None of these constructions identifies every informational, physical, provenance or uncertainty residue with the same mathematical fiber.
+
+
+
+# Maintained native Priority-B recovery: aera-native-recovery-20261202-03
+
+## Native record @axiom_a5
+
+A5: Pi:boundary(Xi)->M is a smooth surjection. L4: M=Pi(boundary(Xi)) and Pi^{-1}(p) is nonempty for every p in M. Proof: surjectivity provides a preimage for every target point, and the codomain gives the reverse inclusion. Smoothness is assumed in A5; no inverse, regular-value, submersion or bundle theorem follows from surjectivity alone.
+
+Required hypotheses: A4 supplies the smooth persistent boundary.; A5 stipulates the smooth surjective boundary projection.; A6 separately supplies smooth residue-bundle structure; a field trace is a different map.
+
+Remaining scope: A concrete state-to-manifold projection and its source-specific realization data remain required.
+
+## Native record @lemma_l4
+
+A5: Pi:boundary(Xi)->M is a smooth surjection. L4: M=Pi(boundary(Xi)) and Pi^{-1}(p) is nonempty for every p in M. Proof: surjectivity provides a preimage for every target point, and the codomain gives the reverse inclusion. Smoothness is assumed in A5; no inverse, regular-value, submersion or bundle theorem follows from surjectivity alone.
+
+Required hypotheses: A4 supplies the smooth persistent boundary.; A5 stipulates the smooth surjective boundary projection.; A6 separately supplies smooth residue-bundle structure; a field trace is a different map.
+
+Remaining scope: A concrete state-to-manifold projection and its source-specific realization data remain required.
+
+## Native record @theorem_t4
+
+For an admitted Structured-Time Projection Pipeline, assuming the Primitive, Definition, Axiom and Lemma layers and T1-T3, QFTOut=(M,F,pi_F,h,nabla,R_nabla,FieldSect,A,P,S) belongs to Definition4 QFTClass. Proof: T1 supplies the components, T2 their declared mathematical roles, and T3 their required compatibility; membership follows from the exact definition of that input class.
+
+Required hypotheses: Smooth base and finite-rank complex bundle; Hermitian metric/connection, curvature and smooth field section.; Observable algebra, spectral family and quantum action satisfy Definition4 compatibility.; The source assumptions T1-T3 and prior layers are retained; class membership does not prove a whole axiom system consistent or construct every interacting physical QFT.
+
+Remaining scope: A particular microscopic realization, quantization, morphism functor and empirical validity are not supplied by input-class membership.
+
+## Native record @field_level_handoff_theorem
+
+For an admitted Structured-Time Projection Pipeline, assuming the Primitive, Definition, Axiom and Lemma layers and T1-T3, QFTOut=(M,F,pi_F,h,nabla,R_nabla,FieldSect,A,P,S) belongs to Definition4 QFTClass. Proof: T1 supplies the components, T2 their declared mathematical roles, and T3 their required compatibility; membership follows from the exact definition of that input class.
+
+Required hypotheses: Smooth base and finite-rank complex bundle; Hermitian metric/connection, curvature and smooth field section.; Observable algebra, spectral family and quantum action satisfy Definition4 compatibility.; The source assumptions T1-T3 and prior layers are retained; class membership does not prove a whole axiom system consistent or construct every interacting physical QFT.
+
+Remaining scope: A particular microscopic realization, quantization, morphism functor and empirical validity are not supplied by input-class membership.
+
+## Native record @chirality_mirror_operator
+
+M_chi:C_chi->C_chi; M_chi(LEFT)=RIGHT, M_chi(RIGHT)=LEFT. Native contract: M_chi^2=id_C_chi, occupancy cardinality preserved and handedness reversed. On the admitted two-label carrier, the two exchange rules prove the involution. With the explicitly declared encoding chi(LEFT)=+1, chi(RIGHT)=-1, chi(M_chi x)=-chi(x) follows by the two cases.
+
+Required hypotheses: LEFT/RIGHT are the admitted labels; the sign assignment is an encoding, not a physical normalization.; Involution and occupancy preservation on a fuller configuration carrier are stated source requirements, not a consequence of the two-label proof.; No linearity, antilinearity, spacetime parity or Hilbert adjoint is inferred from the set-valued type.
+
+Remaining scope: A fuller configuration map must verify the native contract in its own carrier.
+
+## Native record @shadowprojection_pii
+
+Pi_i:M_pre->S_i is the observational-shadow interface; Phi_i o Pi_i=F_i(Phi_pre) is its source phase-consistency condition. Equal Pi_i readouts therefore give equal coarse-grained master-phase data. Neither an inverse nor a unique numerical Pi_i follows from the condition.
+
+Required hypotheses: The source pre-Genesis carrier is not assumed smooth or metric.; Both sides of the phase equation must have the same readout carrier.; The shadow map is not identified with a null-screen, Time-Shell or spin-2 projector.
+
+Remaining scope: Source-specific evaluation rules and a joint phase carrier must be supplied for a concrete instance.
+
+## Native record @recursive_harmonic_functional
+
+R(x)=sum_{n>=0} alpha_n H(x^(n)); source synchronization criterion ||grad R(x)||<mu_sync. If h_n(x)=H(x^(n)) are real C1 composites on an open subset of R^m and sum |alpha_n| sup_K |h_n| plus sum |alpha_n| sup_K ||grad h_n|| are finite on every compact K, then R is C1 and grad R=sum alpha_n grad h_n. Function and gradient errors are bounded by the respective absolute tails. A partial-gradient norm plus its tail below mu_sync certifies the source threshold on the specified set.
+
+Required hypotheses: The actual recursive projections, harmonic fields, weights and threshold remain source-instance inputs.; Local uniform absolute convergence of both function and gradient series is a sufficient analytic hypothesis, not an established property of every native instance.; Gradient synchronization threshold is not itself an evolution or dynamical-stability theorem.
+
+Remaining scope: Native coefficients, recursion maps and dynamics deciding whether the threshold is attained remain unspecified.
+
+## Native record @correspondence_registry
+
+Preserve the declared signatures: Pi_Q:NativeHeliconSpectrum->ReadableQuantumHarmonics; Pi_T:NativeContinuityPerturbation->ReadableMetricPerturbation; Pi_GR:ProjectedMetricGeometry->EinsteinGravity; Pi_WF:EinsteinGravity->WeakFieldGravity; Pi_PN:EinsteinGravity->PostNewtonianGravity; Pi_N:WeakFieldGravity->NewtonianPotential; Pi_O:ReadableGravitationalSolution->DetectorObservable. The supported branches are Pi_N o Pi_WF:EinsteinGravity->NewtonianPotential and Pi_PN:EinsteinGravity->PostNewtonianGravity. The historical printed Pi_O o Pi_N o Pi_PN o Pi_WF o Pi_GR o Pi_T chain is not defined by these signatures.
+
+Required hypotheses: Pi_PN cannot follow Pi_WF without an additional supplied map from WeakFieldGravity to the source EinsteinGravity carrier.; Pi_N cannot be applied to the declared PostNewtonianGravity output on the given signatures.; Metric assembly from a perturbation and the compatible solution-to-detector interface must be supplied separately; no implicit inclusion, inverse or identification is invented.
+
+Remaining scope: A complete observable composition still requires the missing compatible metric-assembly and readable-solution interfaces.
+
+## Complete source-supported constructions and proofs
+
+## 12.82 Screen projection {#section-12-82}
+
+The source corpus classifies screen projector as a created rank-2 projector with defining and supporting relations. In conventional null geometry, choose null vectors $\ell^a$ and $n^a$ with $\ell\cdot n=-1$. The screen metric is
+
+$$q_{ab}=g_{ab}+\ell_a n_b+n_a\ell_b. \tag{12.140}$$
+
+It projects onto the codimension-two subspace orthogonal to the null directions under the stated normalization. This precise role must not be generalized into every use of "screen" or "shadow projection."
+
+The native observational-shadow construction does supply an interface: $\Pi_i:\mathcal M_{\rm pre}\to\mathcal S_i$ maps the pre-Genesis carrier to an observational shadow, discards detail and preserves the stated phase consistency. Its compatibility requirement is
+
+$$\Phi_i\circ\Pi_i=F_i(\Phi_{\rm pre}). \tag{12.140a}$$
+
+Here the right side is the supplied coarse-graining of master-phase data; both sides must inhabit the same phase readout carrier. This is a source-defined interface and compatibility condition, not an absent construction. A unique evaluation rule for every $\Pi_i$ and $F_i$ is not fixed by the interface. Nor does it identify these maps with the null screen $q_{ab}$, the Time-Shell readout or a spin-2 projector. If $\Pi_i(x)=\Pi_i(y)$, evaluation of the displayed equality at $x,y$ shows that the admitted coarse-grained phase data agree; the original points need not agree. This is its exact preservation consequence, without an unsupported inverse.
+
+
+
+
+
+## 12.149 Boundary projection and restriction {#section-12-149}
+
+Boundary language often describes a map from bulk data to data on a boundary. In standard notation, a restriction or trace may be written
+
+$$\gamma_{\partial X}:\mathcal F(X)\longrightarrow\mathcal F(\partial X),
+\qquad
+f\longmapsto f\vert_{\partial X}. \tag{12.223}$$
+
+Equation (12.223) is a schematic restriction map. Whether such a trace exists and in which function space depends on regularity. The native boundary construction is more specific than a cluster of titles. Axiom A4 supplies the persistent boundary $\partial\Xi$ as a smooth embedded hypersurface; Axiom A5 stipulates a smooth surjective map
+
+$$\Pi:\partial\Xi\longrightarrow M,\qquad
+M=\Pi(\partial\Xi),\qquad \Pi^{-1}(p)\ne\varnothing\quad(p\in M). \tag{12.223a}$$
+
+**Lemma L4 and proof.** Surjectivity means that for each $p\in M$ there is $x\in\partial\Xi$ with $\Pi(x)=p$. Thus every $p$ lies in the image, while the stated codomain gives the reverse inclusion. The image is exactly $M$, and each fiber is nonempty. Smoothness is part of A5, not a conclusion derived from set-theoretic surjectivity. ∎
+
+This is a complete conditional consequence of the supplied axiom. It does not give an inverse, guarantee that every fiber is a smooth submanifold, or turn a general smooth surjection into a fiber bundle. The residue bundle uses the separate A6 assumption established in §12.152. The boundary map is also distinct from the functional trace in (12.223); one maps boundary states to the target manifold, the other restricts a field to an already given boundary.
+
+Boundary projection must not be silently converted into boundary identity. A bulk object, its boundary trace, and a boundary realization can carry related information while remaining different mathematical objects. If a Time Shell is described as a boundary or translator, that description still does not prove that it is identical to every object named Planck horizon. The relation has to retain its recovered type: restriction, correspondence, realization, interface, or unresolved identity.
+
+
+
+
+
+## 12.170 Mirror operators {#section-12-170}
+
+The native chirality mirror record declares an endomorphism $M_\chi:\mathcal C_\chi\to\mathcal C_\chi$. Its working requirements exchange the admitted LEFT and RIGHT classes, reverse handedness and preserve occupancy cardinality. It also explicitly requires $M_\chi^2=\operatorname{id}_{\mathcal C_\chi}$. These conditions are supplied mathematics, not properties inferred merely from the English word mirror.
+
+The earlier proposed pattern is
+
+$$\mu^2=I,
+\qquad
+\chi(\mu x)=-\chi(x), \tag{12.244}$$
+
+Its supported native specialization is
+
+$$M_\chi(\mathrm{LEFT})=\mathrm{RIGHT},\qquad
+M_\chi(\mathrm{RIGHT})=\mathrm{LEFT}. \tag{12.244a}$$
+
+**Two-class proof.** Apply the two displayed rules twice: LEFT returns to LEFT and RIGHT returns to RIGHT. On this admitted two-class carrier, $M_\chi^2=I$. If the label encoding is $\chi(\mathrm{LEFT})=+1$, $\chi(\mathrm{RIGHT})=-1$, each of the two cases gives $\chi(M_\chi x)=-\chi(x)$. This is a label convention and the resulting finite proof, not a physical normalization. ∎
+
+For a fuller configuration carrier, involution and occupancy preservation remain the stated native contract and must be verified by its chosen configuration map; the two-label proof alone does not supply that extension. No linearity, antilinearity, Hilbert adjoint, spacetime parity or time-reversal law follows from this set-valued type. Those additional structures require their own source correspondence. The source mirror therefore has a known signature and involution requirement while retaining its exact realization boundary.
+
+
+
+
+
+## 12.225 Handoff {#section-12-225}
+
+In ordinary mathematics, a typed handoff can be modeled as a map
+
+$$H:\mathcal X_{\mathrm{up}}\longrightarrow\mathcal X_{\mathrm{down}}. \tag{12.299}$$
+
+A complete handoff specifies endpoints, admissibility, transported structure, residue, and compatibility with downstream dynamics.
+
+The supplied Field-Level Handoff Theorem T4 has an explicit statement and proof. Let $\operatorname{TimeToQFT}$ be the Structured-Time Projection Pipeline on its admitted structured-time inputs. Assume the Primitive, Definition, Axiom and Lemma layers, together with T1--T3. Its output has the form
+
+$$\mathrm{QFTOut}=(M,F,\pi_F,h,\nabla,R_\nabla,
+\mathrm{FieldSect},\mathcal A,\mathcal P,\mathcal S)
+\in\mathrm{QFTClass}. \tag{12.299a}$$
+
+Here $M$ is a smooth manifold; $F\to M$ is a smooth finite-rank complex vector bundle with Hermitian metric and compatible connection; $R_\nabla$ is that connection's curvature; FieldSect is the smooth field section; and the observable algebra, spectral projection family and action obey the source's compatibility requirements. Definition 4 defines QFTClass to be precisely this input class.
+
+**Proof of the supplied conditional handoff.** Under T1 the listed geometric and field structures are supplied. T2 establishes their stipulated correspondence of mathematical roles. T3 checks that these structures and their compatibility satisfy every clause of Definition 4. Membership in QFTClass then follows by that definition, and the output is an admissible input to a downstream construction whose domain is this declared class. No additional object is created by calling this membership a handoff. ∎
+
+This is a complete input-class implication under the source assumptions. It does not establish the existence of a particular microscopic realization without those assumptions, a unique functor on unspecified morphisms, a quantization theorem for every action, or experimental validity. In particular, satisfaction of the input specification does not by itself prove the consistency of an entire axiom system. The theorem is not absent; its demonstrated mathematical force is the stated conditional interface.
+
+
+
+## 12.240 Recursive functionals {#section-12-240}
+
+The recovered native recursive harmonic functional is the infinite source series, not merely a finite weighted-energy surrogate. Writing $h_n(x)=H(x^{(n)})$ for the source harmonic field evaluated at its depth-$n$ recursive projection gives
+
+$$\mathcal R(x)=\sum_{n=0}^{\infty}\alpha_n h_n(x),
+\qquad \lvert\nabla\mathcal R(x)\rvert<\mu_{\rm sync}. \tag{12.313a}$$
+
+The source leaves the actual recursive projections, layer amplitudes and threshold as realization data. The finite conventional comparison
+
+$$\mathcal R:\mathcal X\longrightarrow\mathbb R,
+\qquad
+\mathcal R[x]=\sum_{d=0}^{D}w_d\,E_d[x]. \tag{12.313}$$
+
+is a separate finite architecture; it cannot replace the infinite native definition without a specified identification and truncation argument.
+
+**Conditional analytic construction.** On an open $U\subset\mathbb R^m$, suppose the admitted real scalar composites $h_n$ are $C^1$ and $\alpha_n$ are fixed scalars. Assume locally uniform absolute convergence of the function and gradient series: for every compact $K\subset U$,
+
+$$\sum_n|\alpha_n|\sup_K|h_n|<\infty,\qquad
+\sum_n|\alpha_n|\sup_K\|\nabla h_n\|<\infty. \tag{12.313b}$$
+
+Then $\mathcal R$ is a well-defined $C^1$ function with $\nabla\mathcal R=\sum_n\alpha_n\nabla h_n$. For the partial sum $\mathcal R_N$, its value and gradient errors on $K$ are bounded by the respective tails in (12.313b).
+
+**Proof.** The first bound makes partial sums uniformly Cauchy on each compact set. The second does the same for their gradients; the gradient limit is continuous. On a sufficiently small closed ball contained in $U$, each partial sum satisfies the fundamental theorem along any segment. Uniform convergence permits taking its limit, giving $\mathcal R(x+v)-\mathcal R(x)=\int_0^1 L(x+tv)\cdot v\,dt$, where $L$ is the gradient-series limit. Continuity of $L$ makes the difference from $L(x)\cdot v$ be $o(\|v\|)$, proving differentiability and $\nabla\mathcal R=L$. Triangle inequalities give the two stated tail estimates. Such balls cover $U$. ∎
+
+If $B_N(K)$ denotes the gradient tail, a certified sufficient synchronization test on that set is
+
+$$\sup_K\|\nabla\mathcal R_N\|+B_N(K)<\mu_{\rm sync}. \tag{12.313c}$$
+
+It implies the displayed native gradient threshold by the triangle inequality. It is not an evolution law, a proof that the threshold is attained, or a dynamical stability theorem. No projections, amplitudes or threshold have been selected to force the criterion. When the native harmonic values are not real scalars on this differentiable carrier, the carrier, derivative and norm must be supplied before using this conditional realization.
+
+
+
+
+
+# Maintained native Prime recovery: aera-native-recovery-20261202-04
+
+## Native record @prime_primitive_p1
+
+id_S:Occ->Id_S; addr:Occ->Addr; nu:Omega->V; s,t:E->V. A direct seed expansion preserves id_S(x_L)=id_S(x_R)=id_S(x) and separates addresses. Equal structural identity neither forces nor forbids equal realized vertices.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @occurrence
+
+id_S:Occ->Id_S; addr:Occ->Addr; nu:Omega->V; s,t:E->V. A direct seed expansion preserves id_S(x_L)=id_S(x_R)=id_S(x) and separates addresses. Equal structural identity neither forces nor forbids equal realized vertices.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_definition_d2
+
+[x]_S={y:id_S(y)=id_S(x)} is the structural identity class. It is not a graph vertex. Vertex classes [x]_V use a separately declared equivalence approximately_V on endpoint occurrences Omega; V=Omega/approximately_V.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_definition_d3
+
+A node is v_x=([x]_V,Inc([x]_V)); v_x=v_y iff x approximately_V y. Structural identity data remain in the constituent occurrences and are not collapsed by the graph realization.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_definition_d4
+
+A dependency edge is a distinct token e in E carried by an oriented cell x_e->y_e, with s(e)=nu(x_e) and t(e)=nu(y_e). Parallel tokens remain distinct; a loop occurs exactly when nu(x_e)=nu(y_e).
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_definition_d6
+
+A dependency-graph presentation is (Omega,V,E,id_S,addr,nu,s,t,rho), with nu:Omega->V surjective, s,t:E->V and s(e)=nu(x_e),t(e)=nu(y_e) for selected endpoint occurrences. Its realized incidence graph is (V,E,s,t); the presentation additionally preserves structural ancestry.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @dependency_graph
+
+A dependency-graph presentation is (Omega,V,E,id_S,addr,nu,s,t,rho), with nu:Omega->V surjective, s,t:E->V and s(e)=nu(x_e),t(e)=nu(y_e) for selected endpoint occurrences. Its realized incidence graph is (V,E,s,t); the presentation additionally preserves structural ancestry.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_dependency_calculus
+
+A dependency-graph presentation is (Omega,V,E,id_S,addr,nu,s,t,rho), with nu:Omega->V surjective, s,t:E->V and s(e)=nu(x_e),t(e)=nu(y_e) for selected endpoint occurrences. Its realized incidence graph is (V,E,s,t); the presentation additionally preserves structural ancestry.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_definition_d7
+
+Recursive expansion x->x_L|x_R preserves structural identity but does not determine attachment. Declaring nu(x_L)=nu(x) and orienting x_L->x_R creates an edge composable at nu(x); the declared right realization can be new, an existing vertex, or the same vertex.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.; Fresh vertices or reconnections are explicit realization choices, not consequences of inherited identity.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @recursive_dependency_graph
+
+Recursive expansion x->x_L|x_R preserves structural identity but does not determine attachment. Declaring nu(x_L)=nu(x) and orienting x_L->x_R creates an edge composable at nu(x); the declared right realization can be new, an existing vertex, or the same vertex.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.; Fresh vertices or reconnections are explicit realization choices, not consequences of inherited identity.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @recursive_expansion
+
+Recursive expansion x->x_L|x_R preserves structural identity but does not determine attachment. Declaring nu(x_L)=nu(x) and orienting x_L->x_R creates an edge composable at nu(x); the declared right realization can be new, an existing vertex, or the same vertex.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.; Fresh vertices or reconnections are explicit realization choices, not consequences of inherited identity.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_primitive_p7
+
+Recursive expansion x->x_L|x_R preserves structural identity but does not determine attachment. Declaring nu(x_L)=nu(x) and orienting x_L->x_R creates an edge composable at nu(x); the declared right realization can be new, an existing vertex, or the same vertex.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.; Fresh vertices or reconnections are explicit realization choices, not consequences of inherited identity.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_axiom_a4
+
+A4 permits an explicitly selected orientation of a structural cell and a distinct edge token. A4R separately declares vertex realization: boundary-separated structurally identical endpoints may realize unequal vertices or one common vertex. These are respectively non-loop and loop realizations.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_lemma_l3
+
+With a declared nu, orient 0_L->0_R and create token e0. Definition D4 yields s(e0)=nu(0_L),t(e0)=nu(0_R), proving the first edge is typed only after its vertex realization is supplied.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_lemma_l4
+
+Since 0_L,0_R are in Omega and nu:Omega->V, their images lie in V and are respectively the source and target of e0. Equality or inequality of those images is a declared realization choice; either gives a type-correct edge.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_lemma_l5
+
+If a path terminates at v, surjectivity gives x with nu(x)=v. Expand x, declare nu(x_L)=v, orient x_L->x_R and create a new edge. Then s(e_next)=v=t(e_last), so A5 composes it. The one-edge base and induction produce each finite length; fresh nu(x_R) gives a strict extension.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.; A5 composition, A6 expansion and admissible declared attachment at every induction step.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_lemma_l6
+
+Declare nu(x1)=nu(x2)=v for two source occurrences, construct distinct tokens x1->y and x2->z, and declare nu(y)!=nu(z). Their common source and distinct targets give a branch at v.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.; The two cells and explicit distinct-target realization are admitted.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_lemma_l7
+
+For an equivalence approximately_V on Omega, V=Omega/approximately_V and nu(x)=[x]_V. Each token e:x->y gets exactly one source [x]_V and target [y]_V. Quotienting endpoint occurrences does not quotient edge tokens or structural-identity records.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_lemma_l8
+
+For a finite directed edge collection take one disjoint oriented prime cell and distinct token per edge. Identify endpoint occurrences exactly when their intended vertex labels coincide. L7 supplies the quotient and incidence; one token per edge preserves multiplicity.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.; This edge-assembly statement concerns the given incident vertices; isolated vertices require the separate unoriented carriers supplied by T2.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_theorem_t1
+
+Prime boundary occurrences, explicit orientation, distinct tokens and declared vertex realization supply the elementary graph constituents. L3-L4 type the endpoints, L5-L6 generate finite paths/branches by attachment, and L7-L9 give quotients, finite incidence and distinct loop/non-loop realizations. This is representability under declared realization data.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_theorem_t2
+
+Every finite directed multigraph G=(V,E,s,t), including loops, parallel edges and isolated vertices, has a prime-cell presentation. Use a distinct oriented cell/token per edge and an unoriented no-edge carrier per isolated vertex. Label endpoint occurrences by their intended vertices and quotient by equal labels. Phi_V([x])=q(x), Phi_E(epsilon_e)=e are bijections preserving s,t; empty graph uses the empty family.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.; Finite declared vertex/edge sets and incidence; isolated carriers are retained.
+
+Remaining scope: No physical graph, unique native attachment, infinite realization or additional mathematical carrier is inferred.
+
+## Native record @prime_theorem_t3
+
+A finite declared relational presentation is encoded by interpreted object, relation, statement and argument-position nodes with the required incidences. T2 realizes this finite incidence multigraph; reading retained labels recovers relation identity, arity, order and repeated arguments. For an infinite interpreted model, a finite graph encodes its finite presentation and declared interpretation, not every model element or relation instance.
+
+Required hypotheses: The recovered Prime realization is the scope of this record; other declared graph interpretations are not identified with this particular presentation.; Structural identity id_S, occurrence equality, boundary address and realized vertex equality are distinct.; The vertex realization nu:Omega->V is declared independently through an equivalence relation on endpoint occurrences.; Edge tokens remain distinct even for equal endpoint vertices; no QMO graph-edge identities are changed by the representability theorem.; The finite relational presentation, labels, argument positions and interpretation are explicit input data.
+
+Remaining scope: The encoding does not establish physical equivalence, every infinite-model relation, or a unique interpretation.
+
+## Complete recovered Prime constructions and proofs
+
+Source: sources/recovered/PRIME_DEPENDENCY_FOUNDATIONS_v0.1.1_SEED_TO_VERTEX_CLOSURE.md; SHA-256 29ff4e333496593d45e39096d106feae1cb3846c253883d65ebb2b4c57eddde5. The exact source remains separately retained; the following source blocks establish the typed construction.
+
+## Primitive P1 — Occurrence
+
+An **occurrence** is an addressable presentation of an identity.
+
+For the Prime Mathematical Object, the initial occurrences are:
+
+`Occ(𝔃) = {0_L, 0_R}`
+
+The distinction between occurrences is positional rather than ontological.
+
+### Primitive Statement
+
+`id_S(0_L) = id_S(0_R) = 0`
+
+Here `id_S` denotes **structural identity**.
+
+---
+
+## Primitive P1A — Typed Realization Layers
+
+The seed-to-vertex passage uses five distinct types:
+
+`Id_S` — structural identities,
+
+`Occ` — addressable occurrences,
+
+`Addr` — boundary addresses,
+
+`V` — realized graph vertices,
+
+`E` — dependency-edge tokens.
+
+The governing maps are:
+
+`id_S : Occ → Id_S`
+
+`addr : Occ → Addr`
+
+`ν : Ω → V`
+
+`s : E → V`
+
+`t : E → V`
+
+For every direct boundary expansion:
+
+`id_S(x_L) = id_S(x_R) = id_S(x)`
+
+while:
+
+`addr(x_L) ≠ addr(x_R)`
+
+The map `ν` is a **vertex realization map**. It is declared when occurrences are assembled into a graph. It is not fixed by structural identity alone.
+
+Therefore:
+
+`id_S(x) = id_S(y)`
+
+neither implies nor forbids:
+
+`ν(x) = ν(y)`
+
+Structural identity and graph-vertex identity are different levels of the construction.
+
+Strict occurrence equality remains strongest:
+
+`x = y`
+
+implies equality of structural identity, address, and realized vertex. None of those converses is assumed.
+
+---
+
+
+## Definition D2 — Structural Identity Class
+
+For an occurrence `x`, its structural identity class is written:
+
+`[x]_S`
+
+and contains every occurrence `y` such that:
+
+`id_S(y) = id_S(x)`
+
+Equivalently:
+
+`y ≡_S x`
+
+In the Prime Mathematical Object:
+
+`[0_L]_S = [0_R]_S`
+
+A structural identity class collects distinguishable occurrences that inherit one identity. It is not yet a graph vertex.
+
+---
+
+## Definition D2A — Vertex Equivalence and Realization
+
+Let `Ω ⊆ Occ` be the endpoint occurrences selected for a graph presentation.
+
+A **vertex equivalence** is an explicitly declared equivalence relation:
+
+`≈_V`
+
+on `Ω`.
+
+Write:
+
+`x ≈_V y`
+
+exactly when `x` and `y` are realized as the same graph vertex.
+
+The vertex collection is the quotient:
+
+`V := Ω / ≈_V`
+
+The canonical vertex realization map is:
+
+`ν : Ω → V`
+
+with:
+
+`ν(x) = [x]_V`
+
+where `[x]_V` is the vertex-equivalence class of `x`.
+
+The relations `≡_S` and `≈_V` are distinct:
+
+- `x ≡_S y` does not imply `x ≈_V y`;
+- `x ≈_V y` does not imply `x ≡_S y`;
+- either relation may be imposed together with the other when an interpretation requires it.
+
+When different structural identities are assembled into one vertex class, the vertex class is a new realized graph identity. The assembly does not retroactively erase the structural identities carried by its occurrences.
+
+---
+
+## Definition D3 — Node / Vertex
+
+A **node**, or graph vertex, is a vertex-equivalence class together with its admissible incidences.
+
+Write:
+
+`v_x := ([x]_V, Inc([x]_V))`
+
+Node equality is therefore:
+
+`v_x = v_y  iff  x ≈_V y`
+
+A node is an address assembly made graph-identical through its realized relations.
+
+Its inherited structural identity data remain available through the occurrences contained in `[x]_V`.
+
+---
+
+## Definition D4 — Dependency Edge
+
+A **dependency edge** is a distinct edge token `e ∈ E` carried by an oriented structural cell:
+
+`e : x → y`
+
+where `x` and `y` are endpoint occurrences.
+
+Its source and target are graph vertices:
+
+`s(e) = ν(x)`
+
+`t(e) = ν(y)`
+
+The edge records that the realized target inherits structure from the realized source through the oriented occurrence pair.
+
+Distinct edge tokens remain distinct even when they possess equal source and target vertices. This preserves parallel edges.
+
+---
+
+## Definition D5 — Dependency Path
+
+A **dependency path** of length `n` is a composable sequence:
+
+`p = (e₁, e₂, ..., eₙ)`
+
+such that:
+
+`t(eₖ) = s(eₖ₊₁)`
+
+for every admissible value of `k`.
+
+The source and target of the path are:
+
+`s(p) = s(e₁)`
+
+`t(p) = t(eₙ)`
+
+---
+
+## Definition D6 — Dependency-Graph Presentation
+
+A **dependency-graph presentation** is a typed structure:
+
+`𝒢 = (Ω, V, E, id_S, addr, ν, s, t, ρ)`
+
+where:
+
+- `Ω` is a collection of endpoint occurrences;
+- `V` is a collection of realized vertices;
+- `E` is a collection of distinct dependency-edge tokens;
+- `id_S : Ω → Id_S` records structural identity;
+- `addr : Ω → Addr` records occurrence address;
+- `ν : Ω → V` is a surjective vertex realization map;
+- `s : E → V` assigns a source vertex to every edge;
+- `t : E → V` assigns a target vertex to every edge;
+- `ρ` records admissible boundary reflection on paired occurrences.
+
+For every edge token `e`, there is a selected oriented structural cell `x_e → y_e` satisfying:
+
+`s(e) = ν(x_e)`
+
+`t(e) = ν(y_e)`
+
+The **realized dependency graph** of the presentation is:
+
+`G(𝒢) := (V, E, s, t)`
+
+The presentation preserves the structural ancestry of the graph; the realized graph preserves its vertex-edge incidence.
+
+---
+
+## Definition D7 — Recursive Dependency Graph
+
+A dependency graph is **recursive** when an occurrence supporting a realized vertex may admit a local expansion:
+
+`x ↦ x_L | x_R`
+
+with:
+
+`id_S(x_L) = id_S(x_R) = id_S(x)`
+
+A recursive expansion does not silently determine graph attachment. The realization must explicitly declare the images:
+
+`ν(x_L)`
+
+and:
+
+`ν(x_R)`
+
+To extend a dependency path from the vertex `ν(x)`, one may declare:
+
+`ν(x_L) = ν(x)`
+
+then orient the new cell as `x_L → x_R`.
+
+The right realization may be new, previously existing, or equal to the left realization. These choices generate, respectively, an extension, a reconnection, or a loop.
+
+---
+
+
+## Axiom A4 — Oriented Realizability
+
+Every structural cell admits an oriented reading when a dependency interpretation is selected.
+
+From:
+
+`x | y`
+
+one may define a distinct edge token carried by:
+
+`x → y`
+
+or the reflected orientation:
+
+`y → x`
+
+provided the selected orientation is explicitly declared.
+
+---
+
+## Axiom A4R — Vertex Realization Independence
+
+A graph interpretation explicitly declares the vertex realization map `ν`.
+
+For boundary-separated occurrences `x_L` and `x_R`, both of the following are admissible:
+
+`ν(x_L) ≠ ν(x_R)`
+
+and:
+
+`ν(x_L) = ν(x_R)`
+
+Neither structural identity equivalence nor boundary distinction alone decides between them.
+
+Thus a non-loop edge and a loop are different realizations of the same structural seed, not contradictory readings of it.
+
+---
+
+
+## Lemma L3 — First Edge-Token Lemma
+
+An oriented prime structural cell generates a dependency-edge token with well-defined endpoint occurrences.
+
+### Proof
+
+Begin with:
+
+`0_L | 0_R`
+
+By Axiom A4, select the orientation:
+
+`0_L → 0_R`
+
+and create a distinct edge token `e₀`.
+
+By Definition D4:
+
+`s(e₀) = ν(0_L)`
+
+`t(e₀) = ν(0_R)`
+
+Therefore, the first dependency edge is generated from the Prime Mathematical Object once a vertex realization is declared.
+
+**QED**
+
+---
+
+## Lemma L4 — First Vertex Lemma
+
+The endpoint occurrences of the first edge determine well-typed source and target vertices through the realization map.
+
+### Proof
+
+The occurrences `0_L` and `0_R` are members of the endpoint collection `Ω`.
+
+By Definition D2A, the realization map assigns:
+
+`ν(0_L) ∈ V`
+
+and:
+
+`ν(0_R) ∈ V`
+
+By Definition D4, these images are precisely the source and target of `e₀`.
+
+They may be equal or unequal. In either case, `s(e₀)` and `t(e₀)` lie in `V`, so the edge is type-correct.
+
+**QED**
+
+---
+
+## Lemma L5 — Path Generation Lemma
+
+Repeated recursive expansion, explicit vertex attachment, and oriented inheritance generate dependency paths of arbitrary finite length.
+
+### Proof
+
+The base case of length one follows from Lemma L3.
+
+Assume a dependency path of length `n` terminates at a realized vertex `v`.
+
+Choose an occurrence `x` satisfying:
+
+`ν(x) = v`
+
+By Axiom A6, expand:
+
+`x ↦ x_L | x_R`
+
+Declare the attachment:
+
+`ν(x_L) = v`
+
+Orient the new structural cell as:
+
+`x_L → x_R`
+
+and create a new edge token `e_{n+1}`.
+
+Then:
+
+`s(e_{n+1}) = ν(x_L) = v`
+
+which equals the target of the existing path. By Axiom A5, the new edge composes with that path.
+
+Choose `ν(x_R)` as a new vertex when a strict length extension is required.
+
+A dependency path of length `n + 1` therefore exists. By induction, dependency paths of arbitrary finite length are generable.
+
+**QED**
+
+---
+
+## Lemma L6 — Branch Generation Lemma
+
+Repeated expansion attached to a common realized vertex generates branching dependency structure.
+
+### Proof
+
+Let `v` be a realized vertex.
+
+Choose two source occurrences `x₁` and `x₂` and declare:
+
+`ν(x₁) = ν(x₂) = v`
+
+Generate two oriented cells:
+
+`x₁ → y`
+
+and:
+
+`x₂ → z`
+
+with distinct edge tokens.
+
+Declare distinct target realizations:
+
+`ν(y) ≠ ν(z)`
+
+The two edges share source vertex `v` and possess distinguishable target vertices. The resulting dependency structure therefore branches at `v`.
+
+**QED**
+
+---
+
+## Lemma L7 — Vertex Realization / Quotient Lemma
+
+Every explicitly declared equivalence relation on endpoint occurrences produces a well-defined vertex quotient.
+
+### Proof
+
+Let `Ω` be a collection of endpoint occurrences and let `≈_V` be an equivalence relation on `Ω`.
+
+Form:
+
+`V := Ω / ≈_V`
+
+and define the canonical map:
+
+`ν(x) := [x]_V`
+
+For every edge token `e : x → y`, define:
+
+`s(e) := [x]_V`
+
+`t(e) := [y]_V`
+
+Every edge therefore receives exactly one source class and one target class. Separate edge tokens remain separate, so quotienting vertices does not collapse parallel edges.
+
+The quotient is independent of structural identity equivalence: structurally identical occurrences may remain in different vertex classes, and structurally different occurrences may be assembled into one realized vertex class.
+
+Therefore, endpoint occurrences generate a type-correct realized graph under any explicitly declared vertex equivalence.
+
+**QED**
+
+---
+
+## Lemma L8 — Finite Edge Assembly Lemma
+
+Every finite directed edge incidence can be assembled from finitely many oriented copies of the Prime Mathematical Object.
+
+### Proof
+
+Let:
+
+`E = {e₁, e₂, ..., eₙ}`
+
+be a finite directed edge collection with declared source and target labels.
+
+For every edge `eₖ`, take one disjoint structural-zero cell:
+
+`𝔃ₖ = 0ₖ,L | 0ₖ,R`
+
+Orient that copy as:
+
+`0ₖ,L → 0ₖ,R`
+
+and retain a distinct edge token `εₖ`.
+
+Declare vertex equivalence between endpoint occurrences exactly when their source or target labels designate the same intended vertex.
+
+By Lemma L7, the resulting quotient has precisely the requested source and target incidence. Distinct `εₖ` preserve edge multiplicity.
+
+Therefore, the finite directed edge collection is generated from finitely many copies of the Prime Mathematical Object.
+
+**QED**
+
+---
+
+## Lemma L9 — Edge–Loop Separation Lemma
+
+A non-loop edge and a loop are independently realizable from the same prime oriented cell and are not accidentally identified.
+
+### Proof
+
+Begin with one oriented cell:
+
+`e : 0_L → 0_R`
+
+For the non-loop realization, declare:
+
+`ν_edge(0_L) = u`
+
+`ν_edge(0_R) = v`
+
+with:
+
+`u ≠ v`
+
+This yields:
+
+`G_edge = ({u,v}, {e}, s(e)=u, t(e)=v)`
+
+For the loop realization, declare:
+
+`ν_loop(0_L) = ν_loop(0_R) = w`
+
+This yields:
+
+`G_loop = ({w}, {e}, s(e)=t(e)=w)`
+
+Both realizations preserve:
+
+`0_L ≡_S 0_R`
+
+and:
+
+`0_L ≠∂ 0_R`
+
+They differ only in the declared vertex equivalence.
+
+No dependency-preserving bijection exists between the two realized graphs because the first has two vertices and the second has one; equivalently, the first satisfies `s(e) ≠ t(e)` while the second satisfies `s(e) = t(e)`.
+
+Therefore, the non-loop edge and loop are deliberately constructible and mathematically distinct.
+
+**QED**
+
+---
+
+# VII. Theorems
+
+## Theorem T1 — Dependency Graph Emergence Theorem
+
+The structural expression:
+
+`0 | 0`
+
+together with explicit orientation and vertex realization is sufficient to generate the elementary constituents of a dependency graph without identifying structural identity with vertex identity.
+
+### Proof
+
+The Prime Mathematical Object provides boundary-separated occurrences by Lemma L1.
+
+Those occurrences provide addressable references by Lemma L2.
+
+An orientation generates a distinct edge token by Lemma L3.
+
+The realization map supplies type-correct source and target vertices by Lemma L4.
+
+Recursive expansion with declared attachment generates dependency paths and branches by Lemmas L5 and L6.
+
+Vertex quotients are generated from endpoint occurrences by Lemma L7.
+
+Finite edge incidence is assembled by Lemma L8.
+
+Non-loop and loop incidence are independently realizable by Lemma L9.
+
+Therefore:
+
+- structural identities,
+- addressable occurrences,
+- realized nodes,
+- distinct edge tokens,
+- paths,
+- branches,
+- vertex quotients,
+- loops and non-loops,
+
+all arise from the Prime Mathematical Object together with the explicit interpretive choices already required by Definition D13.
+
+A dependency graph is therefore generable from:
+
+`0 | 0`
+
+without any undeclared shift between occurrence, structural identity class, node, or vertex.
+
+**QED**
+
+---
+
+## Theorem T2 — Finite Directed Multigraph Representation Theorem
+
+Every finite directed multigraph, including parallel edges, loops, and isolated vertices, is representable by a finite dependency-graph presentation generated from structural-zero cells.
+
+### Proof
+
+Let:
+
+`G = (V, E, s, t)`
+
+be a finite directed multigraph.
+
+For every edge `e ∈ E`, generate one disjoint oriented structural-zero cell:
+
+`𝔃ₑ = 0ₑ,L → 0ₑ,R`
+
+with a distinct edge token `εₑ`.
+
+For every isolated vertex `v ∈ V`, generate one unoriented carrier cell:
+
+`𝔦ᵥ = iᵥ,L | iᵥ,R`
+
+with no edge token.
+
+Let `Ω` be the collection of every occurrence introduced above. Define a vertex-label map `q : Ω → V` by:
+
+`q(0ₑ,L) = s(e)`
+
+`q(0ₑ,R) = t(e)`
+
+and, for every isolated vertex `v`:
+
+`q(iᵥ,L) = q(iᵥ,R) = v`
+
+Declare vertex equivalence by:
+
+`x ≈_V y  iff  q(x) = q(y)`
+
+Let:
+
+`V' := Ω / ≈_V`
+
+and let `ν : Ω → V'` be the canonical quotient map.
+
+For every edge token `εₑ`, define:
+
+`s'(εₑ) = ν(0ₑ,L)`
+
+`t'(εₑ) = ν(0ₑ,R)`
+
+Now define maps:
+
+`Φ_V : V' → V`
+
+by:
+
+`Φ_V([x]_V) = q(x)`
+
+and:
+
+`Φ_E : {εₑ : e ∈ E} → E`
+
+by:
+
+`Φ_E(εₑ) = e`
+
+The map `Φ_V` is well-defined because `[x]_V = [y]_V` exactly when `q(x)=q(y)`. It is bijective because every non-isolated vertex occurs as an edge endpoint and every isolated vertex receives a carrier cell. The map `Φ_E` is bijective because one distinct edge token was created for each edge.
+
+Incidence is preserved:
+
+`Φ_V(s'(εₑ)) = Φ_V(ν(0ₑ,L)) = q(0ₑ,L) = s(e)`
+
+and:
+
+`Φ_V(t'(εₑ)) = Φ_V(ν(0ₑ,R)) = q(0ₑ,R) = t(e)`
+
+Parallel edges remain distinct because their edge tokens are distinct. A loop occurs exactly when `q(0ₑ,L)=q(0ₑ,R)`. Isolated vertices remain present because their carrier occurrences lie in `Ω` even though they support no edge token.
+
+If `V=E=∅`, use the empty family of cells.
+
+Therefore, the realized dependency graph is related to `G` by a dependency-preserving bijection on vertices and edges. Hence every finite directed multigraph is represented.
+
+**QED**
+
+---
+
+## Theorem T3 — Relational Structure Representation Theorem
+
+Every finitely presented relational structure admits representation as a closed interpreted dependency graph.
+
+### Proof
+
+Let a finite relational structure contain objects:
+
+`a₁, a₂, ..., aₙ`
+
+and declared relations:
+
+`R₁, R₂, ..., Rₘ`
+
+Represent every object by a realized vertex equipped with its declared interpretation.
+
+Represent every relation instance by a relation node.
+
+Incoming dependencies identify the relation's arguments.
+
+An outgoing dependency identifies the realized relational statement.
+
+For an ordered relation:
+
+`R(aᵢ₁, aᵢ₂, ..., aᵢₖ)`
+
+argument-position nodes preserve order.
+
+By Theorem T2, the resulting finite directed incidence structure is generated from structural-zero cells.
+
+Dependency closure supplies every incidence required by the presentation.
+
+Therefore, the relational structure is representable as a closed interpreted dependency graph.
+
+**QED**
+
+---
+
+
+### Finite presentation scope of T3
+
+A finite graph represents the declared finite relational presentation with interpreted labels and argument-position nodes. If the intended interpretation is infinite, the finite graph encodes that presentation and its interpretation; it does not enumerate the entire model. No physical equivalence is inferred.
+
+
+# Maintained native phase-chromatic quadratic construction: aera-native-recovery-20261202-05
+
+## Native record @module_6_phase_chromatic_coupling
+
+phi=(tau,chi_1,...,chi_7); P=W_tau(tau)+U(chi); b=G(chi)chi; K=[[beta,gamma b^T],[gamma b,G]]. L=-1/2 K_IJ d_mu phi^I d^mu phi^J-P. At a constant stationary field phi_* on a fixed admitted metric, L^(2)=-1/2 K_*IJ d_mu eta^I d^mu eta^J-1/2 eta^T M_* eta, M_*=diag(W_tau_second(tau_*),Hess_chi U(chi_*)). If K_*>0, zeta=K_*^(1/2)eta and normalized M=K_*^(-1/2) M_* K_*^(-1/2). Zero original-coordinate cross-potential entries do not eliminate kinetic mixing.
+
+Required hypotheses: The operative phase normalization W_tau=zeta V is retained: zeta=1/2 for the displayed Module4 branch, zeta=1 only for its separately selected alternative.; Seven real chromatic components and one phase coordinate; symmetric G and constant beta,gamma; smooth coefficient functions adequate for the Taylor expansion.; Fixed admitted Lorentzian metric; constant scalar background phi_* with dP(phi_*)=0; compact-support variations or specified boundary conditions.; For canonical real normalization K_*>0, equivalently G_*>0 and beta-gamma^2 b_*^T G_*^(-1)b_*>0.; The normalized Hessian is a local fixed-background linearization. Its nonnegative spectrum is not global nonlinear stability, an SI mass calibration or a native two-field reduction.; A joint gravity claim additionally requires the background Einstein/source constraints and metric perturbations. The potential, stationary background and couplings are not selected by this derivation.
+
+## Native record @phase_chromatic_coupling
+
+phi=(tau,chi_1,...,chi_7); P=W_tau(tau)+U(chi); b=G(chi)chi; K=[[beta,gamma b^T],[gamma b,G]]. L=-1/2 K_IJ d_mu phi^I d^mu phi^J-P. At a constant stationary field phi_* on a fixed admitted metric, L^(2)=-1/2 K_*IJ d_mu eta^I d^mu eta^J-1/2 eta^T M_* eta, M_*=diag(W_tau_second(tau_*),Hess_chi U(chi_*)). If K_*>0, zeta=K_*^(1/2)eta and normalized M=K_*^(-1/2) M_* K_*^(-1/2). Zero original-coordinate cross-potential entries do not eliminate kinetic mixing.
+
+Required hypotheses: The operative phase normalization W_tau=zeta V is retained: zeta=1/2 for the displayed Module4 branch, zeta=1 only for its separately selected alternative.; Seven real chromatic components and one phase coordinate; symmetric G and constant beta,gamma; smooth coefficient functions adequate for the Taylor expansion.; Fixed admitted Lorentzian metric; constant scalar background phi_* with dP(phi_*)=0; compact-support variations or specified boundary conditions.; For canonical real normalization K_*>0, equivalently G_*>0 and beta-gamma^2 b_*^T G_*^(-1)b_*>0.; The normalized Hessian is a local fixed-background linearization. Its nonnegative spectrum is not global nonlinear stability, an SI mass calibration or a native two-field reduction.; A joint gravity claim additionally requires the background Einstein/source constraints and metric perturbations. The potential, stationary background and couplings are not selected by this derivation.
+
+## Complete action-derived quadratic proof
+
+## 2.199 Bilinear coupling {#section-2-199}
+
+At quadratic order, a symmetric interaction may be encoded by
+
+$$\mathcal L_{\phi\chi}^{(2)}
+=-\frac12\Phi^{\mathsf T}
+\begin{pmatrix}m_{\phi}^2&\lambda\\ \lambda&m_{\chi}^2\end{pmatrix}\Phi. \tag{2.342}$$
+
+Equation (2.342) is a generic two-coordinate potential template. The adopted native action determines a different, eight-field quadratic form without choosing numerical parameters. Retain its scalar potential $P(\phi)=W_\tau(\tau)+U(\boldsymbol\chi)$ and its kinetic matrix
+
+
+
+$$
+K(\phi)=\begin{pmatrix}\beta&\gamma b^{\mathsf T}\\ \gamma b&G\end{pmatrix},
+\qquad b^a=G^{ab}\chi_b. \tag{2.342a}
+$$
+
+
+
+Work on a fixed admitted metric background, at a constant stationary scalar value $\phi_*$ with $dP(\phi_*)=0$. Assume the coefficient functions are smooth enough for the displayed Taylor expansion and use the action's selected normalization of $W_\tau$. Put $\phi=\phi_*+\varepsilon\eta$. Since $\partial\phi_*=0$, each derivative of $K$ is multiplied by two first-order field gradients and contributes only at cubic or higher perturbation order. The linear potential term vanishes by stationarity. The coefficient of $\varepsilon^2$ is therefore
+
+
+
+$$
+\mathcal L^{(2)}=-\frac12(K_*)_{IJ}\partial_\mu\eta^I\partial^\mu\eta^J
+-\frac12\eta^{\mathsf T}M_*\eta,
+\qquad
+M_*=\begin{pmatrix}W_\tau''(\tau_*)&0\\0&\operatorname{Hess}_{\chi}U(\boldsymbol\chi_*)\end{pmatrix}. \tag{2.342b}
+$$
+
+
+
+The off-diagonal potential block vanishes because the supplied potential is a sum of separate functions. This does not remove the derivative coupling $\gamma b_*$. On the healthy branch $K_*\succ0$, the constant change of variables $\zeta=K_*^{1/2}\eta$ gives
+
+
+
+$$
+\mathcal L^{(2)}=-\frac12\partial_\mu\zeta^{\mathsf T}\partial^\mu\zeta
+-\frac12\zeta^{\mathsf T}\mathcal M_*\zeta,
+\qquad \mathcal M_*=K_*^{-1/2}M_*K_*^{-1/2}. \tag{2.342c}
+$$
+
+
+
+Substitution proves the equality of the two quadratic actions. The real symmetric matrix $\mathcal M_*$ admits orthogonal diagonalization; its eigenvalues determine the squared masses of this fixed-background scalar linearization. Kinetic mixing can therefore mix the normalized modes even though $M_*$ has zero cross-potential entries in the original field coordinates. Nonnegative eigenvalues give the local non-tachyonic condition used in §2.93, not global nonlinear stability. A selected potential, stationary background and couplings are still required to compute the spectrum. A joint gravity claim additionally needs the background Einstein/source constraints and metric perturbations. Neither this derivation nor the two-coordinate illustration selects a native two-field reduction or an absolute mass calibration.
+
+
+
+
+# Maintained Helicon recovery r02
+
+Revision: aera-native-recovery-r02-20261202. Distinct represented carriers and historical evidence remain preserved.
+
+## @helicon_structural_tuple
+
+H=(L,Omega_H,C_H,W_H)
+
+- L is a circulation loop or loop-family; Omega_H orientation circulation; C_H continuity circulation/redistribution density; W_H winding/topology class.
+- The source lists this structural record and a separate one-form representation; it does not supply a universal inverse dictionary between them.
+
+## @helicon_one_form
+
+H=H_i dx^i; F=dH; F_ij=partial_i H_j-partial_j H_i
+
+- On a specified smooth local manifold chart, coefficient functions must be at least C1 to define the displayed curvature.
+- No Lie bracket term is present in this source branch. The recovered non-Abelian Hopf connection family is not silently substituted for this ordinary one-form.
+- This representation does not define a universal Helicon state space, evolution law, or a Time-Shell projection.
+
+## @helicon_curvature
+
+F_ij=partial_i H_j-partial_j H_i; F=dH
+
+- C1 ordinary one-form coefficients in the declared local chart.
+- The equation is a definition; F=0 means closedness and, locally on a contractible chart with appropriate regularity, exactness, not a proof of full-state dynamical stability.
+- No identification with Lie-algebra-valued dA+A wedge A or a complete native kernel curvature bundle is supplied.
+
+## @helicon
+
+H=(L,Omega_H,C_H,W_H) is the native structural record of a coherent admissible restructuring mode. Separate source representations include ordinary H=H_i dx^i and the Atlas source-candidate su(2) connection A_H=(k0+alpha eta)theta, (-Delta+mu_H^2)eta=rho, rho=sum_a q_a K_sigma(d(p,p_a)).
+
+- The structural tuple, ordinary one-form, optional Hilbert sector, finite configuration quotient and non-Abelian connection retain distinct types. No universal carrier or identity dictionary is inferred.
+- The Atlas static family uses a supplied smooth compact connected boundaryless S3 metric, finite real charges, globally smooth normalized spatial kernels and mu_H>0. Its screened solution is unique. At mu_H=0 the integrated source must vanish, integral rho dV=sum_a q_a=0 (not rho identically zero) and uniqueness requires fixing the mean.
+- For Maurer-Cartan theta, F_A=dk wedge theta+k(k-1)theta wedge theta. A nonconstant amplitude requires nonconstant total rho and alpha nonzero; anchor locations alone do not ensure this.
+- This static parameter family does not select a physical instance, an AH scalar input, historical spectral L_H, a feedback law, temporal stability or a general Time-Shell map.
+
+## @wake_evolution
+
+For alpha,beta>0 and prescribed real locally integrable g=Gamma_tot and q=<grad Psi,H>, Wdot=-alpha*g-beta*q has the unique absolutely continuous solution W(t)=W0-alpha*integral(g)-beta*integral(q). The source rate law is preserved; this is its exact scalar initial-value solution on the declared driving history. In the real AH field packet g_M=sum omega_n h^-1(dPsi_n,RH), q_M=h^-1(dPsi,H). For the admitted AF trajectory Xdot=-G grad_h Psi, W(t)=W0-integral(alpha g_M(X)+beta q_M(X)). A stationary state potential w requires dw(F)=-(alpha g_M+beta q_M).
+
+- Real scalar typed readout; no implicit complex-to-real conversion.
+- Prescribed alpha,beta>0 and g,q in L1 locally.
+- Initial value W0 and evolution-parameter interval.
+- The positive metric, fields, rotation and trajectory are supplied representation data. Locally Lipschitz F and continuous composite drivers give a unique local triangular response, not a W-to-H/Psi feedback law.
+- Actual AF members retain the source nonnegative Psi and adopted local collapse-well domain. The generic transport theorem is broader but does not select a native field or physical clock.
+- At an equilibrium a stationary w requires f=0; a closed orbit requires integral f=0. On a flow box with C1 nonzero F, C1 f and C1 transversal data, w(phi_t(y))=w0(y)-integral_0^t f(phi_s(y))ds is the unique local C1 solution.
+- For C1 driver fields require C1 differential/gradient coefficients, for example C2 potentials, and the stated metric/rotation/coefficient and modal convergence assumptions.
+- For fixed spatial Psi_n, the chain rule supplies only dPsi_n(F). The AG intrinsic damping term requires explicitly time-dependent fields and its compatibility equation; no evolution or clock is silently selected.
+
+## @wake_stabilization_equation
+
+B=Gamma_tot+(beta/alpha)<grad Psi,H>; Wdot=-alpha B. B>0 at a differentiability point is exactly negative wake rate. B>=0 a.e. implies nonincrease; strict decrease on each subinterval iff its B integral is positive. Under optional W>=0 and W0>=0, alpha*integral_(t0)^t B<=W0 is necessary and sufficient. For nonnegative locally integrable B on a half-line, an integrable total budget gives the exact finite W limit. Along an admitted AF trajectory the sign is that of the actual AH composite bracket. For stationary W=w(X), dw(F)=-f is an additional compatibility equation.
+
+- Same prescribed-history hypotheses as wake evolution.
+- The infinite-time nonnegative-domain criterion assumes B>=0 a.e. and W0>=0.
+- Source-qualified triangular response after the field packet is supplied is not feedback closure.
+- Scalar decrease alone proves no full-state stability, positive-domain invariance, initialized angular relaxation or physical calibration.
+
+## @helicon_spectral_coupling
+
+Gamma_n=<grad Psi_n,RH>; Gamma_tot=sum_n omega_n Gamma_n. The source local-rotation pairing and identities are preserved. On the declared real inner-product representation |Gamma_tot|<=sum|omega_n|||grad Psi_n||||RH|| whenever the sum is absolutely convergent. Individual modal signs do not by themselves decide the combined wake rate: its sign uses Gamma_tot+(beta/alpha)q. In the ordinary one-form branch Gamma_n=h^-1(dPsi_n,RH)=h(grad_h Psi_n,sharp(RH)); Rsharp=sharp R flat.
+
+- Typed common carrier and defined R(H).
+- Real scalar result or separately specified real readout.
+- Finite sum or stated convergence.
+- Positive h and covector rotation R are supplied data; the vector form follows by metric duality, not by choosing a new contraction.
+- D-W=D(I-D^-1 W) on a declared finite scalarized sector requires positive internal degrees. Unit-row W gives D=I, but this does not derive the primitive-to-configuration A_U lift or historical L_H identification.
+
+## @spectral_coupling
+
+For the recovered H-006 Helicon spectral-coupling sector, Gamma_n=<grad Psi_n,RH> and Gamma_tot=sum_n omega_n Gamma_n. Preserve any other native occurrence under this broad handle; apply the typed real-readout and absolute-sum sufficient conditions only to this explicitly bound sector. The ordinary AH branch has Gamma_n=h^-1(dPsi_n,RH) on the same supplied real cotangent carrier.
+
+- Exact H-006 sector binding.
+- Typed common carrier and real scalar pairing.
+- Absolute-summability bound when an infinite modal sum is used.
+- Metric duality supplies the equivalent vector pairing. No non-Abelian scalarization, gravitational-sector identity or absolute calibration is inferred.
+
+## @resonance_alignment
+
+The source relation grad Psi parallel H is preserved. In an admitted real inner-product representation, positive co-orientation gives q=||grad Psi||||H||; opposite orientation gives its negative. The stronger g=q norm-product rate needs nonnegative modal weights, co-orientation of each grad Psi_n with R H, norm preservation of H, and sum omega_n||grad Psi_n||=||grad Psi||. Without these extra premises use the exact signed modal coupling.
+
+- Real inner-product representation and typed vectors.
+- Nonzero vectors for angle/orientation statements; zero vector case q=0 separately.
+- Absolute convergence of the modal sum.
+- The source-qualified field packet must satisfy the preserved co-orientation, rotation and weighted-normalization conditions. Existence of a packet does not select them or close feedback.
+
+## @higher_order_helicon_modes
+
+H^(k)=R^k H on D(R^k), with D(R^0)=X and D(R^(k+1))={h in D(R^k):R^kh in D(R)}. Infinite orbit requires H in every power domain. A bounded operator gives ||R^kH||<=||R||^k||H||. The separately recovered Atlas half-turn is an explicit conditional representation with R_pi^2=I and invariant parity sectors; it is not identified with every historical local R.
+
+- Typed operator R:D(R) subset X -> X.
+- Atlas realization requires an invariant finite configuration set and source involution; equivariant weights for spectral commutation.
+- The bounded-operator sufficient case means a bounded endomorphism R:X->X on all of X, not merely a bounded operator on a proper domain.
+- An equivariant finite scalarized configuration realization with W_ij>=0 and positive internal degrees has R commuting separately with D, W and T, and D-W=D(I-T); no pairwise commutation of D,W,T is asserted. This comparison does not derive A_U or identify historical L_H.
+- For a half-turn the orbit retains its parity sectors; repeated application alone does not generate independent modes or initialized angular decay.
+
+## @higher_order_rotational_tower
+
+Gamma_HO=sum_(n,k) omega_n eta_k <u_n,R^kH>. On a declared real Hilbert carrier, A=sum|omega_n|||u_n||<infinity and D=sum|eta_k|||R^kH||<infinity imply absolute convergence, Gamma_HO=<sum omega_n u_n,sum eta_k R^kH>, and |Gamma_HO-Gamma_NK|<=(A-A_N)D+A_N(D-D_K). The Atlas half-turn specialization reduces the tower to the even and odd coefficient sums.
+
+- Typed power-domain membership.
+- Declared complete real inner-product carrier for vector-series identity.
+- Absolute summability bounds A,D; real coefficients.
+- For time-dependent use, measurability and local integrability of product bound.
+- For an additionally symmetric finite W, T is selfadjoint and contractive in the D-weighted inner product and I-T has spectrum in [0,2]. These are declared representation conditions, not native Hermitian/rank selection.
+- T1=1 while (I-T)1=0 distinguishes transition and defect normalization. Historical L_H needs its own carrier map and eigenvalue convention.
+
+## Complete source-qualified wake derivations
+
+# Source-qualified wake-field completion
+
+This derivation uses the actual equations of the recovered blocks AH (one-form, spectral coupling and wake), AF (geometric propagation), and AG (spectral damping). Their cognitive application clauses are excluded. It preserves the r01 prescribed-history theorem and does not identify the scalar one-form with a nonabelian Atlas connection or a gravitational continuity amplitude.
+
+## W1. The field-to-driver map, with its missing input exposed
+
+In the real local one-form representation, a field packet comprises a common smooth manifold M, a supplied positive metric h, a real one-form H, a pointwise rotation R on T*M, real scalar fields Psi and Psi_n, and real weights omega_n. The one-form assumption is explicit in AH. The metric and rotation must be supplied by the chosen representation; AH does not select a unique metric or rotation. Set u=grad_h Psi, u_n=grad_h Psi_n and Hsharp=h^{-1}H. Use the covector rotation, related to the vector rotation by Rsharp=sharp o R o flat, so all pairings have declared types.
+
+Then the actual AH composites are
+
+g_M(x)=sum_n omega_n h^{-1}(dPsi_n,RH)(x),
+q_M(x)=h^{-1}(dPsi,H)(x).
+
+Equivalently, each term is h(u_n,Rsharp Hsharp), and q_M=h(u,Hsharp). These equalities follow from the definition of metric duality; no unknown tensor contraction is hidden. For a finite modal family, take Psi,Psi_n to be C2, h,H,R to have C1 coefficients, and the real weights to be constant. Then these are C1 real functions. For an infinite family, local convergence in C1 of the weighted gradients is a sufficient hypothesis to retain that regularity and differentiate the series. This hypothesis must be checked for the actual modal data.
+
+A source-specified trajectory X(t) gives g(t)=g_M(X(t)), q(t)=q_M(X(t)). At a fixed spatial label, one instead needs explicitly time-dependent fields; a spatial function alone does not determine temporal evolution. In the AH family, g and q are therefore not independent arbitrary histories once the field packet and trajectory are fixed. Conversely, the scalar wake equation cannot choose the packet from g and q.
+
+With dimensionless R, each weighted term omega_n grad(Psi_n) has one common type and unit. The conditions are [alpha][g_M]=[beta][q_M]=[W]/[t]. The geometric propagator in AF has [G][grad Psi]=[x]/[t]. In a homogeneous chart with coordinate unit L and potential unit P, [G]=L²/(P[t]); this is a relative dimensional relation, not a numerical calibration, a definition of the metric, or a physical-clock identification.
+
+## W2. The source-defined propagation branch is triangular, not feedback-closed
+
+AF explicitly supplies F=-G grad_h Psi, with Psi nonnegative and G a positive geometric propagator on the admitted local collapse-well domain. This source restriction is retained for an actual AF member, although the local transport argument itself does not require a sign for Psi. In this chosen real metric realization, G is an endomorphism of TM with h(v,Gv)>0 for every nonzero v; its positivity is relative to the supplied h and does not identify G with h or its inverse. On a real local realization of the AF/AH fields, assume F is locally Lipschitz and the actual g_M,q_M are continuous. For every admitted x0, its uniquely determined maximal AF trajectory X(t) gives the unique wake
+
+W(t)=W0-integral(alpha g_M(X(s))+beta q_M(X(s))) ds.
+
+No convenient values of G,H,Psi,R or the modal weights are chosen. This is a family parameterized by those source inputs. Local existence/uniqueness of X is the Picard result already proved in the manuscript; the wake part follows from the preserved r01 absolutely-continuous theorem. On a compact subset of the admitted chart the composed continuous drivers are bounded, hence locally integrable. Continuation requires that the AF trajectory remains in its admitted domain; no global continuation is inferred from positivity of G alone.
+
+This makes the existing source propagation/wake branch mathematically closed *after the field packet is given*. Its right-hand side has no W-dependence, no time-evolution equation for H or R, and no feedback from W into those fields. It must not be described as the missing fully coupled native Helicon dynamics. An actual feedback law or source-selected invariant field family remains additional information.
+
+## W3. A wake history and a state potential are different claims
+
+AH calls the wake W(x), whereas its rate is written dW/dt. If it means a stationary state function w on M sampled by AF, then the chain rule imposes
+
+dw(F)=-f, where f=alpha g_M+beta q_M.
+
+Equivalently, dw(G grad_h Psi)=f. This is a compatibility equation on the field packet, not an automatic consequence of the independent scalar-history solution. At an equilibrium F(x*)=0 it requires f(x*)=0. Along a periodic F-orbit of period T it requires integral_0^T f(X(s)) ds=0. Otherwise a single-valued stationary w cannot exist on that orbit. If F is the positive AF gradient flow, a nonconstant periodic orbit is excluded by dPsi(F)=-h(grad Psi,G grad Psi)<0 away from critical points; the equilibrium condition still remains.
+
+There is a complete local construction where the supplied C1 vector field F is nonzero and the actual forcing f is C1. Choose a C1 transversal Sigma and a sufficiently small flow box X(t,y)=phi_t(y), where y lies in Sigma. For specified C1 transversal data w0(y), define
+
+w(phi_t(y))=w0(y)-integral_0^t f(phi_s(y)) ds.
+
+The flow-box coordinates give one representation per point. Differentiation in t proves dw(F)=-f; the initial restriction is w0. Any other C1 solution with that restriction has zero derivative difference along each orbit and is identical in the flow box. This construction supplies the missing local stationary-potential derivation for an admitted nonstationary AF trajectory family. It is not a global potential theorem, a rule at equilibria, a native choice of transversal data, or feedback closure. Patching flow boxes requires agreement on overlaps; a closed orbit imposes the period condition above. There is no clipping or invented reset.
+
+## W4. Intrinsic spectral damping needs time-dependent modal fields
+
+AF gives Xdot=-G grad Psi. If the AG symbols Psi_n(x) denote fixed spatial functions, the exact chain rule gives
+
+d/dt Psi_n(X(t))=-h(grad Psi_n,G grad Psi).
+
+The additional -lambda_n Psi_n term printed in AG is then compatible only when lambda_n Psi_n vanishes along the trajectory. It cannot be inferred from a spatial eigenvalue equation. With genuinely time-dependent fields psi_n(t,x), the AG total-derivative formula is equivalent, on the actual trajectory family, to partial_t psi_n=-lambda_n psi_n there. If the formula is imposed through every point of an open space-time region and lambda_n is a fixed scalar rate, the required solution is psi_n(t,x)=exp(-lambda_n(t-t0)) psi_n(t0,x), which follows by differentiating the integrating factor. A chosen spatial operator must separately preserve the stated eigenspaces and boundary domain; a time-dependent operator need not do so.
+
+This is a separate non-autonomous compatibility branch. AG's decomposition must still read Psi(t,x)=sum_n psi_n(t,x), with enough convergence for the derivatives used. Nonzero modal damping generally changes the total potential. It must not silently be combined with W2/W3's stationary field packet. Its corresponding AF trajectory equation would use that time-dependent Psi, and its forcing must be evaluated consistently on the resulting trajectory. Each rate has dimension 1/[t]; a spatial eigenvalue in other units needs a supplied conversion before it can occur in the exponential. Positive real rates yield modal decay, zero rates do not, and negative real rates yield growth. Neither positivity nor the needed clock conversion is inferred merely from the symbol lambda_n.
+
+The mathematical distinction is decisive but does not authorize retroactively choosing a damping law, rate, time parameter, or H feedback. The source speaks of intrinsic damping but leaves time-dependence implicit. The active presentation must state the compatibility requirement and retain the historical formula as qualified until the intended modal evolution and clock are fixed. No biological or cognitive coupling is imported.
+
+## Scope and completion accounting
+
+These are newly supplied derivations of the field-driver typing, the source-defined triangular propagation branch, local stationary-potential reconstruction, and the intrinsic-damping chain-rule condition. They are not four newly selected physical models. W1/W2 complete the response for the specified family, W3 supplies the local construction with actual native field inputs once supplied, and W4 identifies the exact compatibility condition. Universal state-space equivalence, a closed H/R/Psi feedback law, absolute units, source-selected angular relaxation and general Helicon-to-Time-Shell dynamics remain unresolved unless separately recovered.
+
+
+## Complete source-qualified carrier and operator derivations
+
+# Focused Helicon carrier and operator recovery — r02
+
+This is a source-recovery and proof proposal, not an amendment to the maintained manuscript or QMO. The source files were read directly and rehashed; exact paths, hashes and numbered full texts are in `EXACT_SOURCE_RECEIPT.json`. Previous scalar-wake and half-turn proofs remain intact. The following distinguishes actual source-defined parameter families from hypotheses that have not been realized in a native instance.
+
+## 1. Recovered objects and their noninterchangeable types
+
+The source locations below use the complete filenames in the receipt.
+
+| Source | Recovered mathematical object | What is actually supplied |
+|---|---|---|
+| Atlas `52_UNIT_STRING_CONFIGURATION_GRAPH.md`, lines 5–38 | Configuration graph with tuple-valued edge records | An edge must preserve the Unit-String invariant and chirality/persistence/admissibility constraints. Scalarization is explicitly downstream and task-specific. |
+| Atlas `57_UNIT_STRING_TO_HELICON_DESCRIPTOR.md`, lines 1–95; `58_HELICON_EQUIVALENCE_AND_QUOTIENT.md`, lines 1–65 | Descriptor J_H and equivalence-class carrier | A source-compatible descriptor construction and quotient; the descriptor-extraction rules remain candidate formalization. |
+| Atlas `59_PI_ROTATION_REDUCTION_WITHOUT_CALCULUS.md`, lines 11–75 | Involution r_pi, pullback R_pi, P_± | An exact finite/discrete symmetry construction, conditional on a declared configuration involution and equivariant weights. It is not an initialized continuous evolution. |
+| Atlas `64_RECOVERED_ADMISSIBILITY_TRANSITION_OPERATOR.md`, lines 7–103 | Primitive row-normalized admissibility kernel and transition/defect normalizations | A_ij=alpha_ij theta_ij gamma_ij, row sum one, T_A and I−T_A. |
+| Atlas `65_CONFIGURATION_LEVEL_ADMISSIBILITY_LIFT.md`, lines 1–59 | Configuration kernel A_U | Its typed constraints and row-normalization are supplied. The actual lift from primitive state/path admissibility is explicitly still an implementation/recovery task. |
+| Atlas `66_HELICON_QUOTIENT_OF_ADMISSIBILITY_DYNAMICS.md`, lines 1–81 | Equitable normalized quotient T_H^Q and I−T_H^Q | Exact conditional quotient construction. This does not supply a particular A_U instance. |
+| Atlas `67_HISTORICAL_LH_IDENTIFICATION_BOUND.md`, lines 1–73 | Historical L_H(H_alpha)=lambda_alpha H_alpha | No matrix/kernel and no normalization. Its stronger suggested identification is already appropriately qualified in r01 §§32.391–32.404. |
+| Atlas `44_ANCHOR_LOCALIZED_HELICON_CONNECTION.md`, lines 9–89 | Static S³ connection A_H=(k_0+alpha eta) theta | A genuinely source-defined parameter family obtained from a screened elliptic equation; no time-dependent evolution is supplied. |
+| Atlas `43_HELICON_CURVATURE_DIRECTIONAL_READOUT.md`, lines 31–42 | L_H(p,v)=||i_v F_H||² | A scalar directional load. It is not the historical spectral operator despite reusing the characters L_H. |
+| `L08B_ROAD_HELICON_SELECTOR.md`, §§2–8 | Partial set-valued Road-to-Helicon correspondence | Complete admitted Road data are retained, but no unique eigenmode selector, rank, vector-space structure or SU(3) structure is asserted. |
+| `ASTRAEUS_HELICON_HERMITIAN_SU2_HACK_R6_20260827.md`, §§3–8 | Spectral pairing versus downstream Hermitian bundle | The pairing symbol does not supply positivity, complex rank or a preserved Hermitian form. The downstream bundle is separately axiomatized. |
+
+The bounded implementation search in the already organized machine-readable corpus found no Python/notebook definition matching a Helicon matrix/kernel/operator implementation. Exact searches for `A_U(c,d)` reach the same Atlas v8 definition, watcher and roadmap, not a later executable lift. This is a search result, not a theorem of global nonexistence. The native-QMO worker independently investigates the maintained registry and later native gravitational checkpoints.
+
+## 2. Internal configuration normalization — complete conditional comparison
+
+**Source premises.** Atlas52 supplies admissible configuration edges and task-specific scalarization; Atlas60 uses W and D−W; Atlas64–66 supply row-normalized transition and defect conventions. Let V be a finite selected configuration sector. Suppose an admitted scalarization supplies W_ij≥0 with finite row sums d_i=Σ_j W_ij>0 on this sector. Define D=diag(d_i) and T=D^{-1}W. This last identification is a declared comparison of the two constructions, **not** a recovered formula deriving the native A_U from primitive paths.
+
+Then
+
+\[
+L_{\rm conf}=D-W=D(I-T),\qquad
+L_{\rm conf}f=\lambda Df\ \Longleftrightarrow\ (I-T)f=\lambda f.
+\]
+
+**Proof.** Multiply I−D^{-1}W on the left by D. Since each d_i is positive, multiplication by D is invertible, proving the generalized-eigenvalue equivalence. In particular, ordinary eigenvalues of D−W and I−T are not generally equal. If D=dI, they differ by the common factor d; otherwise the eigenvector identification needs proof and cannot be assumed.
+
+**The source-normalized case.** When the actual supplied scalarized kernel is W=A_U and its rows sum to one, D=I and the equality L_conf=I−T_U is exact. This is an internal identity of that declared normalized sector. It does not prove that this W arose from the unsupplied configuration lift, or that either operator equals historical L_H. No edge, self-loop or transition is added.
+
+**Isolated configurations.** Atlas65 conditions its normalization on a nonempty successor set. A zero row has d_i=0, so D^{-1} is not defined there. The comparison applies only to a sector whose included rows have positive internal degree. A directed restriction also requires that the intended normalized rows be computed on the chosen sector; simply discarding outgoing successors changes the kernel. An absorbing self-loop is not supplied here and must not be inserted as a normalization convenience.
+
+**Weighted self-adjointness.** If additionally W=W^T, work over C^V with the declared positive inner product <f,g>_D=Σ_i d_i conjugate(f_i)g_i. Then T is self-adjoint in this inner product, and
+
+\[
+\langle f,(I-T)f\rangle_D
+=\frac12\sum_{i,j}W_{ij}|f_i-f_j|^2\ge0,
+\quad
+S=D^{1/2}(I-T)D^{-1/2}
+=D^{-1/2}(D-W)D^{-1/2}.
+\]
+
+Indeed DT=W=W^*, which proves self-adjointness. Expanding the squared difference and using symmetry gives the energy identity. The displayed conjugation is an exact similarity, so S and I−T share spectra. Jensen's inequality gives
+
+\[
+\|Tf\|_D^2
+\le\sum_i d_i\sum_jT_{ij}|f_j|^2
+=\sum_jd_j|f_j|^2,
+\]
+
+where Σ_i d_i T_ij=Σ_i W_ij=d_j. Thus Spec(T)⊆[−1,1] and Spec(I−T)⊆[0,2]. Positivity here is an operator statement on the stipulated finite scalarized sector, not a physical energy assertion or a derivation of a native complex Hilbert carrier. Complexification is a mathematical option; the same proof works over R.
+
+**Rotation compatibility.** If a permutation r of V preserves W, W_{ri,rj}=W_{ij}, it preserves d_i. For (Rf)_i=f_{ri}, direct index substitution yields RW=WR and RD=DR, hence RT=TR and R(I−T)=(I−T)R. For r²=id, R is a self-adjoint isometry in the D inner product and P_±=(I±R)/2 are orthogonal projections onto invariant sectors. This proves that normalization preserves the source's finite half-turn symmetry under its explicit equivariance condition; it does not prove a dynamically selected angular-calm state.
+
+**Diagnostic irregular-degree check, not a native instance.** On the three-vertex path with unit edge weights, D=diag(1,2,1). For f=(1,−1,1), Tf=−f and (I−T)f=2f, whereas (D−W)f=(2,−4,2), not a scalar multiple of f. This exact counterexample prevents an unjustified ordinary-eigenvector identification. It does not choose the missing native W or A_U.
+
+**Units and update parameter.** T and I−T are dimensionless under row normalization. If W has a common weight unit, D and L_conf carry that unit and the generalized eigenvalue λ above is dimensionless. None of these constructions identifies an iteration index with physical time.
+
+Suggested insertion: the normalization discussion near r01 §§32.378–32.390, with a concise link from §32.395. The historical-identification qualification remains unchanged.
+
+## 3. An exact test that separates transition and defect normalization
+
+For every nonempty row-normalized quotient from Atlas66,
+
+\[
+T_H^Q\mathbf1=\mathbf1,\qquad
+(I-T_H^Q)\mathbf1=0.
+\]
+
+Consequently T_H^Q and I−T_H^Q are different operators even though every T_H^Q eigenvector is an eigenvector of the latter with eigenvalue 1−μ. A native identification that mapped a historical constant mode to the quotient constant vector would still need the historical eigenvalue: 1 selects the transition value and 0 selects the defect value on that vector. This is a discriminating requirement, not evidence that either historical eigenvalue is known. Without the carrier map, even this test cannot be applied to historical L_H.
+
+**Proof.** Each row sums to one, so T1=1; subtraction gives (I−T)1=0. Since 1≠0 on a nonempty carrier, the two images differ. The affine eigenvalue rule follows by subtraction. No new native function or chosen numerical parameter is used.
+
+This sharpens §§32.393–32.395 without relabeling an operator candidate as the historical operator.
+
+## 4. A recovered static connection family and its actual closure
+
+**Source family.** Atlas44 specifies a finite anchor set on a smooth compact connected S³ with a smooth Riemannian metric, a smooth normalized anchor kernel K_sigma, real anchor weights q_a, a nonnegative localization scale μ_H and
+
+\[
+(-\Delta_3+\mu_H^2)\eta=\rho,
+\quad \rho(p)=\sum_aq_aK_\sigma(d_3(p,p_a)),
+\quad A_H=(k_0+\alpha\eta)\theta.
+\]
+
+Take the source's **smooth-kernel branch**: p↦K_sigma(d_3(p,p_a)) must actually be smooth at the anchor and cut locus, not merely K_sigma smooth as a one-variable function. The finite anchor sum then gives ρ∈C∞. No anchor, charge, scale or profile is assigned a convenient value. The physical interpretation of these parameters is not established by their mathematical existence.
+
+**Unique parameterized solution when μ_H>0.** Fix a geometric length unit for the analytic norm estimates and express the metric and μ_H in that unit; physical dimensions are restored below. With Δ=div grad, the bilinear form
+
+\[
+a(u,v)=\int(\nabla u\cdot\nabla v+\mu_H^2uv)\,dV
+\]
+
+is coercive on real H¹(S³): a(u,u)≥min(1,μ_H²)||u||²_H¹. The functional v↦∫ρv is bounded. The coercive variational existence theorem therefore supplies a unique weak H¹ solution; elliptic regularity gives a smooth solution because the coefficients and ρ are smooth. Alternatively, the complete orthonormal eigenbasis −Δe_j=λ_j e_j gives the same solution by η_j=ρ_j/(λ_j+μ_H²); all denominators are strictly positive. The spectral series converges in H¹ and bootstraps to smoothness. This is a proof of the source's uniqueness assertion, not an added evolution law.
+
+The energy identity yields
+
+\[
+\|\eta\|_{L^2}\le\mu_H^{-2}\|\rho\|_{L^2},
+\qquad
+\int\eta\,dV=\mu_H^{-2}\sum_aq_a.
+\]
+
+For the first bound, multiply the equation by η and integrate, discard the nonnegative gradient term, and apply Cauchy–Schwarz; handle η=0 separately. For the second, integrate the equation and use compactness without boundary and the declared kernel normalization. Replacing ρ by a difference gives the same bound for differences of solutions, so the parameter-to-field map is controlled in L² while μ_H remains bounded away from zero.
+
+**The μ_H=0 boundary.** Integrating forces Σ_aq_a=0. Conversely, for a smooth zero-mean source, the spectral formula η_j=ρ_j/λ_j for j>0 gives a solution, unique only after fixing its mean. An arbitrary constant remains otherwise. In particular, nonnegative charges with at least one strictly positive charge do not admit an unscreened solution on compact S³. This is a precise admissibility restriction of the supplied source equation.
+
+**Curvature.** In the source's S³≅SU(2) branch, θ is the Maurer–Cartan form satisfying dθ+θ∧θ=0. Let k=k_0+alpha eta. Then
+
+\[
+d(k\theta)+(k\theta)\wedge(k\theta)
+=dk\wedge\theta+k(k-1)\theta\wedge\theta.
+\]
+
+The proof is the product rule and the Maurer–Cartan equation. The family produces smooth connection and curvature data for every admissible parameter packet. It does not prove unique physical localization, a historical spectral operator, a Time-Shell map, feedback, or temporal stability. In particular, static elliptic uniqueness is not a stability theorem for an unspecified dynamical system.
+
+The source's nonuniform-amplitude implication requires nonconstant total ρ and alpha≠0. If eta were constant, the equation would make ρ=μ_H²eta constant, a contradiction; hence k is nonconstant and dk is nonzero somewhere on the connected base. Merely nonuniform anchor positions do not preclude cancellations in their total source, and alpha=0 leaves the connection homogeneous. This conditional departure from homogeneity does not itself establish a quantitative localization bound, compact support or a physical halo profile.
+
+**Explicit original-panel correction.** The proposed section32.300 replaces the old schematic equation32.353, “nonuniform anchor data → nonuniform connection amplitude → localized Helicon curvature”, by the source-proved chain “ρ nonconstant, alpha≠0, μ_H>0 ⇒ k nonconstant ⇒ dk not identically zero on the connected base.” The persistent equation identity is preserved, the exact old panel is recorded in `SECTION_PROPOSALS.json`, and the immutable r01 baseline retains the original. The correction removes an unsupported localization inference rather than asserting new physics.
+
+If the base metric has a geometric length unit L and eta has unit E, then [μ_H]=L^-1, [K_sigma]=L^-3, [q_a]=E L, [alpha]=E^-1 and k is dimensionless. These are consistency requirements of this source family, not an absolute physical calibration.
+
+## 5. Why the connection family cannot silently fill the AH wake input
+
+The recovered AH representation is a scalar one-form H=H_i dx^i with F=dH (Clover V04_C01 §§33.5–33.6 and V04_C03 §§35.1–35.4; parent independently recovers AH in the operative source). Atlas44 instead supplies an su(2)-valued connection with curvature dA+A∧A. Atlas22 defines only a candidate transduction socket from the global connection carrier to a local Helicon carrier. It gives no formula identifying those two fields.
+
+This is a substantive type distinction. Even a proposed constant linear scalarization ell:su(2)→R does not automatically preserve the curvature formula:
+
+\[
+d\ell(A)=\ell(dA),\qquad
+\ell(F_A)=d\ell(A)+\ell(A\wedge A).
+\]
+
+If ell were required to preserve curvature for **all** members of the source's Maurer–Cartan connection family, then for any admitted nonzero k the values of θ span su(2), and ell([X,Y])=0 for every X,Y∈su(2). The brackets span su(2), so ell=0. Thus a fixed nonzero linear scalarization cannot supply a universal curvature-preserving identification of this family with the scalar AH one-form. This does not rule out a separately specified local reduction, component readout, nonlinear map or restricted branch. None is recovered here; each would need its own source and compatibility conditions. The zero scalarization is not a useful native identification and is not adopted.
+
+Likewise, the source's scalar L_H(p,v)=||i_vF_H||² is a directional load, while historical L_H is an operator on modes. A shared notation is not a map between these types.
+
+## 6. Finite rotation is not a completed angular evolution
+
+The source-defined involution satisfies R_pi²=I and gives P_+=(I+R_pi)/2. Under equivariance it commutes with the relevant finite configuration operator. These already proved r01 results remain valid. They do not select a sequence, a continuous flow, a starting state or a relation between the angular wake G and the configuration H. Neither Atlas59 nor Atlas68 supplies such a law. Atlas69 supplies a mode-conditioned update **relation**, not a unique next-state function or an angular relaxation equation.
+
+The one-form and connection families above also do not provide the missing initialized angular evolution. Their availability removes the inaccurate blanket claim that no scoped carrier constructions exist; it does not prove the intended native calm limit. A parameterized family may be mathematically valid while a particular cross-representation correspondence is still unestablished.
+
+## 7. Road and Hermitian boundaries
+
+The fully read L08B source types R_adm ⇉ H_Hel and explicitly prohibits choosing an eigenmode when multiple allowed modes remain. Source records carry terminal chirality/ER realization and the complete Road witness; a unique source-defined selector is missing. This is a recoverable partial multivalued structure, not a universal carrier or an eigenbasis construction.
+
+The R6 SU(2) report records a later quantum/residue bundle with positive Hermitian metric and connection as independent axioms. It does not derive them from the Helicon pairing. A positive finite-graph inner product used in §2 is therefore a declared mathematical realization, not proof that Helicon selects SU(2), a particular complex rank, or the downstream quantum bundle.
+
+## 8. Disposition for the focused repair
+
+- **Closed as source-supported conditional mathematics:** internal D−W versus normalized transition comparison, its weighted symmetric realization and rotation compatibility; exact transition/defect constant-mode discriminator; smooth screened static connection family with uniqueness, bounds and its unscreened compatibility condition.
+- **Recovered existing scoped structures:** descriptor quotient, finite half-turn, equitable normalized quotient, partial Road selector and static connection/readout family. Do not count these again as new r01 proofs.
+- **Still unresolved at the native correspondence boundary:** actual A_U lift from primitive admissibility; historical L_H carrier and intertwiner, followed by normalization; the map from global su(2) connection to AH scalar one-form; unique Road selector; positive Hermitian/rank selection; initialized angular dynamics and continuous limit.
+- **No universal carrier required:** the unresolved item is a documented map between the particular source-defined representations required by a claimed composite. A single common universal space is not imposed.
+
+All original sections1.55–1.59 and native gravitational-sector closures remain unchanged by these proposals. No operator names, figure examples, or historical “open” labels are used as proof of native failure or success.
+
+
+## Source-reviewed dispersion dependency
+
+@native_graviton_dispersion FORMALLY_DEPENDS_ON @helicon_spectral_operator. Its inverse is @helicon_spectral_operator FORMALLY_SUPPORTS @native_graviton_dispersion. The former reverse dependency and its unsupported composed witness remain historical only. This dependency does not identify historical L_H with L_ER. Probability/state-space direction review is deferred.
+
+
+# Unit-String configuration admissibility — source-scoped conditional construction
+
+Persistent owning object: @unit_string
+
+The native RP-30.5 smooth geodesic definition above remains unchanged. The following construction supplies the conditional Atlas family; it does not certify its missing native realization.
+
+# Configuration admissibility from the recovered path algebra
+
+This is a newly supplied derivation from recovered premises, with explicit realization hypotheses. It does not establish that the missing realization correspondence exists in the intended native model. Parameterized native families are acceptable; a universal numerical implementation is not a prerequisite for mathematical completion.
+
+## Sources and distinctions
+
+The original MK43U AERA Phase I–III Master Copy Full, physical page 9, SHA-256 5478f6d94bd7cb49b08900c185db35da023e3bdcd3973b842dbc26277e92f87e, supplies
+\[
+A_{ij}=\alpha_{ij}\theta_{ij}\gamma_{ij},\quad
+A(P)=\prod_{e\in P}A(e),\quad \sum_jA_{ij}=1.
+\]
+Here \(\alpha_{ij}\in[0,1]\), \(\gamma_{ij}\in\{0,1\}\), and \(\theta_{ij}\) is orientation admissibility with no supplied range or formula. Allowed transitions have \(A_{ij}>0\); forbidden transitions have \(A_{ij}=0\). The derivation below explicitly selects the finite, real, nonnegative, row-normalized sector. In that sector \(0\le A_{ij}\le1\), but there is no separate conclusion that \(\theta_{ij}\in[0,1]\).
+
+Atlas v8 FORMAL/64 reads the composition law as powers of \(T_A\). Thus
+\[
+(A^{m+n})_{ik}=\sum_j(A^m)_{ij}(A^n)_{jk},
+\]
+with step counts distinguished. This does not assert \(A^2=A\) for a one-step matrix.
+
+Atlas FORMAL/50, /52 and /65 define
+\[
+\mathcal U_1=\{c:\operatorname{Adm}(c)=1,\ \ell(c)=1\},
+\]
+with typed Bandwidth-generator actions preserving the active constraints. FORMAL/52 permits tuple-valued weights and explicitly makes scalarization task-specific. FORMAL/65 labels \(A_U\) a typed lift target, distinct from primitive \(A_{ij}\). S33 permits different operator histories with the same endpoint operator but different history/holonomy.
+
+The original native Unit-String smooth/geodesic branch remains intact. General finite/recursive Atlas configurations are not thereby identified with smooth geodesics. The complex interaction kernel \(K=\sum_PA(P)e^{i\Omega(P)}\), its modulus squared, and the component update \(U_A\) are not the configuration kernel \(A_U\). No new Born rule, selector or scalarization is inferred.
+
+## Realization data and admitted family
+
+Let \(S\) be a finite or countable primitive state carrier with the selected scalar kernel \(A\). Fix a declared sector of \(\mathcal U_1\). For each starting configuration \(c\), require:
+
+1. A source-supported primitive realization and initialization law \(\mu_c(i)\ge0\), \(\sum_i\mu_c(i)=1\), on its declared primitive fiber. A fixed state is the special case of a source-defined point mass. No uniform distribution, terminal-point selection or representative choice is inferred.
+2. A family \(\mathcal R_c\) of disjoint primitive realization events representing one declared configuration step. A finite primitive path \(P=(i_0,\ldots,i_n)\) has weight
+   \[
+   w_c(P)=\mu_c(i_0)\prod_{k=0}^{n-1}A_{i_ki_{k+1}}.
+   \]
+   A prefix-free family of state-path cylinders is a sufficient mathematical event model. Event identity and its source interpretation must be established, not inferred from unique string labels.
+3. A source-supported assembly \(F_c(P)\in\mathcal U_1\), with a typed generator witness for \(c\to F_c(P)\). A primitive endpoint state is not automatically a configuration. A generator word is not automatically one allowed generator step.
+4. The sector's bandwidth, chirality/orientation, topology, normalization and persistence/identity conditions. Let \(I_c(P)\in\{0,1\}\) denote their conjunction. These may be abstract source predicates; no universal numerical algorithm is demanded.
+
+Different histories cannot be merged merely because they have the same endpoint. Conversely, repeated presentations of one event cannot each receive its full weight. If distinct native histories project to one scalar state-path event, a source-defined subdivision of that event's mass or a richer primitive carrier is required. Neither counting each presentation nor silently discarding it resolves that missing correspondence.
+
+The input family is deliberately conditional on this structural realization. An arbitrary numerical choice of \(A\), \(\mu\) or generator does not establish native correspondence. The mathematical obstruction is missing source linkage and aggregation, not the absence of numerical values or a universal enumerator.
+
+## AU-P1 — Disjoint path mass
+
+For a finite prefix-free family, choose its largest path length \(N\). Extend each shorter path to all length-\(N\) paths. Its extension weights sum to its original weight by the row-normalization of \(A\). Prefix-free paths have disjoint extension sets; therefore
+\[
+0\le\sum_{P\in\mathcal R_c}w_c(P)\le\sum_i\mu_c(i)=1.
+\]
+For a countable prefix-free family, every finite partial sum satisfies the same bound. Monotone convergence gives the countable result.
+
+A path and its proper extension are overlapping cylinder events. Summing all finite horizons instead gives total mass \(\sum_{n\ge0}1\), not a one-step normalization. A source-specified event/stopping rule is essential. The formal weight of an empty word does not establish a positive configuration self-loop.
+
+Recursive configurations also do not automatically provide finite realization events. All finite factors may be positive while an infinite product vanishes. The required event measure, stopping rule and assembly must be specified for any such extension.
+
+## AU-P2 — The induced normalized kernel
+
+Partition accepted events by their assembled target:
+\[
+W(c,d)=\sum_{\substack{P\in\mathcal R_c\\F_c(P)=d}}I_c(P)w_c(P),
+\qquad Z(c)=\sum_dW(c,d).
+\]
+On \(D=\{c:0<Z(c)<\infty\}\), define
+\[
+\boxed{A_U(c,d)=\frac{W(c,d)}{Z(c)}}.
+\]
+In the disjoint normalized-event model, \(Z(c)\le1\) by AU-P1. More general source-defined weighted-event models must establish finite positive \(Z\) directly rather than inheriting this bound.
+
+Every summand is nonnegative. The target fibers partition accepted events, so nonnegative-sum rearrangement yields
+\[
+\sum_dA_U(c,d)=Z(c)^{-1}\sum_dW(c,d)=1.
+\]
+The construction preserves relative raw target weights. Among rows obtained by one common positive rescaling, normalization is unique: \(b(c,d)=k(c)W(c,d)\) and \(\sum_db(c,d)=1\) force \(k(c)=Z(c)^{-1}\).
+
+This is the declared conditional prescription of retaining the relative primitive-event weights while conditioning on accepted events. Row conservation alone does not select this prescription among all possible task-specific scalarizations. It is not proof that the unfiltered primitive law already preserves the sector. Uniqueness holds given the realization and conditioning prescription, not independently of them.
+
+A nonempty generator-successor set alone does not establish \(Z>0\): it must have a positive-weight accepted primitive realization. If \(Z=0\), the normalized row is undefined. No self-loop, uniform row, floor or convenient transition is inserted.
+
+## AU-P3 — Operators and their domains
+
+For bounded real or complex \(f\) on \(\mathcal U_1\),
+\[
+(T_Uf)(c)=\sum_dA_U(c,d)f(d),\quad c\in D.
+\]
+Since
+\[
+\sum_d|A_U(c,d)f(d)|\le\|f\|_\infty,
+\]
+the series is absolutely convergent and \(T_U:\ell^\infty(\mathcal U_1)\to\ell^\infty(D)\) is linear, positive on real nonnegative functions and contractive. It preserves the constant function on \(D\).
+
+To iterate it as an evolution, require a declared successor-closed \(\mathcal C\subseteq D\):
+\[
+A_U(c,\mathcal C)=1\quad(c\in\mathcal C).
+\]
+Then \(T_U\) is an endomorphism of \(\ell^\infty(\mathcal C)\), and
+\[
+L_U=I-T_U,\quad L_U1=0,\quad \|L_U\|_{\infty\to\infty}\le2.
+\]
+Without this closure the partial-row construction is not an evolution on all \(\mathcal U_1\).
+
+These are bounded-function results only. They do not establish unitarity, self-adjointness, detailed balance, physical energy conservation or global stability. Those require separate measure, symmetry and dynamics.
+
+## AU-P4 — Representative independence
+
+For two admissible microscopic realizations \(r,r'\) of the same configuration, write raw target masses \(W_r(d)\) and positive totals \(Z_r\). A normalized law independent of the representative exists exactly when
+\[
+\frac{W_r(d)}{Z_r}=\frac{W_{r'}(d)}{Z_{r'}}\quad\text{for every }d.
+\]
+Necessity follows by evaluating any common law at each target; sufficiency follows by taking the common row.
+
+For a finite or countably supported source-supplied nonnegative normalized mixing law \(\nu_c(r)\), with \(0<\sum_r\nu_c(r)Z_r<\infty\), conditioning the mixture gives
+\[
+A_U^\nu(c,d)=
+\frac{\sum_r\nu_c(r)W_r(d)}
+     {\sum_r\nu_c(r)Z_r}.
+\]
+If the normalized rows agree, their common factor can be taken outside the sum, proving independence of \(\nu_c\). If they differ, choosing \(\nu_c\) changes the law. A convenient uniform average cannot supply missing native initialization.
+
+After filtering, equality of normalized block sums is the necessary criterion; equality of raw block sums is stronger when \(Z_r\) varies. In the unfiltered case \(Z_r=1\), a source-defined quotient \(\pi:S\to\mathcal C\) obeys the usual condition
+\[
+\sum_{\pi(j)=d}A_{ij}
+\quad\text{independent of }i\in\pi^{-1}(c).
+\]
+This proves a criterion; it does not recover the missing native quotient map.
+
+## AU-P5 — Restricted Helicon quotient
+
+Assume a Helicon-compatible sector is successor-closed and is partitioned by its declared disjoint nonempty classes \(C_a\). If
+\[
+q_{ab}=\sum_{d\in C_b}A_U(c,d)
+\]
+is independent of \(c\in C_a\), then \(\sum_bq_{ab}=1\). Define \(T_H^Qh(a)=\sum_bq_{ab}h(b)\) and \(Qh(c)=h(a)\) on \(C_a\). Directly,
+\[
+(T_UQh)(c)=\sum_b\sum_{d\in C_b}A_U(c,d)h(b)
+=\sum_bq_{ab}h(b)=(QT_H^Qh)(c).
+\]
+Thus \(T_UQ=QT_H^Q\) and \(L_UQ=QL_H^Q\). A nonzero quotient eigenfunction whose lift belongs to the declared function space lifts with the corresponding eigenvalue.
+
+If mass escapes the covered classes, the restricted rows need not sum to one. Renormalizing them defines a separately conditioned kernel. If block sums depend on the representative, the quotient is not defined by the displayed formula.
+
+The proof supplies Atlas/66's conclusion once its configuration-lift, closure and equitability hypotheses hold. It does not identify historical \(L_H\) with \(L_H^Q\), certify native realization of the hypotheses, or close the pending operator correspondence.
+
+## AU-P6 — Composition boundary
+
+Primitive fixed-length products obey \(A^{m+n}=A^mA^n\). Iterating the completed configuration kernel is also mathematically defined on a successor-closed sector. Identifying that iteration with direct multi-step primitive recovery additionally needs compatible concatenation, an unambiguous intermediate cut/assembly, and a source-supported conditional-state or renewal law.
+
+Filtering and renormalizing each step is generally different from conditioning only on a final endpoint after several primitive steps. Normalization alone does not prove their equivalence. Return paths, overlapping cuts and untracked history require explicit source treatment.
+
+## Disposition
+
+Completed: a conditional path-induced family with normalization, finite/countable convergence, operator-domain and contraction proofs, representative-independence criterion and restricted quotient proof.
+
+Still needed for the intended native family: the verified link from primitive histories to a declared configuration action/valuation, its initialization and history-sensitive event-weight aggregation, and proof of positive accepted mass and sector closure. Abstract or parameterized source definitions can supply these; unique numerical choices are not required.
+
+The original primitive source is now recovered. The remaining obstacle is not an unavailable Phase II paper: it is that the recovered text does not supply the required primitive-to-configuration correspondence. No global mathematical nonexistence is claimed.
+
+
+
+# Configuration correspondence — explicit source-aligned candidate
+
+Persistent owning object: @unit_string
+
+The accepted conditional lift and every preceding source branch remain unchanged. The new frame correspondence below requires the explicitly unadopted bridge premise; it is not a native completion certificate.
+
+# A concrete pointed frame correspondence
+
+Status: **NEW PARAMETERIZED CONSTRUCTION; NATIVE CORRESPONDENCE PREMISE PROPOSED, NOT ADOPTED.**
+
+This construction preserves the accepted conditional configuration lift. It supplies an explicit retained-data carrier, assembly map, event identity and inherited weighting for one restricted family. It does not claim that the historical sources already identify this family with the intended native Bandwidth reconfiguration, that every Unit String has this carrier, or that a frame change produces a new physical shape.
+
+## 1. Exact recovered ingredients
+
+The Phase I–III master, Phase III.7, physical pages 18–19, gives
+\[
+s_v=(\chi_v,\rho_v,\sigma_v,a_v),\qquad \rho_v\in G_\Omega,
+\]
+\[
+\rho_v'=h_v\rho_v,\qquad
+G_{uv}'=h_vG_{uv}h_u^{-1},
+\]
+and the transport convention \(\rho_v=G_{uv}\rho_u\). Its gauge equivalence keeps \(\chi_v,\sigma_v,a_v\) fixed and is qualified by preservation of the invariant set.
+
+Here \(a_v\) denotes the source's local binary admissibility flag, avoiding confusion with the scalar transition weights \(A_{ij}\). Phase II.1 gives
+\[
+A_{ij}=\alpha_{ij}\theta_{ij}\gamma_{ij},\qquad
+A(P)=\prod_{e\in P}A(e),\qquad \sum_jA_{ij}=1
+\]
+on the admitted nonnegative scalar sector. These weights are inherited; no uniform selection of a site, group element, path or successor is added.
+
+The native Unit-String smooth branch has intrinsic valuation
+\[
+\ell(\gamma)=\int_I\sqrt{|g_\tau(\dot\gamma,\dot\gamma)|}\,ds,\qquad
+\ell(\gamma_U)=1.
+\]
+Atlas/50, /52 and /65 supply normalized admissible configurations and typed Bandwidth actions, while Astraeus Book 02 and S33 retain ordered histories even when endpoint operators agree. The newer Atlas chirality/transport records permit typed internal orientation decorations. They do not already supply the specific frame-to-Bandwidth bridge below.
+
+The primitive local update component \(U_A\), the complex interaction kernel and the configuration kernel remain distinct.
+
+## 2. One proposed correspondence premise
+
+**FB-01 — Fixed-geometry, retained-frame Bandwidth subsector.**
+
+Adopt a source-scoped sector in which a normalized Unit-String path carries its complete primitive frame decoration and a marked update site. A source-admissible local orientation re-expression, with its incident connections transformed covariantly and its ordered history retained, is realized by the corresponding typed Bandwidth action on that decorated configuration. The intrinsic path and its valuation are unchanged by a frame re-expression.
+
+This is one correspondence premise with scope clauses:
+
+- The retained decoration is part of the formal configuration description, not an arbitrarily chosen representative hidden from the state.
+- The path, metric and primitive nonorientation labels remain fixed within this sector. A physical curve deformation or a chirality-changing update is outside this particular branch.
+- The available re-expressions and their scalar weights are the declared primitive ones, with the actual sector's invariant/persistence requirements enforced.
+- History is not erased because endpoint operators coincide.
+
+The algebraic formulas for re-expression and connection covariance are recovered. Identifying their lifted action with this Unit-String Bandwidth subsector is **new and unadopted**. Neither a boolean provenance field nor a successful evaluator proves FB-01 to be the intended native interpretation.
+
+This proposal is narrower than the complete geometry-changing configuration dynamics. It is not a replacement for every source-defined Bandwidth action.
+
+## 3. Retained carrier and parameters
+
+Fix a finite address/incidence set \(V\), a normalized admissible source path \(\gamma_U\), its metric/valuation data, and a marked site \(m\in V\). The mark and any finite update schedule are part of the stated realization; no random site law is introduced.
+
+A pointed retained configuration is
+\[
+\widehat c=
+(\gamma_U,g_\tau,V,m,\{s_v\}_{v\in V},
+ \{G_{uv}\}_{(u,v)\in E},H).
+\]
+The ordered history \(H\) contains the actual primitive transitions and their realized typed operators. Optional persistence/boundary data needed by the sector are retained as well.
+
+Let \(B\) be a finite set of distinct primitive states available at the marked site,
+\[
+s_i=(\chi_*,\rho_i,\sigma_*,a_*),\qquad i\in B,
+\]
+with the same protected nonorientation labels. Retaining distinctness in \(B\) prevents two labels for the same primitive event from receiving duplicate mass. Additional source-distinct microdata must remain in the state identity; equality of a visible orientation alone does not authorize merging it.
+
+The selected primitive kernel \(A\) is supplied on a finite or countable primitive carrier containing \(B\). It is real, nonnegative and already row-normalized. The family does not choose its numerical values or impose a new independent range on \(\theta_{ij}\). If source weights depend on retained context, that context dependence must be evaluated rather than silently replacing it by a fixed table. The finite implementation is the explicitly declared fixed-kernel/fixed-relation parameter sector; gauge invariance of the scalar weights is not inferred from covariance of the connection.
+
+Let \(E_B\subseteq B\times B\) be the declared admitted orientation steps for this Bandwidth sector. Admission includes availability and all required source predicates; it is not defined merely by a numerical threshold chosen to make normalization succeed.
+
+The richer carrier is denoted \(\widehat{\mathcal U}_1\), not silently identified with all unadorned Atlas configurations. Forgetting decorations or history is a separate projection whose independence conditions are addressed below.
+
+## 4. Explicit successor assembly
+
+Suppose the retained marked state is \(s_i\), and \((i,j)\in E_B\). Define
+\[
+g_{ij}=\rho_j\rho_i^{-1}.
+\]
+Because \(\rho_i,\rho_j\) are group elements, this is the unique left multiplication satisfying \(g_{ij}\rho_i=\rho_j\). No extra choice of rotation axis or averaging over group labels is required.
+
+Set \(h_m=g_{ij}\) and \(h_v=e\) for \(v\ne m\). Define \(F_{ij}(\widehat c)\) by:
+
+1. Retain \(\gamma_U,g_\tau,V,m\), all protected labels and all unmarked primitive states.
+2. Replace the marked orientation by \(\rho_j\).
+3. For every edge, set \(G_{uv}'=h_vG_{uv}h_u^{-1}\). Thus only incident connections change.
+4. Append the primitive event \((i,j)\), the determined \(g_{ij}\), and its contextual source witness to \(H\).
+
+This is an actual assembly formula. It does not contain an unspecified configuration-output function or a fresh geometry-normalizing map. Under FB-01 it defines the typed lifted Bandwidth move.
+
+The implementation's group uses exact rational matrices in the \(SO(3)\) branch explicitly named in the master, Phase III.2, physical page 16. A finite supplied orientation block is selected within this group; no finite group restriction is inferred. That computational restriction is not a claim that the whole orientation group is finite or that all native sectors use \(SO(3)\).
+
+## 5. Valuation, transport and topology
+
+**FC-P1 — Intrinsic valuation.** Since the assembled successor has the same \(\gamma_U\) and \(g_\tau\),
+\[
+\ell(F_{ij}(\widehat c))=\ell(\gamma_U)=1.
+\]
+This uses the original intrinsic valuation, not the number of slots, a Bandwidth scalar, endpoint separation or a newly invented rescaling. It is a consequence of the fixed-geometry interpretation FB-01, not independent evidence that a physical orientation update leaves native geometry fixed.
+
+**FC-P2 — Covariance.** If \(\rho_v=G_{uv}\rho_u\) holds for a transported pair, then
+\[
+G_{uv}'\rho_u'
+=h_vG_{uv}h_u^{-1}h_u\rho_u
+=h_v\rho_v=\rho_v'.
+\]
+For a path \(v_0\to v_1\to\cdots\to v_n\), with transport ordered from right to left,
+\[
+G'(P)=h_{v_n}G(P)h_{v_0}^{-1}.
+\]
+The inner factors cancel. For a loop based at \(b\),
+\[
+G'(L)=h_bG(L)h_b^{-1}.
+\]
+Conjugacy class and conjugation-invariant readouts are preserved. Exact based holonomy is preserved only when \(h_b\) commutes with \(G(L)\), or when \(h_b=e\). Full matrix equality is not inferred from gauge equivalence.
+
+The path incidence, protected \(\sigma_v\) and \(\chi_v\), and the base curve topology remain fixed in this branch. Broader native identity/persistence predicates may require additional conditions; they cannot be replaced by conjugacy invariance unless their source definitions permit it.
+
+**Global transport caveat.** If group-valued \(\rho_v\) is a single global field and \(\rho_v=G_{uv}\rho_u\) is imposed on every edge, then
+\[
+G_{uv}=\rho_v\rho_u^{-1},
+\]
+so every loop telescopes to identity. This is a flat sector. A curved independent connection can still transform covariantly, but it cannot simultaneously be claimed to satisfy that global equality for all edges. The concrete executable branch may be restricted to the flat sector. No nonflat native realization is thereby supplied.
+
+**FC-P3 — Typed composition and histories.** For two re-expressions, direct substitution gives
+\[
+F_h\circ F_g=F_{hg}
+\]
+on endpoint frame/connection data, with order retained. The history-bearing results still distinguish the word \((g,h)\) from a single presentation \(hg\), unless the source explicitly quotients that history. Thus operator equality does not erase the native history distinction.
+
+## 6. Events and inherited weights
+
+The current primitive state \(i\) is retained, so initialization is the determined point mass at \(i\). A one-step event is precisely \((i,j)\), not a freely weighted label for \(g_{ij}\). Its weight is the given \(A_{ij}\). The same primitive event cannot be entered twice under different generator names.
+
+Define
+\[
+Z_i=\sum_{j:(i,j)\in E_B}A_{ij},\qquad
+p_{ij}=\frac{A_{ij}\mathbf1_{E_B}(i,j)}{Z_i}.
+\]
+For the history-retaining carrier,
+\[
+\widehat A_U(\widehat c,\widehat d)
+=\sum_{\substack{j:(i,j)\in E_B\\F_{ij}(\widehat c)=\widehat d}}
+p_{ij}.
+\]
+When the full primitive event and source state are retained, distinct \(j\) events remain independently identifiable. If an explicitly declared readout identifies their assembled outputs, the marginal adds their weights; it does not assign a second weight to the same event.
+
+This uses the accepted conditional normalization once the correspondence is explicit. No uniform successor law or weight on a group-element enumeration has been introduced.
+
+## 7. A checkable positive-sector certificate
+
+The parameter class includes a finite admitted **covering relation**
+\[
+R_+\subseteq E_B,\qquad
+(\forall i\in B)(\exists j\in B):(i,j)\in R_+,
+\qquad A_{ij}>0\ \text{on }R_+.
+\]
+It certifies a positive admitted successor from every row without choosing the actual next state. A positive cycle through the selected block is one sufficient certificate, but the certificate is not a dynamical selector. All admitted positive paths are included in event enumeration, not just certificate edges.
+
+Define the derived finite bound
+\[
+\varepsilon=\min_{(i,j)\in R_+}A_{ij}>0.
+\]
+The certificate can be checked against the supplied primitive kernel and admitted-edge data. No numerical floor is inserted.
+
+**FC-P4 — Positive block mass.** For a prescribed integer horizon \(h\ge1\), let \(\mathcal P_i^{(h)}\) be all admitted length-\(h\) primitive paths starting at \(i\) and remaining in \(B\). Put
+\[
+Z_i^{(h)}=\sum_{P\in\mathcal P_i^{(h)}}\prod_{e\in P}A(e).
+\]
+Following the covering relation establishes at least one such path for every \(i\) and \(h\); its product is at least \(\varepsilon^h\). This existential proof does not select a path in the kernel. Row conservation bounds the sum over the subset of all length-\(h\) primitive paths by one. Therefore
+\[
+0<\varepsilon^h\le Z_i^{(h)}\le1.
+\]
+This proves positivity and finite total mass from the concrete certificate, rather than restating \(Z>0\). For \(h=1\), it proves the earlier row normalizer is positive.
+
+The finite evaluator takes the admitted relation \(E_B\) explicitly. It enumerates every positive primitive transition in that relation, not just the certificate edges. The covering relation must be a subset of \(E_B\). Positive primitive transitions outside \(E_B\) remain unchanged in the source kernel and are excluded only from the conditioned event family. The certificate proves positive admitted mass; it does not authenticate the source interpretation of the declared relation or modify primitive weights.
+
+This is not proof that an intended native orientation block with this certificate has been recovered. A diagnostic exact-matrix certificate demonstrates consistency of the proposed mathematical family, not a physical/native source witness.
+
+The retained configuration carrier is nonempty for each explicit parameter tuple containing a source-admissible normalized path, a finite decoration with initial marked state in \(B\), and the checked certificate. A compatible flat connection is explicitly \(G_{uv}=\rho_v\rho_u^{-1}\). No slot count is assigned the value of intrinsic length. The path's source valuation is retained, not computed by this finite frame evaluator.
+
+Under FB-01 and the stated stable sector predicates, every assembled output remains in the same geometry/label sector and has marked state in \(B\). The same certificate therefore applies after every step. This proves successor closure on the history-extended carrier. Its history depth can grow without bound even though \(B\) is finite.
+
+## 8. Iteration, endpoint marginals and physical meaning
+
+For a fixed horizon \(h\), the event is the complete primitive history \(P=(i_0,\ldots,i_h)\), and the successor is the explicit iterated assembly \(F_P\). Distinct fixed-length state sequences are disjoint events. Their **block-conditioned** masses are
+\[
+\mathbb P_h(P\mid i_0)=\frac{\prod_{k=0}^{h-1}A_{i_ki_{k+1}}}{Z_{i_0}^{(h)}}.
+\]
+Summing these masses over assembled-target fibers supplies the corresponding configuration row; every fiber retains its full constituent histories.
+
+For \(h=1\), the proposed primitive frame action is one typed Bandwidth generator. For \(h>1\), the word is a fixed-length admissible composite in the Bandwidth algebra, not automatically a new Atlas generator edge. Treating it as a single coarse episode requires that additional declared convention.
+
+Iterating the normalized one-step kernel instead gives path mass
+\[
+\prod_{k=0}^{h-1}\frac{A_{i_ki_{k+1}}}{Z_{i_k}^{(1)}}.
+\]
+It generally differs from block conditioning. If all admitted one-step survival masses have a common value \(z>0\), then \(Z_i^{(h)}=z^h\) and the two path laws agree; this is a sufficient parameter condition, not a universal native claim. No primitive weight is altered to force it.
+
+If the kernel and admitted-edge rules depend only on the retained current endpoint state and fixed sector parameters, forgetting the history satisfies the normalized block-sum criterion directly: every history ending in \(i\) assigns total \(p_{ij}\) to endpoint \(j\). If guards or weights depend on more history/context, this conclusion is not automatic. Retain that data or verify the relevant criterion; do not reset it to a convenient representative.
+
+Forgetting all frame-gauge information is an even coarser projection. A pure gauge re-expression can project to the identity physical configuration. The construction can therefore describe nontrivial formal frame histories while yielding a physical self-loop. It does not establish geometry-changing Unit-String dynamics, a new Helicon mode, historical \(L_H\) identification, or any new physical prediction.
+
+## 9. Broader local-replay formula and recovered alternative
+
+For a genuinely supplied primitive local law \(U_m(s_m,N_m)\), a broader retained-data candidate is
+\[
+\widehat F_m(\gamma,\mathbf s,m,H)
+=\bigl(\gamma,\mathbf s[m\leftarrow U_m(s_m,N_m)],m,
+H\mathbin{\|}(s_m,U_m(s_m,N_m))\bigr).
+\]
+This is a concrete replacement formula, but interpreting it as an intrinsic-geometry-preserving Bandwidth move requires a corresponding bridge. The current frame branch proves that interpretation only conditionally within FB-01; it does not authorize the same fixed-geometry interpretation for chirality-changing or geometry-changing laws.
+
+A recovered Phase IV.A Test 1 does provide a historical non-gauge update family:
+\[
+a_{ij}=\tfrac12(1+\chi_i\chi_j\cos\theta_{ij}),\quad
+\Phi_{ij}=\kappa a_{ij}(C_j-C_i),
+\]
+\[
+C_i^+=C_i+\sum_j\Phi_{ij},\qquad
+S_i=\sum_ja_{ij}|C_j-C_i|,\qquad
+\chi_i^+=\begin{cases}-\chi_i&S_i>S_c,\\\chi_i&S_i\le S_c.\end{cases}
+\]
+These source formulas may be replayed with the stated old-state data and a declared update schedule. They are not silently substituted for the complete current primitive law. Their local \(a_{ij}\) is not generically row-normalized; it must not be identified with the Phase II normalized transition kernel merely because both sources use the letter A.
+
+For example, the displayed continuity update has coefficients
+\[
+K_{ii}=1-\kappa\sum_{j\ne i}a_{ij},\qquad
+K_{ij}=\kappa a_{ij}\ (j\ne i).
+\]
+They sum to one algebraically. Nonnegativity additionally requires
+\(0\le\kappa\sum_{j\ne i}a_{ij}\le1\).
+This is a derived averaging operator for continuity values, not automatically a probability law for complete primitive-state replacements. The source does not supply its Unit-String successor assembly. That alternative is recorded without turning it into a new science task or using convenient values to certify it.
+
+## 10. Disposition and single author decision
+
+The correspondence above is explicit and parameterized: retained initial state, actual group update, incident-edge assembly, intrinsic-valuation proof, path-event identity, inherited weights and checkable positive successors are all specified.
+
+The source-backed group formulas and the new mathematical consequences are separated from the one remaining interpretive premise. The author decision is whether **FB-01 is an intended native Bandwidth subsector**, with its fixed geometry, retained histories, declared invariant set and possible gauge-trivial physical projection. Adopting it would establish only that restricted correspondence, not the complete geometry-changing or Helicon dynamics.
+
+Until that decision, preserve this construction as a proposed candidate and do not mark the general native correspondence solved.
+
+
+
+# Current corridor geometry — author-scoped reconciliation
+
+Existing mathematical owners: @unit_string and @mass
+
+This current record supersedes only the preceding unresolved author-choice status of the frame-candidate source snapshot. Both local regimes are now author-directed; the historical candidate, accepted conditional lift and previous source mathematics remain preserved. It does not certify universal native dynamics or a particular physical realization.
+
+# Current corridor-dependent geometry
+
+The author specifies both regimes. Intent, conditional proof and native instance verification are distinct.
+
+# Fixed local geometry: recovered data, admitted sector and exact limits
+
+This bounded review uses the current maintained Nature edition, native GR/QMO source declarations, and the new corridor decision. It does not replace the older broad core–shell construction. The author has adopted both changing and fixed local regimes on their stated domains; the remaining questions concern their actual operators and geometric data, not that authorial choice.
+
+## 1. An actual geometry signature, rather than an identity label
+
+The native ER construction is supplied in `_mass_b(4).txt`, Primitive P1, lines 481–571, and current §6.2, (6.6)–(6.7). Its vertices are organizational sites; its symmetric admissible adjacency has positive symmetric relational strengths. Edge lengths are reciprocals of those strengths. The shortest admissible-path distance is required to be a metric on each Mass-relevant connected component. This is native geometry, not an identification with readable XYZ geometry.
+
+For a particular declared retained local carrier, record the following restriction of those source data:
+
+$$\mathfrak G_{\mathrm{ER,ret}}
+=(V_*,E_*,W_*,\Pi_*,\lambda_*,d_*,\mathfrak b_*),\qquad
+\lambda_*(u,v)=\frac1{W_*(u,v)}.$$
+
+Here $V_*$ is the complete retained carrier of the object under examination, including its shell when the assertion concerns the complete T5 object; $E_*$ is its incidence relation, and $\Pi_*(x,y)$ is the actual declared family of allowed paths between $x,y$. The symbol $\mathfrak b_*$ records boundary/attachment data only when that realization supplies them. It does not invent a boundary law. Define
+
+$$L_*(p)=\sum_{(u,v)\in p}\lambda_*(u,v),\qquad
+d_*(x,y)=\inf_{p\in\Pi_*(x,y)}L_*(p).$$
+
+Use the minimum when it is attained. Require connectivity and the source metric condition on the relevant component. Positive edge weights alone do not prove that an infimum over an infinite family of finite admissible paths separates distinct vertices. No numerical weights, path restrictions, boundary conditions or selector have been supplied by this bookkeeping notation.
+
+This tuple is an explicit packaging of source-defined geometric data for the new retained-geometry condition. It is not a newly recovered numerical evolution law. The exact relation between the carrier of a particular organized object and its occupied support must be recorded. If the chosen carrier is $\operatorname{Supp}_{\mathrm{ER}}Y$, a change in that support is a change in this tuple, even when the core identity survives. A hypothetical larger permanent carrier cannot be silently substituted to hide such a change.
+
+The shortest-path metric intrinsic to $\Pi_*$ must not be silently equated with $d_{\mathrm{ER}}|_{V_*\times V_*}$. Ambient paths may leave the carrier and return with a shorter distance. When all internal paths are ambient-admissible, $d_{\mathrm{ER}}(x,y)\le d_*(x,y)$. Equality additionally requires that every ambient admissible path from $x$ to $y$ have length at least $d_*(x,y)$. A change in exterior attachments or their weights can violate this no-shortcut condition without changing the internal edge list. Thus a claim about the ambient restricted distance needs its own boundary/no-shortcut verification after an external update.
+
+### Unit-String branch remains a distinct geometry declaration
+
+The current native Unit-String definition and accepted frame construction instead retain a particular source path $\gamma_U$, its native metric/valuation datum $g_\tau$, the address/incidence set, and any supplied geometric boundary or tangent data:
+
+$$\mathfrak G_{U,\mathrm{ret}}
+=(\gamma_U,g_\tau,V,E,\mathfrak b_U),\qquad
+\ell(\gamma_U)=\int_I\sqrt{|g_\tau(\dot\gamma_U,\dot\gamma_U)|}\,ds=1.$$
+
+The path, not merely the scalar value one, is retained. This branch does not identify the Unit-String valuation with the reciprocal ER edge length, a continuity scalar, slot count or scalar Bandwidth. If both ER and Unit-String descriptions are claimed for the same native object, the dictionary connecting them must be provided and checked; no such universal dictionary is established here. Direction data belonging to the path itself cannot be treated as freely changing internal frame decorations without a declared representation map. In particular, Atlas physical direction $d_k$ is not automatically the primitive internal orientation $\rho_k$. If physical direction classes are claimed to descend from the retained frame data, the map and its invariance under the admitted frame equivalence must be supplied; no such universal map is recovered here.
+
+If connection data belong to the geometry of the particular realization, append their declared geometric class $[G]_{\mathrm{adm}}$ to the retained tuple. The quotient is only by the source-admitted frame equivalences preserving the required invariant set; arbitrary matrix conjugacy is not a replacement for this declaration. The frame proof below verifies transformation covariance and conjugacy of holonomy, not entrywise constancy of every connection matrix. Without a source-admitted geometric equivalence, a changed connection remains a change to that component of the geometry.
+
+## 2. Conditional lock and the genuine post-lock invariant
+
+Current §5.1 and `_mass_b(4).txt` I1, lines 2452–2520, give the native order family
+
+$$H_{\mathrm{nat}}:A_E\to N_4,\qquad
+\operatorname{Stabilize}_4^\eta:E\to E,\qquad
+\operatorname{Close}_4^\eta:A_4^\eta\to E,$$
+
+$$P_{4,\mathrm{lock}}^\eta(X)=
+\begin{cases}
+\operatorname{Close}_4^\eta(\operatorname{Stabilize}_4^\eta X),
+&\operatorname{Stabilize}_4^\eta X\in A_4^\eta,\\
+0_E,&\text{otherwise}.
+\end{cases}$$
+
+The T4 input first undergoes inheritance. A successful non-vacuum lock has bounded connected support, lies in the admitted persistent locus, and is fixed by the stipulated stabilization and closure. These facts establish fixedness under those maps. They do not establish attraction under arbitrary iteration, global stability, fixed geometry under every later map, or a complete Standard Model Higgs identification. Native order is not globally constant: current §5.4 already admits finite order changes. Such a change stays in a retained local sector only if the resulting selected organization has the same declared geometric data and satisfies the remaining conditions.
+
+For a specified locked realization and its source-defined update $F_e(\cdot;b)$, the geometry-preserving restriction is
+
+$$\mathcal D_{e,\mathfrak G_*}^{\mathrm{fix}}
+=\{(c,b)\in\operatorname{Dom}F_e:
+\mathfrak G_{\mathrm{ret}}(c)=\mathfrak G_*,\quad
+F_e(c;b)\text{ satisfies the retained-sector predicates},\quad
+\mathfrak G_{\mathrm{ret}}(F_e(c;b))=\mathfrak G_*\}.$$
+
+This is an explicit admissibility restriction, not a proof that every native operator has a nonempty domain there. Nonemptiness and closure must come from an actual action, as in the restricted frame construction below. A stipulated source-admitted isometry can replace literal equality only when the map, its action on paths and boundary data, and preservation of lengths are supplied. Mere identity equivalence, homeomorphism, candidate identity, unchanged cardinality or constant $\ell$ cannot substitute for that test.
+
+**Conditional preservation lemma.** Suppose a finite sequence of admitted updates remains in this domain and each retains $V_*,E_*,W_*,\Pi_*$ and $\mathfrak b_*$. Every allowed path then has the same ordered edges and the same sum of reciprocal weights. Its infimum over the same path family is unchanged. Hence incidence, path lengths and $d_*$ are unchanged. Repeating the argument proves equality of the full retained tuple after every step. This is a proof of the declared invariant under its explicit hypotheses; it does not supply those hypotheses for an unexamined physical update.
+
+## 3. Binding the accepted frame correspondence to the fixed sector
+
+The author has now accepted the fixed-frame interpretation on its restricted intended domain. Replace the previous unresolved author-choice wording accordingly, while retaining the mathematical conditions and the distinction between adoption and verification of a particular instance.
+
+The current native construction, canonical lines 65745–65981, keeps the path and metric fixed and carries source-defined primitive states and incident connections. At a marked site, for a declared admitted primitive transition $i\to j$,
+
+$$g_{ij}=\rho_j\rho_i^{-1},\qquad
+h_m=g_{ij},\quad h_v=1\ (v\ne m),\qquad
+\rho'_v=h_v\rho_v,\quad G'_{uv}=h_vG_{uv}h_u^{-1}.$$
+
+The assembly retains the base path, metric, address/incidence set and protected nonorientation labels, and appends the complete primitive transition and frame word to history. If the relevant ER signature is also carried, its actual weights/path family/boundary data must be retained as separate data; the existing evaluator's `path_source` and `metric_source` strings alone are not numerical verification of an ER metric.
+
+**Transport.** If $\rho_v=G_{uv}\rho_u$, then
+
+$$G'_{uv}\rho'_u=h_vG_{uv}h_u^{-1}h_u\rho_u=h_v\rho_v=\rho'_v.$$
+
+**Paths and loops.** For an ordered path, intermediate frame factors cancel:
+
+$$G'_p=h_{v_n}G_ph_{v_0}^{-1}.$$
+
+Thus a closed-loop transport changes by conjugation; flat identity transport remains identity. In the executable synchronized-flat branch, $G_{uv}=\rho_v\rho_u^{-1}$ throughout. This is a constraint of that realization, not a theorem that every native connection is flat.
+
+**Intrinsic geometry.** The action does not move $\gamma_U$ or change $g_\tau$, so its original valuation integral remains one. It does not change incidence or the separately retained ER edge/path data. The preceding lemma therefore applies wherever the full geometry declaration is actually bound. The proof fixes real geometry by retaining those data; it does not infer geometry from equality of visible identifiers.
+
+**Weights and history.** With the supplied nonnegative normalized primitive kernel and declared admitted relation $E_B$, each finite history retains its product of original edge weights. The accepted configuration lift conditions their total admitted mass only after the actual assemblies and predicates are checked. A positive-successor covering relation yields $Z\ge\epsilon^h>0$, where $\epsilon$ is the minimum weight of its witnesses. This relation proves availability; it does not select a path or add probabilities. Distinct histories with one endpoint remain distinct. No extra geometry reset or uniform law is introduced.
+
+A physical projection may forget all these internal frame changes. That possibility is consistent with the restricted frame theorem and must not be advertised as changing organizational geometry or new physical motion. Conversely, a deformation of the path, incidence, metric or protected boundary is not brought inside this theorem by calling it a frame transformation.
+
+## 4. Reconcile the shell and relational corridor sources without discarding them
+
+### T5 core and whole-object geometry
+
+Current (6.16)–(6.18) and native P8/A12/A13 preserve the broader construction
+
+$$\operatorname{Form}_5=\operatorname{Close}_5\circ\operatorname{Redistribute}_5\circ\operatorname{Propagate}_5,$$
+
+$$\operatorname{Supp}_{\mathrm{ER}}Y=
+\operatorname{Supp}_{\mathrm{ER}}\operatorname{Core}_5Y\mathbin{\dot\cup}\operatorname{Shell}_5Y,
+\qquad \operatorname{Core}_5Y\sim K.$$
+
+P8 explicitly permits movement, thickening and thinning of shell occupancy; A12 permits admissibly ER-equivalent shells but does not supply an isometry. Boundedness, recovery and retained core identity therefore do not prove fixed whole-object geometry. The new post-lock claim can consistently refer to the restriction of this broad family in which the complete declared geometric tuple stays fixed. Internal state or occupancy values can change there only when those changes preserve the declared support/carrier and geometric conditions. A change in literal shell support, intrinsic edge lengths or boundary is outside that fixed restriction unless a verified allowed equivalence covers it. Its older existence as an admitted broad shell operation remains recorded; no rupture/exit/relock dynamics is invented.
+
+T4 selects the persistent core; the source then supplies separate T5 formation. A T4 core fixed point alone does not prove the geometry of the later whole core–shell object. The post-formation whole-object tuple and its admission witness must be supplied before asserting the full fixed-geometry conclusion. The sources do not determine a unique shell carrier or metric from the T4 knot alone.
+
+### R4 elastic initiation
+
+The R4 operator reads local adjacency and shell deformation gradients and emits candidate corridor graph, elastic strain, overlap and ancestry data. Its actual source requires bounded elastic deformation and does not prescribe a constitutive function. For declared constituents $c_a$, an extended state can record their complete local tuples separately from the external relation data,
+
+$$x=(\{c_a\}_{a\in I},\mathcal R,H),\qquad
+\operatorname{Geom}_{\mathrm{local}}(x)=\{\mathfrak G_{\mathrm{ret}}(c_a)\}_{a\in I}.$$
+
+This separation names the domain to be verified; it is not a recovered universal factorization theorem. A source-instantiated R4 update fits the fixed sector if its deformation acts on external corridor/attachment state and preserves each constituent's declared local tuple and admitted boundary conditions. If it deforms the same local shell metric, carrier or retained incidence, it fails that fixed-sector test. The present conceptual operator does not decide which case holds. Missing evidence is an actual domain-tagged deformation/attachment map and its invariant proof, not another arbitrary numerical strain rule.
+
+### R5 selection, R6 survival and R7 exposure
+
+R5 may change the occupied external corridor network while retaining the constituent manifolds. Candidate selection among previously supplied relations is compatible with fixed local geometry if the local projections are unchanged and no forbidden shortcut or boundary change is induced. No geometric invariance of each local manifold follows from candidate inclusion alone. The current conceptual R5 operator supplies no universal cost or selector, so one is not introduced here.
+
+Likewise the existing $\mathcal C_6\subseteq\mathcal C_5\subseteq\mathcal C_4$ relation retains corridor identities/ancestry only. A completed R6 or repeated R7 update belongs to the fixed sector when its actual local geometry check passes in addition to the established recovery and occupancy tests. A failed check cannot be counted as a successful fixed-geometry traversal. Return, loss of lock or subsequent re-formation remains governed by whatever source-defined domains are actually supplied.
+
+## 5. Narrow reader-ready insertion
+
+### Local geometry through formation and interaction
+
+The two corridor regimes describe different local organizations. Before a persistent lock is selected, admissible routing and propagation may change the geometry carried by an organization. After an admitted lock and its bounded material organization are established, the fixed sector retains the complete local geometric data: the carrier, incidence, allowed paths, lengths and specified boundary structure. Internal states, retained histories and permitted relations may continue to evolve. Surrounding organizations need not already belong to the same regime.
+
+For the native ER realization, retaining those data preserves every allowed path length and hence its intrinsic shortest-path distance. For the Unit-String frame realization, retaining the actual path and its metric preserves the original valuation. Neither conclusion follows from identity, constant Bandwidth or normalization alone. The two descriptions are used on their declared domains and are not identified without a supplied correspondence.
+
+Native Higgs order conditions T4 stabilization and selective closure. A completed lock is fixed by these particular maps; this fact is neither a convergence theorem nor proof that every later perturbation preserves its geometry. The post-lock statement applies to the admitted updates for which the full retained structure is preserved. The internal-frame construction supplies one explicit restricted realization: orientations and their incident transport representations transform together, while the base geometry stays unchanged and the complete history is retained.
+
+The broader core–shell construction also admits redistribution. A rearrangement confined to state data on the retained carrier can satisfy the fixed-sector condition. Literal migration of its support or deformation of its intrinsic metric does not satisfy that condition merely because its core remains recognizable. Such operations remain in the broader source construction and require their own domain; no universal failure or re-formation law is inferred. Similarly, new relations between fixed constituents may change the external corridor network. Whether an elastic initiation also deforms the constituent itself must be determined by its actual map. A declared persistent traversal includes that check instead of replacing it with ancestry preservation alone.
+
+## 6. Smallest outstanding reconciliations
+
+1. Supply an actual T5 whole-object retained carrier, path/weight data and boundary realization after the chosen T4 lock; fixed core identity is insufficient.
+2. Supply the domain-tagged shell deformation map when claiming a particular R4 or T5 operation preserves whole-object geometry. If it changes the same retained tuple, keep that operation outside the fixed admitted sector unless a source-supported geometric equivalence is established.
+3. Supply and verify any required ER-to-Unit-String dictionary. Neither branch's scalar or carrier may silently replace the other's.
+4. Supply a boundary/no-shortcut witness whenever an external topology change is claimed to preserve the ambient restricted metric, rather than only the stated intrinsic local-path metric.
+5. Supply the frame-to-physical-direction map and its equivariance when an application identifies Atlas physical directions with primitive orientation data. The present frame carrier and transformation law alone do not establish that identification. Similarly, specify a geometric connection quotient when connection data are included in the retained geometry.
+6. An explicit numerical constitutive law, universal selector and loss-of-lock dynamics are not supplied by this repair. They must not be invented. These localized limitations do not reopen the author-adopted restricted frame scope or invalidate its existing conditional algebra.
+
+No native source, QMO record, manuscript or historical edition was edited by this worker. The accompanying evidence JSON records exact source hashes and bounded excerpts.
+
+
+# Changing organizational geometry: source recovery and scoped integration
+
+This is a bounded source review for the upstream T0–T3 sector. It neither modifies the maintained registry nor supplies a new physical update law. The author now permits changing geometry upstream and requires a retained local geometry after successful locking. That scope decision is new authority; the source constructions and the mathematical consequences below retain their separate status.
+
+## Recovered carriers and successor data
+
+The Phase I–III master distinguishes a substrate state from its admissibility geometry. Its primitive site data are
+
+\[
+s_i=(\chi_i,\rho_i,\sigma_i,A_i),\qquad
+\chi_i\in\mathcal C_0,\quad \rho_i\in SO(3),\quad
+\sigma_i\in\mathbb Z,\quad A_i\in\{0,1\},
+\]
+
+with the stated possibility of a later orientation embedding group. The integer \(\sigma_i\) is the source's layer/depth index; it is not a topology variable. Topology admissibility belongs to separate compatibility conditions. The global state is the indexed family of these data. Compatibility determines the graph:
+
+\[
+G(\mathbf s)=(\{s_i\}_{i\in I},E(\mathbf s)),\qquad
+(i,j)\in E(\mathbf s)
+\Longleftrightarrow \mathcal A(s_i,s_j,\rho_{ij})=1.
+\]
+
+Here \(\mathcal A\) denotes the source's Boolean compatibility predicate, written with a distinct type from its activation flag \(A_i\), normalized transition weights \(A_{ij}\), and configuration kernel \(A_U\). This typographical distinction does not change any predicate. The source explicitly describes orientation-generated adjacency and supplies the conditional seed composition \(C_a\mathbin{\cdot_\rho}C_b=C_c\) when the corresponding Boolean compatibility is one. It does not evaluate that predicate for every composite.
+
+The source's geometric expression has local form
+
+\[
+s_i^+=U_i(s_i,N(s_i)),\qquad
+U=(U_\chi,U_\rho,U_\sigma,U_A).
+\]
+
+Once an actual admitted event supplies its updated site and relative-orientation data, the successor graph is therefore assembled by reevaluating the same compatibility predicate:
+
+\[
+E^+=\{(i,j):\mathcal A(s_i^+,s_j^+,\rho_{ij}^+)=1\},
+\qquad G^+=(\{s_i^+\}_{i\in I},E^+).
+\]
+
+This last formula is a direct consequence of the defining graph rule, not a recovered evaluation of \(U_i\). It shows exactly where genuine incidence change enters. The declaration of \(U_i\) alone does not determine \(s_i^+\), \(\rho_{ij}^+\), or an update schedule. No identity \(\rho_{ij}=\rho_j\rho_i^{-1}\) is imposed unless the particular source sector supplies it. A source event may preserve incidence; permitting change does not require every event to alter it.
+
+The current Mass source separately makes ER metric data explicit:
+
+\[
+G_{\rm ER}=(V_{\rm ER},A_{\rm ER},W,\ell_{\rm edge},d_{\rm ER}),
+\qquad W(i,j)=W(j,i)>0,
+\]
+\[
+\ell_{\rm edge}(i,j)=\frac1{W(i,j)},\qquad
+d_{\rm ER}(i,j)=\inf_{P:i\rightsquigarrow j}\sum_{e\in P}\ell_{\rm edge}(e).
+\]
+
+The source requires the induced distance to be a metric on every relevant connected component. The subscript on \(\ell_{\rm edge}\) distinguishes the edge-length function from the Unit-String intrinsic valuation; no equality of those distinct constructions is presumed. For a supplied updated adjacency and strength, successor lengths and distances must be recomputed from the same formulas. Neither a constant sum of edge lengths nor unchanged occupied-slot count proves equality of the full metric. Conversely, a changed redundant edge weight need not change a shortest distance: the actual path infimum, rather than a blanket claim, decides. It still changes the full retained geometric tuple when that tuple includes \(W\); unchanged shortest distances alone do not preserve that stronger declaration.
+
+## A recovered non-gauge partial mechanism
+
+Phase IV.A Test 1 supplies more than an unnamed update. Its historical continuity/chirality family is
+
+\[
+a_{ij}=\tfrac12\bigl(1+\chi_i\chi_j\cos\theta_{ij}\bigr),\qquad
+\Phi_{ij}=\kappa a_{ij}(C_j-C_i),
+\]
+\[
+C_i^+=C_i+\sum_j\Phi_{ij},\qquad
+S_i=\sum_j a_{ij}|C_j-C_i|,\qquad
+f_i=\mathbf1_{\{S_i>S_c\}},\quad
+\chi_i^+=(-1)^{f_i}\chi_i.
+\]
+
+In this historical branch, \(\chi_i\in\{-1,+1\}\) is scalar chirality and \(\theta_{ij}\in\mathbb R\) is the orientation mismatch angle. The lowercase \(a\) preserves the exact source formula while distinguishing this historical affinity from the separately normalized Phase II kernel and current ER relational strength. The source's own interpretation calls this a first propagation baseline, not yet a Helicon or a knot. The declared parameters remain parameters; no convenient value, calibration or random update schedule is selected.
+
+For the component update in which the source orientation mismatch data are held fixed and the displayed stress is evaluated on the specified incoming state, substitution gives
+
+\[
+a_{ij}^+=\tfrac12\bigl(1+(-1)^{f_i+f_j}
+\chi_i\chi_j\cos\theta_{ij}\bigr)
+=\begin{cases}
+a_{ij},&f_i+f_j\text{ even},\\
+1-a_{ij},&f_i+f_j\text{ odd}.
+\end{cases}
+\]
+
+This is an exact newly stated algebraic consequence of the recovered family. A one-endpoint flip changes the weighted compatibility except at \(a_{ij}=1/2\); two endpoint flips preserve it. An incoming value zero becomes one, and one becomes zero, in the odd-parity case. Thus the positive support of this affinity can change, not merely its plotted embedding or coordinate frame. The statement is conditional on the actual threshold pattern produced by the state. It does not prove that every admitted state produces a one-endpoint flip.
+
+Fixed orientation during this component calculation is explicit. A simultaneous old-state evaluation and a sequence of local reevaluations are different schedules; the displayed parity result applies to the specified before/after endpoint flips in either case, but does not identify their resulting trajectories. No orientation evolution or complete update schedule is recovered from Test 1. Its \(a_{ij}\) is not generally row-normalized, is not automatically the Boolean compatibility predicate, and has not been identified with the metric-defining \(W(i,j)\). Consequently the genuine affinity change does not by itself establish a current Unit-String or ER-metric successor.
+
+On a finite closed symmetric interaction graph with one common \(\kappa\) and simultaneous incoming-state fluxes, pairing each edge with its reverse yields
+
+\[
+\sum_i(C_i^+-C_i)
+=\kappa\sum_{\{i,j\}}a_{ij}
+\bigl[(C_j-C_i)+(C_i-C_j)\bigr]=0.
+\]
+
+This continuity conservation does not identify \(\sum_iC_i\) with intrinsic Unit-String valuation. It therefore cannot be used as a proof that a geometry-changing successor has valuation one. If nonnegative continuity is required, the separate sufficient averaging condition \(0\le\kappa\sum_{j\ne i}a_{ij}\le1\) must hold at each relevant update; conservation alone is not that condition. These are conditional mathematical consequences, not newly executed historical experiments or a universal native dynamics.
+
+## Configuration geometry and the remaining assembly
+
+The Atlas defines
+
+\[
+\mathcal U_1=\{c:\operatorname{Adm}(c)=1,\ \ell(c)=1\},\qquad
+\widehat c=((p_0,d_0),\ldots,(p_n,d_n)).
+\]
+
+An admitted typed Bandwidth generator may transform \(c\) to \(d\) while preserving the required intrinsic valuation and chirality, topology and persistence conditions. The configuration graph records such generators; its edge weight can be a tuple of compatibility, witness, holonomy, persistence and cost information. A tuple is not automatically a scalar probability or an ER metric weight.
+
+For declared direction transport \(P_i\), Atlas finite-turning geometry defines
+
+\[
+\delta_i=\operatorname{Dist}_{\rm Dir}\bigl(d_{i+1},P_i(d_i)\bigr).
+\]
+
+This is a way to compare an assembled successor's direction data, not a formula that produces the successor. The optional score \(\sum_iw_i\delta_i^2\) and the generic \(\operatorname{ArgOpt}\) expressly leave the choice of admissible ordering to the local theory. They do not authorize new minimizing weights or a selector. Likewise the mode-conditioned relation in Atlas 69 restricts an allowed update by a compatible Helicon mode; it deliberately does not identify the spectral and update operators.
+
+The maintained smooth geodesic branch supplies \(\nabla_{\dot\gamma}\dot\gamma=0\) and its intrinsic measure. It does not supply a law evolving the metric, path or connection from a primitive chirality event. Preserving the geodesic definition does not complete the different changing-configuration problem.
+
+The exact remaining interface is a source-supported assembly taking a primitive event/history and the retained incoming configuration to its new addresses, local directions, incidence/connection data and metric-defining strengths, with proof of the required \(\ell=1\) and other admission constraints. Source realization of a typed Bandwidth generator, plus the inherited event weights and full history, must be established on that assembled carrier. The accepted conditional lift already explains how to transport genuinely supplied event weights; it does not supply the missing geometric assembly and must not be rewritten to hide that gap.
+
+## Suggested reader-facing integration
+
+The upstream corridors admit reorganization of the native compatibility geometry. Their maps amplify chirality admissibility, route adjacency and reinforce propagation before a localized lock is selected. A geometric change must be distinguished from a frame change: an admitted change of compatibility incidence or metric-defining relational strength alters the data from which native geometry is assembled, whereas an internal re-expression on a retained path need not alter intrinsic geometry at all. The author’s regime assignment permits the former upstream; it does not require every admitted event to change every geometric component.
+
+The native state rule determines successor adjacency by reevaluating compatibility on the actual updated states and orientations. Its operator components must therefore be supplied before a particular transition is evaluated. A historical continuity-driven chirality family provides one explicit partial action on weighted compatibility, with the parity relation derived above. It remains a partial action: the correspondence from that affinity to the current metric strengths and normalized Unit-String successor is still required. This limitation does not erase the upstream regime or convert it into fixed geometry. It identifies the outstanding construction precisely, while the recovered conditional internal-frame sector remains available after a successfully admitted lock.
+
+## Dispositions and integration boundaries
+
+1. **Author-directed, settled scope:** T0–T3 permits genuine changing organization; no requirement of nonidentity change at every step.
+2. **Recovered source definitions:** primitive chirality state carrier, compatibility graph, named local update components, current Mass ER data, T0–T3 map roles, normalized Unit-String class and typed configuration graph.
+3. **New source-supported derivations:** conditional successor compatibility reconstruction; Test 1 flip-parity affinity identity; the scoped pairwise continuity cancellation. No source parameters were invented.
+4. **Recovered partial non-gauge mechanism:** Test 1 changes actual weighted compatibility under its declared conditions. Its historical provenance and incomplete orientation/scheduling data remain explicit.
+5. **Not established:** a complete source-defined changing Unit-String assembly; identification of affinity, normalized transition weights, ER relational strength or intrinsic valuation; a numerical rule for the current T-stage maps; realized native/physical existence of every needed condition.
+6. **Preserve:** accepted configuration lift and primitive weights, full ordered histories, native geodesic branch, legitimate fixed-sector frame construction, current gravity and Helicon qualifications. No unrelated source audit or registry change performed by this worker.
+
+Exact source paths, original/member hashes, line blocks and verification status are in `CHANGING_GEOMETRY_EVIDENCE.json`.
 

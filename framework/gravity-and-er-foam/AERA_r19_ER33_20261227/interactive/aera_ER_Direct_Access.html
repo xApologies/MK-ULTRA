@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aera · Can distances reveal a direct edge?</title>
+<style>
+:root{--teal:#006960;--mint:#e6f4f0;--ink:#102f46;--muted:#435f70;--gold:#924411;--peach:#fff0df;--line:#c7d7dd;--light:#f4f8fa}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f5f8f9;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:24px 28px 35px}
+header,.controls,.buttons,.line,.source{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);gap:20px;padding:0 0 12px}
+.brand{font-weight:800;letter-spacing:-.04em;color:var(--teal);font-size:25px;line-height:1}
+.caps{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:720}
+h1{font:normal clamp(32px,4.6vw,47px)/1.12 Georgia,serif;margin:22px 0 8px;letter-spacing:-.025em}
+h2{margin:0;font-size:19px}
+p{margin:0 0 11px}
+.intro{max-width:890px;color:var(--muted);margin-bottom:20px}
+.panel{background:white;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.controls,.line,.source{justify-content:space-between}
+.controls{padding:16px 20px;border-bottom:1px solid var(--line)}
+.buttons{gap:7px}
+select,button{font:600 14px/1.4 system-ui;color:var(--ink);cursor:pointer;border:1px solid #92aeb8;border-radius:8px;background:white;padding:9px 12px;min-height:40px}
+select{padding-right:7px}
+button:hover,select:hover{border-color:var(--teal);background:var(--mint)}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #0469b0;outline-offset:2px}
+.results{display:grid;grid-template-columns:45% 55%}
+.results>section{padding:19px 22px}
+.results>section+section{border-left:1px solid var(--line)}
+.hint,footer{font-size:14px;color:var(--muted);line-height:1.5}
+.hint{margin:4px 0 9px}
+table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:5px}
+td,th{padding:0;text-align:center}
+th{font-weight:710}
+#pairs{margin:0 0 8px}
+#pairs th:first-child{width:25px}
+#pairs thead th{color:var(--gold)}
+#pairs tbody th{color:var(--teal)}
+#pairs button{width:100%;padding:10px 1px;border:2px solid transparent;min-height:70px}
+#pairs button.forced,.badge.forced{color:var(--teal);background:var(--mint)}
+#pairs button.optional,.badge.optional{color:var(--gold);background:var(--peach)}
+#pairs button:hover{border-color:currentColor}
+#pairs button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#pairs b{font-size:22px;display:block;letter-spacing:-.02em}
+#pairs small{font-size:13px}
+#totals{font-weight:650;font-size:14px;margin:9px 0 3px}
+.badge{display:inline-block;border-radius:6px;padding:4px 10px;font-weight:680;font-size:14px}
+#equation{font:normal clamp(23px,3.3vw,32px)/1.3 Georgia,serif;margin:15px 0 3px}
+#explain{font-size:15px;margin:11px 0 13px}
+.source{font-size:14px;padding:10px 12px;border-radius:7px;background:var(--light);gap:6px}
+#via{font-size:14px;border-spacing:0 3px}
+#via td,#via th{padding:4px 5px}
+#via th{font-size:12px;color:var(--muted);font-weight:620}
+#via th:first-child{width:23%}
+#via .best{background:var(--mint);color:var(--teal);font-weight:720}
+details{padding:0 22px 2px;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:660;color:var(--teal);padding:13px 0;font-size:15px}
+.inside{font-size:15px;max-width:900px;padding-bottom:9px}
+#distances{max-width:570px;margin:6px 0 12px;font-size:14px}
+#distances td{background:var(--light);padding:4px 1px;border-radius:3px}
+#distances td.derived{color:var(--gold);background:var(--peach)}
+#distances td.focus{color:white;background:var(--ink)}
+.scope{margin:17px 0 12px;padding:14px 17px 4px;background:var(--mint);border-left:4px solid var(--teal);font-size:15px}
+footer{font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:825px){main{padding:18px 15px}.results{grid-template-columns:1fr}.results>section+section{border-left:0;border-top:1px solid var(--line)}.results>section,.controls{padding:15px 17px}.results>section+section{padding-top:17px}#pairs{max-width:500px;margin:auto}#pairs button{min-height:58px;padding:4px 0}.intro{font-size:15px}.controls{gap:8px}details{padding-inline:17px}#via{max-width:420px}}
+@media(max-width:470px){main{padding:15px 10px}header{gap:10px}.caps{font-size:10px}.results>section,.controls{padding:13px 11px}.buttons{gap:5px}select,button{font-size:13px;padding:7px 8px}#pairs small{font-size:12px}#pairs b{font-size:18px}#pairs th:first-child{width:16px}#distances{font-size:12px;border-spacing:2px}.intro{margin-bottom:14px}.hint,.inside,#explain,.scope{font-size:14px}details{padding-inline:12px}.modes{display:grid;grid-template-columns:1.35fr 1fr;width:100%}.modes .caps{grid-column:1/-1}.modes button{height:100%}}
+@media print{main{padding:0}body{background:white}.results{display:grid;grid-template-columns:45% 55%}.results>section{padding:11px}.panel{break-inside:avoid}#pairs button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:white}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">aera</span><span class="caps">ER foam &nbsp; / &nbsp; Direct access before lift</span></header>
+<h1>Can distances reveal a direct edge?</h1>
+<p class="intro">A short route may go through another site. Choose a pair and check whether the route could be just as short without a direct edge. The six sites come from the example in Fig. 6.3. Splitting them into two sets lets us hide a few distances and see what that changes.</p>
+<noscript>This demonstration requires JavaScript. The source and assumptions appear below.</noscript>
+<div class="panel">
+<div class="controls">
+<div class="buttons modes" role="group" aria-label="Choose distance evidence"><span class="caps">Known distances</span><button id="cross" aria-pressed="true">Only across the two sets</button><button id="full" aria-pressed="false">All 15 distances</button></div>
+<div class="buttons"><label class="caps" for="split">Site groups</label><select id="split"></select></div>
+</div>
+<div class="results">
+<section aria-label="Cross distances">
+<h2>Pick two sites</h2>
+<p class="hint">Rows are the first set. Columns are the second. Each number is a shortest distance in ER units.</p>
+<table id="pairs"><caption class="sr">Distances across the two groups and whether each edge is forced</caption><thead id="heads"></thead><tbody id="entries"></tbody></table>
+<p id="totals"></p>
+<p class="hint"><b>Forced</b> means every matching graph on these six sites needs that edge. <b>Optional</b> means the distances allow graphs both with and without it.</p>
+<p class="hint"><b>Try this.</b> Choose ABC / DEF, select A to D and switch between the two distance settings. The source edge stays fixed while the evidence changes.</p>
+</section>
+<section aria-label="Selected edge comparison" aria-live="polite" aria-atomic="true">
+<div class="line"><h2 id="title"></h2><span class="badge" id="badge"></span></div>
+<p id="equation"></p><p class="hint" id="compare"></p>
+<p id="explain"></p>
+<div class="source"><span>Edge in Fig. 6.3</span><strong id="listed"></strong></div>
+<table id="via"><caption class="sr">Sums of distances through each third site</caption><thead><tr><th scope="col">Via</th><th scope="col">Two distances</th><th scope="col">Sum</th></tr></thead><tbody id="viaBody"></tbody></table>
+<p class="hint" id="modeNote"></p>
+</section>
+</div>
+<details><summary>View the six-site distance table</summary>
+<div class="inside"><p id="legend"></p>
+<table id="distances"><caption class="sr">Distances used in this test</caption><thead id="distanceHead"></thead><tbody id="distanceBody"></tbody></table>
+<p>One ER unit here is a graph length. Distances in the drawing and physical distances between bead surfaces would require separate information.</p></div>
+</details>
+<details><summary>Why the test works</summary>
+<div class="inside">
+<p>Assume a connected, undirected graph on exactly these six sites with positive edge lengths. Every path is allowed. No hidden sites can intervene. The distance between two sites is the length of their shortest path.</p>
+<p><b>When only the nine distances across the sets are known,</b> compare any two sites in the same set. For each site opposite them, take the absolute difference of its distances to those two sites. Keep the largest difference. The triangle inequality requires the unknown distance to be at least that large.</p>
+<p>This rule fills all six missing entries at once. For these data the three distances to the opposite side distinguish each site in its own group, so the filled lengths are positive. Within one group the largest absolute differences satisfy the triangle inequality. In a mixed triangle, the difference rule bounds each cross distance by the sum of the other two sides. The filled side cannot exceed the actual same-side distance and hence cannot exceed the sum of the two cross distances. Thus the filled table is itself a possible metric.</p>
+<p><b>With all 15 distances,</b> use the complete source metric directly. In either mode, add the distances through each other site. A shortest path with an intermediate site would need an equal sum. If every sum is larger, the edge must be direct. An equal sum gives a construction without the edge. Start with the complete graph weighted by the displayed metric and remove the selected edge. The tied two-edge route keeps its distance, and all other pairs retain their own edges. Keeping it also works.</p>
+<p>The comparison tests one edge at a time. The highlighted sums use metric distances. A leg can itself represent a path in the original graph.</p>
+</div></details>
+<details><summary>Check the source edges and the added assumptions</summary>
+<div class="inside"><p>Figure 6.3 lists eight undirected edge lengths. AB = 1, BC = 1.5, CD = 1, DE = 0.75, EF = 1.25, FA = 1.5, AD = 2.5 and BE = 1.25. The shortest distances are computed from those lengths in exact quarter units. The edge list is used to generate the distances and to check the answer separately.</p>
+<p>The two groups in this exercise are illustrative. Changing groups changes which observations are shown. It leaves the source graph fixed. The tests do not assume that other matching graphs have exactly eight edges.</p></div></details>
+</div>
+<div class="scope"><p><strong>What this tells us about a bridge.</strong> The test can force a graph edge under the stated assumptions. To infer access between facing patches, we also need a map from sites to those patches and a rule admitting the interaction before deformation. This graph supplies neither. An edge alone cannot establish a working bridge.</p></div>
+<footer>Source · Frozen aera r19, §6.2, pp. 624–625, Fig. 6.3. The groupings and distance tests are separate mathematical illustrations.</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const sites=Array.from('ABCDEF');
+const lengths={AB:4,BC:6,CD:4,DE:3,EF:5,FA:6,AD:10,BE:5};
+const val=n=>String(n/4);
+const edge=(a,b)=>lengths[a+b]??lengths[b+a];
+const metric={};
+for(const a of sites)for(const b of sites)metric[a+b]=a===b?0:(edge(a,b)??Infinity);
+for(const c of sites)for(const a of sites)for(const b of sites)metric[a+b]=Math.min(metric[a+b],metric[a+c]+metric[c+b]);
+const groups=[];
+for(let i=1;i<5;i++)for(let j=i+1;j<6;j++){
+ const first=['A',sites[i],sites[j]];
+ const second=sites.filter(v=>!first.includes(v));
+ groups.push([first,second]);
+ const opt=document.createElement('option');
+ opt.value=first.join('');
+ opt.textContent=opt.value+'  /  '+second.join('');
+ el('split').appendChild(opt);
+}
+el('split').value='ABF';
+let mode='cross',chosen='AD';
+function getData(division,full){
+ const [x,y]=division;
+ const hidden=(a,b)=>!full&&a!==b&&x.includes(a)===x.includes(b);
+ const d=(a,b)=>hidden(a,b)?Math.max(...(x.includes(a)?y:x).map(t=>Math.abs(metric[a+t]-metric[b+t]))):metric[a+b];
+ const pairs=[];
+ for(const a of x)for(const b of y){
+  const via=sites.filter(z=>z!==a&&z!==b).map(z=>({z,left:d(a,z),right:d(z,b),total:d(a,z)+d(z,b)})).sort((m,n)=>m.total-n.total);
+  pairs.push({a,b,key:a+b,dist:d(a,b),via,forced:d(a,b)<via[0].total,source:edge(a,b)});
+ }
+ return {pairs,d,hidden};
+}
+function refresh(){
+ const [x,y]=groups.find(([x])=>x.join('')===el('split').value),full=mode==='full';
+ const {pairs,d,hidden}=getData([x,y],full);
+ if(!pairs.some(p=>p.key===chosen))chosen=pairs.some(p=>p.key===chosen[1]+chosen[0])?chosen[1]+chosen[0]:pairs[0].key;
+ for(const id of ['cross','full'])el(id).setAttribute('aria-pressed',String(mode===id));
+ el('heads').innerHTML='<tr><th></th>'+y.map(z=>'<th scope="col">'+z+'</th>').join('')+'</tr>';
+ el('entries').replaceChildren();
+ const cell=(tag,label)=>{const t=document.createElement(tag);t.textContent=label;return t};
+ for(const a of x){
+  const tr=document.createElement('tr'),th=cell('th',a);th.scope='row';tr.appendChild(th);
+  for(const p of pairs.filter(p=>p.a===a)){
+   const td=document.createElement('td'),btn=document.createElement('button'),label=p.forced?'Forced':'Optional';
+   btn.className=label.toLowerCase();
+   btn.setAttribute('aria-pressed',String(chosen===p.key));
+   btn.setAttribute('aria-label',p.a+' to '+p.b+', '+val(p.dist)+' ER units, '+label);
+   btn.appendChild(cell('b',val(p.dist)));btn.appendChild(cell('small',label));
+   btn.addEventListener('click',()=>{chosen=p.key;for(const node of el('entries').querySelectorAll('button'))node.setAttribute('aria-pressed',String(node===btn));details(p,full);fillMatrix(d,hidden)});
+   td.appendChild(btn);tr.appendChild(td);
+  }
+  el('entries').appendChild(tr);
+ }
+ const k=pairs.filter(p=>p.forced).length;
+ el('totals').textContent=k+' forced  ·  '+(9-k)+' optional across the two sets';
+ details(pairs.find(p=>p.key===chosen),full);
+ fillMatrix(d,hidden);
+}
+function details(p,full){
+ const v=p.via[0],tied=p.via.filter(item=>item.total===v.total).map(item=>item.z);
+ el('title').textContent=p.a+' to '+p.b;
+ el('badge').textContent=p.forced?'Forced':'Optional';
+ el('badge').className='badge '+(p.forced?'forced':'optional');
+ el('equation').textContent=val(p.dist)+(p.forced?' < ':' = ')+val(v.left)+' + '+val(v.right);
+ el('compare').textContent='Distance '+val(p.dist)+' compared with the lowest sum '+val(v.total)+' via '+tied.join(' or ')+'.';
+ el('explain').textContent=p.forced?'Every intermediate site gives a longer sum. A shortest route needs a direct edge between '+p.a+' and '+p.b+'.':'A route through '+v.z+' can match the distance in a graph consistent with these readings. The pair could also have a direct edge.';
+ el('listed').textContent=p.source===undefined?'Absent from the list':'Listed at length '+val(p.source);
+ el('viaBody').innerHTML=p.via.map(t=>'<tr class="'+(t.total===v.total?'best':'')+'"><th scope="row">'+t.z+'</th><td>'+val(t.left)+' + '+val(t.right)+'</td><td>'+val(t.total)+'</td></tr>').join('');
+ el('modeNote').textContent=full?'Both terms come from the full distance table.':'One term in each sum is the smallest possible same-set distance consistent with the nine readings.';
+ el('legend').textContent=full?'Distances for all 15 site pairs come from the full source graph. The selected pair is dark blue.':'Amber entries are calculated lower bounds for unknown distances within the same set. Together they give one valid completion. The selected pair is dark blue.';
+}
+function fillMatrix(d,hidden){
+ el('distanceHead').innerHTML='<tr><th></th>'+sites.map(z=>'<th scope="col">'+z+'</th>').join('')+'</tr>';
+ el('distanceBody').innerHTML=sites.map(a=>'<tr><th scope="row">'+a+'</th>'+sites.map(b=>'<td class="'+(hidden(a,b)?'derived':chosen===a+b||chosen===b+a?'focus':'')+'">'+val(d(a,b))+'</td>').join('')+'</tr>').join('');
+}
+for(const id of ['cross','full'])el(id).addEventListener('click',()=>{mode=id;refresh()});
+el('split').addEventListener('change',refresh);
+refresh();
+</script>
+</body>
+</html>

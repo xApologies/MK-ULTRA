@@ -13,8 +13,8 @@ python tests/test_installation.py
 For an additive repository installation:
 
 ```text
-python install.py --target "." --dry-run
-python install.py --target "."
+python install.py --target "C:\path\to\MK-ULTRA" --dry-run
+python install.py --target "C:\path\to\MK-ULTRA"
 ```
 
 The active entrypoints are declared in `registry/ENTRYPOINTS.json`. Load

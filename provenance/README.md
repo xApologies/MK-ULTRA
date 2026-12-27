@@ -7,3 +7,7 @@
 `domain_index.json` indexes source collections without claiming new mathematical equivalence between them. Historical distinct QMO records remain nonactive research evidence. Local private paths, intake locations and operational audit reports are not included here.
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
+
+## Current research update
+
+[Incremental record](publication/current_delta.json) compares the maintained GR/QMO and the cumulative ER33 snapshot with the preceding repository tree. The earlier GR/QMO edition remains available in the parent commit. The public copy uses project-relative source locations. Original and exported digests are recorded separately. The snapshot includes research notes, their finite checks and selected numerical examples. The r19 manuscript, private audit trail, source conversations and intake archives remain offline.

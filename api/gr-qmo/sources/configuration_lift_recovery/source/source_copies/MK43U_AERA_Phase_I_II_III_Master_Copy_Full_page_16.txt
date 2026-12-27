@@ -1,0 +1,42 @@
+MK43 Ultra / AERA Phase I-III Master Copy
+Page 16
+Phase III.2 - Exact State-Space Definition
+The exact state-space definition made chirality seeds the primitive substrate object.
+A state contains:
+- chirality occupancy,
+- orientation embedding,
+- layer/depth index,
+- admissibility status.
+The global substrate is an admissibility graph. Geometry emerges from compatibility connectivity.
+Primitive substrate state:
+s_i = (chi_i, rho_i, sigma_i, A_i)
+chi_i in C_0
+rho_i in SO(3) or later orientation embedding group
+sigma_i in Z
+A_i in {0,1}
+Global state set:
+S = {s_i}_{i in I}
+Adjacency graph:
+G = (S, E)
+Edge e_ij exists iff:
+A(s_i, s_j, rho_ij) = 1
+Helicon:
+H subset G
+Knot:
+K subset G
+Readable projection:
+P_Lambda : G -> (M, g_munu)
+Phase III.3 - Exact Update Operators
+A major refinement occurred here: updates are not primitive time evolution. Chirality structures express
+through geometric update. Time emerges only from the ordering of expression.
+Geometric update is local and admissibility-constrained. Distant regions may express independently unless
+connected by admissibility pathways.
+Primitive geometric expression operator:
+U : S -> S
+Local form:
+s_i' = U_i(s_i, N(s_i))
+Neighborhood:
+N(s_i) = {s_j : (s_i, s_j) in E}
+Composite update:
+U = (U_chi, U_rho, U_sigma, U_A)
+Refined interpretation:

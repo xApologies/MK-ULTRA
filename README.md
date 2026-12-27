@@ -4,6 +4,8 @@ Organized MK-ULTRA mathematical physics research, foundational papers, source co
 
 ## Start here
 
+- [aera research through ER33](framework/gravity-and-er-foam/AERA_r19_ER33_20261227/README.md) · [latest derivation](framework/gravity-and-er-foam/AERA_r19_ER33_20261227/ER33.md) · [open questions](framework/gravity-and-er-foam/AERA_r19_ER33_20261227/CHECKPOINT.md) · [report index](framework/gravity-and-er-foam/AERA_r19_ER33_20261227/INDEX.tsv)
+- [Current mathematical definitions](api/gr-qmo/registry/CURRENT_DEFINITION_INDEX.json) · [update provenance and checks](provenance/publication/current_delta.json)
 - [MK Ultra — Unified Theory of Gravity / the 987-page foundational paper](MK%20Ultra.pdf)
 - [MK Ultra Companion — historical companion paper](MK%20Ultra%20Companion%20.pdf)
 - [Current GR/QMO API and package entry](api/gr-qmo/00_START_HERE.md)
@@ -13,11 +15,9 @@ Organized MK-ULTRA mathematical physics research, foundational papers, source co
 
 The Companion is retained as an already published historical research paper. Its source-era API guidance does not designate the current API. **GR/QMO supersedes API 4.3 and is the sole current GR/QMO installation.** Historical QMO graphs and research snapshots in the source collections remain separate evidence and are not loaded into the current registry.
 
-The full GR/QMO contains 2,397 objects, 75,457 graph edges, 12,260 recorded occurrences and 14 checkpoints, with zero dangling endpoints. Its native spin-2 and sector-based stress-energy constructions retain their supplied definitions and qualifications. The source archive is `COMPLETE.zip`, SHA-256:
+The maintained GR/QMO revision `aera-native-corridor-geometry-r01` has 2,397 objects, 74,191 active typed connections, 12,355 source occurrences and 14 checkpoints. The native registry retains the conditions on its 28 integration edges. The original COMPLETE package and its digest remain recorded in the [provenance index](provenance/publication_index.json).
 
-```text
-2cfd927ac20aee20b33f3eed8326344e5ef5bcb4a74bc0fe501644d0089c9149
-```
+The ER33 research snapshot follows the frozen r19 manuscript. Its 37 notes and four interactive examples retain their original research labels. In ER33, one reading suffices under the stated cover, access and witness conditions. The physical site counts at the two endpoints remain undetermined. The manuscript and private working archives stay offline.
 
 ## Framework collections
 

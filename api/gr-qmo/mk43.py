@@ -3,6 +3,8 @@
 from pathlib import Path
 import argparse,json,sqlite3,sys
 sys.dont_write_bytecode=True
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
 ROOT=Path(__file__).resolve().parent
 
 def main():
@@ -21,10 +23,10 @@ def main():
         run();return 0
     con=sqlite3.connect((ROOT/'registry/GR_QMO.sqlite').as_uri()+'?mode=ro',uri=True);con.row_factory=sqlite3.Row
     if args.command=='status':
-        result={'entrypoints':json.loads((ROOT/'registry/ENTRYPOINTS.json').read_text()),
+        result={'entrypoints':json.loads((ROOT/'registry/ENTRYPOINTS.json').read_text(encoding='utf8')),
           'registry':{row['key']:json.loads(row['value']) for row in con.execute('SELECT * FROM meta')},
           'active_checkpoints':[dict(r) for r in con.execute("SELECT id,activation,scope FROM checkpoints WHERE activation='active'")],
-          'installation_results':json.loads((ROOT/'results/INSTALLATION_VALIDATION.json').read_text()) if (ROOT/'results/INSTALLATION_VALIDATION.json').exists() else 'build in progress'}
+          'historical_installation_results':{'status':'inherited assessment; not a freshly executed maintenance receipt','source':'results/INSTALLATION_VALIDATION.json','record':json.loads((ROOT/'results/INSTALLATION_VALIDATION.json').read_text(encoding='utf8')) if (ROOT/'results/INSTALLATION_VALIDATION.json').exists() else None}}
     elif args.command=='find':
         term='%'+args.text+'%';limit=max(1,min(args.limit,200))
         result=[dict(r) for r in con.execute('SELECT handle,kind,title,status,source FROM objects WHERE handle LIKE ? OR title LIKE ? ORDER BY handle LIMIT ?',(term,term,limit))]
@@ -33,8 +35,15 @@ def main():
         if not row:
             print(json.dumps({'error':'unknown handle','handle':args.handle}));return 2
         result=dict(row); result['hypotheses']=json.loads(result['hypotheses']);limit=max(1,min(args.limit,200))
-        result['outgoing']=[dict(r) for r in con.execute('SELECT relation,target,origin FROM edges WHERE source=? ORDER BY origin,relation,target LIMIT ?',(args.handle,limit))]
-        result['incoming']=[dict(r) for r in con.execute('SELECT source,relation,origin FROM edges WHERE target=? ORDER BY origin,relation,source LIMIT ?',(args.handle,limit))]
+        result['outgoing']=[dict(r) for r in con.execute('SELECT relation,target,origin,metadata FROM edges WHERE source=? ORDER BY origin,relation,target LIMIT ?',(args.handle,limit))]
+        result['incoming']=[dict(r) for r in con.execute('SELECT source,relation,origin,metadata FROM edges WHERE target=? ORDER BY origin,relation,source LIMIT ?',(args.handle,limit))]
+        for edge in result['outgoing']+result['incoming']:
+            edge['metadata']=json.loads(edge['metadata'])
+            edge['conditions']=edge['metadata'].get('conditions')
+            edge['condition_record_status']='explicitly recorded' if edge['conditions'] is not None else 'not separately recorded; do not infer unconditional validity'
+        amendment=con.execute('SELECT correction_id,definition_json FROM revision_definitions WHERE handle=?',(args.handle,)).fetchone()
+        result['revision_definition']=None if amendment is None else {'correction_id':amendment['correction_id'],'definition':json.loads(amendment['definition_json'])}
+        result['authority']={r['key']:json.loads(r['value']) for r in con.execute("SELECT key,value FROM meta WHERE key IN ('maintenance_revision','canonical_sha256','current_definition_index_sha256')")}
         result['source_locations']=[dict(r) for r in con.execute('SELECT source,line FROM occurrences WHERE handle=? ORDER BY line LIMIT ?',(args.handle,limit))]
         result['truncation_limit']=limit
     print(json.dumps(result,indent=2,ensure_ascii=False));con.close();return 0

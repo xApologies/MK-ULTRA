@@ -1,0 +1,78 @@
+PHYSICAL PDF PAGE 1
+CHIRALITY BYTE CPU — v0.1
+Primitive:
+    Chirality Byte
+Canonical states:
+    R = 01101001
+    L = 10010110
+Bit role:
+    Bits are not primitives.
+    Bits are internal positional coordinates.
+Primitive deﬁnition:
+    A chirality byte is a stable 2×2×2 occupancy structure
+    encoded by eight binary positions.
+Hardware layer:
+    Physical 2×2×2 chirality cell
+        ᵓ── vertex state: 0 / 1
+        ᵓ── electrical basin: red ˠ violet
+        └── orientation: R / L
+Voltage layer:
+    Input voltage is quantized into six basins:
+        1/7 ˠ red
+        2/7 ˠ orange
+        3/7 ˠ yellow
+        4/7 ˠ green
+        5/7 ˠ blue
+        6/7 ˠ violet
+Memory:
+    Memory is not a ﬂat byte array.
+    Memory =
+        lattice of chirality bytes
+    Each address stores:
+        chirality byte + voltage basin + local adjacency
+Instruction model:
+    Instructions operate on chirality structures,
+    not raw bits.
+Core operations:
+    READ      — recover chirality byte state
+    XOR       — compute transformation relation
+    ROTATE    — rotate chirality cube
+    MIRROR    — invert chirality orientation
+    BIND      — join compatible chirality bytes
+    PROJECT   — lift physical structure into conﬁguration space
+    COLLAPSE  — resolve competing conﬁgurations
+    TRACE     — audit identity through transformation
+CPU role:
+    The CPU does not merely compute values.
+    It arbitrates structure.
+
+
+PHYSICAL PDF PAGE 2
+Execution cycle:
+    1. Load chirality byte lattice
+    2. Read voltage basin state
+    3. Interpret R/L occupancy geometry
+    4. Project into conﬁguration space
+    5. Apply structural operation
+    6. Collapse to stable conﬁguration
+    7. Write updated chirality byte state
+Runtime:
+    The runtime is the interpreter that says:
+        physical chirality structure
+        ˠ
+        conﬁguration-space object
+Software layer:
+    Software does not manipulate bits directly.
+    Software manipulates:
+        conﬁguration objects
+        chirality relations
+        topology states
+        manifold identities
+Architecture summary:
+    Classical CPU:
+        voltage ˠ bit ˠ byte ˠ instruction
+    Chirality Byte CPU:
+        voltage ˠ chirality basin ˠ chirality byte ˠ conﬁguration object
+Core thesis:
+    The chirality byte is the primitive.
+    The bit is only the internal geometry of that primitive.

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aera · Facing area before lift</title>
+<style>
+:root{--ink:#102f46;--muted:#435f70;--teal:#006960;--amber:#a14b13;--line:#c7d7dd;--paper:#fff;--soft:#f1f6f7;--mint:#e7f4f0;}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f8f9;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1150px;margin:auto;padding:24px 28px 40px}
+header{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.brand{font-size:25px;line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--teal)}
+.kicker,legend,.caps{font-weight:720;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+h1{font:normal clamp(30px,4.6vw,47px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:22px 0 8px}
+p{margin:0 0 12px}
+.intro{color:var(--muted);max-width:880px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:minmax(276px,31%) minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+aside{padding:22px;border-right:1px solid var(--line)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;margin-bottom:12px}
+fieldset+fieldset{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+fieldset+fieldset legend{float:left;width:100%;margin:0 0 11px}
+fieldset+fieldset legend+*{clear:both}
+.mode{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;margin-bottom:7px;border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:14px;line-height:1.35}
+.mode span{display:block}
+.mode small{font-size:12.5px;margin-top:4px;display:block;color:var(--muted)}
+.mode:has(:checked){background:var(--mint);border-color:var(--teal)}
+input,button{accent-color:var(--teal);font:inherit}
+input[type=radio],input[type=checkbox]{width:17px;height:17px;flex-shrink:0;margin:2px 0 0}
+input[type=range]{display:block;width:100%;margin:3px 0 9px;min-height:26px;cursor:pointer}
+input[disabled]{cursor:default}
+label.slider{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;font-weight:590}
+output,.value,.subvalue,svg text{font-variant-numeric:tabular-nums}
+output{font-weight:720}
+.check{display:flex;align-items:flex-start;gap:9px;font-size:14px;cursor:pointer;margin:4px 0 11px;font-weight:650}
+.hint{color:var(--muted);font-size:13px;line-height:1.45}
+#allowance{color:var(--muted);padding-top:2px}
+#allowance:has(:enabled){color:var(--ink)}
+button{border:1px solid #a0b7c2;padding:8px 14px;min-height:38px;background:white;color:var(--ink);border-radius:8px;font-size:14px;font-weight:650;cursor:pointer}
+button:hover{background:var(--mint)}
+:focus-visible{outline:3px solid #0c67a1;outline-offset:3px}
+figure{margin:0;min-width:0}
+.stage{padding:19px 21px 16px}
+.spread{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#span{font-size:13px;color:var(--muted);font-weight:600}
+svg{width:100%;display:block;overflow:visible}
+figcaption{font-size:14px;color:var(--muted);line-height:1.45}
+.results{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.result{padding:17px 21px;min-width:0;color:var(--teal)}
+.result+ .result{color:var(--amber);border-left:1px solid var(--line)}
+.value{font-size:clamp(24px,3vw,33px);font-weight:660;line-height:1.35;letter-spacing:-.02em}
+.value small{font-size:15px;letter-spacing:0}
+.subvalue{color:var(--muted);font-size:14px}
+.bar{height:7px;border-radius:5px;overflow:hidden;background:#e2ebee;margin:10px 0 7px}
+.bar i{display:block;background:currentColor;height:100%}
+.reading{padding:17px 21px;font-size:15px;line-height:1.5}
+.reading p:last-child{margin-bottom:0}
+.scope{margin:18px 0;background:var(--mint);padding:15px 18px;border-left:4px solid var(--teal);font-size:15px}
+details{border-top:1px solid var(--line);margin-top:20px}
+summary{font-weight:670;padding:14px 2px;cursor:pointer;color:var(--teal)}
+.math{max-width:860px;font-size:15px}
+.formula{padding:9px 14px;background:#fff;font:19px/1.65 Georgia,serif;border-left:3px solid var(--line);overflow-wrap:anywhere}
+a{color:var(--teal)}
+footer{font-size:13px;color:var(--muted);line-height:1.5}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:790px){
+ main{padding:17px 14px 28px}
+ .grid{display:flex;flex-direction:column}
+ aside{border-right:0;border-bottom:1px solid var(--line);padding:16px}
+ .mode{margin-bottom:5px;padding:8px 10px}
+ fieldset+fieldset{margin-top:12px;padding-top:11px}
+ .stage{padding:15px}
+ .result{padding:13px}
+ .reading{padding:14px}
+ .inputs{display:grid;grid-template-columns:1fr 1fr;column-gap:23px}
+ .inputs div:last-child{grid-column:1/-1}
+ .intro{font-size:15px;margin-bottom:15px}
+}
+@media(max-width:400px){.inputs{column-gap:12px}.subvalue{font-size:13px}.result{padding:11px}.kicker{font-size:10px}header{gap:15px}label.slider{font-size:13px}}
+@media print{main{padding:0}.grid{display:grid;grid-template-columns:30% 70%}aside{border-right:1px solid var(--line)}button,input[type=range]{display:none}.mode:not(:has(:checked)){display:none}body{background:white}.grid,figure,.scope{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">aera</span><span class="kicker">ER foam &nbsp; / &nbsp; Pre-lift geometry</span></header>
+<h1>How much surface can face a neighbor?</h1>
+<p class="intro">Keep both beads round and undeformed. Choose how a straight segment may join the surfaces. The colored arcs show which locations on each bead have at least one possible partner.</p>
+<noscript>This calculator needs JavaScript to draw the geometry and compute the areas. The formulas below remain available.</noscript>
+<div class="grid">
+<aside>
+<form id="controls">
+<fieldset>
+<legend>Pairing rule</legend>
+<label class="mode"><input type="radio" name="mode" value="any" checked><span><strong>Any mutually facing pair</strong><small>The segment leaves both surfaces outward. Its angle can vary.</small></span></label>
+<label class="mode"><input type="radio" name="mode" value="parallel"><span><strong>Parallel to the center line</strong><small>Pair points at the same transverse position.</small></span></label>
+<label class="mode"><input type="radio" name="mode" value="normal"><span><strong>Normal to both surfaces</strong><small>The segment must be perpendicular at both ends.</small></span></label>
+</fieldset>
+<fieldset>
+<legend>Undeformed geometry</legend>
+<div class="inputs">
+<div><label class="slider" for="a">Radius i <output id="av" for="a"></output></label><input id="a" type="range" min="1" max="6" value="1" step=".1"></div>
+<div><label class="slider" for="b">Radius j <output id="bv" for="b"></output></label><input id="b" type="range" min="1" max="6" value="1" step=".1" style="accent-color:#a14b13"></div>
+<div><label class="slider" for="g">Closest gap <output id="gv" for="g"></output></label><input id="g" type="range" min=".1" max="6" value="1" step=".1"></div>
+</div>
+<div class="hint">All lengths use the same arbitrary unit u.</div>
+</fieldset>
+<fieldset>
+<legend>Optional reach</legend>
+<label class="check"><input id="limited" type="checkbox">Limit the segment length</label>
+<div id="allowance"><label class="slider" for="excess">Extra reach δ <output id="excessv" for="excess"></output></label><input id="excess" type="range" min="0" max="12" step=".05" value=".2" disabled></div>
+<p class="hint" id="limitNote">The maximum length is the gap plus δ. At the default dimensions, enable the limit for the 7% example, then choose parallel pairing for 5%.</p>
+</fieldset>
+<button type="reset">Reset example</button>
+</form>
+</aside>
+<section aria-label="Facing areas">
+<figure class="stage">
+<div class="spread"><span class="caps">Axial cross-section</span><span id="span"></span></div>
+<svg id="picture" role="img" aria-labelledby="pictureTitle pictureDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="pictureTitle">Two undeformed beads and the boundaries of their facing caps</title>
+<desc id="pictureDesc"></desc>
+<defs>
+<radialGradient id="blue" cx=".33" cy=".25" r=".86"><stop stop-color="#f8ffff"/><stop offset="1" stop-color="#c8e4e4"/></radialGradient>
+<radialGradient id="gold" cx=".33" cy=".25" r=".86"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#f3dac2"/></radialGradient>
+</defs>
+<g id="drawing"></g>
+</svg>
+<figcaption>Rotate each highlighted arc about the dashed line to obtain its curved cap. Each dot on the inner edge marks a closest point. The drawing shows no formed bridge.</figcaption>
+</figure>
+<div class="results">
+<div class="result"><div class="caps">Bead i &nbsp; · &nbsp; Area</div><div class="value"><span id="area0"></span> <small>u²</small></div><div class="bar" aria-hidden="true"><i id="bar0"></i></div><div class="subvalue" id="pct0"></div></div>
+<div class="result"><div class="caps">Bead j &nbsp; · &nbsp; Area</div><div class="value"><span id="area1"></span> <small>u²</small></div><div class="bar" aria-hidden="true"><i id="bar1"></i></div><div class="subvalue" id="pct1"></div></div>
+</div>
+<div class="reading"><p id="caption"></p><p class="hint">Each percentage uses that bead’s full curved area, 4π times its radius squared. The area of a flat projected disk is a different quantity.</p></div>
+<p class="sr" id="spoken" aria-live="polite" aria-atomic="true"></p>
+</section>
+</div>
+<div class="scope"><strong>Geometric candidates only.</strong> A point counts if it can reach at least one partner under the chosen rule. Different points may need the same partner. Inherited chirality, local access, contact history and joint compatibility still need evaluation. No portion of this area is assumed to be occupied or guaranteed available for a bridge.</div>
+<details>
+<summary>How the areas are calculated</summary>
+<div class="math">
+<p>Assume two disjoint spheres in a common Euclidean space with unobstructed straight segments. Write a and b for the radii of beads i and j, g for the shortest gap and d = a + b + g for their center distance. A length limit, when enabled, is ℓ = g + δ. No numerical length scale is supplied by the theory here.</p>
+<p>Measure the polar angle θ on bead i from its direction toward j. Write s = cos θ. If the last permitted latitude has cosine s₀, the surface area follows by integrating the circumferences of the spherical rings. Swap a and b for bead j.</p>
+<p class="formula">Area = 2πa² (1 − s₀) &nbsp;&nbsp; · &nbsp;&nbsp; Fraction = (1 − s₀) / 2</p>
+<p><strong>Any mutually facing pair.</strong> At a point on bead i, the center of j is a signed distance h = ds − a above the outward tangent plane. The other sphere extends above this plane when h + b &gt; 0. A ray to an interior point in this half-space meets the other surface on its facing side. Without a length limit, s₀ = (a − b) / d.</p>
+<p>For a length limit, let ρ = d sin θ. If h ≥ 0, the shortest segment has length √(ρ² + h²) − b. For −b &lt; h &lt; 0, the limiting segment runs in the tangent plane and has length ρ − √(b² − h²). The calculator uses bisection to find the final allowed latitude as the required length increases. Tangent boundaries contribute zero area.</p>
+<p><strong>Parallel segments.</strong> At transverse distance t from the axis, the gap is d − √(a² − t²) − √(b² − t²). Use the largest t up to the smaller radius satisfying the length limit, or that radius itself when unlimited. Then s₀ = √(1 − t²/a²).</p>
+<p><strong>Two normal directions.</strong> A normal to a sphere passes through its center. The single outward segment normal to both surfaces joins the closest points. One point on each sphere has zero area.</p>
+</div>
+</details>
+<footer>Geometry derived for this illustration. The <a href="https://github.com/xApologies/MK-ULTRA/blob/d2f69832aaedb3de1d3698ae38165db8dc19af83/framework/foundational-papers-and-support/collections/out-6dee45e20ade5db7829069bfc5580abf__f50b1f28f1a9/pipeline2_v0_4_phase4_completion.json#L205-L227">R1 specification</a> records facing surfaces and compatibility separately. The three pairing rules are comparison assumptions.</footer>
+</main>
+<script>
+'use strict';
+const byId = name => document.getElementById(name);
+const fmt = v => v === 0 ? '0' : v.toFixed(v < .1 ? 3 : 2);
+const bound = (x, low, high) => Math.max(low,Math.min(high,x));
+function cutoff(maximum, extra, cost){
+ if(extra === 0) return 0;
+ if(!Number.isFinite(extra) || extra >= cost(maximum)) return maximum;
+ let low=0,high=maximum;
+ for(let k=0;k<64;k++){
+  const mid=(low+high)/2;
+  if(cost(mid) <= extra) low=mid;
+  else high=mid;
+ }
+ return low;
+}
+// Parameter q = 1 - cos(theta). All values returned are true fractions of full sphere area.
+function anyFraction(a,b,g,extra){
+ const d=a+b+g, qMax=(2*b+g)/d;
+ function cost(q){
+  if(q>=qMax) return Math.sqrt((2*a+g)*(2*b+g))-g;
+  const h=d-a-d*q;
+  if(h>=0){
+   const w=2*d*a*q;
+   return w/(Math.sqrt((d-a)*(d-a)+w)+d-a);
+  }
+  return d*Math.sqrt(q*(2-q))-Math.sqrt(Math.max(0,(b+h)*(b-h)))-g;
+ }
+ return cutoff(qMax,extra,cost)/2;
+}
+function parallelFractions(a,b,g,extra){
+ const square=Math.min(a,b)**2;
+ const height=(r,x) => x/(r+Math.sqrt(Math.max(0,r*r-x)));
+ const t2=cutoff(square,extra,x=>height(a,x)+height(b,x));
+ return [height(a,t2)/(2*a),height(b,t2)/(2*b)];
+}
+function draw(a,b,g,f){
+ const W=Math.max(236,Math.round(byId('picture').getBoundingClientRect().width));
+ const H=Math.max(238,Math.min(420,W*.57+72)),cy=(H-25)/2;
+ const k=Math.min((W-36)/(2*a+g+2*b),(H-108)/(2*Math.max(a,b)));
+ const left=(W-k*(2*a+g+2*b))/2;
+ const x=left+a*k, z=x+(a+b+g)*k, l=x+a*k, r=z-b*k;
+ const bottom=cy+Math.max(a,b)*k+20;
+ const s=byId('picture');
+ s.setAttribute('viewBox','0 0 '+W+' '+H);
+ s.style.height=H+'px';
+ const text=(x,y,label,color,size=13,weight=600)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'">'+label+'</text>';
+ function ball(cx,rad,dir,pct,id,ink,gradient){
+  const angle=Math.acos(bound(1-2*pct,-1,1));
+  const ex=cx+dir*rad*Math.cos(angle),ey=rad*Math.sin(angle);
+  const dot=cx+dir*rad;
+  let v='<circle cx="'+cx+'" cy="'+cy+'" r="'+rad+'" fill="url(#'+gradient+')" stroke="#8fa8ae" stroke-width="1.2"/>';
+  if(pct>0){
+   const arc='M '+ex+' '+(cy-ey)+' A '+rad+' '+rad+' 0 '+(pct>.5?1:0)+' '+(dir>0?1:0)+' '+ex+' '+(cy+ey);
+   v+='<path d="'+arc+' Z" fill="'+ink+'" fill-opacity=".115"/><path d="'+arc+'" fill="none" stroke="'+ink+'" stroke-width="4" stroke-linecap="round"/>';
+   v+='<path d="M '+ex+' '+(cy-ey)+' V '+(cy+ey)+'" fill="none" stroke="'+ink+'" stroke-opacity=".55" stroke-dasharray="2.5 3"/>';
+  }
+  v+='<circle cx="'+cx+'" cy="'+cy+'" r="2.7" fill="#29465d"/><circle cx="'+dot+'" cy="'+cy+'" r="3.4" stroke="white" stroke-width="1" fill="'+ink+'"/>';
+  return v+text(bound(cx,30,W-30),cy-Math.max(a,b)*k-12,'Bead '+id,ink,14,700);
+ }
+ let content=ball(x,a*k,1,f[0],'i','#006960','blue')+ball(z,b*k,-1,f[1],'j','#a14b13','gold');
+ content+='<path d="M '+left+' '+cy+' H '+(W-left)+'" stroke="#41596b" stroke-dasharray="4 5" stroke-opacity=".68"/>';
+ content+='<path d="M '+l+' '+(cy+6)+' V '+(bottom+4)+' M '+r+' '+(cy+6)+' V '+(bottom+4)+'" stroke="#668291" stroke-width="1"/>';
+ content+='<path d="M '+l+' '+bottom+' H '+r+'" stroke="#26465c" stroke-width="2"/>';
+ content+=text(bound((l+r)/2,61,W-61),bottom+20,'Gap '+g.toFixed(1)+' u','#28465b');
+ byId('drawing').innerHTML=content;
+ byId('pictureDesc').textContent='Gap '+g.toFixed(1)+' units. Bead i radius '+a.toFixed(1)+', facing '+fmt(100*f[0])+' percent. Bead j radius '+b.toFixed(1)+', facing '+fmt(100*f[1])+' percent.';
+}
+function update(){
+ const [a,b,g]=['a','b','g'].map(id=>Number(byId(id).value));
+ const mode=byId('controls').elements.mode.value;
+ const finite=byId('limited').checked;
+ const delta=finite?Number(byId('excess').value):Infinity;
+ byId('excess').disabled=!finite;
+ for(const id of ['a','b','g']) byId(id+'v').textContent=Number(byId(id).value).toFixed(1);
+ byId('excessv').textContent=finite?delta.toFixed(2):'Off';
+ byId('span').textContent=finite?'Maximum length '+(g+delta).toFixed(2)+' u':'No length limit';
+ const f=mode==='normal'?[0,0]:mode==='parallel'?parallelFractions(a,b,g,delta):[anyFraction(a,b,g,delta),anyFraction(b,a,g,delta)];
+ const results=[];
+ f.forEach((v,k)=>{
+  const area=4*Math.PI*[a,b][k]**2*v;
+  byId('area'+k).textContent=fmt(area);
+  byId('pct'+k).textContent=fmt(100*v)+'% of the surface';
+  byId('bar'+k).style.width=100*v+'%';
+  results.push('Bead '+(k?'j':'i')+' has '+fmt(area)+' square units, '+fmt(100*v)+' percent.');
+ });
+ let msg;
+ if(mode==='normal') msg='Only the two closest points qualify. Extra reach cannot enlarge a pair of exactly normal contact points.';
+ else if(delta===0) msg='At the shortest gap only the closest point on each bead qualifies. Each has zero area.';
+ else if(mode==='parallel') msg='Both caps share the same transverse footprint. Their curved surface areas may differ because the radii differ.';
+ else if(finite) msg='Each location can pair with any outward partner within reach. The candidate region grows until every facing point is included.';
+ else if(a===b) msg='Equal radii give a hemisphere on each bead. A different gap changes the lengths of the connections, while the unlimited facing fractions remain equal.';
+ else msg='The smaller bead can expose more than half of its surface. The two facing percentages add to 100% even though the curved areas differ.';
+ byId('caption').textContent=msg;
+ byId('spoken').textContent=results.join(' ');
+ draw(a,b,g,f);
+}
+byId('controls').addEventListener('input',update);
+byId('controls').addEventListener('reset',()=>requestAnimationFrame(update));
+window.addEventListener('resize',update);
+update();
+</script>
+</body>
+</html>
