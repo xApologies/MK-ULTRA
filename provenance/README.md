@@ -8,7 +8,11 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
-## Research through ER82
+## Research through ER90
+
+The [ER83–90 record](publication/er90.json) covers eight reports, their checkers and four stored examples. The [index](../framework/gravity-and-er-foam/AERA_r19_ER90_20261228/INDEX.tsv) covers 94 reports on 792 pages across nine snapshots. The [source table](../framework/gravity-and-er-foam/AERA_r19_ER90_20261228/sources/ER90_sources.tsv) preserves 258 citations in reading order. ER83 uses the ER75 commit and ER84–90 use the ER82 commit. ER83–90 examine signed memory, bridge reconnection and gravitational propagation. In the prescribed periodic graph the two leading corrections have ranks one and two relative to the closed reference. A shared independent Time Shell cone can match at most one. Neither finite-step history gives an exact flat-vacuum band under the tested fixed linear phase map. Physical Helicon selection and radiative identification remain unresolved.
+
+## Previous update through ER82
 
 The [ER76–82 record](publication/er82.json) covers seven reports, their checkers and four stored examples. The [index](../framework/gravity-and-er-foam/AERA_r19_ER82_20261228/INDEX.tsv) covers 86 reports on 708 pages across eight snapshots. The [source table](../framework/gravity-and-er-foam/AERA_r19_ER82_20261228/sources/ER82_sources.tsv) preserves 196 citations in reading order at the ER75 commit. ER76–82 examine propagation, gravitational selection, signed anchor changes and Helicon drift. In a fixed quaternion frame one shared scalar can produce three distinguishable source shapes with linked strengths. The r19 maps examined do not establish a separate, independently variable drift product for each bridge.
 

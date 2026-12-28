@@ -1,6 +1,10 @@
 # Gravity and ER-foam materials
 
-[Current ER82 checkpoint](AERA_r19_ER82_20261228/CHECKPOINT.md) · [ER76–82](AERA_r19_ER82_20261228/ER76-82.md) · [ER82 derivation](AERA_r19_ER82_20261228/ER82.md) · [86 reports](AERA_r19_ER82_20261228/INDEX.tsv) · [708 pages](AERA_r19_ER82_20261228/sources/pages.tsv)
+[Current ER90 checkpoint](AERA_r19_ER90_20261228/CHECKPOINT.md) · [ER83–90](AERA_r19_ER90_20261228/ER83-90.md) · [ER90 derivation](AERA_r19_ER90_20261228/ER90.md) · [94 reports](AERA_r19_ER90_20261228/INDEX.tsv) · [792 pages](AERA_r19_ER90_20261228/sources/pages.tsv)
+
+ER83–90 examine signed memory, bridge reconnection and gravitational propagation. In the prescribed periodic graph the two leading corrections have ranks one and two relative to the closed reference. A shared independent Time Shell cone can match at most one. Neither finite-step history gives an exact flat-vacuum band under the tested fixed linear phase map. Physical Helicon selection and radiative identification remain unresolved.
+
+[Previous ER82 checkpoint](AERA_r19_ER82_20261228/CHECKPOINT.md) · [ER76–82](AERA_r19_ER82_20261228/ER76-82.md) · [ER82 derivation](AERA_r19_ER82_20261228/ER82.md) · [86 reports](AERA_r19_ER82_20261228/INDEX.tsv) · [708 pages](AERA_r19_ER82_20261228/sources/pages.tsv)
 
 ER76–82 examine propagation, gravitational selection, signed anchor changes and Helicon drift. In a fixed quaternion frame one shared scalar can produce three distinguishable source shapes with linked strengths. The r19 maps examined do not establish a separate, independently variable drift product for each bridge.
 
@@ -14,15 +18,15 @@ ER66–70 examine shell inventory, deformation and mechanical loading. With the 
 
 [Previous ER65 checkpoint](AERA_r19_ER65_20261228/CHECKPOINT.md) · [Shell origins](AERA_r19_ER65_20261228/ER65.md) · [69 reports](AERA_r19_ER65_20261228/INDEX.tsv) · [504 indexed pages](AERA_r19_ER65_20261228/sources/pages.tsv)
 
-See [ER61–65](AERA_r19_ER65_20261228/ER61-65.md) for the five preceding reports. ER61–65 give conditional bounds on how much of a forming shell came from its core and its surroundings. The formation operators alone do not assign these amounts. See [ER54–60](AERA_r19_ER60_20261227/ER54-60.md) for incoming continuity and transfers. Use [ER53](AERA_r19_ER53_20261227/README.md) for the preceding signed-current inverse. Follow the [ER34–52 register](AERA_r19_ER52_20261227/ER34-52.md) for the preceding 19 reports. The [earlier ER33 snapshot](AERA_r19_ER33_20261227/README.md) contains the first 37 reports and the data required for replay. For a row in the cumulative index, join its `snapshot` and `document` columns relative to this directory. Keep all eight snapshots together.
+See [ER61–65](AERA_r19_ER65_20261228/ER61-65.md) for the five preceding reports. ER61–65 give conditional bounds on how much of a forming shell came from its core and its surroundings. The formation operators alone do not assign these amounts. See [ER54–60](AERA_r19_ER60_20261227/ER54-60.md) for incoming continuity and transfers. Use [ER53](AERA_r19_ER53_20261227/README.md) for the preceding signed-current inverse. Follow the [ER34–52 register](AERA_r19_ER52_20261227/ER34-52.md) for the preceding 19 reports. The [earlier ER33 snapshot](AERA_r19_ER33_20261227/README.md) contains the first 37 reports and the data required for replay. For a row in the cumulative index, join its `snapshot` and `document` columns relative to this directory. Keep all nine snapshots together.
 
-The eight snapshots retain their original labels and conditions. They extend the research alongside the [frozen r19 manuscript](../aera/README.md). The [source table](AERA_r19_ER52_20261227/sources/ER52_sources.tsv) locates the r19 passages behind ER52. A uniquely determined closed state need not identify the intermediate operation or preserve the original exchange. [ER53 sources](AERA_r19_ER53_20261227/sources/ER53_sources.tsv) document the restricted conditions under which signed currents can be reconstructed. The historical [3+1+1 substrate note](../aera/sources/foundations/AERA_ER_Foam_3plus1plus1_Mathematical_Reconstruction.md) preserves the algebra of an earlier seed.
+The nine snapshots retain their original labels and conditions. They extend the research alongside the [frozen r19 manuscript](../aera/README.md). The [source table](AERA_r19_ER52_20261227/sources/ER52_sources.tsv) locates the r19 passages behind ER52. A uniquely determined closed state need not identify the intermediate operation or preserve the original exchange. [ER53 sources](AERA_r19_ER53_20261227/sources/ER53_sources.tsv) document the restricted conditions under which signed currents can be reconstructed. The historical [3+1+1 substrate note](../aera/sources/foundations/AERA_ER_Foam_3plus1plus1_Mathematical_Reconstruction.md) preserves the algebra of an earlier seed.
 
 This directory preserves selected source collections and their package-internal structure. Collection names are provenance identifiers; distinct versions remain separately identifiable.
 
 The sole current GR/QMO API is [the authoritative GR/QMO public edition](../../api/gr-qmo/00_START_HERE.md). Other QMO snapshots, crawls, historical API statements, and source-era validation records in research collections are historical evidence. They do not select the active GR/QMO or feed its registry.
 
-331 selected files, 19,670,614 bytes. The [publication file manifest](../../provenance/file_manifest.jsonl) records the current bytes; [source occurrences](../../provenance/source_occurrences.jsonl) retains original source hashes and ancestry.
+370 selected files, 21,687,427 bytes. The [publication file manifest](../../provenance/file_manifest.jsonl) records the current bytes; [source occurrences](../../provenance/source_occurrences.jsonl) retains original source hashes and ancestry.
 
 | Source collection | Published files | Source lineage |
 | --- | ---: | --- |
@@ -36,3 +40,4 @@ The sole current GR/QMO API is [the authoritative GR/QMO public edition](../../a
 | [ER66–70](AERA_r19_ER70_20261228/README.md) | 27 | Shell inventory, deformation, conditional loading and cumulative index |
 | [ER71–75](AERA_r19_ER75_20261228/README.md) | 27 | Orientation recovery, Cradle reversal, fixed ER contacts and cumulative index |
 | [ER76–82](AERA_r19_ER82_20261228/README.md) | 36 | Propagation, gravitational selection, signed anchors, Helicon drift and cumulative index |
+| [ER83–90](AERA_r19_ER90_20261228/README.md) | 39 | Signed memory, bridge reconnection, conditional cone comparison and cumulative index |
