@@ -1,12 +1,12 @@
 # aera — A Transduction Framework
 
-[Read the paper](reader/aera_r19_Private_Review.pdf) · [Chapters and equations](index/chapters.md) · [Mathematical evidence](proofs/README.md) · [Native GR/QMO](native/README.md) · [Research](research/README.md) · [ER60](../gravity-and-er-foam/AERA_r19_ER60_20261227/CHECKPOINT.md)
+[Read the paper](reader/aera_r19_Private_Review.pdf) · [Chapters and equations](index/chapters.md) · [Mathematical evidence](proofs/README.md) · [Native GR/QMO](native/README.md) · [Research](research/README.md) · [ER65](../gravity-and-er-foam/AERA_r19_ER65_20261228/CHECKPOINT.md)
 
-**Start with the frozen r19 text for what the theory paper says.** Use the maintained GR/QMO for current mathematical objects and typed relationships. Science 01 and the cumulative research through ER60 extend the investigation alongside that edition. Their proposals have not been incorporated into r19. Earlier public releases retain historical review labels. Independent review is pending.
+**Start with the frozen r19 text for what the theory paper says.** Use the maintained GR/QMO for current mathematical objects and typed relationships. Science 01 and the cumulative research through ER65 extend the investigation alongside that edition. Their proposals have not been incorporated into r19. Earlier public releases retain historical review labels. Independent review is pending.
 
 ## Start a new chat
 
-> Use the GitHub repository xApologies/MK-ULTRA on main. Read framework/aera/CURRENT.json and framework/aera/README.md. Check the current chapter, definitions, assumptions and related evidence for my question. For ER research, start at framework/gravity-and-er-foam/AERA_r19_ER60_20261227/CHECKPOINT.md and use the cumulative INDEX.tsv in that folder. Cite the source path and equation or page. Distinguish the r19 manuscript, current GR/QMO and later research. If a file is unavailable, say which one.
+> Use the GitHub repository xApologies/MK-ULTRA on main. Read framework/aera/CURRENT.json and framework/aera/README.md. Check the current chapter, definitions, assumptions and related evidence for my question. For ER research, start at framework/gravity-and-er-foam/AERA_r19_ER65_20261228/CHECKPOINT.md and use the cumulative INDEX.tsv in that folder. Cite the source path and equation or page. Distinguish the r19 manuscript, current GR/QMO and later research. If a file is unavailable, say which one.
 
 This is a shared research reference. A new thread still needs the question and any decisions made since the latest repository update. Record the commit when comparing answers across threads. Earlier recovery prompts or historical source instructions are evidence of their own work.
 
@@ -27,6 +27,7 @@ This is a shared research reference. A new thread still needs the question and a
 | PrimeObs and recovery of a transfer | [ER52 derivation](../gravity-and-er-foam/AERA_r19_ER52_20261227/ER52.md), [r19 source spans](../gravity-and-er-foam/AERA_r19_ER52_20261227/sources/ER52_sources.tsv) |
 | Signed transfers | [ER53 derivation](../gravity-and-er-foam/AERA_r19_ER53_20261227/ER53.md), [57 reports](../gravity-and-er-foam/AERA_r19_ER53_20261227/INDEX.tsv) and [383 pages](../gravity-and-er-foam/AERA_r19_ER53_20261227/sources/pages.tsv) |
 | Incoming continuity | [ER54–60 register](../gravity-and-er-foam/AERA_r19_ER60_20261227/ER54-60.md), [64 reports](../gravity-and-er-foam/AERA_r19_ER60_20261227/INDEX.tsv) and [454 pages](../gravity-and-er-foam/AERA_r19_ER60_20261227/sources/pages.tsv) |
+| Formation and shell origins | [ER61–65 register](../gravity-and-er-foam/AERA_r19_ER65_20261228/ER61-65.md), [ER65 derivation](../gravity-and-er-foam/AERA_r19_ER65_20261228/ER65.md), [69 reports](../gravity-and-er-foam/AERA_r19_ER65_20261228/INDEX.tsv) and [504 pages](../gravity-and-er-foam/AERA_r19_ER65_20261228/sources/pages.tsv) |
 
 ## What the files establish
 

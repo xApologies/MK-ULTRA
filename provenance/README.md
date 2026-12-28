@@ -8,9 +8,13 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
-## Research through ER60
+## Research through ER65
 
-The [ER54–60 record](publication/er60.json) adds seven reports and their exact checks. The [index](../framework/gravity-and-er-foam/AERA_r19_ER60_20261227/INDEX.tsv) now covers 64 reports on 454 pages. The four snapshots preserve earlier research alongside the frozen r19 edition. [Source references](../framework/gravity-and-er-foam/AERA_r19_ER60_20261227/sources/ER60_sources.tsv) retain the original pins.
+The [ER61–65 record](publication/er65.json) covers five new reports, their checks and three example inputs. The [cumulative index](../framework/gravity-and-er-foam/AERA_r19_ER65_20261228/INDEX.tsv) covers 69 reports on 504 pages across five snapshots. The [source table](../framework/gravity-and-er-foam/AERA_r19_ER65_20261228/sources/ER65_sources.tsv) preserves 168 new reference occurrences. ER61–65 give conditional bounds on how much of a forming shell came from its core and its surroundings. The formation operators alone do not assign these amounts.
+
+## Previous update through ER60
+
+The [ER54–60 record](publication/er60.json) adds seven reports and their exact checks. The [index](../framework/gravity-and-er-foam/AERA_r19_ER60_20261227/INDEX.tsv) covers 64 reports on 454 pages. The four snapshots preserve earlier research alongside the frozen r19 edition. [Source references](../framework/gravity-and-er-foam/AERA_r19_ER60_20261227/sources/ER60_sources.tsv) retain the original pins.
 
 ## Previous update through ER53
 
