@@ -8,7 +8,11 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
-## Research through ER70
+## Research through ER75
+
+The [ER71–75 record](publication/er75.json) covers five reports, their checkers and five example inputs. The [index](../framework/gravity-and-er-foam/AERA_r19_ER75_20261228/INDEX.tsv) covers 79 reports on 624 pages across seven snapshots. The [source table](../framework/gravity-and-er-foam/AERA_r19_ER75_20261228/sources/ER75_sources.tsv) preserves 220 citations in reading order across two commits. ER71–75 study orientation recovery, simultaneous Cradle reversal and fixed ER contacts. Admitted retained-frame events preserve relative transports while extending ordered history. The physical Cradle implementation and full Helicon response require independent evidence.
+
+## Previous update through ER70
 
 The [ER66–70 record](publication/er70.json) covers five reports, their checkers and five example inputs. The [index](../framework/gravity-and-er-foam/AERA_r19_ER70_20261228/INDEX.tsv) covers 74 reports on 564 pages across six snapshots. The [source table](../framework/gravity-and-er-foam/AERA_r19_ER70_20261228/sources/ER70_sources.tsv) preserves the 172 new citations in reading order. ER66–70 examine shell inventory, deformation and mechanical loading. With the pulled-back forms held fixed, three labelled plane norms suffice to compute the signed curvature contribution for a trial stretch along one axis. The five inherited records alone do not determine the total load.
 
