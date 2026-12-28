@@ -8,7 +8,11 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
-## Research through ER90
+## Research through ER96
+
+The [ER96 update](publication/er96.json) adds six reports on 58 pages. The [series index](../framework/gravity-and-er-foam/AERA_r19_ER96_20261228/INDEX.tsv) covers 100 reports and 850 pages. The [174 new citations](../framework/gravity-and-er-foam/AERA_r19_ER96_20261228/sources/ER96_sources.tsv) preserve the ER82 and ER90 source pins. Read [the corrections](../framework/gravity-and-er-foam/AERA_r19_ER96_20261228/CORRECTIONS.md) first. ER91–96 examine Time Shell measurements and the closed ER metric. In the stated unit model, different choices of the passive contact can reverse the sign of the predicted mixed change. A total metric alone does not determine its ER contribution. The channel covectors, drives and physical normalization remain open.
+
+## Previous update through ER90
 
 The [ER83–90 record](publication/er90.json) covers eight reports, their checkers and four stored examples. The [index](../framework/gravity-and-er-foam/AERA_r19_ER90_20261228/INDEX.tsv) covers 94 reports on 792 pages across nine snapshots. The [source table](../framework/gravity-and-er-foam/AERA_r19_ER90_20261228/sources/ER90_sources.tsv) preserves 258 citations in reading order. ER83 uses the ER75 commit and ER84–90 use the ER82 commit. ER83–90 examine signed memory, bridge reconnection and gravitational propagation. In the prescribed periodic graph the two leading corrections have ranks one and two relative to the closed reference. A shared independent Time Shell cone can match at most one. Neither finite-step history gives an exact flat-vacuum band under the tested fixed linear phase map. Physical Helicon selection and radiative identification remain unresolved.
 

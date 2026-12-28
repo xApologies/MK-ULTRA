@@ -1,6 +1,10 @@
 # Gravity and ER-foam materials
 
-[Current ER90 checkpoint](AERA_r19_ER90_20261228/CHECKPOINT.md) · [ER83–90](AERA_r19_ER90_20261228/ER83-90.md) · [ER90 derivation](AERA_r19_ER90_20261228/ER90.md) · [94 reports](AERA_r19_ER90_20261228/INDEX.tsv) · [792 pages](AERA_r19_ER90_20261228/sources/pages.tsv)
+[Current ER96 checkpoint](AERA_r19_ER96_20261228/CHECKPOINT.md) · [ER91–96](AERA_r19_ER96_20261228/ER91-96.md) · [Corrections](AERA_r19_ER96_20261228/CORRECTIONS.md) · [100 reports](AERA_r19_ER96_20261228/INDEX.tsv) · [850 pages](AERA_r19_ER96_20261228/sources/pages.tsv)
+
+ER91–96 examine Time Shell measurements and the closed ER metric. In the stated unit model, different choices of the passive contact can reverse the sign of the predicted mixed change. A total metric alone does not determine its ER contribution. The channel covectors, drives and physical normalization remain open.
+
+[Previous ER90 checkpoint](AERA_r19_ER90_20261228/CHECKPOINT.md) · [ER83–90](AERA_r19_ER90_20261228/ER83-90.md) · [ER90 derivation](AERA_r19_ER90_20261228/ER90.md) · [94 reports](AERA_r19_ER90_20261228/INDEX.tsv) · [792 pages](AERA_r19_ER90_20261228/sources/pages.tsv)
 
 ER83–90 examine signed memory, bridge reconnection and gravitational propagation. In the prescribed periodic graph the two leading corrections have ranks one and two relative to the closed reference. A shared independent Time Shell cone can match at most one. Neither finite-step history gives an exact flat-vacuum band under the tested fixed linear phase map. Physical Helicon selection and radiative identification remain unresolved.
 
@@ -41,3 +45,4 @@ The sole current GR/QMO API is [the authoritative GR/QMO public edition](../../a
 | [ER71–75](AERA_r19_ER75_20261228/README.md) | 27 | Orientation recovery, Cradle reversal, fixed ER contacts and cumulative index |
 | [ER76–82](AERA_r19_ER82_20261228/README.md) | 36 | Propagation, gravitational selection, signed anchors, Helicon drift and cumulative index |
 | [ER83–90](AERA_r19_ER90_20261228/README.md) | 39 | Signed memory, bridge reconnection, conditional cone comparison and cumulative index |
+| [ER91–96](AERA_r19_ER96_20261228/README.md) | 32 | Time Shell measurements, closed metric, corrections and controls |
