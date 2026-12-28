@@ -8,7 +8,11 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
-## Research through ER53
+## Research through ER60
+
+The [ER54–60 record](publication/er60.json) adds seven reports and their exact checks. The [index](../framework/gravity-and-er-foam/AERA_r19_ER60_20261227/INDEX.tsv) now covers 64 reports on 454 pages. The four snapshots preserve earlier research alongside the frozen r19 edition. [Source references](../framework/gravity-and-er-foam/AERA_r19_ER60_20261227/sources/ER60_sources.tsv) retain the original pins.
+
+## Previous update through ER53
 
 The [ER53 recovery record](publication/er53.json) identifies the added research, the earlier Atlas notebook and the historical ER seed calculation. Its [cumulative index](../framework/gravity-and-er-foam/AERA_r19_ER53_20261227/INDEX.tsv) covers 57 reports and 383 pages. The [Atlas restoration](../framework/aera/sources/foundations/atlas_history/README.md) verifies the exact v2.5.0 source in §E.1. Both previous research snapshots retain their original bytes.
 

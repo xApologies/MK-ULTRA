@@ -1,16 +1,16 @@
 # Gravity and ER-foam materials
 
-[Current ER53 checkpoint](AERA_r19_ER53_20261227/CHECKPOINT.md) · [Chirality and signed transfers](AERA_r19_ER53_20261227/ER53.md) · [57 reports](AERA_r19_ER53_20261227/INDEX.tsv) · [383 indexed pages](AERA_r19_ER53_20261227/sources/pages.tsv)
+[Current ER60 checkpoint](AERA_r19_ER60_20261227/CHECKPOINT.md) · [Continuity per portion](AERA_r19_ER60_20261227/ER60.md) · [64 reports](AERA_r19_ER60_20261227/INDEX.tsv) · [454 indexed pages](AERA_r19_ER60_20261227/sources/pages.tsv)
 
-Start with [ER53](AERA_r19_ER53_20261227/README.md) for the latest report. Follow the [ER34–52 register](AERA_r19_ER52_20261227/ER34-52.md) for the preceding 19 reports. The [earlier ER33 snapshot](AERA_r19_ER33_20261227/README.md) contains the first 37 reports and the data required for replay. For a row in the cumulative index, join its `snapshot` and `document` columns relative to this directory. Keep all three snapshots together.
+Start with [ER54–60](AERA_r19_ER60_20261227/ER54-60.md) for the seven latest reports. Use [ER53](AERA_r19_ER53_20261227/README.md) for the preceding signed-current inverse. Follow the [ER34–52 register](AERA_r19_ER52_20261227/ER34-52.md) for the preceding 19 reports. The [earlier ER33 snapshot](AERA_r19_ER33_20261227/README.md) contains the first 37 reports and the data required for replay. For a row in the cumulative index, join its `snapshot` and `document` columns relative to this directory. Keep all four snapshots together.
 
-The three snapshots retain their original labels and conditions. They extend the research alongside the [frozen r19 manuscript](../aera/README.md). The [source table](AERA_r19_ER52_20261227/sources/ER52_sources.tsv) locates the r19 passages behind ER52. A uniquely determined closed state need not identify the intermediate operation or preserve the original exchange. [ER53 sources](AERA_r19_ER53_20261227/sources/ER53_sources.tsv) document the restricted conditions under which signed currents can be reconstructed. The historical [3+1+1 substrate note](../aera/sources/foundations/AERA_ER_Foam_3plus1plus1_Mathematical_Reconstruction.md) preserves the algebra of an earlier seed.
+The four snapshots retain their original labels and conditions. They extend the research alongside the [frozen r19 manuscript](../aera/README.md). The [source table](AERA_r19_ER52_20261227/sources/ER52_sources.tsv) locates the r19 passages behind ER52. A uniquely determined closed state need not identify the intermediate operation or preserve the original exchange. [ER53 sources](AERA_r19_ER53_20261227/sources/ER53_sources.tsv) document the restricted conditions under which signed currents can be reconstructed. The historical [3+1+1 substrate note](../aera/sources/foundations/AERA_ER_Foam_3plus1plus1_Mathematical_Reconstruction.md) preserves the algebra of an earlier seed.
 
 This directory preserves selected source collections and their package-internal structure. Collection names are provenance identifiers; distinct versions remain separately identifiable.
 
 The sole current GR/QMO API is [the authoritative GR/QMO public edition](../../api/gr-qmo/00_START_HERE.md). Other QMO snapshots, crawls, historical API statements, and source-era validation records in research collections are historical evidence. They do not select the active GR/QMO or feed its registry.
 
-188 selected files, 12,385,327 bytes. The [publication file manifest](../../provenance/file_manifest.jsonl) records the current bytes; [source occurrences](../../provenance/source_occurrences.jsonl) retains original source hashes and ancestry.
+216 selected files, 13,887,751 bytes. The [publication file manifest](../../provenance/file_manifest.jsonl) records the current bytes; [source occurrences](../../provenance/source_occurrences.jsonl) retains original source hashes and ancestry.
 
 | Source collection | Published files | Source lineage |
 | --- | ---: | --- |
@@ -19,3 +19,4 @@ The sole current GR/QMO API is [the authoritative GR/QMO public edition](../../a
 | [FO01–FO04 and ER01–ER33](AERA_r19_ER33_20261227/README.md) | 101 | Cumulative aera research through ER33 |
 | [ER34–ER52](AERA_r19_ER52_20261227/README.md) | 54 | Research through ER52 and cumulative index |
 | [ER53](AERA_r19_ER53_20261227/README.md) | 15 | Signed pair currents and cumulative index |
+| [ER54–60](AERA_r19_ER60_20261227/README.md) | 28 | Incoming continuity, directed transfers and cumulative index |
