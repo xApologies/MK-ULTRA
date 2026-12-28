@@ -8,7 +8,18 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
-## Research through ER75
+## Research through ER82
+
+The [ER76–82 record](publication/er82.json) covers seven reports, their checkers and four stored examples. The [index](../framework/gravity-and-er-foam/AERA_r19_ER82_20261228/INDEX.tsv) covers 86 reports on 708 pages across eight snapshots. The [source table](../framework/gravity-and-er-foam/AERA_r19_ER82_20261228/sources/ER82_sources.tsv) preserves 196 citations in reading order at the ER75 commit. ER76–82 examine propagation, gravitational selection, signed anchor changes and Helicon drift. In a fixed quaternion frame one shared scalar can produce three distinguishable source shapes with linked strengths. The r19 maps examined do not establish a separate, independently variable drift product for each bridge.
+
+Reading notes for the original links
+
+- ER76 p. 3 refers to the [internal geometry in (N.2a–c)](https://github.com/xApologies/MK-ULTRA/blob/c8d9f67c7ecef9608128e6e4e87f4bb55ddb543d/framework/aera/r19/edition/chapters/N-Nature.md#L74-L100). The separate (N.2) concerns inheritance.
+- ER78 p. 1 cites two equations. [Read through (3.436)](https://github.com/xApologies/MK-ULTRA/blob/c8d9f67c7ecef9608128e6e4e87f4bb55ddb543d/framework/aera/r19/edition/chapters/0003-Quantum.md#L5614-L5639) for the second one.
+- ER82 p. 4 links to the [configuration domain (32.406)](https://github.com/xApologies/MK-ULTRA/blob/c8d9f67c7ecef9608128e6e4e87f4bb55ddb543d/framework/aera/r19/edition/chapters/0032-C17.md#L5411-L5415). The preceding (32.405) gives the Helicon tuple.
+- For the graph references in ER76 and ER80, the [ER45 topology and edge numbering](https://github.com/xApologies/MK-ULTRA/blob/c8d9f67c7ecef9608128e6e4e87f4bb55ddb543d/framework/gravity-and-er-foam/AERA_r19_ER52_20261227/checks/aera_ER45_verify.py#L39-L56) follow the explanatory header.
+
+## Previous update through ER75
 
 The [ER71–75 record](publication/er75.json) covers five reports, their checkers and five example inputs. The [index](../framework/gravity-and-er-foam/AERA_r19_ER75_20261228/INDEX.tsv) covers 79 reports on 624 pages across seven snapshots. The [source table](../framework/gravity-and-er-foam/AERA_r19_ER75_20261228/sources/ER75_sources.tsv) preserves 220 citations in reading order across two commits. ER71–75 study orientation recovery, simultaneous Cradle reversal and fixed ER contacts. Admitted retained-frame events preserve relative transports while extending ordered history. The physical Cradle implementation and full Helicon response require independent evidence.
 
