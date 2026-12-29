@@ -1,0 +1,21 @@
+# ER125 · Decision record
+
+**Roadmap priority 1 remains open.** A16 preserves evidence of an operation. D8 can use an earlier instance when deciding composition. At P1 the registered evidence identifies the Fusion and its two original source roles. The incoming occupancy application using u and the authorized use of its receipt at v have yet to be derived. Native passage with the same identity and primitive mark remains unresolved.
+
+## Findings to retain
+
+1. At the lower shared class q, the two source embeddings have inverses on their respective images. In the ER121–124 product chart, t_A(j_A⁻¹(q)) = u and t_B(j_B⁻¹(q)) = v. The specified B role gives the receiving address. A single column flip on the untagged shared class would have to return both distinct partners. Neither recovery operation places anything inside N.
+2. Reading the completed construction can recover its source records on the valid image. A full edge family plus a corresponding exact event word can identify a particular Fusion. R08 and R09 do not implement an incoming occupancy receipt simply by reporting a witness or route. A16 also preserves records of failed branches under L20. To establish success one must test the actual application and its status.
+3. At fixed R10 registration P1 and P4 are already assigned different B ports. No prior P1 execution is required to process P4 in that comparison. All 24 complete orders give one tagged carrier. The 14 classes of host-local edge lists preserve incident order while some immediate global predecessor questions remain ambiguous. No physical ordering rule is inferred.
+4. Section 34.1268 requires a rule of inheritance. Write O for the recorded origin, S for the provenance accepted as source for a forward lift, T_f for the forward push and L_f for the required rule. At fixed f, O(T_f y) = L_f(S(y)). A16 does not equate the two provenance assignments. An independent parent at v must be accounted for if consumed. Any used History must occur in the complete provenance of the result under §10.78.
+5. A proposed reading R including justified local information decides a known admission set D exactly when R⁻¹(R(D)) = D. Distinguish unknown membership from refusal. For the application result or certificate to be recoverable, it must also be constant up to the required equivalence on every admitted reading class. These tests concern information. A declared premise relation is still needed to authorize its use.
+6. At fixed ordinary input z and a fixed instance of (7.18), admitting the pair (z,r) via receipt r only restricts the map. Every jointly defined pair of receipts gives the same raw output Y(z). Test availability, actual selection, occupancy and witness separately. Copying a different History prefix can change the archive while leaving these answers fixed.
+7. Keep label(q) = N, m₀ = m₁ = m₂ and a witnessed continuation from μ₀(u) = I to μ₂(v) = I. Match the actual intermediate arrival or supply a comparison preserving the onward route. Retain the interface certificate, both event witnesses, valid witnesses for all prefixes and the ordered word. Independently identify the receiver and account for its old occupant when claiming exclusive relocation.
+
+## ER126 · Does the B-side restriction supply an accepted premise?
+
+Begin with the restricted inverse of R02 and §34.1265. Establish whether a state restriction along the B inclusion exists for the decorated contact. Inspect the domain for an actual incoming event, the retained A-side source occurrence, operation, current scope, status, History and premise authority. A restriction on addresses need not act on those fields.
+
+Test whether the resulting B-side reading, with its independent prior inputs held fixed where admissible, determines LiftSrcProv and the admission decision for the next lift. Exhibit any two admitted alternatives whose readings agree but whose required answers differ. If the proposed map is missing, isolate the first missing domain or action. If it is present, verify it against the actual outgoing operation and independently specified receiving witness. Preserve the null and the primitive mark.
+
+Keep the construction witness, role-based address recovery and physical occupancy update separate. No parameters, new dynamics, sites or selectors are introduced by ER125.

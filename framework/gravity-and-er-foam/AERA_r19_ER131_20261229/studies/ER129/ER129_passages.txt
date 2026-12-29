@@ -1,0 +1,1059 @@
+ER129 | Pinned r19 and API excerpts | 97b4b6cc9476ea427347312d66c4a4512e3d8772
+Original line numbers. Gaps indicate omitted lines. See ER129_sources.tsv for page references.
+
+SOURCE  api/gr-qmo/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md
+26966	# Handle — @recursive_chirality_evolution_field
+26967	
+26968	## Evolution Equation
+26969	
+26970	```latex
+26971	\chi_{t+1}(x,y,z)
+26972	=
+26973	\Pi\left(
+26974	\sum_{n\in N(x,y,z)}
+26975	w_n\chi_t(n)
+26976	-
+26977	\lambda\chi_t(x,y,z)
+26978	\right)
+26979	```
+26980	
+26981	where:
+26982	
+26983	```text
+26984	χ = recursive occupancy structure
+26985	N = neighboring structures
+26986	w = coupling weights
+26987	λ = localization / closure parameter
+26988	Π = recursive occupancy projection operator
+26989	```
+26990	
+26991	## Recovery Correction
+26992	
+26993	```text
+26994	χ is not a flat occupancy scalar.
+26995	χ is a recursively structured occupancy object.
+26996	```
+50779	# Occupancy Upgrade
+50780	
+50781	The chirality evolution variable is not typed as a flat scalar.
+50782	
+50783	It is a recursively structured occupancy object:
+50784	
+50785	```latex
+50786	\chi_t(x,y,z)
+50787	\in
+50788	\mathcal C_{\mathrm{local}},
+50789	```
+50790	
+50791	where the recovered mote provides one concrete local state family:
+50792	
+50793	```latex
+50794	\mathcal C_{\mathrm{mote}}
+50795	\subseteq
+50796	\mathcal C_{\mathrm{local}}.
+50797	```
+50798	
+50799	Thus:
+50800	
+50801	```text
+50802	χ is not replaced by the mote;
+50803	the mote supplies an admissible local occupancy representation for χ.
+50804	```
+50805	
+50806	# Recursive Chirality Evolution
+50807	
+50808	The recovered evolution equation is:
+50809	
+50810	```latex
+50811	\chi_{t+1}(x,y,z)
+50812	=
+50813	\Pi_{\mathrm{occ}}
+50814	\left(
+50815	\sum_{n\in N(x,y,z)}
+50816	w_n\chi_t(n)
+50817	-
+50818	\lambda\chi_t(x,y,z)
+50819	\right).
+50820	```
+50821	
+50822	Typed components:
+50823	
+50824	```text
+50825	χ_t(x,y,z):
+50826	    recursively structured local occupancy/chirality state
+50827	
+50828	N(x,y,z):
+50829	    neighboring structures
+50830	
+50831	w_n:
+50832	    coupling weights
+50833	
+50834	λ:
+50835	    localization or closure parameter
+50836	
+50837	Π_occ:
+50838	    recursive occupancy projection operator.
+50839	```
+50840	
+50841	# Local Mote State Injection
+50842	
+50843	The \(2\times2\times2\) mote enters the evolution system through:
+50844	
+50845	```latex
+50846	\iota_{\mathrm{mote}}:
+50847	\mathcal C_{\mathrm{mote}}
+50848	\hookrightarrow
+50849	\mathcal C_{\mathrm{local}}.
+50850	```
+50851	
+50852	This is a provisional embedding.
+51166	[OPEN] The mote closure predicate is a recovered system scaffold,
+51167	       not an exact source equation.
+51168	
+51169	[OPEN] The relation between local five-dimensional state
+51170	       (x,y,z;χ;h) and formal Time-Space remains unresolved.
+51171	
+51172	[OPEN] The source diagonal inconsistency in the mote remains unresolved.
+51173	
+51174	[OPEN] The exact adjacency graph N(x,y,z) for the eight-site mote
+51175	       has not been recovered.
+
+SOURCE  framework/aera/r19/edition/chapters/0007-Chirality.md
+283	### 7.9 Recursive occupancy and the localized-shell boundary {#section-7-9}
+284	
+285	Before projection, OccCoeff scales the current occupancy subtracted at the vertex.
+286	
+287	The recursive occupancy update is
+288	
+289	$$\begin{equation}
+290	 X^{\rm occ}_{n+1}(v)=\Pi_{\rm occ}\left(
+291	 \sum_{w\in N(v)}a_wX^{\rm occ}_n(w)-\mathrm{OccCoeff} X^{\rm occ}_n(v)\right).
+292	\end{equation} \tag{7.18}$$
+293	
+294	The local display $X^{\rm occ}$ denotes the recursively structured occupancy object; $\Pi_{\rm occ}$ is its occupancy projection. These aliases do not replace organizational $\chi$ or its geometry. The sum, weights and subtraction need an actual carrier and operations for a concrete instance. The source expressly rejects treating this object as a flat occupancy scalar. No norm-contraction, stability, convergence or physical clock law follows before those operations and projection properties are supplied.
+346	The following historical signatures and implications describe the proposed comparisons. In particular, the fourth line is a test of a stronger claim than continuity at a fixed state.
+347	
+348	$$\begin{align}
+349	 C_{d+1}&=\mathcal U_{\chi,d}(C_d;R_d,B_d,O_d),\\
+350	 \mathcal U_{\chi O}&:(C_d,O_d)\dashrightarrow O_{d+1},\\
+351	 \mathcal K_{\rm pers}&\in\mathcal T_{\rm recursive},
+352	       \qquad \operatorname{RecPers}(\mathcal K_{\rm pers})=\mathrm{true},\\
+353	 \operatorname{RecCont}_{\rm rec}(\mathcal I)\land
+354	 \operatorname{RecPers}(\mathcal I)&\Longrightarrow
+355	          \operatorname{StableInh},\\
+356	 \mathcal I_{\rm oriented}&=\mathcal O_C\circ\mathcal I_{\rm comp},\\
+357	 \mathcal E_{\rm rec}&\dashrightarrow\mathcal P_{\rm collapse}
+358	                        \dashrightarrow T_s^{\rm loc}.
+359	\end{align} \tag{7.21}$$
+360	
+361	The first line does not specify $\mathcal U_{\chi,d}$; the second still needs a map on the specified chirality and occupancy pair. The structured occupancy update (7.18) acts on neighboring occupancy data and does not by itself give that map. The third does not define a topology or persistence predicate. The fourth lacks the hypotheses that could turn continuity and persistence into a stability theorem. The fifth is not a consequence of the current compositional inheritance axiom without a specified orientation map. The sixth supplies neither arrow. The notation does not resolve these missing definitions or hypotheses.
+
+SOURCE  framework/aera/r19/edition/chapters/0010-Transduction.md
+4186	## 10.159 Recursive occupancy projection {#section-10-159}
+4187	
+4188	Its title motivates a provisional signature,
+4189	
+4190	$$\Pi_{\mathrm{occ}}:\mathcal{R}\to\mathcal{O}, \tag{10.232}$$
+4191	
+4192	where $\mathcal{R}$ is recursively organized input and $\mathcal{O}$ is occupancy data. Equation (10.232) is a proposed formulation, not a recovered representation declaration. The missing domain, codomain, invariants, and relationship to $\mathrm{BridgeProj}$ prevent the construction from completing the bridge.
+
+SOURCE  framework/aera/r19/edition/chapters/0012-FormalFoundations.md
+97	ERGraph records relational sites, admissible links, weights, chirality and occupancy or density in the discrete graph.
+98	
+99	A discrete ER organization can be represented abstractly as a weighted graph
+100	
+101	$$\mathrm{ERGraph}=(V,E,W,\chi,\rho), \tag{12.6}$$
+102	
+103	where $V$ is a set of relational sites or motes, $E$ their admissible links, $W$ link weights, $\chi$ chirality data, and $\rho$ occupancy or density data. This notation is a proposed formulation used to compare the graph, bead, and occupancy models. It does not overwrite source-specific tuples. A continuum realization requires a limit or coarse-graining map that preserves the relevant adjacency and invariant data while producing a differentiable structure.
+135	**Factorization criterion.** Let $X$ be an admitted state set, let $U:X\to X$ be its specified update, and let $\Pi:X\to Y$ be a specified surjection onto the represented image $Y$. There exists a unique map $\overline U:Y\to Y$ satisfying
+136	
+137	$$\overline U\Pi=\Pi U \tag{12.10a}$$
+138	
+139	if and only if the update preserves the equivalence of states with the same representation:
+140	
+141	$$\Pi x=\Pi x'\quad\Longrightarrow\quad\Pi Ux=\Pi Ux'. \tag{12.10b}$$
+142	
+143	**Proof.** If the intertwining map exists, equality of the two input representations gives $\Pi Ux=\overline U\Pi x=\overline U\Pi x'=\Pi Ux'$. Conversely, define $\overline U(y)=\Pi Ux$ for any $x$ with $\Pi x=y$. Surjectivity provides such an $x$, and the stated condition makes its value independent of the choice. This gives the intertwining identity. Any other map satisfying it agrees at every $y=\Pi x$, proving uniqueness. Induction then gives $\overline U^n\Pi=\Pi U^n$ for every admitted nonnegative integer iterate. If $X,Y,U,\Pi$ are linear and $\Pi$ is onto $Y$, the condition is equivalently $U(\ker\Pi)\subseteq\ker\Pi$: differences of representatives lie in the kernel, and applying $\Pi U$ to those differences is precisely the required test. ∎
+144	
+145	Equivalently, on the quotient $X/{\sim}$ defined by $x\sim x'$ when $\Pi x=\Pi x'$, the same condition permits the update $[x]\mapsto[Ux]$. The bijection $[x]\mapsto\Pi x$ then conjugates this quotient update to $\overline U$. This establishes the mathematical content of the recovered Bridge Core conjugacy under its exact fiber-consistency hypothesis. It does not prove that a supplied independent $\mathrm{QuantumEvol}$ equals the resulting $\overline U$. That identification still requires the source-defined carriers, the actual boundary projection and update maps, the appropriate linear/topological/operator domains if claimed, and verification of fiber consistency. Thus (12.10) is the compatibility condition for the specified triple. The image-sector construction above proves the corresponding identity for its own maps.
+5671	## 12.308 Typed dependencies {#section-12-308}
+5672	
+5673	Let $\mathrm{DepObjects}$ denote the mathematical objects, with edges carrying source and target maps and a declared relation type. More than one relation may connect the same ordered pair. Their meanings must remain distinct: a dependency, a realization and a proof step are not interchangeable edges.
+5674	
+5675	## 12.309 Directed edges {#section-12-309}
+5676	
+5677	Write V for the vertex set, G for the graph and E for its directed adjacency. The subscript D restricts these roles to the dependency graph. In a view with a single relation per ordered pair, ρ gives its label. In the full graph label each edge occurrence separately. A simple directed view is
+5678	
+5679	$$G=(V,E),
+5680	\qquad
+5681	E\subseteq V\times V. \tag{12.375}$$
+5682	
+5683	Direction distinguishes prerequisite from dependent, source from realization, and input from output.
+5684	
+5685	If $(u,v)\in E_D$, the meaning is determined by $\rho(u,v)$. Reversing the arrow does not preserve that meaning. Reverse dependency graph supplies a derived incoming-edge view without changing stored edge orientation.
+5686	
+5687	Direction is part of provenance-preserving semantics.
+5704	Such traversal permits repeated vertices and length counts edges. Representation traversal returns the exact edge sequence, not only the terminal node.
+5705	
+5706	The path proves navigability through registered relations. It does not automatically prove a composite function, cause, identity, or theorem. Each adjacent edge retains its own type and proof qualification.
+5707	
+5708	Path reporting must therefore include edge IDs, relation labels, graph families, and unresolved gaps.
+5709	
+5710	## 12.311 Adjacency {#section-12-311}
+5711	
+5712	For a finite directed graph, the adjacency matrix is
+5713	
+5714	$$A_{ij}=\begin{cases}1,&(v_i,v_j)\in E,\\0,&\text{otherwise.}\end{cases} \tag{12.377}$$
+5715	
+5716	A typed representation graph instead uses a family of relation-specific matrices or indexed edge sets.
+5717	
+5718	Flattening every edge into one binary matrix loses relation class, multiplicity, status, and provenance. Such a matrix may support reachability computation, but results must be joined back to exact edge records before interpretation.
+5719	
+5720	Computational convenience cannot erase edge semantics.
+
+SOURCE  framework/aera/r19/edition/chapters/0016-C01.md
+1043	## 16.125 Axiom A14 --- Realization Descent {#section-16-125}
+1044	
+1045	**A realization claimed on a quotient/readout domain must be representative-independent or satisfy the required equivariance/descent law.**
+1046	
+1047	If it does not descend, it remains a boundary-level or representative-dependent construction.
+1048	
+1049	## 16.126 Axiom A15 --- Gluing Witness {#section-16-126}
+1050	
+1051	**Fusion/gluing requires a declared interface and witness in addition to the carrier quotient/colimit.**
+1052	
+1053	In the null-interface construction, a single address identifies one site in each carrier. Its interpreted state is the empty set and remains so after gluing. The relation between the sites is recorded in external witness data.
+1064	## 16.127 Axiom A16 --- Provenance Preservation {#section-16-127}
+1065	
+1066	**Derived Genesis objects retain parent objects, admitted operations, scope, status, and source receipts.**
+1067	
+1068	Provenance is not mathematical truth but is mandatory for an auditable Genesis derivation.
+1069	
+1070	## 16.128 Axiom A17 --- Intertwining Honesty {#section-16-128}
+1071	
+1072	**Transport compatibility is never assumed. A claimed intertwining square must commute in the declared equivalence or carry an explicit defect.**
+1073	
+1074	Approximate commutation requires a declared comparison and tolerance.
+1075	
+1076	## 16.129 Axiom A18 --- No Target Smuggling {#section-16-129}
+1077	
+1078	**A target-specific structure may not be described as source-derived unless the source plus declared realization witness determines that structure up to the stated equivalence.**
+3510	## 16.509 T0→T5 CHIRALITY-SEED MECHANISM {#section-16-509}
+3511	
+3512	The historical stage schema below has a domain-relative recovery construction, but it does not determine a group or its rank.
+3513	
+3514	Here the historical T4/T5 labels refer to partial recoverability and recovery saturation, respectively. The later witnessed definitions in §§16.661–16.662 supply those meanings, as made explicit below. They must not be substituted for the current Nature corridor's T4 lock and T5 core/shell formation: the two stage vocabularies describe different roles. Neither vocabulary selects a unitary group or its rank.
+3515	
+3516	Let $Q=U|V$ denote a generic ordered complex chirality address inherited from the prior representation layer.
+3517	
+3518	
+3519	
+3520	<!-- ATLAS-BEGIN AERA-V16-0142 -->
+3521	<figure class="atlas-figure" id="figure-16-99" data-atlas-id="AERA-V16-0142">
+3522	<img src="../assets/derived/da96b9bdb45224f3a376c00f9cfcce86c939afc9480b7b05f09c630baa2c0e01.svg" style="width:100%" alt="T0→T5 CHIRALITY-SEED MECHANISM" />
+3523	<figcaption><strong>Figure 16.99. T0→T5 CHIRALITY-SEED MECHANISM.</strong> In this historical stage schema, the T0–T5 ordered pipeline advances from carrier through direction, graph, paths and Persistence selection to a candidate closed realization. Before closure only partial/path structures are warranted; a total automorphism group is a question at T5, not an inherited guarantee. <span class="figure-conditions">Conditions: Stage labels are structural, not physical time coordinates; No unitary group or rank is inferred from colors or path length.</span> <span class="figure-status">Source-defined structural schema, conditional readout.</span> <a class="figure-section" href="#section-16-509">§16.509</a></figcaption>
+3524	</figure>
+3525	<!-- ATLAS-END AERA-V16-0142 -->
+3526	
+3527	### 16.510 T0 --- Admissible Chirality Carrier {#section-16-510}
+3528	
+3529	Native structure: - admissible ordered states; - recoverable ancestry; - chirality comparison; - no persistence closure; - no total state multiplication.
+3530	
+3531	Model this minimally by an admissibility relation
+3532	
+3533	$$A_0(Q,Q'). \tag{16.43}$$
+3565	### 16.512 T2 --- Navigable Recursive Geometry {#section-16-512}
+3566	
+3567	NavGraph consists of the directed carrier and the data used to navigate its recursive structure.
+3568	
+3569	The faithful low-level carrier is a directed weighted adjacency geometry
+3570	
+3571	$$\mathrm{NavGraph}_2=(V,E,w). \tag{16.46}$$
+3572	
+3573	Vertices are admissible ordered states/addresses; edges are allowed local continuations; weights record chirality/admissibility bias.
+
+SOURCE  framework/aera/r19/edition/chapters/0030-C15.md
+119	### 30.10 Witness-chain theorem {#section-30-10}
+120	
+121	Let
+122	
+123	$$h = h_{n} \circ \cdots  \circ h_{1}. \tag{30.9}$$
+124	
+125	Suppose each segment carries a valid Identity Witness joining its own two endpoint realizations under (30.6). Moving a certificate about the initial state to a certificate about the final state alone does not certify equality between them. Require matched intermediate fibers and closure of the identity-preserving witness class under composition. By (30.8), the composite
+126	
+127	$$\mathrm{HistWitMap}_{\mathrm{Id}}(h)=\mathrm{HistWitMap}_{\mathrm{Id}}(h_n)\circ\cdots\circ\mathrm{HistWitMap}_{\mathrm{Id}}(h_1) \tag{30.10}$$
+128	
+129	is itself identity-preserving.
+130	
+131	The composition law applies successively to the finite chain. Closure preserves the identity certificate at each step. This is the construction of (27.57aa) when the same transport is supplied.
+194	### 30.15 Strong History persistence {#section-30-15}
+195	
+196	Define
+197	
+198	$$\mathrm{IdPers}_{\mathrm{Id}}(h)=1 \tag{30.15}$$
+199	
+200	iff every prefix $h|k$ carries a valid Identity Witness from $x_0$ to $x_k$.
+201	
+202	Thus:
+203	
+204	$$\mathrm{IdPers}_{\mathrm{Id}}(h)=1 \Rightarrow  \mathrm{IdRecover}_{\mathrm{Id}}(h)=1, \tag{30.16}$$
+205	
+206	since the full path is one prefix and the stated certificate reversal applies. The converse can fail even for symmetric certificates. Starting at mark zero in §34.1741, two successive flips recover zero while the first prefix has mark one.
+
+SOURCE  framework/aera/r19/edition/chapters/0031-C16.md
+530	
+531	$$\gamma =f_{n} \circ \cdots  \circ f_{1}, \tag{31.33}$$
+532	
+533	from U to V, index the states x by the number of completed lifts, starting at zero. Select each lift $\mathrm{LiftArrow}_{f_i,x_{i-1}}$ at its actual source state with the controls for that step. Then
+534	
+535	$$\begin{gathered}\mathrm{LiftArrow}_{f_n,x_{n-1}}\circ\cdots\circ\mathrm{LiftArrow}_{f_1,x_0}\colon (U,x_0)\to(V,x_n),\\[0.3em]\mathrm{PickTrans}_{\gamma}^{\mathrm{Conn}}(x_0)=x_n.\end{gathered} \tag{31.34}$$
+536	
+537	Fix the selector, initial controls and rule for updating them. The first line of (31.34) gives a lifted arrow for each eligible start. The second defines a partial map on states. Its domain consists of the starts admitting all successive selections, each subsequent lift beginning at the actual target of the preceding lift with the updated controls.
+538	
+539	### 31.47 Path coherence {#section-31-47}
+540	
+541	For composable path segments $\gamma_1,\gamma_2$, compare the two evaluations only at starts where both exist and admit the stated equivalence. Pass the updated controls into the second segment. Coherence then requires
+542	
+543	$$\mathrm{PickTrans}_{\gamma _{2} \circ \gamma _{1}} \sim  \mathrm{PickTrans}_{\gamma_{2}} \circ \mathrm{PickTrans}_{\gamma_{1}}. \tag{31.35}$$
+544	
+545	This is composition coherence, not global flatness.
+556	### 31.48 Transported components {#section-31-48}
+557	
+558	A full transport event may carry several distinct records:
+559	
+560	state transport
+561	
+562	chirality transport
+563	
+564	Identity-Witness transport
+565	
+566	History append
+567	
+568	provenance append
+569	
+570	holonomy update.
+571	
+572	They must not be conflated.
+573	
+574	### 31.49 History update {#section-31-49}
+575	
+576	Unified Transduction Object law UTO-L3 requires successful transport to append the path to History and update relevant holonomy records. Readout closure therefore does not erase path provenance.
+
+SOURCE  framework/aera/r19/edition/chapters/0032-C17.md
+1261	### 32.82 Identity-preserving corridor condition {#section-32-82}
+1262	
+1263	At each endpoint, $\mathrm{IdEvidence}_{\mathrm{Id}}$ supplies the Identity Witness data used to compare the transported and receiving states.
+1264	
+1265	For the path in (32.88) represented in History, suppose HistWitMap from (31.51) carries source witnesses to receiving witnesses. Require that extracting a witness after transporting a state gives the same witness class as transporting its extracted witness. Compare the result with the witness of the independently specified receiving state.
+1266	
+1267	$$\mathrm{HistWitMap}(\gamma)(\mathrm{IdEvidence}_{\mathrm{Id}}(\alpha )) \sim _{\mathrm{Id}} \mathrm{IdEvidence}_{\mathrm{Id}}(\beta ). \tag{32.93}$$
+1268	
+1269	Test preservation along the path separately. For each protected invariant $J$, the condition is
+1270	
+1271	$$J(P_{\gamma }^{\chi } \chi _{\alpha }) = J(\chi _{\alpha }) \tag{32.94}$$
+1272	
+1273	when both values are defined in a common range.
+1274	
+1275	Preservation in (32.94) alone does not establish (32.93). For an equivalent test of endpoint agreement, evaluate the invariants at the receiving endpoint on both the transported state and the specified receiving state. This works when the invariants depend only on the witness class and together distinguish all admitted classes.
+2443	The first input in (32.176) is labeled HLoc. Applying this readout to the output of (32.174) requires an identification with HelLocSpace or a specified conversion on the admitted modes. The source places two input labels side by side but does not construct the target carrier or the evaluation rule. The later schematic evaluation (32.309) also needs its extra arguments declared. At address p the local symbol ER in (32.176) refers to the foam for which ERFoam records six entries. The sites, links and weights come first, followed by the chirality data FoamChir and the Occupancy or density data FoamLoad. The sixth entry and the codomain of the proposed readout remain unspecified. Where present, [n] selects the update step. The local record is
+2444	
+2445	$$\mathrm{ERFoam}_{p} = (V_{p}, E_{p}, W_{p}, \mathrm{FoamChir} _{p}, \mathrm{FoamLoad} _{p}, \sigma _{p}). \tag{32.177}$$
+2446	
+2447	The source records the sixth entry without a rule for its value. Copying this record requires no evaluation of that entry. For fixed declared inputs consider all admitted completions of the record, including any allowed variation of extra inputs in (32.309). A particular downstream quantity is determined exactly when the family is nonempty, the quantity is defined on every completion with values in a common codomain, and all those values agree. Indeed, a determined quantity must agree across the family. Conversely its common value defines it on that input. For example, hold the vertices, links and effective weights fixed. Each weighted adjacency entry then has the same value throughout any nonempty family of these completions. In contrast, if a component admits the two values zero and one, reading that component distinguishes the completions. This argument does not supply the missing type, existence of a completion or a joint sector map in (32.178).
+2522	For a fixed local projection $\mathrm{SiteFiber}_p\simeq S^2$, define the order-indexed ER state
+2523	
+2524	$$\mathrm{ERFoam}_{p}[n] = (V_{p}[n], E_{p}[n], W_{p}[n], \mathrm{FoamChir} _{p}[n], \mathrm{FoamLoad} _{p}[n], \sigma _{p}[n]). \tag{32.182}$$
+2525	
+2526	LinkAct scales the base weight. The activity test compares LinkAct itself with the threshold. A zero base weight can give zero effective weight even for an active link. Neither calculation needs the sixth field once its displayed inputs are fixed.
+2527	
+2528	For each admissible ordered pair $(i,j)$, introduce an activation variable
+2529	
+2530	$$\mathrm{LinkAct}_{ij}[n] \in  [0,1]. \tag{32.183}$$
+2531	
+2532	and an effective edge weight
+2533	
+2534	$$w_{ij}[n] = \mathrm{LinkAct}_{ij}[n] \ast  \bar{w}_{ij}[n]. \tag{32.184}$$
+2535	
+2536	An ER incidence is active at threshold $\mathrm{LinkThresh}_{\mathrm{ER}}$ when
+2537	
+2538	$$\mathrm{LinkAct}_{ij}[n] \geq  \mathrm{LinkThresh} _{\mathrm{ER}}. \tag{32.185}$$
+2574	In the discrete formulas below, $a_{ij}[n]$ denotes the activation LinkAct in (32.183), and $\theta_{\mathrm{ER}}$ in (32.194) is the threshold LinkThresh in (32.185). This convention also applies to (32.241)–(32.243). The binary process of (32.354) is a separate specification. Define the candidate update
+2575	
+2576	$$\begin{gathered}
+2577	a_{ij}[n+1] = \mathrm{Clip}_{[0,1]}( a_{ij}[n]\\[0.3em]
+2578	+ \Gamma _{ij}^{+}[n] \ast  (1-a_{ij}[n])\\[0.3em]
+2579	- \Gamma _{ij}^{-}[n] \ast  a_{ij}[n]\\[0.3em]
+2580	+ R_{ij}[n]).
+2581	\end{gathered} \tag{32.191}$$
+2582	
+2583	The propensities are functions of the local S2 realization of the S3 Helicon/chirality state:
+2584	
+2585	$$\begin{gathered}
+2586	\Gamma _{ij}^{+} = \Gamma _{ij}^{+}(\mathrm{HelMode}_{p}^{\mathrm{loc}}, \chi _{i}, \chi _{j}, B, R, \mathrm{Inv}, \cdots )\\[0.3em]
+2587	\Gamma _{ij}^{-} = \Gamma _{ij}^{-}(\mathrm{HelMode}_{p}^{\mathrm{loc}}, \chi _{i}, \chi _{j}, B, R, \mathrm{Inv}, \cdots ).
+2588	\end{gathered} \tag{32.192}$$
+2589	
+2590	This keeps the native rule discrete and avoids importing continuum calculus into the substrate definition.
+2591	
+2592	### 32.153 Continuity carried by an event {#section-32-153}
+2593	
+2594	Let $C_i[n]$ be continuity content at bead/site $i$ and $\Phi_{ij}[n]$ the continuity transfer along an active ER relation. The recovered native form is
+2595	
+2596	$$\Delta  C_{i}[n] = \sum _{j} \Phi _{ji}[n] - \sum _{j} \Phi _{ij}[n] \tag{32.193}$$
+2597	
+2598	with
+2599	
+2600	$$\Phi _{ij}[n] = 0 \ \text{if}\   a_{ij}[n] < \theta _{\mathrm{ER}}. \tag{32.194}$$
+2601	
+2602	The bridge can be transient while the transferred identity/order/continuity remains recoverable after the edge closes.
+5026	MicroUnit denotes a Unit-String with its normalized path, metric, incidences, local records, connections, history and boundary inputs retained. GraphHist stores the order of the graph history alongside the site, edge and boundary data.
+5027	
+5028	An explicit retained-frame family provides a restricted realization inside the admitted fixed local sector. It retains a normalized source path, its metric/valuation data, address and incidence sets, a marked update site, primitive decorations, incident connections and the complete ordered history:
+5029	
+5030	$$\widehat {\mathrm{MicroUnit}}=
+5031	(\gamma_U,g_\tau,V,E,m,\{\mathrm{SiteState}_v\},\{G_{uv}\},\mathrm{GraphHist};\mathfrak b_U),
+5032	\qquad \mathrm{SiteState}_v=(\chi_v,\rho_v,\sigma_v,a_v).
+5033	\tag{32.380a}$$
+5034	
+5035	The datum $\mathfrak b_U$ stands only for boundary or tangent information actually supplied by the realization. It is retained when it belongs to the geometry. In this family the original path and metric are fixed; they are not reconstructed from an occupancy count or from the value one. The formal states carry their microscopic information, so no new hidden representative or random site selection is introduced. A finite marked-site schedule, when used, is part of the declared realization.
+5036	
+5037	For an admitted primitive event $i\to j$ at the marked site, with compatible protected nonorientation labels, group multiplication determines the successor assembly:
+5038	
+5039	$$\begin{aligned}
+5040	g_{ij}&=\rho_j\rho_i^{-1},\qquad h_m=g_{ij},\quad h_v=1\ (v\ne m),\\
+5041	\rho'_v&=h_v\rho_v,\qquad
+5042	G'_{uv}=h_vG_{uv}h_u^{-1},\\
+5043	\mathrm{GraphHist}'&=\mathrm{GraphHist}\mathbin{\|}(i,j,g_{ij};\text{retained event context}).
+5044	\end{aligned}\tag{32.380b}$$
+5045	
+5046	All other retained path, metric, incidence and protected label data remain unchanged. The event is identified by its actual primitive transition and context, not by a second alias for the same group element. The frame-to-Bandwidth correspondence is adopted only on the source-admissible restricted sector satisfying its invariant and persistence conditions. This scope does not assert that every post-lock physical process is a frame re-expression.
+
+SOURCE  framework/aera/r19/edition/chapters/0034-C19.md
+1556	For a port-injective weak network, every declared two-source seam can be retained in a network seam registry. If that registry is kept, each seam class can be split back into its source-side null copies and all source carriers are reconstructed up to label-preserving source isomorphism. If the complete edge witness/provenance family is retained, exact source records can be extracted on the valid image.
+1557	
+1558	If only $Q_{G}$ is retained, source order, seam multiplicity, and execution History are generally non-identifiable.
+1559	
+1560	The reversibility hierarchy extends to the recursive carrier:
+1561	
+1562	$$\boxed{
+1563	\text{bare network carrier: irreversible}
+1564	\to
+1565	\text{seam graph retained: conditionally reversible}
+1566	\to
+1567	\text{full witness retained: provenance-reversible}
+1568	} \tag{34.77}$$
+1569	
+1570	#### 34.99 Network invariants {#section-34-99}
+1571	
+1572	Under the present weak/source-injective recursive mode, the following survive formally:
+1573	
+1574	1.  null-label preservation at each seam;
+1575	2.  every embedded source carrier and its local chirality class;
+1576	3.  the tagged chirality roster $X_{G}$;
+1577	4.  edge opposition for every admitted binary seam;
+1578	5.  source provenance when the witness layer is retained;
+1579	6.  the seam graph/interface registry;
+1580	7.  the execution History word;
+1581	8.  R08 Resolution/Bandwidth typing.
+1582	
+1583	A scalar whole-carrier handedness is not among the proved invariants.
+2441	------------------------------------------------------------------------
+2442	
+2443	**Typed realization layers (P1A).** Distinguish structural identities $\mathrm{Id}_S$, the ambient set of addressable occurrences $\mathrm{IdOcc}$, boundary addresses $\mathrm{BdyAddrSet}$, realized vertices $V$, and edge tokens $E$. In this realization of the prime expression, the initial pair from §34.157 lies in the ambient occurrence set. Further expansions may supply additional occurrences. The graph presentation selects its endpoint occurrences separately. The governing maps are $\operatorname{id}_S:\mathrm{IdOcc}\to\mathrm{Id}_S$, $\operatorname{BdyAddr}:\mathrm{IdOcc}\to\mathrm{BdyAddrSet}$, $\nu:\mathrm{EndOcc}\to V$ on selected endpoint occurrences $\mathrm{EndOcc}\subseteq\mathrm{IdOcc}$, and $s,t:E\to V$. A direct expansion preserves $\operatorname{id}_S(x_L)=\operatorname{id}_S(x_R)=\operatorname{id}_S(x)$ but has different boundary addresses. The graph interpretation declares $\nu$ separately. Equal structural identity neither implies nor forbids equal realized vertex. Strict equality of occurrences implies equality of all their applicable labels; no converse is assumed.
+2444	
+2445	<!-- ATLAS-BEGIN AERA-V34-0095 -->
+4792	The Recursive Inherited Equation System InheritedSys records these five formal relations in order. The tensor operand T denotes structured temporal input here. The adjacency, stabilization, closure and condensation roles are detailed in §34.1818. The formal relations alone do not supply composable types or identify states with maps.
+4793	
+4794	$$\begin{gathered}
+4795	\mathrm{InheritedSys} = \{\\[0.3em]
+4796	M_{u} = (\chi _{R} \otimes  \chi _{L}) \circ \Lambda ,\\[0.3em]
+4797	M_{n+1} = O(M_{n} \otimes  T),\\[0.3em]
+4798	\mathrm{reverse}_{C} = (M_{u} \circ \mathrm{reverse}_{R}) \mathrel{\mathrm{equivalent}} M_{s},\\[0.3em]
+4799	\Xi _{p} = (\chi _{R} \circ R_{c}),\\[0.3em]
+4800	M_{c} \mathrel{\mathrm{equivalent}} (\chi _{R} \otimes  \chi _{L}) \to  \Lambda 
+4801	\}.
+4802	\end{gathered} \tag{34.188}$$
+4803	
+4804	The system organizes:
+4805	
+4806	chirality coupling
+4807	
+4808	adjacency admissibility
+4809	
+4810	recursive propagation
+4811	
+4812	stabilization
+4813	
+4814	persistence propagation
+4815	
+4816	chirality condensation
+4817	
+4818	closure recovery.
+6717	### 34.397 New candidate: admissibility transport {#section-34-397}
+6718	
+6719	At site $i$ the state records chirality, orientation, layer or depth and activation, in that order, as in (N.7a). Here $A_i$ marks the activation entry. In this graph $S$ collects the states and $E$ the admissible links. The local rule $U_i$ takes both the state at $i$ and its neighborhood $N(s_i)$ as inputs.
+6720	
+6721	The recovered native state-space work defines:
+6722	
+6723	$$s_{i} = (\chi _{i}, \rho _{i}, \sigma _{i}, A_{i}) \tag{34.290}$$
+6724	
+6725	and an admissibility graph:
+6726	
+6727	$$G = (S, E) \tag{34.291}$$
+6728	
+6729	where an edge exists only when the relevant compatibility condition is satisfied.
+6730	
+6731	Local geometric expression is neighborhood-constrained:
+6732	
+6733	$$s_{i}' = U_{i}(s_{i}, N(s_{i})) \tag{34.292}$$
+6734	
+6735	and continuity flow exists only across admissible edges.
+6736	
+6737	This suggests that transduction should not be modeled as arbitrary state conversion.
+6738	
+6739	Candidate condition:
+6740	
+6741	$$\mathrm{OrgTransfer}(X_{\mathrm{in}}) = X_{\mathrm{out}} \tag{34.293}$$
+6742	
+6743	only if there exists an admissible restructuring path:
+6744	
+6745	$$P = (s_{1}, s_{2}, \cdots , s_{n}) \tag{34.294}$$
+6746	
+6747	connecting the relevant organizational classes.
+6748	
+6749	Therefore:
+6750	
+6751	transduction requires an admissible path,
+6752	
+6753	not merely conservation.
+6754	
+6755	Conservation constrains the path.
+6756	
+6757	Admissibility permits the path.
+6758	
+6759	Persistence determines whether the resulting organization closes.
+12469	### 34.559 Relationship is adjacency {#section-34-559}
+12470	
+12471	The REL root family carries:
+12472	
+12473	Relationship
+12474	
+12475	Connection
+12476	
+12477	Adjacency
+12478	
+12479	Social continuity
+12480	
+12481	The Time-Space recursive system separately uses an Adjacency Admissibility Structure.
+12482	
+12483	This is a strong semantic correspondence:
+12484	
+12485	$$\begin{gathered}
+12486	\mathrm{relationship}\\[0.3em]
+12487	\sim  \mathrm{adjacency}
+12488	\end{gathered} \tag{34.627}$$
+12489	
+12490	within the native terminology.
+12491	
+12492	Therefore the path algebra candidate can be refined:
+12493	
+12494	edges should be treated as admissible relational adjacency,
+12495	
+12496	not generic graph connectivity.
+12497	
+12498	This gives chirality and relationship a natural bridge.
+12773	### 34.568 Typed dependency graph {#section-34-568}
+12774	
+12775	The maps $\mathrm{VertexKindFn}_V$ and $\mathrm{EdgeType}_E$ assign a role to each vertex in $V$ and each edge in $E$. This distinguishes the states a path visits from the operations that carry it between them.
+12776	
+12777	In the typed graph VertexKindFn assigns types to vertices and EdgeType assigns types to edges.
+12778	
+12779	As in §13.4, the source map $s:E\to V$ and target map $t:E\to V$ specify the two endpoints of each directed edge. The candidate typed graph retains both maps.
+12780	
+12781	$$G_{T} = (V, E, s, t, \mathrm{VertexKindFn}_{V}, \mathrm{EdgeType}_{E}) \tag{34.640}$$
+12782	
+12783	The following labels denote vertex types.
+12784	
+12785	ENV
+12786	
+12787	BND
+12788	
+12789	OCC
+12790	
+12791	REL
+12792	
+12793	ID
+12794	
+12795	PER
+12796	
+12797	TOP
+12798	
+12799	The edge types include the following operations.
+12800	
+12801	INHERIT
+12802	
+12803	PROPAGATE
+12804	
+12805	STABILIZE
+12806	
+12807	REDISTRIBUTE
+12808	
+12809	DESTABILIZE
+12810	
+12811	CLOSE
+12812	
+12813	NORMALIZE
+12814	
+12815	OCCUPY
+12816	
+12817	RELATE
+12818	
+12819	A path is semantically admissible only if adjacent edge/vertex types satisfy the recovered Genesis organizational grammar.
+12820	
+12821	This is a candidate computational formalization of the language-native type system.
+12925	### 34.571 State-labeled typed graph {#section-34-571}
+12926	
+12927	The first two entries give the vertex’s organizational type VertexKind and its state VertexState.
+12928	
+12929	Upgrade each typed vertex to:
+12930	
+12931	$$v = (\mathrm{VertexKind}, \mathrm{VertexState}) \tag{34.649}$$
+12932	
+12933	Examples:
+12934	
+12935	(ID, xi)
+12936	
+12937	(PER, p)
+12938	
+12939	(TOP, ael)
+12940	
+12941	(OCC, o)
+12942	
+12943	(REL, rel)
+12944	
+12945	Then a recursive cycle is:
+12946	
+12947	$$\begin{gathered}
+12948	(\mathrm{ID},\xi _{n})\\[0.3em]
+12949	\to  (\mathrm{PER},p_{n})\\[0.3em]
+12950	\to  (\mathrm{TOP},\mathrm{ael}_{n})\\[0.3em]
+12951	\to  (\mathrm{OCC},o_{n})\\[0.3em]
+12952	\to  (\mathrm{REL},\mathrm{rel}_{n})\\[0.3em]
+12953	\to  (\mathrm{ID},\xi _{n+1})
+12954	\end{gathered} \tag{34.650}$$
+12955	
+12956	with the same one-circuit persistence test on admitted inheritance paths:
+12957	
+12958	$$\xi _{n+1} \sim  \xi _{n}. \tag{34.651}$$
+12959	
+12960	This keeps semantic recurrence separate from exact-state recurrence.
+12964	### 34.572 Resolution/Bandwidth become edge-enabling conditions {#section-34-572}
+12965	
+12966	Instead of placing Resolution and Bandwidth only as nodes in a chain, treat them as conditions controlling which typed transitions are active.
+12967	
+12968	The bar lists the conditions for activating edge $e$. Here $E_{\mathrm{env}}$ denotes the environment. The unsubscripted letter in (34.640) denotes the edge set. The other conditions specify Resolution $R$, Bandwidth $B$ and chirality $\chi$. The binary answer records permission to traverse the edge.
+12969	
+12970	EdgeEnabled tests whether an edge can be traversed at the given Resolution and Bandwidth, in the stated environment and chirality context.
+12971	
+12972	For edge $e$:
+12973	
+12974	$$e : v_{i} \to  v_{j} \tag{34.652}$$
+12975	
+12976	define candidate activation predicate:
+12977	
+12978	$$\mathrm{EdgeEnabled}(e | R,B,E_{\mathrm{env}},\chi ) \in  \{0,1\} \tag{34.653}$$
+12979	
+12980	where an edge becomes traversable only if:
+12981	
+12982	required distinctions are resolved
+12983	
+12984	required organizational freedom is available
+12985	
+12986	environment permits the transition
+12987	
+12988	chirality/admissibility constraints are satisfied.
+12989	
+12990	Occupancy then records realized traversal.
+13009	### 34.573 Active graph {#section-34-573}
+13010	
+13011	Define:
+13012	
+13013	$$G_{\mathrm{active}}(R,B,E_{\mathrm{env}},\chi ) \tag{34.654}$$
+13014	
+13015	as the subgraph of the generable graph formed by currently active vertices and edges. Include both endpoints of every retained edge.
+13016	
+13017	Then:
+13018	
+13019	$$\begin{gathered}
+13020	G_{\mathrm{active}}\\[0.3em]
+13021	\subseteq \\[0.3em]
+13022	G_{\mathrm{generable}}.
+13023	\end{gathered} \tag{34.655}$$
+13024	
+13025	Occupancy is represented by an occupied subgraph:
+13026	
+13027	$$\begin{gathered}
+13028	G_{\mathrm{occ}}\\[0.3em]
+13029	\subseteq \\[0.3em]
+13030	G_{\mathrm{active}}.
+13031	\end{gathered} \tag{34.656}$$
+13032	
+13033	Closure acts on:
+13034	
+13035	$$G_{\mathrm{occ}} \tag{34.657}$$
+13036	
+13037	to produce a bounded closed region:
+13038	
+13039	$$G_{\mathrm{closed}}. \tag{34.658}$$
+13040	
+13041	Persistence tests whether recursive inheritance returns:
+13042	
+13043	$$G_{\mathrm{closed}} \tag{34.659}$$
+13044	
+13045	to an admissibly equivalent organizational class.
+13046	
+13047	These last two steps are proposed tests. Applying them requires a closure rule on the occupied graph and an interpretation of the result in a domain with inheritance and admissible equivalence. Retain ordered histories separately whenever they matter. Traversing the same loop once or twice occupies the same subgraph but gives different words.
+13051	### 34.574 Dynamic recursion as graph rewriting {#section-34-574}
+13052	
+13053	The index $n$ marks the update step. The labels active, occ and closed distinguish stages within that step. The final active graph belongs to step $n+1$.
+13054	
+13055	Because Occupancy, Closure, Persistence, and environmental feedback can change future Bandwidth and admissibility, the next active graph can differ:
+13056	
+13057	$$\begin{gathered}
+13058	G_{\mathrm{active},n}\\[0.3em]
+13059	\to \\[0.3em]
+13060	G_{\mathrm{occ},n}\\[0.3em]
+13061	\to \\[0.3em]
+13062	G_{\mathrm{closed},n}\\[0.3em]
+13063	\to \\[0.3em]
+13064	\mathrm{identity}\  \mathrm{recovery}\\[0.3em]
+13065	\to \\[0.3em]
+13066	\mathrm{environment}\  \mathrm{update}\\[0.3em]
+13067	\to \\[0.3em]
+13068	G_{\mathrm{active},n+1}.
+13069	\end{gathered} \tag{34.660}$$
+13070	
+13071	RewriteMap gives the proposed next graph from the current graph, occupied closure, inherited identity and environment.
+13072	
+13073	Therefore the natural computational object may be a graph-rewrite system:
+13074	
+13075	$$\begin{gathered}
+13076	G_{n+1} = \mathrm{RewriteMap}( G_{n},\\[0.3em]
+13077	\mathrm{occupied}\  \mathrm{closure},\\[0.3em]
+13078	\mathrm{inherited}\  \mathrm{identity},\\[0.3em]
+13079	\mathrm{environment}
+13080	)
+13081	\end{gathered} \tag{34.661}$$
+13082	
+13083	subject to Prime Dependency identity-preservation constraints.
+13084	
+13085	This is stronger than ordinary graph traversal.
+13086	
+13087	The graph can change as a consequence of traversal.
+13122	### 34.576 Semantic pruning solves part of the path explosion problem {#section-34-576}
+13123	
+13124	Raw path counts can grow exponentially, as with the two repeatable loops of §34.543. In a finite acyclic graph the counts instead stop growing once the length bound reaches the longest path.
+13125	
+13126	A typing test can exclude many words. On the two loops, if only one label is admitted at each step and it remains repeatable, just one word of each length survives.
+13127	
+13128	Further pruning can occur through:
+13129	
+13130	Resolution activation
+13131	
+13132	Bandwidth supportability
+13133	
+13134	chirality admissibility
+13135	
+13136	Occupancy realization
+13137	
+13138	Closure convergence
+13139	
+13140	Persistence equivalence
+13141	
+13142	Therefore information density should be measured after semantic and operational pruning.
+13143	
+13144	Candidate hierarchy:
+13145	
+13146	$$\begin{gathered}
+13147	G_{\mathrm{prime}}\\[0.3em]
+13148	\to  G_{\mathrm{generable}}\\[0.3em]
+13149	\to  G_{\mathrm{typed}}\\[0.3em]
+13150	\to  G_{\mathrm{active}}\\[0.3em]
+13151	\to  G_{\mathrm{occ}}\\[0.3em]
+13152	\to  G_{\mathrm{closed}}\\[0.3em]
+13153	\to  G_{\mathrm{persistent}}
+13154	\end{gathered} \tag{34.664}$$
+13155	
+13156	Generation can add paths. For a fixed generated family, each subsequent restriction selects a subset, and identifying equivalent survivors counts their classes. Either operation may leave a finite count unchanged. Forming new paths on a changed graph is a separate step.
+13410	GraphStep maps the input graph to a proposed output graph.
+13411	
+13412	$$\begin{gathered}
+13413	\mathrm{GraphStep} :\\[0.3em]
+13414	G_{\mathrm{in}} \to  G_{\mathrm{out}}
+13415	\end{gathered} \tag{34.684}$$
+13416	
+13417	The candidate graph map must satisfy the following tests.
+13418	
+13419	- Semantic types are respected.
+13420	- Required dependency ancestry is preserved.
+13421	- Active-state constraints are satisfied.
+13422	- Occupied realization closes.
+13423	- Output identity is recoverable under admissible equivalence.
+13442	### 34.585 Scope, candidates and qualifications {#section-34-585}
+13443	
+13444	$$\begin{gathered}
+13445	\text{Graph model and conditions on its use}\\[0.3em]
+13446	\bullet\, \mathrm{semantic}\  \mathrm{typing}\  \mathrm{constrains}\  \mathrm{dependency}/\mathrm{path}\  \mathrm{algebra}\\[0.3em]
+13447	\bullet\, \mathrm{Resolution} \ \text{and}\   \mathrm{Bandwidth}\  \mathrm{can}\  \mathrm{be}\  \mathrm{treated}\  \mathrm{as}\  \mathrm{edge}\text{-}\mathrm{activation}\  \mathrm{conditions}\\[0.3em]
+13448	\bullet\, \mathrm{Occupancy}\  \mathrm{is}\  \mathrm{an}\  \mathrm{occupied}\  \mathrm{subgraph} / \mathrm{realized}\  \mathrm{traversal}\  \mathrm{state}\\[0.3em]
+13449	\bullet\, \mathrm{dynamic}\  \mathrm{recursion}\  \mathrm{is}\  \mathrm{naturally}\  \mathrm{modeled}\  \mathrm{as}\  \mathrm{graph}\  \mathrm{rewriting}\\[0.3em]
+13450	\bullet\, \mathrm{information}\  \mathrm{density}\  \mathrm{should}\  \mathrm{count}\  \mathrm{distinct}\  \mathrm{admissible}\  \mathrm{equivalence}\  \mathrm{classes}, \mathrm{not}\  \mathrm{raw}\  \mathrm{paths}\\[0.3em]
+13451	\bullet\, \mathrm{algebraic}\  \mathrm{geometry}\  \mathrm{should}\  \mathrm{be}\  \mathrm{tested}\  \mathrm{through}\  \mathrm{commuting}\  \mathrm{cross}\text{-}\mathrm{resolution}\  \mathrm{translations}\\[0.3em]
+13452	\bullet\, \mathrm{typed}\  \mathrm{dependency}\  \text{graph }G_{T}\\[0.3em]
+13453	\bullet\, \mathrm{active}\  \text{graph }G_{\mathrm{active}}(R,B,E_{\mathrm{env}},\chi )\\[0.3em]
+13454	\bullet\, \mathrm{occupied}\  \text{graph }G_{\mathrm{occ}}\\[0.3em]
+13455	\bullet\, \mathrm{closed}\  \text{graph }G_{\mathrm{closed}}\\[0.3em]
+13456	\bullet\, \mathrm{semantic}\  \text{growth }g_{\mathrm{sem}}(n)\\[0.3em]
+13457	\bullet\, \mathrm{cross}\text{-}\mathrm{resolution}\  \mathrm{graph}\  \text{translation }T_{G}\\[0.3em]
+13458	\bullet\, \mathrm{commutation}\  \mathrm{requirement}\  \mathrm{between}\  \mathrm{graph} \ \text{and}\   \mathrm{algebraic}\text{-}\mathrm{geometric}\  \mathrm{translations}\\[0.3em]
+13459	\bullet\, \mathrm{transduction}\  \mathrm{as}\  \mathrm{typed}\  \mathrm{graph}\  \mathrm{morphism} + \mathrm{closure} + \mathrm{identity}\  \mathrm{recovery}\\[0.3em]
+13460	\text{Fix the category of typed graphs and the Resolution maps.}\\[0.3em]
+13461	\text{Commutation compares defined composites on common inputs.}\\[0.3em]
+13462	\text{A semantic cycle } C_{\mathrm{ID}} \text{ needs a persistence test.}\\[0.3em]
+13463	\text{Relating a rewrite invariant to residue requires a comparison map.}
+16600	The native local-state construction defines local organization through admissible adjacency / neighborhood structure.
+16601	
+16602	Boundary Investigation also tracks:
+16603	
+16604	$$L_{\mathrm{coh}} =\text{locality coherence} \tag{34.900}$$
+16605	
+16606	as part of the persistence signature and translation fidelity.
+16607	
+16608	Therefore a persistent object should not be modeled only as one global scalar state.
+16609	
+16610	Its local organizational pieces must remain coherently related.
+19539	HistShell pairs a shell state with its history at the indicated step. The ledger HistLog records the history at each step and helps determine which paths remain active.
+19540	
+19541	Revise local shell state:
+19542	
+19543	$$\mathrm{LocalShellRec}_{i} \tag{34.1039}$$
+19544	
+19545	to:
+19546	
+19547	$$\mathrm{HistShell}_{i}^{H} = (\mathrm{LocalShellRec}_{i}, \mathrm{HistLog}_{i}) \tag{34.1040}$$
+19548	
+19549	where:
+19550	
+19551	$$\mathrm{HistLog}_{i} =\text{history / memory ledger associated with the local organizational state.} \tag{34.1041}$$
+19552	
+19553	The superscript H on ShellShift denotes the proposed extension to a state and its history. The displayed application starts with the stored record. The superscript “out” marks the predicted pair at the destination. Every subsequent step uses the preceding output pair as its input, including the new record when it differs from the stored one.
+19554	
+19555	$$\begin{gathered}
+19556	\mathrm{ShellShift}_{ij}^{H}:\\[0.3em]
+19557	(\mathrm{LocalShellRec}_{i},\mathrm{HistLog}_{i})
+19558	\mapsto
+19559	(\mathrm{LocalShellRec}_{j}^{\mathrm{out}},\mathrm{HistLog}_{j}^{\mathrm{out}}).
+19560	\end{gathered} \tag{34.1042}$$
+19561	
+19562	In (34.1043) and (34.1044), the destination ledger denotes this updated component. To update the retained history, HistUpdate uses the indexed transition between regions. Equation (34.1043) shows a possible change even when the state remains in its identity class.
+19563	
+19564	$$\mathrm{HistLog}_{j} \neq  \mathrm{HistLog}_{i}. \tag{34.1043}$$
+19565	
+19566	This is exactly dynamic recurrence with memory.
+19567	
+19568	------------------------------------------------------------------------
+19569	
+19570	### 34.812 Memory update law candidate {#section-34-812}
+19571	
+19572	HistUpdate updates the retained history after a transition and interaction with the environment. Here $T_{ij}$ describes the transition. Identifying it with a specific ShellShift requires a separate correspondence.
+19573	
+19574	Define:
+19575	
+19576	$$\begin{gathered}
+19577	\mathrm{HistLog}_{j} = \mathrm{HistUpdate}( \mathrm{HistLog}_{i},\\[0.3em]
+19578	T_{ij},\\[0.3em]
+19579	\mathrm{preserved}\  \mathrm{relation},\\[0.3em]
+19580	\mathrm{environment}\  \mathrm{interaction}
+19581	).
+19582	\end{gathered} \tag{34.1044}$$
+19583	
+19584	The exact form is unknown.
+20053	Then future active graph:
+20054	
+20055	$$G_{\mathrm{active},n+1} \tag{34.1076}$$
+20056	
+20057	depends on:
+20058	
+20059	$$G_{\mathrm{active},n} + \Delta _{E}(C) + \Delta _{\mathrm{Basin}}(C) + \mathrm{updated}\  \mathrm{history}. \tag{34.1077}$$
+20060	
+20061	The plus signs in (34.1077) collect inputs of different types. This is a candidate dependence. Altering future admissibility still requires an update law sensitive to those inputs.
+20345	### 34.845 Bandwidth also becomes history-conditioned {#section-34-845}
+20346	
+20347	Persistent structures consume, redirect, stabilize, or release organizational capacity.
+20348	
+20349	Therefore:
+20350	
+20351	$$B_{n}(U) \tag{34.1099}$$
+20352	
+20353	may depend on history:
+20354	
+20355	$$B_{n}(U) = B(U | \mathrm{HistLog}_{n},E_{n}). \tag{34.1100}$$
+20356	
+20357	This closes another loop:
+20358	
+20359	$$\begin{gathered}
+20360	\mathrm{history}\\[0.3em]
+20361	\to  \mathrm{Bandwidth}\  \mathrm{landscape}\\[0.3em]
+20362	\to  \mathrm{realizable}\  \mathrm{paths}\\[0.3em]
+20363	\to  \mathrm{new}\  \mathrm{history}.
+20368	### 34.846 Active graph revision {#section-34-846}
+20369	
+20370	Revise:
+20371	
+20372	$$G_{\mathrm{active}}(R,B,E_{\mathrm{env}},\chi ) \tag{34.1102}$$
+20373	
+20374	to:
+20375	
+20376	$$G_{\mathrm{active}}(R,B,E_{\mathrm{env}},\chi ,\mathrm{HistLog}). \tag{34.1103}$$
+20377	
+20378	In the history-dependent version of the comparison in §§34.579–582 and §34.588, also use one common history ledger at both Resolutions. A comparison that varies history, environment or chirality must specify the two contexts separately. The history ledger can influence which paths are
+20379	
+20380	preferred
+20381	
+20382	reinforced
+20383	
+20384	suppressed
+20385	
+20386	already stabilized
+20387	
+20388	or newly admissible.
+20389	
+20390	This is consistent with the narrative basin feedback and runtime environmental memory.
+33739	### 34.1339 Occupancy and curvature {#section-34-1339}
+33740	
+33741	Curvature is a property of available path transport.
+33742	
+33743	Occupancy specifies the realized state. If several paths reach that state, identifying the realized path also requires its event history.
+35331	### 34.1410 Reuse of recursive chirality evolution components {#section-34-1410}
+35332	
+35333	ClosePress is the proposed closure or localization pressure in the adjacency model.
+35334	
+35335	Likewise:
+35336	
+35337	$$\begin{gathered}
+35338	\mathrm{neighbor}\  \text{set }N \to  \mathrm{adjacency}\  \mathrm{graph}\\[0.3em]
+35339	\text{weights }w_{n} \to  \mathrm{typed}\  \mathrm{coupling}\  \mathrm{strengths}\\[0.3em]
+35340	\mathrm{ClosePress}  \to  \mathrm{closure}/\mathrm{localization}\  \mathrm{pressure}\\[0.3em]
+35341	\Pi  \to  \mathrm{admissibility}\text{-}\mathrm{preserving}\  \mathrm{projection}\\[0.3em]
+35342	\chi _{t} \to  \mathrm{evolving}\  \mathrm{local}\  \mathrm{state}
+35343	\end{gathered} \tag{34.2121}$$
+35344	
+35345	These can be tested separately even if the full evolution equation later changes.
+42488	#### 34.1818 Formal Definition {#section-34-1818}
+42489	
+42490	**Local notation.** In this Interface Layer, $\mathrm{Rc}$ and $\mathrm{RecState}$ are the source's textual aliases. This edition keeps both aliases upright so that neither reads as a product of variables. $\mathrm{RecState}$ denotes the Condensed Recursive Manifold State specified below; $\mathrm{Rc}$ remains the local symbol used in the persistence-propagation expression. These aliases do not identify similarly named quantities in another construction without an explicit source correspondence. Their use is confined to these relations.
+42491	
+42492	Define the Recursive Inherited Equation System
+42493	
+42494	𝒥
+42495	
+42496	to be the ordered recursive system
+42497	
+42498	𝒥 = { Mᵤ = (χᴿ ⊗ χᴸ) ∘ Λ,
+42499	
+42500	Mₙ₊₁ = 𝒪(Mₙ ⊗ T),
+42501	
+42502	Ↄ = (Mᵤ ∘ ꓘ) ≡ Mₛ,
+42503	
+42504	Ξₚ = (χᴿ ∘ $\mathrm{Rc}$),
+42505	
+42506	$\mathrm{RecState}$ ≡ (χᴿ ⊗ χᴸ) → Λ }.
+42507	
+42508	Within Definition I4 the following symbols are local to the Recursive Inherited Equation System.
+42509	
+42510	Λ
+42511	
+42512	Adjacency Admissibility Structure.
+42513	
+42514	ꓘ
+42515	
+42516	Recursive Stabilization Map.
+42517	
+42518	Ↄ
+42519	
+42520	Recursive Closure Condition.
+42521	
+42522	Ξₚ
+42523	
+42524	Persistence Propagation quantity.
+42525	
+42526	Mₙ
+42527	
+42528	Recursive Manifold State.
+42529	
+42530	Mᵤ
+42531	
+42532	Unified Recursive Manifold State.
+42533	
+42534	Mₛ
+42535	
+42536	Stabilized Recursive Manifold State.
+42537	
+42538	$\mathrm{RecState}$
+42539	
+42540	Condensed Recursive Manifold State obtained through the Chirality Condensation Relation.
+42541	
+42542	Collectively these equations define the Recursive Inherited Equation System
+42543	
+42544	𝒥.
+42548	#### 34.1819 Interpretation {#section-34-1819}
+42549	
+42550	The Recursive Inherited Equation System is not a collection of unrelated equations.
+42551	
+42552	Rather, it represents one recursively organized mathematical object whose component equations describe recursive chirality coupling, recursive propagation, recursive stabilization, persistence propagation, and recursive manifold condensation.
+42553	
+42554	Within the Interface Layer these equations serve as the recursive organizational grammar from which the subsequent quantum-field correspondence is developed.
+42555	
+42556	------------------------------------------------------------------------
+42557	
+42558	#### 34.1820 Foundational Justification {#section-34-1820}
+42559	
+42560	The Prime Observation Operator gives the middle transformation in the recursive update of Definition I3.
+42561	
+42562	Definition I4 records additional formal relations alongside this update. The recurrence for the manifold state in that list has no separate closure step. Identifying it with the I3 update would require compatible carriers and operations and agreement after closure. The adjacency, stabilization and condensation relations are supplied separately, as in (34.188).
+42563	
+42564	Introducing these equations individually would unnecessarily fragment the recursive formalism.
+42565	
+42566	The framework therefore introduces them collectively as one recursive mathematical system while limiting their auxiliary notation to the present definition.
+42759	This is a counting result about this declared projection. It does not identify the quotient with the complete quantum handoff.
+42760	
+42761	One explicit occupancy comparison places positive chirality at the two diagonal sites of the lower layer and negative chirality at the opposite diagonal sites of the upper layer. Its four occupied vertices form one parity class of the cube: no edge has two occupied endpoints and all twelve edges are occupied/background interfaces. Flattening the same four column labels into the lower layer preserves the occupancy count and net chirality in every column, but yields four occupied edges and four occupied/background edges. Thus the exact geometries have respective counts $(0,12)$ and $(4,4)$. These counts do not fix the unresolved physical chirality-index convention. Both controlled index interpretations remain possible rather than being selected by notation.
+
+SOURCE  framework/aera/r19/edition/chapters/N-Nature.md
+251	The site state $\mathrm{SiteState}_i$ lists chirality, orientation, layer or depth, and activation in that order. The superscript $+$ marks the result of one update. The neighborhood input $\mathrm{SiteAdjSet}(\mathrm{SiteState}_i)$ to $U_i$ must be supplied by the realization.
+252	
+253	At either endpoint, SiteSign supplies the chirality sign used in the affinity product. SiteOrient records orientation, SiteLayer gives the layer or depth and SiteActive records activation. The incidence test takes PairOrient together with the two updated site states.
+254	
+255	There is a genuine distinction between changing compatibility geometry and re-expressing an unchanged frame. The primitive state description separates chirality, orientation, layer/depth and activation data. Writing its Boolean compatibility predicate as $\mathrm{PairGate}$ to distinguish it from a transition probability, a supplied local event determines successor incidence by
+256	
+257	$$\begin{aligned}
+258	\mathrm{SiteState}_i&=(\mathrm{SiteSign}_i,\mathrm{SiteOrient}_i,\mathrm{SiteLayer}_i,\mathrm{SiteActive}_i),\qquad
+259	\mathrm{SiteState}_i^+=U_i(\mathrm{SiteState}_i,\mathrm{SiteAdjSet}(\mathrm{SiteState}_i)),\\
+260	E^+&=\{(i,j):\mathrm{PairGate}(\mathrm{SiteState}_i^+,\mathrm{SiteState}_j^+,\mathrm{PairOrient}_{ij}^+)=1\}.
+261	\end{aligned}\tag{N.7a}$$
+262	
+263	Thus actual updated states and relative-orientation data are needed to evaluate the successor graph. Naming the components of $U_i$ does not supply their values or an update schedule. If a supplied event changes metric-defining adjacency or strength, the corresponding edge lengths and path infima must also be evaluated. Unchanged total length alone is insufficient.
+265	For each pair, the historical affinity weights the signed difference between continuity values $\mathrm{SiteCont}_j$ and $\mathrm{SiteCont}_i$. Multiplication by the coupling $\mathrm{FluxPair}$ gives the flux into $i$. Local stress $\mathrm{CtyStress}_i$ instead sums weighted magnitudes. The indicator $\mathrm{SiteFlip}_i$ records a flip only above the threshold $\mathrm{FlipLimit}_c$.
+266	
+267	PastAffinity measures the historical orientation affinity of a pair of sites. The signed contribution from site j to the continuity update at i is SiteFlux.
+268	
+269	An earlier continuity-driven chirality family supplies an explicit partial action with binary chirality $\mathrm{SiteSign}_i\in\{-1,+1\}$ and a real orientation mismatch $\theta_{ij}$. Its threshold and coupling parameters remain those of the declared source family. Its local weighted affinity, flux and stress rule are
+270	
+271	$$\begin{aligned}
+272	\mathrm{PastAffinity}_{ij}^{\mathrm{hist}}&=\tfrac12(1+\mathrm{SiteSign}_i\mathrm{SiteSign}_j\cos\theta_{ij}),\\
+273	\mathrm{SiteFlux}_{ij}&=\mathrm{FluxPair}\,\mathrm{PastAffinity}_{ij}^{\mathrm{hist}}(\mathrm{SiteCont}_j-\mathrm{SiteCont}_i),\qquad
+274	\mathrm{SiteCont}_i^+=\mathrm{SiteCont}_i+\sum_j\mathrm{SiteFlux}_{ij},\\
+275	\mathrm{CtyStress}_i&=\sum_j \mathrm{PastAffinity}_{ij}^{\mathrm{hist}}|\mathrm{SiteCont}_j-\mathrm{SiteCont}_i|,\qquad
+276	\mathrm{SiteFlip}_i=\mathbf1_{\{\mathrm{CtyStress}_i>\mathrm{FlipLimit}_c\}},\qquad
+277	\mathrm{SiteSign}_i^+=(-1)^{\mathrm{SiteFlip}_i}\mathrm{SiteSign}_i.
+278	\end{aligned}\tag{N.7b}$$

@@ -1,0 +1,855 @@
+ER127 | Pinned r19 and API excerpts | 97b4b6cc9476ea427347312d66c4a4512e3d8772
+Original line numbers. Gaps indicate omitted lines. See ER127_sources.tsv for page references.
+
+SOURCE  api/gr-qmo/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md
+50779	# Occupancy Upgrade
+50780	
+50781	The chirality evolution variable is not typed as a flat scalar.
+50782	
+50783	It is a recursively structured occupancy object:
+50784	
+50785	```latex
+50786	\chi_t(x,y,z)
+50787	\in
+50788	\mathcal C_{\mathrm{local}},
+50789	```
+50790	
+50791	where the recovered mote provides one concrete local state family:
+50792	
+50793	```latex
+50794	\mathcal C_{\mathrm{mote}}
+50795	\subseteq
+50796	\mathcal C_{\mathrm{local}}.
+50797	```
+50798	
+50799	Thus:
+50800	
+50801	```text
+50802	χ is not replaced by the mote;
+50803	the mote supplies an admissible local occupancy representation for χ.
+50804	```
+50805	
+50806	# Recursive Chirality Evolution
+50807	
+50808	The recovered evolution equation is:
+50809	
+50810	```latex
+50811	\chi_{t+1}(x,y,z)
+50812	=
+50813	\Pi_{\mathrm{occ}}
+50814	\left(
+50815	\sum_{n\in N(x,y,z)}
+50816	w_n\chi_t(n)
+50817	-
+50818	\lambda\chi_t(x,y,z)
+50819	\right).
+50820	```
+50821	
+50822	Typed components:
+50823	
+50824	```text
+50825	χ_t(x,y,z):
+50826	    recursively structured local occupancy/chirality state
+50827	
+50828	N(x,y,z):
+50829	    neighboring structures
+50830	
+50831	w_n:
+50832	    coupling weights
+50833	
+50834	λ:
+50835	    localization or closure parameter
+50836	
+50837	Π_occ:
+50838	    recursive occupancy projection operator.
+50839	```
+50840	
+50841	# Local Mote State Injection
+50842	
+50843	The \(2\times2\times2\) mote enters the evolution system through:
+50844	
+50845	```latex
+50846	\iota_{\mathrm{mote}}:
+50847	\mathcal C_{\mathrm{mote}}
+50848	\hookrightarrow
+50849	\mathcal C_{\mathrm{local}}.
+50850	```
+50851	
+50852	This is a provisional embedding.
+50941	Provisional state notation:
+50942	
+50943	```latex
+50944	\mathfrak X
+50945	=
+50946	(x,y,z;\chi;h),
+50947	```
+50948	
+50949	where:
+50950	
+50951	```text
+50952	(x,y,z):
+50953	    occupancy location
+50954	
+50955	χ:
+50956	    chirality/orientation state
+50957	
+50958	h:
+50959	    inherited recursive history.
+50960	```
+50961	
+50962	This is not yet identified with the formal Time-Space manifold.
+50963	
+50964	It is registered as a local recursive state representation.
+50965	
+50966	# Dynamic Evolution Under Topological Closure
+50967	
+50968	The complete local evolution is provisionally organized as:
+50969	
+50970	```latex
+50971	\mathfrak X_{t+1}
+50972	=
+50973	\mathcal C_{\mathrm{top}}
+50974	\circ
+50975	\mathcal P_{\mathrm{occ}}
+50976	\circ
+50977	\mathcal E_{\chi}
+50978	\left(
+50979	\mathfrak X_t,
+50980	\{\mathfrak X_t(n)\}_{n\in N}
+50981	\right),
+50982	```
+50983	
+50984	where:
+50985	
+50986	```text
+50987	E_χ:
+50988	    chirality/occupancy interaction update
+50989	
+50990	P_occ:
+50991	    occupancy admissibility projection
+50992	
+50993	C_top:
+50994	    topological closure map.
+50995	```
+50996	
+50997	This equation is a typed system scaffold assembled from recovered objects.
+50998	
+50999	It is not claimed as an exact source equation.
+51155	# Audit Warnings
+51156	
+51157	```text
+51158	[OPEN] The product I_d B_d R_d O_d C_d has not yet been assigned
+51159	       an algebraic type guaranteeing multiplication is defined.
+51160	
+51161	[OPEN] The codomain of Π_persist remains unspecified.
+51162	
+51163	[OPEN] χ is used both as chirality and as recursively structured occupancy;
+51164	       typed namespaces remain mandatory.
+51165	
+51166	[OPEN] The mote closure predicate is a recovered system scaffold,
+51167	       not an exact source equation.
+51168	
+51169	[OPEN] The relation between local five-dimensional state
+51170	       (x,y,z;χ;h) and formal Time-Space remains unresolved.
+51171	
+51172	[OPEN] The source diagonal inconsistency in the mote remains unresolved.
+51173	
+51174	[OPEN] The exact adjacency graph N(x,y,z) for the eight-site mote
+51175	       has not been recovered.
+66150	## Recovered carriers and successor data
+66151	
+66152	The Phase I–III master distinguishes a substrate state from its admissibility geometry. Its primitive site data are
+66153	
+66154	\[
+66155	s_i=(\chi_i,\rho_i,\sigma_i,A_i),\qquad
+66156	\chi_i\in\mathcal C_0,\quad \rho_i\in SO(3),\quad
+66157	\sigma_i\in\mathbb Z,\quad A_i\in\{0,1\},
+66158	\]
+66159	
+66160	with the stated possibility of a later orientation embedding group. The integer \(\sigma_i\) is the source's layer/depth index; it is not a topology variable. Topology admissibility belongs to separate compatibility conditions. The global state is the indexed family of these data. Compatibility determines the graph:
+66161	
+66162	\[
+66163	G(\mathbf s)=(\{s_i\}_{i\in I},E(\mathbf s)),\qquad
+66164	(i,j)\in E(\mathbf s)
+66165	\Longleftrightarrow \mathcal A(s_i,s_j,\rho_{ij})=1.
+66166	\]
+66167	
+66168	Here \(\mathcal A\) denotes the source's Boolean compatibility predicate, written with a distinct type from its activation flag \(A_i\), normalized transition weights \(A_{ij}\), and configuration kernel \(A_U\). This typographical distinction does not change any predicate. The source explicitly describes orientation-generated adjacency and supplies the conditional seed composition \(C_a\mathbin{\cdot_\rho}C_b=C_c\) when the corresponding Boolean compatibility is one. It does not evaluate that predicate for every composite.
+66169	
+66170	The source's geometric expression has local form
+66171	
+66172	\[
+66173	s_i^+=U_i(s_i,N(s_i)),\qquad
+66174	U=(U_\chi,U_\rho,U_\sigma,U_A).
+66175	\]
+66176	
+66177	Once an actual admitted event supplies its updated site and relative-orientation data, the successor graph is therefore assembled by reevaluating the same compatibility predicate:
+66178	
+66179	\[
+66180	E^+=\{(i,j):\mathcal A(s_i^+,s_j^+,\rho_{ij}^+)=1\},
+66181	\qquad G^+=(\{s_i^+\}_{i\in I},E^+).
+66182	\]
+66183	
+66184	This last formula is a direct consequence of the defining graph rule, not a recovered evaluation of \(U_i\). It shows exactly where genuine incidence change enters. The declaration of \(U_i\) alone does not determine \(s_i^+\), \(\rho_{ij}^+\), or an update schedule. No identity \(\rho_{ij}=\rho_j\rho_i^{-1}\) is imposed unless the particular source sector supplies it. A source event may preserve incidence; permitting change does not require every event to alter it.
+
+SOURCE  framework/aera/r19/edition/chapters/0004-DarkMatter.md
+853	For each selected time and common finite vertex set define
+854	
+855	$$\begin{equation}
+856	 A^{\mathrm{bin}}_{ij}(t)=\mathbf1_{\{(i,j)\in E_t\}},\qquad
+857	 W_{ij}(t)=
+858	 \begin{cases}w_t(i,j),&(i,j)\in E_t,\\0,&(i,j)\notin E_t,\end{cases}
+859	 \quad \mathcal N_t(i)=\{j:W_{ij}(t)\ne0\}.
+860	\end{equation} \tag{4.56}$$
+861	
+862	The last neighborhood definition uses nonzero weighted support. The lattice neighborhood in source (97.4) instead uses binary adjacency, as in (4.121). It agrees with the simple graph neighborhood only when every declared edge has nonzero weight. Undirected symmetry means $W=W^{\mathsf T}$; neither a lattice nor an undirected graph is implied by the word "adjacency". If $V_t$ changes, an identification or insertion/deletion rule is needed before writing an ordinary matrix derivative $\dot W$. This completes the distinct source definitions "Dark Matter as Relational Geometry" (source §94.8), "ER Networks and Load-Bearing Structure" (source §§95.2--95.3) and "Relational Histories and Adjacency" (source §§97.2--97.4) without identifying them with the current spacetime metric.
+1564	## 4.80 Lattice neighborhood {#section-4-80}
+1565	
+1566	At fixed time $t$, the declared neighbors of vertex $i$ in a regular adjacency lattice form the set
+1567	
+1568	$$\mathcal N(i)=\{j\in V_t\mid A^{\mathrm{bin}}_{ij}(t)=1\}. \tag{4.121}$$
+1569	
+1570	A declared zero-weight edge contributes a neighbor here. It contributes neither to the nonzero weighted support $\mathcal N_t(i)$ of (4.56) nor to the Laplacian in (4.125).
+1571	
+1572	A lattice is one special graph class and must not be presumed for arbitrary ER foam.
+
+SOURCE  framework/aera/r19/edition/chapters/0006-Mass.md
+75	## 6.2 ER geometry and the pre-Mass corridor {#section-6-2}
+76	
+77	The ER record gives vertices, admitted adjacency, weights and lengths. The diameter uses the resulting path distances on the specified support.
+78	
+79	SiteAdj records which pairs of sites are neighbors.
+80	
+81	Primitive P1 supplies
+82	
+83	$$\begin{equation}
+84	 G_{\mathrm{ER}}=(V_{\mathrm{ER}},\mathrm{SiteAdj},W,\ell,d_{\mathrm{ER}}),
+85	 \quad W(i,j)=W(j,i)>0,\quad\ell(i,j)=W(i,j)^{-1}.
+86	\end{equation} \tag{6.6}$$
+87	
+88	FoamDiam measures the diameter of the state’s ER support and vanishes by convention at the vacuum.
+89	
+90	The adjacency relation is symmetric. Path lengths are finite sums of edge lengths, and $d_{\mathrm{ER}}$ is the shortest admissible path distance. The source explicitly requires a metric on each Mass-relevant connected component; it does not identify this native distance with readable XYZ distance. For a state $X$ in this ER realization, $\operatorname{Supp}_{\mathrm{ER}}X=\operatorname{FoamSupp}X$ denotes the set of sites with nonzero organization, as in (N.14) and (6.5). For a nonempty set $S$ of sites in a metric component and a state with nonempty support in such a component, define
+1139	## 6.40 Sites, states, and identities {#section-6-40}
+1140	
+1141	A site label and an occupant identity are different data. If $\mathcal M$ is a set of mote identities, a partial configuration may be typed as
+1142	
+1143	$$\mu:\mathcal S\rightharpoonup\mathcal M,
+1144	\qquad
+1145	o(s)=1\iff s\in\operatorname{dom}(\mu). \tag{6.67}$$
+1146	
+1147	A mote is not identified with the location at which it is represented, and relocation need not destroy identity.
+
+SOURCE  framework/aera/r19/edition/chapters/0007-Chirality.md
+135	## 7.4 Mote handedness and distributions {#section-7-4}
+136	
+137	The current Definition 13.1 assigns the bottom-layer label
+138	
+139	$$\begin{equation}
+140	 \chi_{\rm mote}=\begin{cases}
+141	 +1,&(0,0)\leftrightarrow(1,1)\text{ is occupied},\\
+142	 -1,&(0,1)\leftrightarrow(1,0)\text{ is occupied}.
+143	 \end{cases}
+144	\end{equation} \tag{7.10}$$
+145	
+146	The layer convention imposes $\chi_{\rm top}=-\chi_{\rm bottom}$. These are the source layer conventions, with positive/right and negative/left names explicitly provisional. They do not define a handedness readout on every organizational state in $\mathrm{ChirSpace}$. The native two-dimensional mote and spin-2 construction in the earlier parts remain unchanged.
+283	### 7.9 Recursive occupancy and the localized-shell boundary {#section-7-9}
+284	
+285	Before projection, OccCoeff scales the current occupancy subtracted at the vertex.
+286	
+287	The recursive occupancy update is
+288	
+289	$$\begin{equation}
+290	 X^{\rm occ}_{n+1}(v)=\Pi_{\rm occ}\left(
+291	 \sum_{w\in N(v)}a_wX^{\rm occ}_n(w)-\mathrm{OccCoeff} X^{\rm occ}_n(v)\right).
+292	\end{equation} \tag{7.18}$$
+293	
+294	The local display $X^{\rm occ}$ denotes the recursively structured occupancy object; $\Pi_{\rm occ}$ is its occupancy projection. These aliases do not replace organizational $\chi$ or its geometry. The sum, weights and subtraction need an actual carrier and operations for a concrete instance. The source expressly rejects treating this object as a flat occupancy scalar. No norm-contraction, stability, convergence or physical clock law follows before those operations and projection properties are supplied.
+346	The following historical signatures and implications describe the proposed comparisons. In particular, the fourth line is a test of a stronger claim than continuity at a fixed state.
+347	
+348	$$\begin{align}
+349	 C_{d+1}&=\mathcal U_{\chi,d}(C_d;R_d,B_d,O_d),\\
+350	 \mathcal U_{\chi O}&:(C_d,O_d)\dashrightarrow O_{d+1},\\
+351	 \mathcal K_{\rm pers}&\in\mathcal T_{\rm recursive},
+352	       \qquad \operatorname{RecPers}(\mathcal K_{\rm pers})=\mathrm{true},\\
+353	 \operatorname{RecCont}_{\rm rec}(\mathcal I)\land
+354	 \operatorname{RecPers}(\mathcal I)&\Longrightarrow
+355	          \operatorname{StableInh},\\
+356	 \mathcal I_{\rm oriented}&=\mathcal O_C\circ\mathcal I_{\rm comp},\\
+357	 \mathcal E_{\rm rec}&\dashrightarrow\mathcal P_{\rm collapse}
+358	                        \dashrightarrow T_s^{\rm loc}.
+359	\end{align} \tag{7.21}$$
+360	
+361	The first line does not specify $\mathcal U_{\chi,d}$; the second still needs a map on the specified chirality and occupancy pair. The structured occupancy update (7.18) acts on neighboring occupancy data and does not by itself give that map. The third does not define a topology or persistence predicate. The fourth lacks the hypotheses that could turn continuity and persistence into a stability theorem. The fifth is not a consequence of the current compositional inheritance axiom without a specified orientation map. The sixth supplies neither arrow. The notation does not resolve these missing definitions or hypotheses.
+
+SOURCE  framework/aera/r19/edition/chapters/0010-Transduction.md
+2793	### 10.78 Provenance and dependency closure {#section-10-78}
+2794	
+2795	Provenance records where an occurrence and a claim came from, which transformations produced them, and which source or witness carries authority. A hash can establish byte identity; it cannot establish the truth of a proposition. An ancestry edge records a dependency of its declared type, not an inference merely from neighboring names. If a later update consumes History, its provenance must include that input; a carrier-only parent link is incomplete for that update.
+2796	
+2797	Dependency and Closure asks which premises a claim actually needs. In an explicitly finite directed dependency model, let $P(v)$ contain the immediate premises of $v$. For an initial set $S$ define
+2798	
+2799	$$\begin{equation}
+2800	 S_0=S,\qquad
+2801	 S_{n+1}=S_n\cup\bigcup_{v\in S_n}P(v).
+2802	\end{equation} \tag{10.147}$$
+2803	
+2804	This is a declared elementary model of a premise cone, not a hidden algorithm recovered from the treatise title. The sets increase and can gain a new node at most $|V|$ times. At stabilization $S_*$ contains every immediate premise of every member. Any premise-closed set containing $S$ contains $S_n$ by induction, hence contains $S_*$. Thus $S_*$ is the least such closure. Extensivity, monotonicity and idempotence follow respectively from $S\subseteq S_*$, the same induction for nested initial sets, and already-closed stabilization. For infinite carriers or extra closure operations, this finite proof does not establish termination or a computable fixed point.
+2805	
+2806	Cycles require interpretation. A cycle in a premise graph can be circular evidential support; in a separately specified recursive construction it may instead be part of a legitimate fixed-point problem. The graph alone does not choose between them. Removing an authoritative premise requires recomputing dependent claims under the changed authority; preserving their historical records is compatible with withdrawing their present evidential force.
+4186	## 10.159 Recursive occupancy projection {#section-10-159}
+4187	
+4188	Its title motivates a provisional signature,
+4189	
+4190	$$\Pi_{\mathrm{occ}}:\mathcal{R}\to\mathcal{O}, \tag{10.232}$$
+4191	
+4192	where $\mathcal{R}$ is recursively organized input and $\mathcal{O}$ is occupancy data. Equation (10.232) is a proposed formulation, not a recovered representation declaration. The missing domain, codomain, invariants, and relationship to $\mathrm{BridgeProj}$ prevent the construction from completing the bridge.
+
+SOURCE  framework/aera/r19/edition/chapters/0012-FormalFoundations.md
+7675	## 12.481 Induced subgraph {#section-12-481}
+7676	
+7677	For $W\subseteq V$, the induced subgraph has
+7678	
+7679	$$G[W]=\bigl(W,\{e\in E:s(e),t(e)\in W\}\bigr). \tag{12.521}$$
+7680	
+7681	A dependency subgraph retains only the edge semantics explicitly selected.
+
+SOURCE  framework/aera/r19/edition/chapters/0016-C01.md
+1043	## 16.125 Axiom A14 --- Realization Descent {#section-16-125}
+1044	
+1045	**A realization claimed on a quotient/readout domain must be representative-independent or satisfy the required equivariance/descent law.**
+1046	
+1047	If it does not descend, it remains a boundary-level or representative-dependent construction.
+1048	
+1049	## 16.126 Axiom A15 --- Gluing Witness {#section-16-126}
+1050	
+1051	**Fusion/gluing requires a declared interface and witness in addition to the carrier quotient/colimit.**
+1052	
+1053	In the null-interface construction, a single address identifies one site in each carrier. Its interpreted state is the empty set and remains so after gluing. The relation between the sites is recorded in external witness data.
+1064	## 16.127 Axiom A16 --- Provenance Preservation {#section-16-127}
+1065	
+1066	**Derived Genesis objects retain parent objects, admitted operations, scope, status, and source receipts.**
+1067	
+1068	Provenance is not mathematical truth but is mandatory for an auditable Genesis derivation.
+1069	
+1070	## 16.128 Axiom A17 --- Intertwining Honesty {#section-16-128}
+1071	
+1072	**Transport compatibility is never assumed. A claimed intertwining square must commute in the declared equivalence or carry an explicit defect.**
+1073	
+1074	Approximate commutation requires a declared comparison and tolerance.
+1075	
+1076	## 16.129 Axiom A18 --- No Target Smuggling {#section-16-129}
+1077	
+1078	**A target-specific structure may not be described as source-derived unless the source plus declared realization witness determines that structure up to the stated equivalence.**
+
+SOURCE  framework/aera/r19/edition/chapters/0018-C03.md
+22	## 18.2 Lineage graphs, authority and independence {#section-18-2}
+23	
+24	A lineage graph connects occurrences by witnessed immediate derivations. The admissibility of a source for a particular claim depends on an explicit premise relation, not on age, novelty, location or agreement alone. Authority is role-relative: a source may establish a definition while failing to establish a physical realization of that definition. Keep separate lines of derivation distinct in the record. A typed comparison can establish agreement without making either a derivational premise of the other.
+25	
+26	A lineage-preserving map must preserve the relevant ancestry and witnesses. Carrier equivalence, lineage equivalence and agreement of readout are different requirements. Any compression or index that forgets a lineage distinction inherits the no-erasure obstruction if a later claim still depends on it.
+
+SOURCE  framework/aera/r19/edition/chapters/0030-C15.md
+119	### 30.10 Witness-chain theorem {#section-30-10}
+120	
+121	Let
+122	
+123	$$h = h_{n} \circ \cdots  \circ h_{1}. \tag{30.9}$$
+124	
+125	Suppose each segment carries a valid Identity Witness joining its own two endpoint realizations under (30.6). Moving a certificate about the initial state to a certificate about the final state alone does not certify equality between them. Require matched intermediate fibers and closure of the identity-preserving witness class under composition. By (30.8), the composite
+126	
+127	$$\mathrm{HistWitMap}_{\mathrm{Id}}(h)=\mathrm{HistWitMap}_{\mathrm{Id}}(h_n)\circ\cdots\circ\mathrm{HistWitMap}_{\mathrm{Id}}(h_1) \tag{30.10}$$
+128	
+129	is itself identity-preserving.
+130	
+131	The composition law applies successively to the finite chain. Closure preserves the identity certificate at each step. This is the construction of (27.57aa) when the same transport is supplied.
+194	### 30.15 Strong History persistence {#section-30-15}
+195	
+196	Define
+197	
+198	$$\mathrm{IdPers}_{\mathrm{Id}}(h)=1 \tag{30.15}$$
+199	
+200	iff every prefix $h|k$ carries a valid Identity Witness from $x_0$ to $x_k$.
+201	
+202	Thus:
+203	
+204	$$\mathrm{IdPers}_{\mathrm{Id}}(h)=1 \Rightarrow  \mathrm{IdRecover}_{\mathrm{Id}}(h)=1, \tag{30.16}$$
+205	
+206	since the full path is one prefix and the stated certificate reversal applies. The converse can fail even for symmetric certificates. Starting at mark zero in §34.1741, two successive flips recover zero while the first prefix has mark one.
+
+SOURCE  framework/aera/r19/edition/chapters/0031-C16.md
+530	
+531	$$\gamma =f_{n} \circ \cdots  \circ f_{1}, \tag{31.33}$$
+532	
+533	from U to V, index the states x by the number of completed lifts, starting at zero. Select each lift $\mathrm{LiftArrow}_{f_i,x_{i-1}}$ at its actual source state with the controls for that step. Then
+534	
+535	$$\begin{gathered}\mathrm{LiftArrow}_{f_n,x_{n-1}}\circ\cdots\circ\mathrm{LiftArrow}_{f_1,x_0}\colon (U,x_0)\to(V,x_n),\\[0.3em]\mathrm{PickTrans}_{\gamma}^{\mathrm{Conn}}(x_0)=x_n.\end{gathered} \tag{31.34}$$
+536	
+537	Fix the selector, initial controls and rule for updating them. The first line of (31.34) gives a lifted arrow for each eligible start. The second defines a partial map on states. Its domain consists of the starts admitting all successive selections, each subsequent lift beginning at the actual target of the preceding lift with the updated controls.
+538	
+539	### 31.47 Path coherence {#section-31-47}
+540	
+541	For composable path segments $\gamma_1,\gamma_2$, compare the two evaluations only at starts where both exist and admit the stated equivalence. Pass the updated controls into the second segment. Coherence then requires
+542	
+543	$$\mathrm{PickTrans}_{\gamma _{2} \circ \gamma _{1}} \sim  \mathrm{PickTrans}_{\gamma_{2}} \circ \mathrm{PickTrans}_{\gamma_{1}}. \tag{31.35}$$
+544	
+545	This is composition coherence, not global flatness.
+556	### 31.48 Transported components {#section-31-48}
+557	
+558	A full transport event may carry several distinct records:
+559	
+560	state transport
+561	
+562	chirality transport
+563	
+564	Identity-Witness transport
+565	
+566	History append
+567	
+568	provenance append
+569	
+570	holonomy update.
+571	
+572	They must not be conflated.
+573	
+574	### 31.49 History update {#section-31-49}
+575	
+576	Unified Transduction Object law UTO-L3 requires successful transport to append the path to History and update relevant holonomy records. Readout closure therefore does not erase path provenance.
+900	### 31.73 History transport of witnesses {#section-31-73}
+901	
+902	Recovered D44 braces Identity-Witness transport along History:
+903	
+904	$$\mathrm{HistWitMap}(\mathrm{HistPath} ). \tag{31.51}$$
+905	
+906	This is transport of witness data, not identical to transport of the physical/state carrier.
+
+SOURCE  framework/aera/r19/edition/chapters/0032-C17.md
+1261	### 32.82 Identity-preserving corridor condition {#section-32-82}
+1262	
+1263	At each endpoint, $\mathrm{IdEvidence}_{\mathrm{Id}}$ supplies the Identity Witness data used to compare the transported and receiving states.
+1264	
+1265	For the path in (32.88) represented in History, suppose HistWitMap from (31.51) carries source witnesses to receiving witnesses. Require that extracting a witness after transporting a state gives the same witness class as transporting its extracted witness. Compare the result with the witness of the independently specified receiving state.
+1266	
+1267	$$\mathrm{HistWitMap}(\gamma)(\mathrm{IdEvidence}_{\mathrm{Id}}(\alpha )) \sim _{\mathrm{Id}} \mathrm{IdEvidence}_{\mathrm{Id}}(\beta ). \tag{32.93}$$
+1268	
+1269	Test preservation along the path separately. For each protected invariant $J$, the condition is
+1270	
+1271	$$J(P_{\gamma }^{\chi } \chi _{\alpha }) = J(\chi _{\alpha }) \tag{32.94}$$
+1272	
+1273	when both values are defined in a common range.
+1274	
+1275	Preservation in (32.94) alone does not establish (32.93). For an equivalent test of endpoint agreement, evaluate the invariants at the receiving endpoint on both the transported state and the specified receiving state. This works when the invariants depend only on the witness class and together distinguish all admitted classes.
+5026	MicroUnit denotes a Unit-String with its normalized path, metric, incidences, local records, connections, history and boundary inputs retained. GraphHist stores the order of the graph history alongside the site, edge and boundary data.
+5027	
+5028	An explicit retained-frame family provides a restricted realization inside the admitted fixed local sector. It retains a normalized source path, its metric/valuation data, address and incidence sets, a marked update site, primitive decorations, incident connections and the complete ordered history:
+5029	
+5030	$$\widehat {\mathrm{MicroUnit}}=
+5031	(\gamma_U,g_\tau,V,E,m,\{\mathrm{SiteState}_v\},\{G_{uv}\},\mathrm{GraphHist};\mathfrak b_U),
+5032	\qquad \mathrm{SiteState}_v=(\chi_v,\rho_v,\sigma_v,a_v).
+5033	\tag{32.380a}$$
+5034	
+5035	The datum $\mathfrak b_U$ stands only for boundary or tangent information actually supplied by the realization. It is retained when it belongs to the geometry. In this family the original path and metric are fixed; they are not reconstructed from an occupancy count or from the value one. The formal states carry their microscopic information, so no new hidden representative or random site selection is introduced. A finite marked-site schedule, when used, is part of the declared realization.
+5036	
+5037	For an admitted primitive event $i\to j$ at the marked site, with compatible protected nonorientation labels, group multiplication determines the successor assembly:
+5038	
+5039	$$\begin{aligned}
+5040	g_{ij}&=\rho_j\rho_i^{-1},\qquad h_m=g_{ij},\quad h_v=1\ (v\ne m),\\
+5041	\rho'_v&=h_v\rho_v,\qquad
+5042	G'_{uv}=h_vG_{uv}h_u^{-1},\\
+5043	\mathrm{GraphHist}'&=\mathrm{GraphHist}\mathbin{\|}(i,j,g_{ij};\text{retained event context}).
+5044	\end{aligned}\tag{32.380b}$$
+5045	
+5046	All other retained path, metric, incidence and protected label data remain unchanged. The event is identified by its actual primitive transition and context, not by a second alias for the same group element. The frame-to-Bandwidth correspondence is adopted only on the source-admissible restricted sector satisfying its invariant and persistence conditions. This scope does not assert that every post-lock physical process is a frame re-expression.
+5047	
+5048	For a transported pair and then an ordered path, substitution and cancellation give
+5049	
+5050	$$\begin{aligned}
+5051	G'_{uv}\rho'_u
+5052	 &=h_vG_{uv}h_u^{-1}h_u\rho_u=\rho'_v,\\
+5053	G'(v_0\rightsquigarrow v_n)
+5054	 &=h_{v_n}G(v_0\rightsquigarrow v_n)h_{v_0}^{-1}.
+5055	\end{aligned}\tag{32.380c}$$
+5056	
+5057	The first equality assumes the source transport relation before the move. A loop therefore transforms by conjugation, not in general by entrywise equality. If connections are included in retained geometry, the admissible equivalence must be the source's frame equivalence preserving the required invariant set. Arbitrary conjugacy alone is not a physical equivalence theorem. In the globally synchronized branch $G_{uv}=\rho_v\rho_u^{-1}$, loop transport telescopes to identity; this is a flat realization, not proof of a general nonflat native model.
+5697	### 32.352 Quotient operator {#section-32-352}
+5698	
+5699	Use the graph induced on the Helicon-compatible vertices. Retain the weights between those vertices and recompute degrees there. In (32.437)–(32.449), Figure 32.184 and (32.459), both the graph Laplacian of (32.430) and the class-constant lift use this induced graph. Extending amplitudes by zero to omitted vertices need not reproduce this operator. HelAdj records adjacency weights between classes and HelDegree gives the corresponding degrees.
+5700	
+5701	Define the Helicon quotient adjacency
+5702	
+5703	$$(\mathrm{HelAdj})_{ab} = q_{ab} \tag{32.434}$$
+6504	## 32.399 Helicon Mode Selection and Geometric Update {#section-32-399}
+6505	
+6506	The recovered chirality companion states:
+6507	
+6508	$$\begin{gathered}
+6509	\mathrm{chirality}\ \mathrm{structure}\\[0.3em]
+6510	\to  \mathrm{allowed}\ \mathrm{spectral}\ \mathrm{mode}\\[0.3em]
+6511	\to  \mathrm{admissible}\ \mathrm{update}.
+6512	\end{gathered} \tag{32.505}$$
+6513	
+6514	Phase III separately defines the local geometric expression operator
+6515	
+6516	$$U_{i}(s_{i},N(s_{i})). \tag{32.506}$$
+6517	
+6518	The Atlas construction combines these without identifying the operators.
+6519	
+6520	HelFitModes selects the eigenmodes compatible with the input under the spectral and admission tests.
+6521	
+6522	For a local chirality/configuration state $x$, let
+6523	
+6524	$$\mathrm{HelFitModes}(x) = \{ \mathrm{HelEigenmode}_{\alpha } | \mathrm{HelEigenmode}_{\alpha }\ \mathrm{is}\ \mathrm{spectrally}/\mathrm{admissibly}\ \mathrm{compatible}\ \mathrm{with}\ x \}. \tag{32.507}$$
+6525	
+6526	Then define a mode-conditioned update relation
+6527	
+6528	$$x\xrightarrow{\mathrm{HelEigenmode}_\alpha}x' \tag{32.508}$$
+6529	
+6530	only when
+6531	
+6532	$$\mathrm{HelEigenmode}_{\alpha } \in  \mathrm{HelFitModes}(x) \tag{32.509}$$
+6533	
+6534	and the primitive admissibility conditions allow $x'$.
+6535	
+6536	Thus Helicon modes do not merely describe a post-hoc spectrum. They can function as **selectors of which geometric reconfiguration may express**.
+
+SOURCE  framework/aera/r19/edition/chapters/0034-C19.md
+123	## 34.10 C02 --- Fusion Perturbation and Backreaction Necessity {#section-34-10}
+124	
+125	**Verdict:** CLOSED --- Fusion v1 is structurally local; a ripple is not derivable without an extra coupling law
+126	
+127	The supplied Fusion derivation establishes that the current weak quotient Fusion preserves the two source chirality images and their handed classes. The shared seam changes the carrier relation; it does not silently flip either seed.
+128	
+129	Therefore, inserting one certified Fusion seam into the C01 graph changes the Fusion/seam registry but by itself changes **zero** neighboring chirality labels and violates **zero** baseline adjacency constraints.
+130	
+131	This is an important negative result. The proposed domain ripple is not a consequence of the existing Fusion algebra alone.
+337	#### 34.24 Null-Interface Algebra {#section-34-24}
+338	
+339	Preferred algebra: labeled null-interface span + finite pushout + external gluing/Fusion witness. The empty set stays empty; relational existence lives outside it.
+2443	**Typed realization layers (P1A).** Distinguish structural identities $\mathrm{Id}_S$, the ambient set of addressable occurrences $\mathrm{IdOcc}$, boundary addresses $\mathrm{BdyAddrSet}$, realized vertices $V$, and edge tokens $E$. In this realization of the prime expression, the initial pair from §34.157 lies in the ambient occurrence set. Further expansions may supply additional occurrences. The graph presentation selects its endpoint occurrences separately. The governing maps are $\operatorname{id}_S:\mathrm{IdOcc}\to\mathrm{Id}_S$, $\operatorname{BdyAddr}:\mathrm{IdOcc}\to\mathrm{BdyAddrSet}$, $\nu:\mathrm{EndOcc}\to V$ on selected endpoint occurrences $\mathrm{EndOcc}\subseteq\mathrm{IdOcc}$, and $s,t:E\to V$. A direct expansion preserves $\operatorname{id}_S(x_L)=\operatorname{id}_S(x_R)=\operatorname{id}_S(x)$ but has different boundary addresses. The graph interpretation declares $\nu$ separately. Equal structural identity neither implies nor forbids equal realized vertex. Strict equality of occurrences implies equality of all their applicable labels; no converse is assumed.
+6717	### 34.397 New candidate: admissibility transport {#section-34-397}
+6718	
+6719	At site $i$ the state records chirality, orientation, layer or depth and activation, in that order, as in (N.7a). Here $A_i$ marks the activation entry. In this graph $S$ collects the states and $E$ the admissible links. The local rule $U_i$ takes both the state at $i$ and its neighborhood $N(s_i)$ as inputs.
+6720	
+6721	The recovered native state-space work defines:
+6722	
+6723	$$s_{i} = (\chi _{i}, \rho _{i}, \sigma _{i}, A_{i}) \tag{34.290}$$
+6724	
+6725	and an admissibility graph:
+6726	
+6727	$$G = (S, E) \tag{34.291}$$
+6728	
+6729	where an edge exists only when the relevant compatibility condition is satisfied.
+6730	
+6731	Local geometric expression is neighborhood-constrained:
+6732	
+6733	$$s_{i}' = U_{i}(s_{i}, N(s_{i})) \tag{34.292}$$
+6734	
+6735	and continuity flow exists only across admissible edges.
+6736	
+6737	This suggests that transduction should not be modeled as arbitrary state conversion.
+6738	
+6739	Candidate condition:
+6740	
+6741	$$\mathrm{OrgTransfer}(X_{\mathrm{in}}) = X_{\mathrm{out}} \tag{34.293}$$
+6742	
+6743	only if there exists an admissible restructuring path:
+6744	
+6745	$$P = (s_{1}, s_{2}, \cdots , s_{n}) \tag{34.294}$$
+6746	
+6747	connecting the relevant organizational classes.
+6748	
+6749	Therefore:
+6750	
+6751	transduction requires an admissible path,
+6752	
+6753	not merely conservation.
+6754	
+6755	Conservation constrains the path.
+6756	
+6757	Admissibility permits the path.
+6758	
+6759	Persistence determines whether the resulting organization closes.
+8147	### 34.436 Coupled recursion equations {#section-34-436}
+8148	
+8149	Introduce a candidate coupled system:
+8150	
+8151	$$\begin{gathered}
+8152	G_{d+1} = F_{G}(G_{d}, R_{d}, B_{d}, \mathrm{ChirPattern}_{d}, E_{d})\\[0.3em]
+8153	R_{d+1} = F_{R}(R_{d}, G_{d+1}, \mathrm{ChirPattern}_{d})\\[0.3em]
+8154	B_{d+1} = F_{B}(B_{d}, \mathrm{occupancy}_{d}, \mathrm{closure}_{d}, E_{d})\\[0.3em]
+8155	\mathrm{ChirPattern}_{d+1} = F_{\chi }(\mathrm{ChirPattern}_{d}, G_{d+1}, R_{d+1}, B_{d+1}, \mathrm{adjacency}_{d})\\[0.3em]
+8156	E_{d+1} = F_{E}(E_{d}, G_{d+1}, \mathrm{ChirPattern}_{d+1})
+8157	\end{gathered} \tag{34.375}$$
+8158	
+8159	The key feature is coupling.
+8160	
+8161	Each line permits dependence on other data. Effective coupling requires that varying an admitted input can change the corresponding output. With the current occupancy, closure and adjacency supplied, compute the new organization and Bandwidth, then Resolution, then the chirality pattern, then the environment. The next step requires fresh auxiliary data or rules to obtain them.
+16176	### 34.687 Resolution and Bandwidth become local functions {#section-34-687}
+16177	
+16178	Candidate:
+16179	
+16180	$$\begin{gathered}
+16181	R(U) =\text{distinguishability state over region U}\\[0.3em]
+16182	B(U) =\text{available organizational freedom over region U}\\[0.3em]
+16183	O(U) =\text{realized occupancy over region U}\\[0.3em]
+16184	\chi (U) =\text{chirality organization over region U.}
+16185	\end{gathered} \tag{34.876}$$
+16186	
+16187	AvailSect gives the organizational section available over the chosen region.
+16188	
+16189	The bar lists local conditions on the active section. A single section is defined only where the conditioned data determine it. An empty choice or several admissible sections without a selection do not give such a value:
+16190	
+16191	$$\mathrm{AvailSect}(U) = F(U | R(U), B(U), O(U), \chi (U)). \tag{34.877}$$
+16623	### 34.702 Local organizational cover {#section-34-702}
+16624	
+16625	Let:
+16626	
+16627	$$\{U_{i}\} \tag{34.901}$$
+16628	
+16629	be a family of admissible organizational regions covering a candidate persistent structure.
+16630	
+16631	For each region:
+16632	
+16633	$$U_{i} \tag{34.902}$$
+16634	
+16635	associate a local state:
+16636	
+16637	$$s_{i}. \tag{34.903}$$
+16638	
+16639	Each local state may carry:
+16640	
+16641	dependency ancestry
+16642	
+16643	chirality organization
+16644	
+16645	occupancy
+16646	
+16647	local Resolution
+16648	
+16649	local Bandwidth
+16650	
+16651	locality relation
+16652	
+16653	closure state
+16654	
+16655	The full organization is not assumed to be the simple sum of these local states.
+16656	
+16657	The question is whether they can recover one coherent identity.
+16658	
+16659	------------------------------------------------------------------------
+16660	
+16661	### 34.703 Overlap compatibility {#section-34-703}
+16662	
+16663	For overlapping regions:
+16664	
+16665	$$U_{i} \cap  U_{j} \tag{34.904}$$
+16666	
+16667	do not require:
+16668	
+16669	$$s_{i} = s_{j}. \tag{34.905}$$
+16670	
+16671	The vertical bar restricts a local state to the common region $U_i\cap U_j$. The two restrictions are compared there under the admitted equivalence.
+16672	
+16673	Instead require candidate compatibility:
+16674	
+16675	$$\begin{gathered}
+16676	s_{i} | \mathrm{overlap}\\[0.3em]
+16677	\sim \\[0.3em]
+16678	s_{j} | \mathrm{overlap}
+16679	\end{gathered} \tag{34.906}$$
+16680	
+16681	where:
+16682	
+16683	$$\sim \tag{34.907}$$
+16684	
+16685	inherits the framework's admissible-equivalence logic.
+16686	
+16687	This means two local representations can differ while still representing the same recoverable organization.
+16688	
+16689	------------------------------------------------------------------------
+16690	
+16691	### 34.704 Local compatibility tuple {#section-34-704}
+16692	
+16693	For a candidate overlap:
+16694	
+16695	$$U_{ij} = U_{i} \cap  U_{j} \tag{34.908}$$
+16696	
+16697	define a compatibility record:
+16698	
+16699	$$\begin{gathered}
+16700	K_{ij} = ( \mathrm{continuation}\  \mathrm{compatibility},\\[0.3em]
+16701	\mathrm{chirality}\  \mathrm{transport}\  \mathrm{compatibility},\\[0.3em]
+16702	\mathrm{invariant}\text{-}\mathrm{residue}\  \mathrm{compatibility},\\[0.3em]
+16703	\mathrm{locality}\  \mathrm{coherence}
+16704	)
+16705	\end{gathered} \tag{34.909}$$
+16706	
+16707	The first three are source-grounded identity ingredients.
+16708	
+16709	The fourth is added because boundary-translation recovery explicitly tracks locality coherence as a stability / translation factor.
+16710	
+16711	This tuple is candidate bookkeeping.
+17844	### 34.744 The local-to-global persistence test needs a better object {#section-34-744}
+17845	
+17846	Because RELRIN is not naturally a gluing problem, the persistence branch needs a distributed object with genuine overlap / neighborhood structure.
+17847	
+17848	Better candidates from the existing framework include:
+17849	
+17850	Persistent Boundary regions
+17851	
+17852	Time-Shell distributed shell patches
+17853	
+17854	atomic / molecular local neighborhoods
+17855	
+17856	chirality adjacency neighborhoods
+17857	
+17858	Use these carriers where admissible neighborhoods and overlaps are supplied. Adjacency alone does not specify restriction maps or a gluing rule.
+17859	
+17860	The language can still test composition and transduction, but not persistence gluing by itself.
+20180	There is now a precise restricted answer for retained histories. In the admitted fixed-geometry frame family, write a configuration as in (32.380a). An admitted event acts by $\rho'_v=h_v\rho_v$, $G'_{uv}=h_vG_{uv}h_u^{-1}$ and the history append in (32.380b), while retaining the underlying path, metric, incidence, protected chirality, layer and status data. Where the declared identity equivalence admits this frame action and preserves its required invariant set, the endpoint remains in the same identity class. The cancellation proof (32.380c) gives covariance of path transport and conjugacy of loop transport under precisely that admitted equivalence.
+20181	
+20182	For a finite retained history $\mathrm{CycleHist}$ and a nonempty finite admitted word $w=(a_1,\ldots,a_n)$ in this family, the retained history is $\mathrm{CycleHist}'=\mathrm{CycleHist}\mathbin{\|}w$. Its finite word length satisfies $|\mathrm{CycleHist}'|=|\mathrm{CycleHist}|+n$, hence $\mathrm{CycleHist}'\ne \mathrm{CycleHist}$. Meanwhile composition of the admitted identity-preserving transformations gives the same declared identity class at the endpoint. Thus the conditions in (34.1086) hold on this parameter family: History changes while the declared identity class is retained. No additive vector space of histories is assumed.
+20183	
+20184	This argument is not a claim that chirality must flip: the inherited chirality remains unchanged on this branch. The changed internal frame is not automatically a changed physical direction, and permitted frame equivalence is not arbitrary physical equivalence. Nor does retained history alone supply a feedback law that changes future transition weights, environment or basin structure. Those stronger developmental couplings remain separate from the proven retained-history mechanism.
+31810	### 34.1268 Provenance as part of the lifting condition {#section-34-1268}
+31811	
+31812	A native lift must preserve source ancestry.
+31813	
+31814	LiftOrigin denotes the provenance recorded for the indicated state in its own context, wherever that assignment is defined. LiftSrcProv denotes the source provenance assignment for an admitted forward input. Identification of these assignments would require a separate convention.
+31815	
+31816	For the declared dependency $f:U\to V$ and input $x$ in $F(U)$, the provenance of the forward output in $F(V)$ is
+31817	
+31818	$$\mathrm{LiftOrigin}(f_{!}x) \tag{34.1885}$$
+31819	
+31820	Generate this provenance from $\mathrm{LiftSrcProv}(x)$ and the declared dependency $f$ alone. No additional ancestry may appear silently.
+31821	
+31822	For restriction of a state $y$ in $F(V)$, the provenance of the result in $F(U)$ is
+31823	
+31824	$$\mathrm{LiftOrigin}(f^{*}y) \tag{34.1886}$$
+31825	
+31826	This must be inherited through the declared context map from the original provenance
+31827	
+31828	$$\mathrm{LiftOrigin}(y) \tag{34.1887}$$
+31829	
+31830	Both tests require the indicated provenance data and the corresponding rule of inheritance.
+31831	
+31832	This makes lifting provenance-aware.
+31869	### 34.1270 Bandwidth condition {#section-34-1270}
+31870	
+31871	A candidate forward lift may be algebraically definable but unavailable because Bandwidth does not support the required state transition.
+31872	
+31873	Therefore distinguish:
+31874	
+31875	$$\mathrm{formal}\  \mathrm{lift} \tag{34.1890}$$
+31876	
+31877	from:
+31878	
+31879	currently admissible lift.
+31880	
+31881	Let:
+31882	
+31883	$$\mathrm{Lift}_{f}(x) \tag{34.1891}$$
+31884	
+31885	be the formal candidate family.
+31886	
+31887	CondLifts restricts the available lifts according to retained History and environment.
+31888	
+31889	Then:
+31890	
+31891	$$\begin{gathered}
+31892	\mathrm{CondLifts}_{f}^{B}(x)\\[0.3em]
+31893	\subseteq \\[0.3em]
+31894	\mathrm{Lift}_{f}(x)
+31895	\end{gathered} \tag{34.1892}$$
+31896	
+31897	contains Bandwidth-supported lifts.
+31898	
+31899	A canonical operative lift exists only if the admissible family contains a distinguished universal representative.
+31900	
+31901	------------------------------------------------------------------------
+31902	
+31903	### 34.1271 Occupancy condition {#section-34-1271}
+31904	
+31905	Even when a cocartesian lift exists:
+31906	
+31907	$$f_{!}x, \tag{34.1893}$$
+31908	
+31909	Occupancy does not imply the lifted state is realized.
+31910	
+31911	So:
+31912	
+31913	$$\begin{gathered}
+31914	\mathrm{lift}\  \mathrm{existence}\\[0.3em]
+31915	\neq \text{lift realization.}
+31916	\end{gathered} \tag{34.1894}$$
+31917	
+31918	Occupancy selects whether:
+31919	
+31920	$$(V,f_{!}x) \tag{34.1895}$$
+31921	
+31922	is instantiated.
+31923	
+31924	This keeps possibility and realization separate.
+34901	### 34.1388 Recursive chirality evolution must descend {#section-34-1388}
+34902	
+34903	Let $E_{i}$ denote the local recursive chirality evolution rule. On overlaps require:
+34904	
+34905	$$g_{ij}E_j\sim E_i g_{ij}. \tag{34.2101}$$
+34906	
+34907	Meaning:
+34908	
+34909	$$\begin{gathered}
+34910	\text{evolve then translate}\\[0.3em]
+34911	\sim \\[0.3em]
+34912	\text{translate then evolve}.
+34913	\end{gathered} \tag{34.2102}$$
+34914	
+34915	The pair $ij$ identifies the overlap, with $g_{ij}$ translating from the presentation at $j$ to the one at $i$. The first label on a defect indicates which comparison is at issue. Only the evolution comparison below supplies its two operands without the additional readout or lift data.
+34916	
+34917	EvolGap compares evolving in one chart before transition with evolving in the other chart after transition.
+34918	
+34919	Define:
+34920	
+34921	$$D_{E,ij} = \mathrm{EvolGap}(g_{ij}E_j,E_i g_{ij}). \tag{34.2103}$$
+34922	
+34923	Use (34.2103) only on a common admitted domain where each update and transition composes into the same target. Require a comparison with zero exactly for agreement under (34.2101). A nonzero result then witnesses a failure of compatibility. Use this same zero convention for any later typed readout and lift comparisons, each in its own target.
+42750	### 34.1829 A finite readout quotient with hidden organization {#section-34-1829}
+42751	
+42752	For the eight vertices of a two-by-two-by-two tile, let a state assign one of three labels: empty, occupied with positive chirality, or occupied with negative chirality. Thus the full state set has cardinality $3^8=6561$. The declared coarse projection groups the vertices into four two-site columns and forgets the ordering inside each column. There are $\binom{3+2-1}{2}=6$ unordered two-label multisets per column, hence $6^4=1296$ coarse classes. A column has an ordering-unique multiset precisely when both labels agree; there are three such choices. Therefore exactly $3^4=81$ classes are singletons,
+42753	
+42754	$$\begin{aligned}
+42755	 1296-81&=1215\quad\hbox{classes are nonsingleton},\\
+42756	 6561-81&=6480\quad\hbox{states lie in nonsingleton classes}.
+42757	\end{aligned} \tag{34.2463}$$
+42758	
+42759	This is a counting result about this declared projection. It does not identify the quotient with the complete quantum handoff.
+42760	
+42761	One explicit occupancy comparison places positive chirality at the two diagonal sites of the lower layer and negative chirality at the opposite diagonal sites of the upper layer. Its four occupied vertices form one parity class of the cube: no edge has two occupied endpoints and all twelve edges are occupied/background interfaces. Flattening the same four column labels into the lower layer preserves the occupancy count and net chirality in every column, but yields four occupied edges and four occupied/background edges. Thus the exact geometries have respective counts $(0,12)$ and $(4,4)$. These counts do not fix the unresolved physical chirality-index convention. Both controlled index interpretations remain possible rather than being selected by notation.
+
+SOURCE  framework/aera/r19/edition/chapters/N-Nature.md
+249	T2 preserves ancestry while making the continuity geometry navigable. Its outgoing state must retain enough local difference for T3 to reinforce particular pathways. If routing spreads every local distinction into a uniform aggregate, it loses the corridor organization rather than completing it.
+250	
+251	The site state $\mathrm{SiteState}_i$ lists chirality, orientation, layer or depth, and activation in that order. The superscript $+$ marks the result of one update. The neighborhood input $\mathrm{SiteAdjSet}(\mathrm{SiteState}_i)$ to $U_i$ must be supplied by the realization.
+252	
+253	At either endpoint, SiteSign supplies the chirality sign used in the affinity product. SiteOrient records orientation, SiteLayer gives the layer or depth and SiteActive records activation. The incidence test takes PairOrient together with the two updated site states.
+254	
+255	There is a genuine distinction between changing compatibility geometry and re-expressing an unchanged frame. The primitive state description separates chirality, orientation, layer/depth and activation data. Writing its Boolean compatibility predicate as $\mathrm{PairGate}$ to distinguish it from a transition probability, a supplied local event determines successor incidence by
+256	
+257	$$\begin{aligned}
+258	\mathrm{SiteState}_i&=(\mathrm{SiteSign}_i,\mathrm{SiteOrient}_i,\mathrm{SiteLayer}_i,\mathrm{SiteActive}_i),\qquad
+259	\mathrm{SiteState}_i^+=U_i(\mathrm{SiteState}_i,\mathrm{SiteAdjSet}(\mathrm{SiteState}_i)),\\
+260	E^+&=\{(i,j):\mathrm{PairGate}(\mathrm{SiteState}_i^+,\mathrm{SiteState}_j^+,\mathrm{PairOrient}_{ij}^+)=1\}.
+261	\end{aligned}\tag{N.7a}$$
+262	
+263	Thus actual updated states and relative-orientation data are needed to evaluate the successor graph. Naming the components of $U_i$ does not supply their values or an update schedule. If a supplied event changes metric-defining adjacency or strength, the corresponding edge lengths and path infima must also be evaluated. Unchanged total length alone is insufficient.
+280	For the component calculation holding the orientation mismatch fixed, direct substitution gives
+281	
+282	$$\mathrm{PastAffinity}_{ij}^{\mathrm{hist},+}=
+283	\begin{cases}
+284	\mathrm{PastAffinity}_{ij}^{\mathrm{hist}},&\mathrm{SiteFlip}_i+\mathrm{SiteFlip}_j\text{ is even},\\
+285	1-\mathrm{PastAffinity}_{ij}^{\mathrm{hist}},&\mathrm{SiteFlip}_i+\mathrm{SiteFlip}_j\text{ is odd}.
+286	\end{cases}\tag{N.7c}$$
+287	
+288	A single-endpoint flip therefore changes this weighted compatibility except at one half; the endpoint values zero and one exchange, so even its positive support can change. This is not a gauge-frame effect. It is conditional on the actual stress pattern and the stated orientation treatment. Simultaneous incoming-state evaluation and successive local reevaluation need not give the same trajectory.
+289	
+290	This historical affinity is neither generally row-normalized nor identified with the current metric-defining $\mathrm{EdgeWeight}$ or the normalized primitive transition kernel. For the conservation claim on a finite closed interaction graph, symmetry includes both reverse edges and equal affinity in the two directions, as when $\cos\theta_{ij}=\cos\theta_{ji}$. With a common $\mathrm{FluxPair}$ and simultaneous evaluation, the continuity difference reverses sign while its coefficient stays fixed. Thus $\mathrm{SiteFlux}_{ij}+\mathrm{SiteFlux}_{ji}=0$ for every pair, preserving $\sum_i \mathrm{SiteCont}_i$. That continuity total is not the Unit-String intrinsic valuation. The remaining interface is an actual source-supported assembly of the updated addresses, directions, metric and boundary data, with its valuation and admission proof. The recovered partial action shows where genuine upstream reorganization enters; it does not complete that distinct interface or turn the internal-frame family into a changing-geometry realization.

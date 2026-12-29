@@ -8,9 +8,17 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
+## Research through ER131
+
+The [ER131 update](publication/er131.json) adds 11 reports on 138 pages. [ER121–131](../framework/gravity-and-er-foam/AERA_r19_ER131_20261229/ER121-131.md) · [135 reports](../framework/gravity-and-er-foam/AERA_r19_ER131_20261229/INDEX.tsv) · [1,316 pages](../framework/gravity-and-er-foam/AERA_r19_ER131_20261229/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). ER121–131 examine whether the registered Genesis contact permits a local continuation through the shared null. The registration alone does not establish an operative step at P1 or a subsequent transfer to v. The physical metric change remains open. ER132 is proposed.
+
+### ER131 source versions and citation guide
+
+Use the [source table](../framework/gravity-and-er-foam/AERA_r19_ER131_20261229/sources/ER131_sources.tsv) for the 958 new citations and the [source inventory](../framework/gravity-and-er-foam/AERA_r19_ER131_20261229/sources/source_inventory.tsv) for file hashes. See [source qualifications](../framework/gravity-and-er-foam/AERA_r19_ER131_20261229/PROVENANCE.md) and the earlier ER120 citation guide for differences between working copies and archived reports. The ER97 input digest discrepancy remains unresolved.
+
 ## Research through ER120
 
-The [ER120 update](publication/er120.json) adds 24 reports on 328 pages. [ER97–120](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ER97-120.md) · [124 reports](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/INDEX.tsv) · [1,178 pages](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). ER97–120 trace the History update, routing and retained boundaries back to the Genesis mote. ER120 tests whether registered Fusion supplies ER sites, nonzero organization and an environment address for T4. The physical metric change remains open. See [source qualifications](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/PROVENANCE.md) for the unresolved ER97 input digest and inherited exceptions. ER121 is a proposed investigation.
+The [ER120 update](publication/er120.json) adds 24 reports on 328 pages. [ER97–120](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ER97-120.md) · [124 reports](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/INDEX.tsv) · [1,178 pages](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). ER97–120 trace the History update, routing and retained boundaries back to the Genesis mote. ER120 tests whether registered Fusion supplies ER sites, nonzero organization and an environment address for T4. The physical metric change remains open. See [source qualifications](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/PROVENANCE.md) for the unresolved ER97 input digest and inherited exceptions. ER121 was proposed at that checkpoint.
 
 ### ER120 source versions and citation guide
 
