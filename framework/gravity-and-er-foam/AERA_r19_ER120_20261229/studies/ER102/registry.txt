@@ -1,0 +1,27 @@
+handles 2397 active edges 74191
+@mote_site objects/077.jsonl 3 in [] out []
+@mote_lattice objects/076.jsonl 18 in [731, 1024] out [750, 751]
+  731 @mote DIRECTED_TO @mote_lattice
+  750 @mote_lattice DIRECTED_TO @mote_configuration_space
+  751 @mote_lattice DIRECTED_TO @mote_occupancy_function
+  1024 @resolution DIRECTED_TO @mote_lattice
+@chirality_occupancy_cube objects/025.jsonl 7 in [724, 735] out [149]
+  149 @chirality_occupancy_cube DIRECTED_TO @chirality_space
+  724 @mote DIRECTED_TO @chirality_occupancy_cube
+  735 @mote_chirality DIRECTED_TO @chirality_occupancy_cube
+@mote_configuration_space objects/076.jsonl 12 in [71, 750, 792, 981] out [741, 742]
+  71 @bandwidth DIRECTED_TO @mote_configuration_space
+  741 @mote_configuration_space DIRECTED_TO @mote_chirality
+  742 @mote_configuration_space DIRECTED_TO @recursive_chirality_evolution_field
+  750 @mote_lattice DIRECTED_TO @mote_configuration_space
+  792 @occupancy DIRECTED_TO @mote_configuration_space
+  981 @recursive_chirality_evolution_field DIRECTED_TO @mote_configuration_space
+@mote_occupancy_function objects/077.jsonl 1 in [751] out [752]
+  751 @mote_lattice DIRECTED_TO @mote_occupancy_function
+  752 @mote_occupancy_function DIRECTED_TO @mote_diagonal_rule
+@mote_ensemble objects/076.jsonl 15 in [357, 749, 984] out [747, 748]
+  357 @genesis_field VERTICAL_CHAIN @mote_ensemble
+  747 @mote_ensemble DIRECTED_TO @er_foam
+  748 @mote_ensemble DIRECTED_TO @time_shell
+  749 @mote_hilbert_space DIRECTED_TO @mote_ensemble
+  984 @recursive_depth DIRECTED_TO @mote_ensemble

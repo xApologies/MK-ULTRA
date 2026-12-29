@@ -1,0 +1,24 @@
+# aera · ER115 · Shared null and local continuations
+
+Vera with Astraeus for Genesis · 29 December 2026 · Quantum gravity roadmap, priority 1
+
+## Decision
+
+Under R10, a registered null pair consumes its two port incidences for simultaneous identification. R01 and R05 supply a nonempty external witness. Inherited chart gluing may filter continuations through compatible restrictions. No particular loss or gain of a T0 continuation between occupied corners is established at P1. All eight additional comparisons found in ER114 are absent as unchanged two-edge walks on the disjoint tagged squares. Their status as new operative actions of the coupled Fabric is undetermined. None was assigned an arbitrary coefficient, a privileged corner or a physical activation. Keep r19 frozen.
+
+## Results to retain
+
+1. Use A = q11, B = q12, C = q22, D = q21. The joins in P1, P2, P3, P4 order are A₀ with B₀, D₀ with C₀, A₁ with D₁ and B₁ with C₁. At P1, a = A[01], b = B[00], π(a) = π(b) = q. The two A neighbors are 00 and 11. The two B neighbors are 01 and 10. At P4 the middle tags are B[11] and C[10].
+2. Each registered tag has exactly one other preimage τ(x) over the same class. The four A-to-B incidence comparisons use the R05 ordered pair. The four B-to-A comparisons require its converse. The structural partner exchange is an involution. A crossing would need a compatible state identification, an admitted bridge or a separately admitted action. No state is placed inside the Void.
+3. Equation (16.112) projects endpoints of admitted paths. In general a path formed after projection need not lift. A2 in chapter 27 requires the same intermediate state. A3 acts along the same arrow. The R01 attachment predicate and historical T0 predicate (16.43) have different arguments. The latter needs actual ordered states with recoverable ancestry.
+4. If compatibility alone couples two supplied continuation families, u at A survives the overlap test exactly when its set of permitted traces intersects the available traces at B. This filters pre-existing options. Comparison of N alone filters none when both have options. On R10, a B trace pair (t₁,t₄) extends through the other pair constraints iff C(t₄,t₂), D(t₂,t₃), A(t₃,t₁) hold jointly for some t₂,t₃. Separate History and global realization tests still apply.
+5. With distinct occupied targets, a single rule at q reproduces both original exit sets only if they agree. If each set contains only its own side’s corners, equality requires both empty. Retaining all eight same-side graph turns, a common predictive row would require all eight mixed turns. This is a conditional necessity, never a permission. A single added directed turn requires three distinct predictive labels. The two source tags alone cannot encode which incoming corner gained that turn.
+6. R32’s table contradicts its positive conclusion. It reports two surviving classes in each of 2,880 comparisons. R33 and R34 describe that scalar test as unsuccessful. R34 reports 20/20 distinct full network signatures. Distinguishability supplies no choice or event. With one coarse six-basin anchor per occupied corner, even granting all 32 mixed ordered relations, at most 28 different coarse profiles are possible.
+7. Global compatibility of the four local registration orders is equivalent to acyclicity with matching identities. Of 16 order patterns, 14 admit a global word. Only 1101 forces the prefix 14 among nonempty extensions. This is the registration problem only. Neither link activation nor transport follows.
+8. On a matched candidate domain, a permission change requires a difference in the combined candidate and admitted History-extension test. For a forced registration with no deletion comparison, derive dependence directly from the native action. Never decide absence of admission by turning an unknown domain into an empty one.
+
+## ER116 · Is the registered contact an active environmental boundary?
+
+Start with the R01 external witness η and r19 §§34.365, 34.372 and 34.374. Derive whether η supplies an active boundary β for EnvPairMap in (34.237), and whether an inherited action changes Resolution or Bandwidth so as to change the operative permission of at least one identified local generator. Check §§16.614–622, the transition domains, actual typed candidate and scoped History before and after the action. Distinguish a pure readout change from a change of admissibility. Do not transfer a generator from a different carrier without an interface witness.
+
+If a change is established, compare P1 with P3 on that same organization, derive any local ER response, then test the ordered link, transfer, reread, closure, History append, identity and invariant residue. Establish the connection through B, keeping additional events where required, before testing P4 on the actual successor. Keep the geometry, physical clock, cone and metric response h open until a common evolving family supports them.

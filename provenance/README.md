@@ -8,6 +8,28 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
+## Research through ER120
+
+The [ER120 update](publication/er120.json) adds 24 reports on 328 pages. [ER97–120](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ER97-120.md) · [124 reports](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/INDEX.tsv) · [1,178 pages](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). ER97–120 trace the History update, routing and retained boundaries back to the Genesis mote. ER120 tests whether registered Fusion supplies ER sites, nonzero organization and an environment address for T4. The physical metric change remains open. See [source qualifications](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/PROVENANCE.md) for the unresolved ER97 input digest and inherited exceptions. ER121 is a proposed investigation.
+
+### ER120 source versions and citation guide
+
+The [cumulative index](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/INDEX.tsv) identifies the retained reports by digest. Later working records cite different PDF digests for ER97, ER103, ER105, ER113, ER115, ER117, ER119 and the roadmap. Reproducing a calculation cannot establish that two PDF versions are equivalent. The supplied ER119 comparison covers rendered pages only. The original studies and citation tables remain intact.
+
+Use these fuller locations for the cited equations in the [frozen r19 reader](../framework/aera/reader/aera_r19_Private_Review.pdf). The chapter links use the source revision cited by ER97–120.
+
+| Study page | Equations | r19 pages | Source lines |
+| --- | --- | --- | --- |
+| ER97 p. 3 | 32.174–178 | 2061–2063 | [C17, 2408–2463](https://github.com/xApologies/MK-ULTRA/blob/97b4b6cc9476ea427347312d66c4a4512e3d8772/framework/aera/r19/edition/chapters/0032-C17.md#L2408-L2463) |
+| ER97 p. 6 | 2.175–177 | 261 | [Gravity, 2164–2197](https://github.com/xApologies/MK-ULTRA/blob/97b4b6cc9476ea427347312d66c4a4512e3d8772/framework/aera/r19/edition/chapters/0002-Gravity.md#L2164-L2197) |
+| ER98 p. 9 | 2.16–18 | 207–208 | [Gravity, 254–281](https://github.com/xApologies/MK-ULTRA/blob/97b4b6cc9476ea427347312d66c4a4512e3d8772/framework/aera/r19/edition/chapters/0002-Gravity.md#L254-L281) |
+| ER100 p. 2 | 32.173–177 | 2060–2062 | [C17, 2400–2449](https://github.com/xApologies/MK-ULTRA/blob/97b4b6cc9476ea427347312d66c4a4512e3d8772/framework/aera/r19/edition/chapters/0032-C17.md#L2400-L2449) |
+| ER100 pp. 7–8 | 32.464–470 | 2201–2202 | [C17, 6095–6139](https://github.com/xApologies/MK-ULTRA/blob/97b4b6cc9476ea427347312d66c4a4512e3d8772/framework/aera/r19/edition/chapters/0032-C17.md#L6095-L6139) |
+| ER102 p. 5 | 1.57–60 | 73–74 | [Graviton, 618–637](https://github.com/xApologies/MK-ULTRA/blob/97b4b6cc9476ea427347312d66c4a4512e3d8772/framework/aera/r19/edition/chapters/0001-Graviton.md#L618-L637) |
+| ER113 p. 12 | 32.380a–c | 2163 | [C17, 5030–5057](https://github.com/xApologies/MK-ULTRA/blob/97b4b6cc9476ea427347312d66c4a4512e3d8772/framework/aera/r19/edition/chapters/0032-C17.md#L5030-L5057) |
+
+For ER108 p. 1, the [adjacent routing definition](https://github.com/xApologies/MK-ULTRA/blob/97b4b6cc9476ea427347312d66c4a4512e3d8772/framework/aera/r19/edition/chapters/N-Nature.md#L225-L240) gives the p. 18 context for (N.7). For ER104 p. 5 use [ER25 p. 2](../framework/gravity-and-er-foam/AERA_r19_ER33_20261227/notes/aera_ER25_Bridge_Dynamics.pdf#page=2). Its original line fragment cannot locate text inside a PDF. The ER57 external reference remains unverified.
+
 ## Research through ER96
 
 The [ER96 update](publication/er96.json) adds six reports on 58 pages. The [series index](../framework/gravity-and-er-foam/AERA_r19_ER96_20261228/INDEX.tsv) covers 100 reports and 850 pages. The [174 new citations](../framework/gravity-and-er-foam/AERA_r19_ER96_20261228/sources/ER96_sources.tsv) preserve the ER82 and ER90 source pins. Read [the corrections](../framework/gravity-and-er-foam/AERA_r19_ER96_20261228/CORRECTIONS.md) first. ER91–96 examine Time Shell measurements and the closed ER metric. In the stated unit model, different choices of the passive contact can reverse the sign of the predicted mixed change. A total metric alone does not determine its ER contribution. The channel covectors, drives and physical normalization remain open.

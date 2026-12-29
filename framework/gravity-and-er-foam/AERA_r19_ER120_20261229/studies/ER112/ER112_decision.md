@@ -1,0 +1,23 @@
+# aera · ER112 · Continuity through B
+
+Vera with Astraeus for Genesis · 29 December 2026 · Quantum gravity roadmap, priority 1
+
+## Decision
+
+Phase III.4 can describe a seed-level exchange without choosing an occupied corner. Its compatibility condition does not yield an exchange at the inherited square. The R01 and R10 contact records and examined r19 equations leave the actual site correspondence, active transfer, and its admitted continuation unresolved. This is neither an exclusion nor a demonstration of a physical AB to BC history. No coefficient, equal split, preferred corner or timing was inserted. The frozen paper and repository are unchanged.
+
+## Results to carry forward
+
+1. Use A = q11, B = q12, C = q22, D = q21. Orient P1 AB, P2 DC, P3 AD and P4 BC for bookkeeping. P1 is q = A[01] ~ B[00], P4 is r = B[11] ~ C[10] in the ER107 convention. Keep the two sides of each seam and preserve the whole earlier History. The occupied corners in B are u = 01 and v = 10. A boundary tag gives no internal state to a null.
+2. On this isolated square the signed gains in A,B,C,D order are (−j₁−j₃, j₁−j₄, j₄+j₂, j₃−j₂). All signed solutions differ by a multiple of (1,−1,−1,1). One independently fixed net removes this ambiguity. Projecting closed walks to signed contact counts has rank at most one. The isolated chain has rank zero. If only two turns at B are separately retained, the graph bound becomes two. None of these ranks counts the full History.
+3. In a finite conservative refinement with a positive sole receipt and matching release, no storage and no other sources or sinks, a positive path exists. It must meet an occupied corner if the corners separate the boundaries. These hypotheses, and especially event order, need proof. At occurrence level B0 differs from B1 and a connection is missing. At seed level the shared label B is only a type match.
+4. The historical N.7b signed SiteFlux into i is counted once. Do not antisymmetrize it again. On a closed finite simultaneous update with nonnegative symmetric affinities and common κ, let Δ denote site changes and τ the incoming CtyStress. If any stress is positive, m = max over τᵢ > 0 of |Δᵢ| / τᵢ equals |κ|, by an extremal site on a nonconstant component. If every stress is zero all currents vanish. When B has just the two contacts, m τB > |ΔB| iff j₁ j₄ > 0. This detects current in series in either direction. Direction requires its own sign. With B and D balanced and S = −ΔA nonzero, j₁/S = τB/(τB+τD). No actual stress or change record is provided at these seams.
+5. With only the first P1 affinity varied a → a′ in an otherwise common two-round square comparison, let ξ = κ(a′−a)(xA−xB). Then δxB⁺ = ξ, δxC⁺ = 0 and δxC⁺⁺ = δj₄⁺ = κ[b′ξ + (b′−b)(xB⁺−xC⁺)]. Here b,b′ are the second P4 affinities. Under fixed mismatch in each run and identical initial signs, a change in B’s first flip replaces b with 1−b. This response can cancel. The isolated comparison itself has no established admissible domain.
+6. ER65's origin bound for a receipt I followed by release O from B with previous stock M is max(0,O−M) ≤ z ≤ min(I,O) for the part of the receipt forwarded, conditional on positive recorded amounts and unrestricted divisible mixing. Signed flux, common totals, identity and causal dependence are different data.
+7. The ER activity in (32.183–194), Boolean compatibility, historical affinity and metric weight have separate roles. HistNext, active transfer, completion, reread, closure, identity and renewed availability all need witnesses. A joint event needs a nonfactorized path on its admitted domain. Do not use a later R2 exchange as authority to rewrite the earlier seed.
+
+## ER113 · Can the comparison be realized?
+
+Follow Astraeus’ roadmap. Starting with the same inherited square, derive whether one native environment maps the tagged contact P1 to an actual active ER relation and permits P4 after the first History update and closure, or supplies a single admissible joint path. Keep the full initial state and controls. Trace the site map and the source of continuity, stress, sign, orientation, activity and identity witnesses. Test whether the two-update comparison of ER112 can vary P1 alone within that domain. If an isolated change is forbidden, derive the changes it forces elsewhere before drawing a response conclusion. Distinguish synchronized site rotations, independent connection data and scalar mismatch. Do not assume flatness or choose a coefficient. If admission is undecided, identify the first missing input and the source operation that would have to supply it.
+
+Priority 1 remains open. The physical network, Helicon circuit, three spatial directions, clock, propagation cone and response h have not been derived.
