@@ -1,10 +1,14 @@
 # Gravity and ER-foam materials
 
-[Current ER187 checkpoint](AERA_r19_ER187_20261230/CHECKPOINT.md) · [ER171–187](AERA_r19_ER187_20261230/ER171-187.md) · [191 reports](AERA_r19_ER187_20261230/INDEX.tsv) · [1,952 pages](AERA_r19_ER187_20261230/sources/pages.tsv) · [Roadmap](AERA_r19_ER120_20261229/ROADMAP.pdf)
+[Current ER200 checkpoint](AERA_r19_ER200_20261230/CHECKPOINT.md) · [ER188–200](AERA_r19_ER200_20261230/ER188-200.md) · [204 reports](AERA_r19_ER200_20261230/INDEX.tsv) · [2,108 pages](AERA_r19_ER200_20261230/sources/pages.tsv) · [Roadmap](AERA_r19_ER120_20261229/ROADMAP.pdf)
+
+ER200 shows when the possible next ordered A values for each candidate determine signed transfer. The preselection read at u and the transport of both original B witnesses through closure remain open at P1.
+
+[Previous ER187 checkpoint](AERA_r19_ER187_20261230/CHECKPOINT.md) · [ER171–187](AERA_r19_ER187_20261230/ER171-187.md) · [191 reports](AERA_r19_ER187_20261230/INDEX.tsv) · [1,952 pages](AERA_r19_ER187_20261230/sources/pages.tsv) · [Roadmap](AERA_r19_ER120_20261229/ROADMAP.pdf)
 
 ER187 gives exact tests for reading portal permission and for a change in the marked departure class. The registered P1 records do not yet establish either local access or a new departure from u to s.
 
-[Previous ER170 checkpoint](AERA_r19_ER170_20261230/CHECKPOINT.md) · [ER132–170](AERA_r19_ER170_20261230/ER132-170.md) · [174 reports](AERA_r19_ER170_20261230/INDEX.tsv) · [1,748 pages](AERA_r19_ER170_20261230/sources/pages.tsv) · [Roadmap](AERA_r19_ER120_20261229/ROADMAP.pdf)
+[Earlier ER170 checkpoint](AERA_r19_ER170_20261230/CHECKPOINT.md) · [ER132–170](AERA_r19_ER170_20261230/ER132-170.md) · [174 reports](AERA_r19_ER170_20261230/INDEX.tsv) · [1,748 pages](AERA_r19_ER170_20261230/sources/pages.tsv) · [Roadmap](AERA_r19_ER120_20261229/ROADMAP.pdf)
 
 R47 records the transaction and its actual target. Both B occupants can survive a guarded relational update. Delivery of that event to u through closure remains open.
 
@@ -38,15 +42,15 @@ ER66–70 examine shell inventory, deformation and mechanical loading. With the 
 
 [Previous ER65 checkpoint](AERA_r19_ER65_20261228/CHECKPOINT.md) · [Shell origins](AERA_r19_ER65_20261228/ER65.md) · [69 reports](AERA_r19_ER65_20261228/INDEX.tsv) · [504 indexed pages](AERA_r19_ER65_20261228/sources/pages.tsv)
 
-See [ER61–65](AERA_r19_ER65_20261228/ER61-65.md) for the five preceding reports. ER61–65 give conditional bounds on how much of a forming shell came from its core and its surroundings. The formation operators alone do not assign these amounts. See [ER54–60](AERA_r19_ER60_20261227/ER54-60.md) for incoming continuity and transfers. Use [ER53](AERA_r19_ER53_20261227/README.md) for the preceding signed-current inverse. Follow the [ER34–52 register](AERA_r19_ER52_20261227/ER34-52.md) for the preceding 19 reports. The [earlier ER33 snapshot](AERA_r19_ER33_20261227/README.md) contains the first 37 reports and the data required for replay. For a row in the cumulative index, join its `snapshot` and `document` columns relative to this directory. Keep all fourteen snapshots together.
+See [ER61–65](AERA_r19_ER65_20261228/ER61-65.md) for the five preceding reports. ER61–65 give conditional bounds on how much of a forming shell came from its core and its surroundings. The formation operators alone do not assign these amounts. See [ER54–60](AERA_r19_ER60_20261227/ER54-60.md) for incoming continuity and transfers. Use [ER53](AERA_r19_ER53_20261227/README.md) for the preceding signed-current inverse. Follow the [ER34–52 register](AERA_r19_ER52_20261227/ER34-52.md) for the preceding 19 reports. The [earlier ER33 snapshot](AERA_r19_ER33_20261227/README.md) contains the first 37 reports and the data required for replay. For a row in the cumulative index, join its `snapshot` and `document` columns relative to this directory. Keep all fifteen snapshots together.
 
-The fourteen snapshots retain their original labels and conditions. They extend the research alongside the [frozen r19 manuscript](../aera/README.md). The [source table](AERA_r19_ER52_20261227/sources/ER52_sources.tsv) locates the r19 passages behind ER52. A uniquely determined closed state need not identify the intermediate operation or preserve the original exchange. [ER53 sources](AERA_r19_ER53_20261227/sources/ER53_sources.tsv) document the restricted conditions under which signed currents can be reconstructed. The historical [3+1+1 substrate note](../aera/sources/foundations/AERA_ER_Foam_3plus1plus1_Mathematical_Reconstruction.md) preserves the algebra of an earlier seed.
+The fifteen snapshots retain their original labels and conditions. They extend the research alongside the [frozen r19 manuscript](../aera/README.md). The [source table](AERA_r19_ER52_20261227/sources/ER52_sources.tsv) locates the r19 passages behind ER52. A uniquely determined closed state need not identify the intermediate operation or preserve the original exchange. [ER53 sources](AERA_r19_ER53_20261227/sources/ER53_sources.tsv) document the restricted conditions under which signed currents can be reconstructed. The historical [3+1+1 substrate note](../aera/sources/foundations/AERA_ER_Foam_3plus1plus1_Mathematical_Reconstruction.md) preserves the algebra of an earlier seed.
 
 This directory preserves selected source collections and their package-internal structure. Collection names are provenance identifiers; distinct versions remain separately identifiable.
 
 The sole current GR/QMO API is [the authoritative GR/QMO public edition](../../api/gr-qmo/00_START_HERE.md). Other QMO snapshots, crawls, historical API statements, and source-era validation records in research collections are historical evidence. They do not select the active GR/QMO or feed its registry.
 
-3,407 selected files, 107,431,624 bytes. The [publication file manifest](../../provenance/file_manifest.jsonl) records the current bytes; [source occurrences](../../provenance/source_occurrences.jsonl) retains original source hashes and ancestry.
+4,209 selected files, 134,304,362 bytes. The [publication file manifest](../../provenance/file_manifest.jsonl) records the current bytes; [source occurrences](../../provenance/source_occurrences.jsonl) retains original source hashes and ancestry.
 
 | Source collection | Published files | Source lineage |
 | --- | ---: | --- |
@@ -66,3 +70,4 @@ The sole current GR/QMO API is [the authoritative GR/QMO public edition](../../a
 | [ER121–131](AERA_r19_ER131_20261229/CHECKPOINT.md) | 229 | Local continuation, closure and History at P1 |
 | [ER132–170](AERA_r19_ER170_20261230/CHECKPOINT.md) | 1484 | P1, mixed Resolution records and occupant identity |
 | [ER171–187](AERA_r19_ER187_20261230/CHECKPOINT.md) | 801 | Portal permission, retained History and the marked departure from u |
+| [ER188–200](AERA_r19_ER200_20261230/CHECKPOINT.md) | 802 | Ordered A continuations, signed transfer and B witnesses through closure |

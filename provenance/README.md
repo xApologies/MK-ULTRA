@@ -8,9 +8,17 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
+## Research through ER200
+
+The [ER200 update](publication/er200.json) adds 13 reports on 156 pages. [ER188–200](../framework/gravity-and-er-foam/AERA_r19_ER200_20261230/ER188-200.md) · [204 reports](../framework/gravity-and-er-foam/AERA_r19_ER200_20261230/INDEX.tsv) · [2,108 pages](../framework/gravity-and-er-foam/AERA_r19_ER200_20261230/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). ER200 shows when the possible next ordered A values for each candidate determine signed transfer. The preselection read at u and the transport of both original B witnesses through closure remain open at P1. ER201 is proposed.
+
+### ER200 source versions and citation guide
+
+Use the [source table](../framework/gravity-and-er-foam/AERA_r19_ER200_20261230/sources/ER200_sources.tsv) for the 1,399 new citations and the [source inventory](../framework/gravity-and-er-foam/AERA_r19_ER200_20261230/sources/source_inventory.tsv) for file hashes. The [source notes](../framework/gravity-and-er-foam/AERA_r19_ER200_20261230/PROVENANCE.md) preserve the study revision 075e32a6f5307dc493aa98c09cd217384c6545f4 separately from the ER187 publication base 755e4e7c767190aec36b9d5b2aa3ab32fac663d0. The ER97 input digest discrepancy remains unresolved.
+
 ## Research through ER187
 
-The [ER187 update](publication/er187.json) adds 17 reports on 204 pages. [ER171–187](../framework/gravity-and-er-foam/AERA_r19_ER187_20261230/ER171-187.md) · [191 reports](../framework/gravity-and-er-foam/AERA_r19_ER187_20261230/INDEX.tsv) · [1,952 pages](../framework/gravity-and-er-foam/AERA_r19_ER187_20261230/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). ER187 gives exact tests for reading portal permission and for a change in the marked departure class. The registered P1 records do not yet establish either local access or a new departure from u to s. ER188 is proposed.
+The [ER187 update](publication/er187.json) adds 17 reports on 204 pages. [ER171–187](../framework/gravity-and-er-foam/AERA_r19_ER187_20261230/ER171-187.md) · [191 reports](../framework/gravity-and-er-foam/AERA_r19_ER187_20261230/INDEX.tsv) · [1,952 pages](../framework/gravity-and-er-foam/AERA_r19_ER187_20261230/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). ER187 gives exact tests for reading portal permission and for a change in the marked departure class. The registered P1 records do not yet establish either local access or a new departure from u to s. ER188 was proposed at that checkpoint.
 
 ### ER187 source versions and citation guide
 
