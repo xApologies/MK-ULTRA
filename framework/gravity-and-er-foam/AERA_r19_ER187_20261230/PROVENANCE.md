@@ -1,0 +1,9 @@
+# ER187 source versions and citation guide
+
+The 17 reports and their decisions are preserved byte for byte from the check packages. The [source ledger](sources/ER187_sources.tsv) records 1,893 citations on their original [source revision](https://github.com/xApologies/MK-ULTRA/tree/075e32a6f5307dc493aa98c09cd217384c6545f4). Its [inventory](sources/source_inventory.tsv) covers 153 distinct files. The separate SQL ledgers cover 9 additional database payloads. ER174–176 also index three numerical arrays. All were compared with the manifest at the [integration base](https://github.com/xApologies/MK-ULTRA/tree/3b0c4e513230a6b0376de2c6f3fc3eee97b14690) through ER170. The original citations remain pinned to their earlier source version.
+
+The research tree omits external working-input receipts and replaces the matching README line with an archive notice. The new study manifests cover the public files. Individual check archives preserve the original receipts. Where applicable, README notices record this change. The working PDFs supplied for ER171, ER174, ER176, ER178, ER181, ER183 and ER185 were compared against the indexed reports. All 84 pages agree in extracted text, default RGB page rendering and per-page URI counts by target. The local archive retains both versions. Byte identity is a separate test.
+
+See [ER170 provenance](../AERA_r19_ER170_20261230/PROVENANCE.md) for earlier qualifications, including the ER97 receipt discrepancy, the ER57 external citation and earlier PDF variants. The earlier roadmap and ER96 corrections stay in their existing snapshots.
+
+The study uses the finite R63 graph as a source example. It supplies no physical identification of an X portal at P1. The S37 interface and History mask are cited within their stated scope. The program files from upstream are archived as text where indicated. No new coefficient or physical generator has been assigned.

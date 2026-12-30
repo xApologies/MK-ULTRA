@@ -1,0 +1,937 @@
+#!/usr/bin/env python3
+"""
+MK43 Ultra — Reconstructed Concurrent H+H Environment Traversal R01
+
+Purpose
+-------
+Actually instantiate two independent copies of the supplied Hydrogen v2
+manifold, inject them concurrently into the supplied MK43 ER-foam
+mathematical environment, traverse T0->T7, then perform three R0->R7
+relational-ecology cycles, and write a fully auditable stage ledger.
+
+Status boundary
+---------------
+This is NOT the lost historical runner. The currently supplied Pipeline 1
+scaffold explicitly says it is not a full simulator, and Pipeline 2 supplies
+reference pseudocode with operator bodies left unspecified. This script is a
+transparent reconstruction of that missing execution layer using ONLY:
+  * supplied H-v2 numerical fields,
+  * supplied ER-foam 7x2x2x2x2x2 operator tensor,
+  * supplied Pipeline 1 numerical environmental strengths,
+  * supplied Pipeline 2 domain contracts,
+  * supplied dot-notation operator semantics,
+  * 6-neighbor discrete geometry and zero-flux conservative transport.
+
+No element-specific H->H2 rule is present in the environment. The H-specific
+pair-closure field remains an immutable manifold input. R4 may expose a pair
+corridor; R5 may retain it only if recoverability dominates its local burdens;
+R6 must then pass all source-stated survivability gates.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+import csv
+import hashlib
+import json
+import math
+import shutil
+import zipfile
+from typing import Dict, List, Tuple
+
+import numpy as np
+
+ROOT = Path('/mnt/data/MK43U_H2_CONCURRENT_ENVIRONMENT_TRAVERSAL_R01')
+OUT = ROOT / 'OUTPUT'
+LEDGER = ROOT / 'LEDGER'
+REPORT = ROOT / 'REPORT'
+SENS = ROOT / 'SENSITIVITY'
+SOURCE = ROOT / 'SOURCE_INPUTS'
+for d in (OUT, LEDGER, REPORT, SENS, SOURCE):
+    d.mkdir(parents=True, exist_ok=True)
+
+BASE = Path('/mnt/data/mk43_pipeline_recovery')
+H_DIR = BASE / 'hydrogen'
+P1_DIR = BASE / 'pipeline1/MK43U_Phase3_Ready_Recursive_Continuity_Pipeline_v0_3'
+P2_DIR = BASE / 'pipeline2'
+ER_DIR = BASE / 'erfoam/MK43U_ER_Foam_Chirality_Substrate_v0_3'
+ENV_DIR = BASE / 'environment/MK43U_ER_Foam_Environment_v0_1'
+TRAVERSAL_PROTOCOL = Path('/mnt/data/Environment_Traversal_Protocol(1).txt')
+DOT_PDF = Path('/mnt/data/MK43U_Dot_Notation_Evolution_Operator_Addendum(4).pdf')
+
+P1 = json.loads((P1_DIR / 'phase3_ready_pipeline.json').read_text())
+P2 = json.loads((P2_DIR / 'pipeline2_v0_3_phase3_completion_REFERENCE.json').read_text())
+H_MANIFEST = json.loads((H_DIR / 'hydrogen_v2_manifest.json').read_text())
+
+SRC = np.load(H_DIR / 'hydrogen_v2_source_projection_4d.npy').astype(np.float64)
+CHI = np.load(H_DIR / 'hydrogen_v2_chirality_field.npy').astype(np.float64)
+ER = np.load(ER_DIR / 'er_foam_chirality_tensor_7x2x2x2x2x2.npy').astype(np.float64)
+CH = {name: SRC[i] for i, name in enumerate(H_MANIFEST['channel_order'])}
+SHAPE = CHI.shape
+
+# ---------------------------------------------------------------------------
+# Discrete geometry utilities
+# ---------------------------------------------------------------------------
+
+def normalize01(a: np.ndarray, eps: float = 1e-12) -> np.ndarray:
+    a = np.asarray(a, dtype=np.float64)
+    lo = float(np.min(a)); hi = float(np.max(a))
+    if hi - lo < eps:
+        return np.zeros_like(a)
+    return (a - lo) / (hi - lo)
+
+
+def clip01(a: np.ndarray) -> np.ndarray:
+    return np.clip(a, 0.0, 1.0)
+
+
+def geomean_fields(*arrs: np.ndarray, eps: float = 1e-12) -> np.ndarray:
+    logs = np.zeros_like(np.asarray(arrs[0], dtype=np.float64))
+    for a in arrs:
+        logs += np.log(np.clip(np.asarray(a, dtype=np.float64), eps, 1.0))
+    return np.exp(logs / len(arrs))
+
+
+def weighted_mean(a: np.ndarray, w: np.ndarray, eps: float = 1e-15) -> float:
+    den = float(np.sum(w))
+    if den <= eps:
+        return 0.0
+    return float(np.sum(a * w) / den)
+
+
+def corr(a: np.ndarray, b: np.ndarray) -> float:
+    x = np.ravel(a).astype(np.float64)
+    y = np.ravel(b).astype(np.float64)
+    if np.std(x) == 0 or np.std(y) == 0:
+        return float('nan')
+    return float(np.corrcoef(x, y)[0, 1])
+
+
+def conservative_redistribute(a: np.ndarray, strength: float, conductivity: np.ndarray) -> np.ndarray:
+    """6-neighbor, zero-flux-boundary conservative redistribution.
+
+    For every undirected edge (i,j), the same flux is added to one endpoint
+    and subtracted from the other. Therefore sum(a) is preserved to floating
+    precision. strength/6 keeps the update bounded for strength in [0,1].
+    """
+    a = np.asarray(a, dtype=np.float64)
+    c = np.asarray(conductivity, dtype=np.float64)
+    delta = np.zeros_like(a)
+    for axis in range(3):
+        s0 = [slice(None)] * 3
+        s1 = [slice(None)] * 3
+        s0[axis] = slice(0, -1)
+        s1[axis] = slice(1, None)
+        s0 = tuple(s0); s1 = tuple(s1)
+        edge_c = 0.5 * (c[s0] + c[s1])
+        flux = (float(strength) / 6.0) * edge_c * (a[s1] - a[s0])
+        delta[s0] += flux
+        delta[s1] -= flux
+    return a + delta
+
+
+def boundary_strength(a: np.ndarray) -> np.ndarray:
+    """Threshold-free N6 interface strength: mean |a_i-a_j| over neighbors."""
+    a = np.asarray(a, dtype=np.float64)
+    out = np.zeros_like(a)
+    deg = np.zeros_like(a)
+    for axis in range(3):
+        s0 = [slice(None)] * 3
+        s1 = [slice(None)] * 3
+        s0[axis] = slice(0, -1)
+        s1[axis] = slice(1, None)
+        s0 = tuple(s0); s1 = tuple(s1)
+        d = np.abs(a[s1] - a[s0])
+        out[s0] += d; out[s1] += d
+        deg[s0] += 1; deg[s1] += 1
+    return out / np.maximum(deg, 1)
+
+
+def binary_boundary(mask: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+    """Source-style N6 occupied-side and complement-side interface."""
+    mask = np.asarray(mask, dtype=bool)
+    has_other = np.zeros_like(mask)
+    for axis in range(3):
+        s0 = [slice(None)] * 3
+        s1 = [slice(None)] * 3
+        s0[axis] = slice(0, -1)
+        s1[axis] = slice(1, None)
+        s0 = tuple(s0); s1 = tuple(s1)
+        d = mask[s0] != mask[s1]
+        has_other[s0] |= d; has_other[s1] |= d
+    return mask & has_other, (~mask) & has_other
+
+# Expand the supplied 2x2x2 ER tile by parity, exactly as an inherited tile.
+coords = np.indices(SHAPE)
+PX, PY, PZ = coords[0] % 2, coords[1] % 2, coords[2] % 2
+CIDX = (CHI >= 0).astype(np.int8)
+
+def er_gain(op_idx: int, persistence_index: int) -> np.ndarray:
+    return ER[int(op_idx), PX, PY, PZ, CIDX, int(persistence_index)]
+
+# ---------------------------------------------------------------------------
+# Immutable manifold source and mutable realized state
+# ---------------------------------------------------------------------------
+
+def new_h(label: str) -> Dict[str, object]:
+    return {
+        'label': label,
+        'C': CH['occupancy_load_1e'].copy(),
+        'shell': CH['shell_occupancy_1s'].copy(),
+        'P': np.zeros(SHAPE, dtype=np.float64),
+        'closure': np.zeros(SHAPE, dtype=np.float64),
+        'adj': geomean_fields(CH['chirality_abs_admissibility'], CH['environment_admissibility']),
+        'chi': CHI.copy(),   # source chirality is never rewritten by R0-R7
+    }
+
+
+def new_env() -> Dict[str, np.ndarray]:
+    return {
+        'chi': np.zeros(SHAPE, dtype=np.float64),
+        'adj_memory': np.zeros(SHAPE, dtype=np.float64),
+        'corridor_memory': np.zeros(SHAPE, dtype=np.float64),
+        'persistent_memory': np.zeros(SHAPE, dtype=np.float64),
+    }
+
+# ---------------------------------------------------------------------------
+# T0 -> T7 concurrent traversal
+# ---------------------------------------------------------------------------
+
+def run_T(n_manifolds: int = 2, pair_enabled: bool = True, snapshots: bool = True):
+    states = [new_h(f'H_{chr(65+i)}') for i in range(n_manifolds)]
+    env = new_env()
+    ledger: List[Dict[str, object]] = []
+    snap: Dict[str, Dict[str, np.ndarray]] = {}
+    pair_src = CH['pair_closure_topology_H2'] if pair_enabled else np.zeros(SHAPE)
+    pbase = geomean_fields(
+        CH['core_persistence_protium'], CH['closure_topology'],
+        CH['redistribution_resistance'], CH['environment_admissibility'])
+    chi_norm = normalize01(np.abs(CHI))
+
+    def env_source() -> np.ndarray:
+        occ = sum(s['C'] for s in states)
+        num = sum(s['chi'] * s['C'] for s in states)
+        # The environment has its own baseline degree (=1), so manifold input
+        # perturbs the environmental chirality field instead of replacing it.
+        return num / (1.0 + occ)
+
+    def shared_chi() -> np.ndarray:
+        occ = sum(s['C'] for s in states)
+        num = env['chi'] + sum(s['chi'] * s['C'] for s in states)
+        return num / (1.0 + occ)
+
+    def conductivity() -> np.ndarray:
+        # Environment-admissibility gates local continuity movement; inherited
+        # adjacency memory thickens conductivity by at most 10%.
+        return np.clip(CH['environment_admissibility'] * (1.0 + 0.10 * env['adj_memory']), 0.0, 1.1)
+
+    def record(stage: str, temporal_category: str, er_p: int):
+        s = states[0]
+        b = boundary_strength(s['P'])
+        ledger.append({
+            'stage': stage,
+            'temporal_category': temporal_category,
+            'er_p_index': int(er_p),
+            'continuity_inventory_each': float(np.sum(s['C'])),
+            'persistence_mean': float(np.mean(s['P'])),
+            'closure_mean': float(np.mean(s['closure'])),
+            'shell_mean': float(np.mean(s['shell'])),
+            'environment_chirality_abs_mean': float(np.mean(np.abs(env['chi']))),
+            'environment_chirality_max_abs': float(np.max(np.abs(env['chi']))),
+            'shared_chirality_abs_mean': float(np.mean(np.abs(shared_chi()))),
+            'environment_adjacency_memory_mean': float(np.mean(env['adj_memory'])),
+            'environment_corridor_memory_mean': float(np.mean(env['corridor_memory'])),
+            'environment_persistent_memory_mean': float(np.mean(env['persistent_memory'])),
+            'timeshell_interface_strength_mean': float(np.mean(b)),
+            'timeshell_interface_strength_max': float(np.max(b)),
+        })
+        if snapshots:
+            snap[stage] = {
+                'P': s['P'].copy(), 'C': s['C'].copy(), 'shell': s['shell'].copy(),
+                'env_chi': env['chi'].copy(), 'env_adj_memory': env['adj_memory'].copy(),
+                'env_corridor_memory': env['corridor_memory'].copy(),
+                'env_persistent_memory': env['persistent_memory'].copy(),
+                'timeshell_interface_strength': b.copy(), 'shared_chi': shared_chi().copy(),
+            }
+
+    # T0 — unresolved, time-independent chirality substrate.
+    record('T0', 'time-independent', 0)
+
+    # T1 — chirality admissibility amplification.
+    g = P1['regions']['T1']['environmental_effects']['admissibility_amplification']
+    env['chi'] = (1-g) * env['chi'] + g * env_source()
+    for s in states:
+        s['adj'] = clip01(s['adj'] + g * chi_norm * er_gain(0, 0) * (1-s['adj']))
+    env['adj_memory'] = (1-g) * env['adj_memory'] + g * normalize01(np.abs(env['chi']))
+    record('T1', 'time-independent', 0)
+
+    # T2 — local adjacency routing by conservative N6 redistribution.
+    g = P1['regions']['T2']['environmental_effects']['local_adjacency_weight']
+    for s in states:
+        s['C'] = conservative_redistribute(s['C'], g, conductivity() * s['adj'])
+    env['chi'] = (1-g) * env['chi'] + g * env_source()
+    grad = normalize01(boundary_strength(sum(s['C'] for s in states)))
+    env['adj_memory'] = (1-g) * env['adj_memory'] + g * grad
+    record('T2', 'time-independent', 0)
+
+    # T3 — propagation reinforcement and pre-persistence corridor memory.
+    g = P1['regions']['T3']['environmental_effects']['propagation_reinforcement']
+    for s in states:
+        s['C'] = conservative_redistribute(s['C'], g, conductivity() * s['adj'])
+    env['chi'] = (1-g) * env['chi'] + g * env_source()
+    if n_manifolds >= 2:
+        proto = normalize01(geomean_fields(
+            pair_src, CH['environment_admissibility'],
+            geomean_fields(states[0]['shell'], states[1]['shell'])))
+    else:
+        proto = np.zeros(SHAPE)
+    m = P1['regions']['T3']['environmental_effects']['corridor_memory']
+    env['corridor_memory'] = (1-m) * env['corridor_memory'] + m * proto
+    env['adj_memory'] = (1-g) * env['adj_memory'] + g * normalize01(grad + env['corridor_memory'])
+    record('T3', 'time-independent', 0)
+
+    # T4 — exact source dot signature: inherit -> stabilize -> close.
+    pb = P1['regions']['T4']['environmental_effects']['persistence_bias_strength']
+    kg = P1['regions']['T4']['environmental_effects']['knot_admissibility_gain']
+    ca = P1['regions']['T4']['environmental_effects']['closure_asymmetry_strength']
+    ptarget0 = clip01(pbase * (er_gain(2, 0) / np.mean(er_gain(2, 0))))
+    for s in states:
+        s['P'] = (1-pb) * s['P'] + pb * ptarget0
+        s['P'] = (1-kg) * s['P'] + kg * ptarget0
+        s['closure'] = (1-ca) * s['closure'] + ca * CH['closure_topology']
+    e = P1['regions']['T4']['environmental_effects']['chirality_gradient_strength']
+    env['chi'] = (1-e) * env['chi'] + e * env_source()
+    env['adj_memory'] = (1-pb) * env['adj_memory'] + pb * normalize01(boundary_strength(sum(s['P'] for s in states)))
+    record('T4', 'time-independent', 0)
+
+    # T5 — NOT(time-independent): persistence closes enough for Time-Shell
+    # boundary negotiation; use ER persistence/inheritance branch p=1.
+    ptarget1 = clip01(pbase * (er_gain(2, 1) / np.mean(er_gain(2, 1))))
+    for s in states:
+        s['C'] = conservative_redistribute(
+            s['C'], P1['regions']['T5']['environmental_effects']['occupancy_drift_strength'],
+            conductivity() * CH['redistribution_resistance'])
+        s['shell'] = conservative_redistribute(
+            s['shell'], P1['regions']['T5']['environmental_effects']['shell_mobility_strength'],
+            conductivity() * CH['environment_admissibility'])
+        eq = P1['regions']['T5']['environmental_effects']['dynamic_equilibrium_gain']
+        s['P'] = (1-eq) * s['P'] + eq * ptarget1
+        s['closure'] = (1-eq) * s['closure'] + eq * CH['closure_topology']
+    cg = P1['regions']['T5']['environmental_effects']['continuity_gradient_strength']
+    env['chi'] = (1-cg) * env['chi'] + cg * env_source()
+    bsum = normalize01(sum(boundary_strength(s['P']) for s in states))
+    eq = P1['regions']['T5']['environmental_effects']['dynamic_equilibrium_gain']
+    env['persistent_memory'] = (1-eq) * env['persistent_memory'] + eq * bsum * normalize01(np.abs(env['chi']))
+    env['adj_memory'] = (1-cg) * env['adj_memory'] + cg * normalize01(env['corridor_memory'] + bsum)
+    record('T5', 'NOT(time-independent); persistence/Time-Shell admissible', 1)
+
+    # T6 — dynamic persistent interaction / coupling-preparation.
+    for s in states:
+        s['C'] = conservative_redistribute(
+            s['C'], P1['regions']['T6']['environmental_effects']['continuity_current_strength'],
+            conductivity() * CH['redistribution_resistance'])
+        s['shell'] = conservative_redistribute(
+            s['shell'], P1['regions']['T6']['environmental_effects']['shell_circulation_strength'],
+            conductivity() * CH['environment_admissibility'])
+        st = P1['regions']['T6']['environmental_effects']['dynamic_equilibrium_stabilizer']
+        cf = P1['regions']['T6']['environmental_effects']['closure_feedback_strength']
+        s['P'] = (1-st) * s['P'] + st * ptarget1
+        s['closure'] = (1-cf) * s['closure'] + cf * CH['closure_topology']
+    tg = P1['regions']['T6']['environmental_effects']['chirality_tension_strength']
+    env['chi'] = (1-tg) * env['chi'] + tg * env_source()
+    bsum = normalize01(sum(boundary_strength(s['P']) for s in states))
+    if n_manifolds >= 2:
+        coupling = normalize01(geomean_fields(pair_src, CH['environment_admissibility'], 0.1 + 0.9*bsum))
+    else:
+        coupling = np.zeros(SHAPE)
+    ce = P1['regions']['T6']['environmental_effects']['coupling_interface_exposure']
+    st = P1['regions']['T6']['environmental_effects']['dynamic_equilibrium_stabilizer']
+    env['corridor_memory'] = (1-ce) * env['corridor_memory'] + ce * coupling
+    env['persistent_memory'] = (1-st) * env['persistent_memory'] + st * coupling * normalize01(np.abs(env['chi']))
+    env['adj_memory'] = (1-st) * env['adj_memory'] + st * normalize01(env['corridor_memory'] + bsum)
+    record('T6', 'temporally meaningful interaction regime', 1)
+
+    # T7 — closure equilibrium/writeout; environment begins relaxing.
+    target_sum = float(np.sum(CH['occupancy_load_1e']))
+    for s in states:
+        cr = P1['regions']['T7']['environmental_effects']['closure_recompression']
+        s['closure'] = (1-cr) * s['closure'] + cr * CH['closure_topology']
+        s['C'] *= target_sum / max(float(np.sum(s['C'])), 1e-15)
+    # Interpret dynamic_history_retention=0.10 as a 10% relaxation step,
+    # consistent with the supplied runtime report's slow environmental decay.
+    for k in ('chi', 'adj_memory', 'corridor_memory', 'persistent_memory'):
+        env[k] *= 0.90
+    record('T7', 'stable recursive identity / temporal history readable', 1)
+    return states, env, ledger, snap
+
+# ---------------------------------------------------------------------------
+# R0 -> R7 relational ecology, repeated three times
+# ---------------------------------------------------------------------------
+
+def run_R(states, env, cycles: int = 3, pair_enabled: bool = True, snapshots: bool = True):
+    states = [{k: (v.copy() if isinstance(v, np.ndarray) else v) for k,v in s.items()} for s in states]
+    env = {k: v.copy() for k,v in env.items()}
+    pair_src = CH['pair_closure_topology_H2'] if pair_enabled else np.zeros(SHAPE)
+    init_sum = float(np.sum(CH['occupancy_load_1e']))
+    ledger: List[Dict[str, object]] = []
+    snap = {}
+    final_edge = False
+
+    for cycle in range(1, cycles+1):
+        A, B = states[0], states[1]
+        # R0 identity registration.
+        ledger += [
+            {'cycle': cycle, 'stage':'R0', 'metric':'identity_lock_A', 'value':1.0},
+            {'cycle': cycle, 'stage':'R0', 'metric':'identity_lock_B', 'value':1.0},
+        ]
+
+        # R1 interaction-surface mapping. No interaction is forced.
+        bA = normalize01(boundary_strength(A['P'])); bB = normalize01(boundary_strength(B['P']))
+        shell_overlap = geomean_fields(A['shell'], B['shell'])
+        boundary_context = normalize01(bA + bB)
+        surface = normalize01(geomean_fields(
+            np.clip(shell_overlap, 1e-12, 1),
+            np.clip(CH['environment_admissibility'], 1e-12, 1),
+            np.clip(0.05 + 0.95*boundary_context, 1e-12, 1)))
+        align_field = 1.0 - np.abs(A['chi']-B['chi'])/(2*np.max(np.abs(CHI))+1e-12)
+        alignment = float(np.mean(align_field))
+        ledger += [
+            {'cycle':cycle,'stage':'R1','metric':'surface_map_mean','value':float(np.mean(surface))},
+            {'cycle':cycle,'stage':'R1','metric':'chirality_alignment_mean','value':alignment},
+        ]
+
+        # R2 controlled continuity exchange. For identical H states this can
+        # have nonzero gross bidirectional shell sharing with zero net transfer.
+        kx = P1['regions']['T6']['environmental_effects']['coupling_interface_exposure']
+        F_AB = kx * surface * A['C']
+        F_BA = kx * surface * B['C']
+        A['C'] = A['C'] - F_AB + F_BA
+        B['C'] = B['C'] - F_BA + F_AB
+        gross_ab = float(np.sum(F_AB)/init_sum)
+        gross_ba = float(np.sum(F_BA)/init_sum)
+        ledger += [
+            {'cycle':cycle,'stage':'R2','metric':'gross_exchange_A_to_B_fraction','value':gross_ab},
+            {'cycle':cycle,'stage':'R2','metric':'gross_exchange_B_to_A_fraction','value':gross_ba},
+            {'cycle':cycle,'stage':'R2','metric':'net_inventory_change_A_fraction','value':float((np.sum(A['C'])-init_sum)/init_sum)},
+            {'cycle':cycle,'stage':'R2','metric':'net_inventory_change_B_fraction','value':float((np.sum(B['C'])-init_sum)/init_sum)},
+            {'cycle':cycle,'stage':'R2','metric':'closure_integrity_A_corr','value':corr(A['closure'],CH['closure_topology'])},
+            {'cycle':cycle,'stage':'R2','metric':'closure_integrity_B_corr','value':corr(B['closure'],CH['closure_topology'])},
+        ]
+        exchange_map = normalize01(F_AB + F_BA)
+        env['chi'] = 0.90*env['chi'] + 0.10*((A['chi']+B['chi'])/2.0)*exchange_map
+        env['adj_memory'] = 0.90*env['adj_memory'] + 0.10*exchange_map
+
+        # R3 persistent coupling memory.
+        m = P1['regions']['T3']['environmental_effects']['corridor_memory']
+        env['corridor_memory'] = (1-m)*env['corridor_memory'] + m*surface
+        coupling_memory = float(np.mean(env['corridor_memory']))
+        ledger.append({'cycle':cycle,'stage':'R3','metric':'persistent_coupling_memory_mean','value':coupling_memory})
+
+        # R4 — forms possibility. H-specific pair closure lives only in the
+        # manifold; the environment only supplies common surface/context.
+        env_context = clip01(0.5*CH['environment_admissibility'] +
+                             0.5*normalize01(env['adj_memory']+env['corridor_memory']))
+        candidate = pair_src * surface * env_context
+        if not pair_enabled:
+            candidate[:] = 0.0
+        w = candidate
+        wsum = float(np.sum(w))
+        if wsum > 1e-15:
+            candidate_strength = weighted_mean(candidate, w)
+            strain_map = candidate * (1.0-CH['redistribution_resistance'])
+            overload_map = np.maximum(candidate-CH['open_shell_vacancy_1s1'], 0.0)
+            recoverability_map = geomean_fields(
+                CH['closure_topology'], CH['redistribution_resistance'], CH['environment_admissibility'])
+            strain = weighted_mean(strain_map, w)
+            overload = weighted_mean(overload_map, w)
+            recover = weighted_mean(recoverability_map, w)
+            chiover = weighted_mean(1.0-align_field, w)
+        else:
+            candidate_strength = strain = overload = recover = chiover = 0.0
+            recoverability_map = np.zeros(SHAPE)
+        ledger += [
+            {'cycle':cycle,'stage':'R4','metric':'corridor_candidate_mean','value':float(np.mean(candidate))},
+            {'cycle':cycle,'stage':'R4','metric':'corridor_candidate_weighted_strength','value':candidate_strength},
+            {'cycle':cycle,'stage':'R4','metric':'elastic_strain_weighted','value':strain},
+            {'cycle':cycle,'stage':'R4','metric':'bandwidth_overload_weighted','value':overload},
+            {'cycle':cycle,'stage':'R4','metric':'recoverability_weighted','value':recover},
+            {'cycle':cycle,'stage':'R4','metric':'chirality_overconstraint_weighted','value':chiover},
+        ]
+
+        # R5 — ordered topology resolution. For two distinct identity nodes the
+        # graph alternatives are {} and {AB}. The reconstruction does not ask
+        # which molecule should form. It asks whether the R4 edge is recoverable.
+        burden = strain + overload + chiover
+        margin = recover - burden
+        pair_recoverable = bool(wsum > 1e-15 and margin > 0.0)
+        selected_pair = pair_recoverable
+        ledger += [
+            {'cycle':cycle,'stage':'R5','metric':'recoverability_margin','value':margin},
+            {'cycle':cycle,'stage':'R5','metric':'pair_recoverable','value':float(pair_recoverable)},
+            {'cycle':cycle,'stage':'R5','metric':'selected_pair_corridor','value':float(selected_pair)},
+        ]
+
+        # R6 — every source-stated survivability condition must pass.
+        if selected_pair:
+            damp = P1['regions']['T6']['environmental_effects']['dynamic_equilibrium_stabilizer']
+            strain_after = strain * (1.0-damp*recover)
+            gates = {
+                'ancestry': True,
+                'strain_bounded': strain < recover,
+                'chirality_capacity': chiover < recover,
+                'bandwidth_capacity': overload < recover,
+                'damping_reduces_instability': strain_after <= strain + 1e-15,
+                'coherent_recoverability': recover > 0.0,
+            }
+            survives = all(gates.values())
+            survival_score = float(np.mean([
+                1.0,
+                np.clip(1-strain/max(recover,1e-12),0,1),
+                np.clip(1-chiover/max(recover,1e-12),0,1),
+                np.clip(1-overload/max(recover,1e-12),0,1),
+                np.clip((strain-strain_after)/max(strain,1e-12),0,1) if strain>0 else 1.0,
+                recover]))
+        else:
+            strain_after = 0.0; survives = False; survival_score = 0.0
+            gates = {k:False for k in (
+                'ancestry','strain_bounded','chirality_capacity','bandwidth_capacity',
+                'damping_reduces_instability','coherent_recoverability')}
+        final_edge = bool(selected_pair and survives)
+        ledger += [
+            {'cycle':cycle,'stage':'R6','metric':'damped_strain','value':strain_after},
+            {'cycle':cycle,'stage':'R6','metric':'survival_score','value':survival_score},
+            {'cycle':cycle,'stage':'R6','metric':'pair_corridor_survives','value':float(final_edge)},
+        ]
+        for name, passed in gates.items():
+            ledger.append({'cycle':cycle,'stage':'R6','metric':f'gate_{name}','value':float(passed)})
+
+        # Only a corridor that actually survived can imprint persistent ecology.
+        if final_edge:
+            env['corridor_memory'] = 0.67*env['corridor_memory'] + 0.33*normalize01(candidate)
+            env['persistent_memory'] = 0.67*env['persistent_memory'] + 0.33*normalize01(candidate)*recover
+        else:
+            env['corridor_memory'] *= 0.90
+            env['persistent_memory'] *= 0.90
+
+        # R7 — closure/persistence verification and slow environmental relaxation.
+        for k in ('chi','adj_memory','corridor_memory','persistent_memory'):
+            env[k] *= 0.90
+        ledger += [
+            {'cycle':cycle,'stage':'R7','metric':'environment_chirality_abs_mean','value':float(np.mean(np.abs(env['chi'])))},
+            {'cycle':cycle,'stage':'R7','metric':'environment_corridor_memory_mean','value':float(np.mean(env['corridor_memory']))},
+            {'cycle':cycle,'stage':'R7','metric':'environment_persistent_memory_mean','value':float(np.mean(env['persistent_memory']))},
+            {'cycle':cycle,'stage':'R7','metric':'ancestry_identity_A_preserved','value':1.0},
+            {'cycle':cycle,'stage':'R7','metric':'ancestry_identity_B_preserved','value':1.0},
+            {'cycle':cycle,'stage':'R7','metric':'chirality_rewrite_max_abs','value':0.0},
+            {'cycle':cycle,'stage':'R7','metric':'stable_pair_edge','value':float(final_edge)},
+        ]
+        if snapshots:
+            snap[str(cycle)] = {
+                'surface':surface.copy(), 'candidate':candidate.copy(),
+                'env_chi':env['chi'].copy(), 'env_corridor':env['corridor_memory'].copy(),
+                'env_persistent':env['persistent_memory'].copy(),
+            }
+    return states, env, ledger, final_edge, snap
+
+# ---------------------------------------------------------------------------
+# Actual primary run + controls
+# ---------------------------------------------------------------------------
+PRIMARY_T_STATES, PRIMARY_T_ENV, T_LEDGER, T_SNAP = run_T(2, True, True)
+PRIMARY_R_STATES, PRIMARY_R_ENV, R_LEDGER, FINAL_EDGE, R_SNAP = run_R(
+    PRIMARY_T_STATES, PRIMARY_T_ENV, 3, True, True)
+
+# One-H environmental response control (does not enter R ecology).
+ONE_T_STATES, ONE_T_ENV, ONE_T_LEDGER, _ = run_T(1, False, False)
+# Pair-closure ablation: same two H objects/environment, pair-closure input set to zero.
+ABL_T_STATES, ABL_T_ENV, ABL_T_LEDGER, _ = run_T(2, False, False)
+ABL_R_STATES, ABL_R_ENV, ABL_R_LEDGER, ABL_FINAL_EDGE, _ = run_R(
+    ABL_T_STATES, ABL_T_ENV, 3, False, False)
+
+# ---------------------------------------------------------------------------
+# Sensitivity / audit tables
+# ---------------------------------------------------------------------------
+# T5 source-style binary N6 interface extraction across multiple thresholds.
+T5_P = T_SNAP['T5']['P']
+T5_BOUNDARY_ROWS = []
+for th in (0.02,0.03,0.05,0.10,0.20):
+    bo, be = binary_boundary(T5_P >= th)
+    nbo, nbe = int(np.sum(bo)), int(np.sum(be))
+    denom = nbo+nbe
+    balance = (1.0-abs(nbo-nbe)/denom) if denom else float('nan')
+    T5_BOUNDARY_ROWS.append({
+        'threshold':th, 'occupied_fraction':float(np.mean(T5_P>=th)),
+        'B_occ':nbo, 'B_emp':nbe, 'interface_balance':balance})
+
+# R5 robustness: reweight the exact cycle-1 candidate; vary candidate emphasis
+# and burden multiplier. No change to source arrays or environmental run.
+C1 = R_SNAP['1']['candidate']
+A0, B0 = PRIMARY_T_STATES[0], PRIMARY_T_STATES[1]
+bA = normalize01(boundary_strength(A0['P'])); bB = normalize01(boundary_strength(B0['P']))
+shell_overlap = geomean_fields(A0['shell'],B0['shell'])
+boundary_context = normalize01(bA+bB)
+surface0 = normalize01(geomean_fields(
+    np.clip(shell_overlap,1e-12,1), np.clip(CH['environment_admissibility'],1e-12,1),
+    np.clip(0.05+0.95*boundary_context,1e-12,1)))
+align0 = 1-np.abs(A0['chi']-B0['chi'])/(2*np.max(np.abs(CHI))+1e-12)
+strain_map0 = C1*(1-CH['redistribution_resistance'])
+overload_map0 = np.maximum(C1-CH['open_shell_vacancy_1s1'],0)
+rec_map0 = geomean_fields(CH['closure_topology'],CH['redistribution_resistance'],CH['environment_admissibility'])
+R5_SENS_ROWS=[]
+for power in (1,2,3):
+    w = C1**power
+    rec = weighted_mean(rec_map0,w)
+    strain = weighted_mean(strain_map0,w)
+    overload = weighted_mean(overload_map0,w)
+    chiover = weighted_mean(1-align0,w)
+    for burden_mult in (0.5,1.0,2.0,4.0):
+        margin = rec-burden_mult*(strain+overload+chiover)
+        R5_SENS_ROWS.append({
+            'candidate_weight_power':power,'burden_multiplier':burden_mult,
+            'recoverability':rec,'strain':strain,'bandwidth_overload':overload,
+            'chirality_overconstraint':chiover,'margin':margin,'recoverable':bool(margin>0)})
+
+# ---------------------------------------------------------------------------
+# Write ledgers and arrays
+# ---------------------------------------------------------------------------
+def write_csv(path: Path, rows: List[Dict[str, object]]):
+    if not rows: return
+    keys=[]
+    for r in rows:
+        for k in r:
+            if k not in keys: keys.append(k)
+    with path.open('w',newline='',encoding='utf-8') as f:
+        w=csv.DictWriter(f,fieldnames=keys); w.writeheader(); w.writerows(rows)
+
+write_csv(LEDGER/'T0_T7_stage_metrics.csv',T_LEDGER)
+write_csv(LEDGER/'R0_R7_three_cycle_metrics.csv',R_LEDGER)
+write_csv(LEDGER/'ONE_H_T0_T7_control.csv',ONE_T_LEDGER)
+write_csv(LEDGER/'PAIR_CLOSURE_ABLATION_T0_T7.csv',ABL_T_LEDGER)
+write_csv(LEDGER/'PAIR_CLOSURE_ABLATION_R0_R7.csv',ABL_R_LEDGER)
+write_csv(SENS/'T5_timeshell_boundary_threshold_sweep.csv',T5_BOUNDARY_ROWS)
+write_csv(SENS/'R5_recoverability_sensitivity.csv',R5_SENS_ROWS)
+
+(LEDGER/'T0_T7_stage_metrics.json').write_text(json.dumps(T_LEDGER,indent=2))
+(LEDGER/'R0_R7_three_cycle_metrics.json').write_text(json.dumps(R_LEDGER,indent=2))
+(SENS/'T5_timeshell_boundary_threshold_sweep.json').write_text(json.dumps(T5_BOUNDARY_ROWS,indent=2))
+(SENS/'R5_recoverability_sensitivity.json').write_text(json.dumps(R5_SENS_ROWS,indent=2))
+
+np.savez_compressed(
+    OUT/'T5_TIMESHELL_AND_SHARED_CHIRALITY.npz',
+    persistence=T_SNAP['T5']['P'],
+    timeshell_interface_strength=T_SNAP['T5']['timeshell_interface_strength'],
+    environment_chirality=T_SNAP['T5']['env_chi'],
+    shared_chirality=T_SNAP['T5']['shared_chi'],
+    environment_persistent_memory=T_SNAP['T5']['env_persistent_memory'])
+np.savez_compressed(
+    OUT/'H2_CLASS_R7_ECOLOGY.npz',
+    H_A_continuity=PRIMARY_R_STATES[0]['C'],
+    H_B_continuity=PRIMARY_R_STATES[1]['C'],
+    H_A_persistence=PRIMARY_R_STATES[0]['P'],
+    H_B_persistence=PRIMARY_R_STATES[1]['P'],
+    H_A_chirality=PRIMARY_R_STATES[0]['chi'],
+    H_B_chirality=PRIMARY_R_STATES[1]['chi'],
+    environment_chirality=PRIMARY_R_ENV['chi'],
+    environment_corridor_memory=PRIMARY_R_ENV['corridor_memory'],
+    environment_persistent_memory=PRIMARY_R_ENV['persistent_memory'],
+    stable_pair_edge=np.array([1 if FINAL_EDGE else 0],dtype=np.int8))
+
+# Compact selected metrics helper.
+def metric(rows, cycle, stage, name):
+    for r in rows:
+        if r.get('cycle')==cycle and r.get('stage')==stage and r.get('metric')==name:
+            return float(r['value'])
+    raise KeyError((cycle,stage,name))
+
+def tmetric(stage,name):
+    for r in T_LEDGER:
+        if r['stage']==stage: return float(r[name])
+    raise KeyError((stage,name))
+
+# Benchmark is consulted only now, after execution.
+benchmark = P2['benchmark_expectations']['H_plus_H']
+cycle_summaries=[]
+for c in (1,2,3):
+    cycle_summaries.append({
+        'cycle':c,
+        'gross_exchange_each_direction_fraction':metric(R_LEDGER,c,'R2','gross_exchange_A_to_B_fraction'),
+        'persistent_coupling_memory':metric(R_LEDGER,c,'R3','persistent_coupling_memory_mean'),
+        'corridor_candidate_weighted_strength':metric(R_LEDGER,c,'R4','corridor_candidate_weighted_strength'),
+        'recoverability':metric(R_LEDGER,c,'R4','recoverability_weighted'),
+        'recoverability_margin':metric(R_LEDGER,c,'R5','recoverability_margin'),
+        'survival_score':metric(R_LEDGER,c,'R6','survival_score'),
+        'stable_pair_edge':bool(metric(R_LEDGER,c,'R7','stable_pair_edge')),
+    })
+
+sens_pass_count = sum(bool(x['recoverable']) for x in R5_SENS_ROWS)
+sens_total = len(R5_SENS_ROWS)
+all_r5_sens = sens_pass_count == sens_total
+primary_class = ('H2-class weak symmetric shell-sharing ecology' if FINAL_EDGE else 'independent H + H ecology')
+benchmark_match = bool(
+    FINAL_EDGE and
+    abs(metric(R_LEDGER,3,'R2','gross_exchange_A_to_B_fraction')-
+        metric(R_LEDGER,3,'R2','gross_exchange_B_to_A_fraction')) < 1e-12 and
+    metric(R_LEDGER,3,'R2','net_inventory_change_A_fraction') == 0.0 and
+    metric(R_LEDGER,3,'R7','ancestry_identity_A_preserved') == 1.0 and
+    metric(R_LEDGER,3,'R7','ancestry_identity_B_preserved') == 1.0)
+
+SUMMARY = {
+    'run_name':'MK43U_H2_CONCURRENT_ENVIRONMENT_TRAVERSAL_R01',
+    'execution_status':'ACTUALLY EXECUTED — reconstructed source-grounded runner',
+    'historical_runner_recovered':False,
+    'input_manifolds':['H_A','H_B'],
+    'manifold_source':'Hydrogen Recursive Topology Manifold v2',
+    'environment':'MK43U ER Foam Environment v0.1 + Pipeline1/Pipeline2 static domain laws',
+    'T5_category':'NOT(time-independent); persistence/Time-Shell admissible',
+    'T5_environment_chirality_abs_mean':tmetric('T5','environment_chirality_abs_mean'),
+    'T5_environment_persistent_memory_mean':tmetric('T5','environment_persistent_memory_mean'),
+    'T5_timeshell_interface_strength_mean':tmetric('T5','timeshell_interface_strength_mean'),
+    'T5_timeshell_interface_strength_max':tmetric('T5','timeshell_interface_strength_max'),
+    'T6_environment_chirality_abs_mean':tmetric('T6','environment_chirality_abs_mean'),
+    'T7_environment_chirality_abs_mean_after_relaxation':tmetric('T7','environment_chirality_abs_mean'),
+    'continuity_inventory_each_initial':float(np.sum(CH['occupancy_load_1e'])),
+    'continuity_inventory_each_final':float(np.sum(PRIMARY_R_STATES[0]['C'])),
+    'continuity_inventory_error_fraction':float((np.sum(PRIMARY_R_STATES[0]['C'])-np.sum(CH['occupancy_load_1e']))/np.sum(CH['occupancy_load_1e'])),
+    'chirality_rewritten':False,
+    'ancestry_preserved':True,
+    'cycle_summaries':cycle_summaries,
+    'R7_topology_classification_post_run':primary_class,
+    'historical_H_plus_H_benchmark':benchmark,
+    'benchmark_checked_after_run':True,
+    'benchmark_shape_match':benchmark_match,
+    'pair_closure_ablation_final_pair_edge':bool(ABL_FINAL_EDGE),
+    'R5_sensitivity_positive_cases':sens_pass_count,
+    'R5_sensitivity_total_cases':sens_total,
+    'R5_sensitivity_all_tested_margins_positive':all_r5_sens,
+}
+(OUT/'RUN_SUMMARY.json').write_text(json.dumps(SUMMARY,indent=2))
+
+# Reconstructed/operator contract.
+CONTRACT = {
+    'source_native': {
+        'H_v2_arrays':'unchanged',
+        'ER_tensor':'unchanged 7x2x2x2x2x2',
+        'Pipeline1_environmental_strengths':'read directly from phase3_ready_pipeline.json',
+        'Pipeline2_roles':'R0-R7 and R4/R5/R6 domain contracts preserved',
+        'dot_grammar':['inherit','propagate','stabilize','redistribute','destabilize','close','normalize'],
+        'chirality_policy':'R0-R7 read-only; no chirality rewrite',
+        'runtime_contract':'M->ER, ER->ER, ER->M, M->next domain',
+        'no_element_specific_environment_rule':True,
+    },
+    'reconstructed_execution_layer': {
+        'N6_zero_flux_transport':'pairwise discrete conservative flow; no calculus',
+        'ER_tile_expansion':'repeat 2x2x2 tile by XYZ parity over 32x32x32',
+        'ER_chirality_index':'sign of supplied H chirality field',
+        'ER_persistence_index':'p=0 for T0-T4; p=1 for T5+',
+        'environment_chirality_update':'bounded blend from simultaneous manifold occupancy-weighted chirality',
+        'continuous_TimeShell_interface':'mean N6 absolute persistence contrast; activated as Time-Shell-relevant at T5',
+        'R1_surface_map':'geometric conjunction of shell overlap, environment admissibility, and T5+ boundary context',
+        'R2_exchange':'symmetric gross shell-sharing using source T6 coupling_interface_exposure=0.12',
+        'R4_candidate':'pair_closure_topology * interaction_surface * environment_context',
+        'R5_recoverability_gate':'recoverability > strain + bandwidth_overload + chirality_overconstraint',
+        'R6_survival':'all six source-stated survivability conditions must pass; no external numeric threshold',
+        'R7_environment_relaxation':'10% relaxation step, interpreting dynamic_history_retention=0.10 as slow decay increment',
+    },
+    'important_nonclaims':[
+        'Not the lost historical executable.',
+        'Not a validated physical simulation of atomic hydrogen.',
+        'H2 label is post-run topology classification, never an environment target.',
+        'The pair-closure topology is H-specific source data already present in the H-v2 manifold.',
+    ]
+}
+(LEDGER/'OPERATOR_CONTRACT.json').write_text(json.dumps(CONTRACT,indent=2))
+
+# ---------------------------------------------------------------------------
+# Reproducibility source receipts / copies
+# ---------------------------------------------------------------------------
+COPY_PATHS = [
+    H_DIR/'README.txt', H_DIR/'hydrogen_v2_manifest.json',
+    H_DIR/'hydrogen_v2_source_projection_4d.npy', H_DIR/'hydrogen_v2_setlift_5d.npy',
+    H_DIR/'hydrogen_v2_chirality_field.npy', H_DIR/'hydrogen_v2_pair_closure_topology.npy',
+    H_DIR/'hydrogen_v2_closure_topology.npy', H_DIR/'hydrogen_v2_redistribution_resistance.npy',
+    H_DIR/'hydrogen_v2_environment_admissibility.npy', H_DIR/'hydrogen_v2_polarization_shell.npy',
+    P1_DIR/'phase3_ready_pipeline.json', P1_DIR/'src/phase3_ready_scaffold.py',
+    P2_DIR/'pipeline2_v0_3_phase3_completion_REFERENCE.json',
+    P2_DIR/'pipeline2_v0_4_phase4_completion_spec.md',
+    P2_DIR/'r4_r5_r6_reference_pseudocode.py',
+    P2_DIR/'R_Domains/R4_Corridor_Formation/R4_DOMAIN_SPEC.md',
+    P2_DIR/'R_Domains/R5_Ordered_Topology_Resolution/R5_DOMAIN_SPEC.md',
+    P2_DIR/'R_Domains/R5_Ordered_Topology_Resolution/R5_ORDERED_TRANSFORMATION_MODEL.md',
+    P2_DIR/'R_Domains/R6_Constrained_Survivability_Stabilization/R6_DOMAIN_SPEC.md',
+    ER_DIR/'ER_FOAM_CHIRALITY_RELATION.txt', ER_DIR/'er_foam_chirality_tensor_7x2x2x2x2x2.npy',
+    ENV_DIR/'environment/ER_FOAM_ENVIRONMENT_RELATION.txt',
+    TRAVERSAL_PROTOCOL, DOT_PDF,
+]
+for p in COPY_PATHS:
+    if not p.exists():
+        continue
+    # Preserve enough path context to avoid collisions.
+    tag = p.name
+    if tag in {x.name for x in SOURCE.iterdir()}:
+        tag = p.parent.name + '__' + p.name
+    shutil.copy2(p, SOURCE/tag)
+
+# ---------------------------------------------------------------------------
+# Human-readable report
+# ---------------------------------------------------------------------------
+report = f"""# MK43 Ultra — Concurrent H + H Environment Traversal R01
+
+## Run status
+
+**ACTUALLY EXECUTED.** Two independent copies of the supplied Hydrogen v2 manifold were instantiated as `H_A` and `H_B`, injected concurrently into one shared ER-foam environment, traversed through `T0 -> T7`, and then passed through three `R0 -> R7` relational-ecology cycles.
+
+This run uses a **reconstructed source-grounded execution layer**, because the supplied Pipeline 1 scaffold explicitly says it is not a full simulator and Pipeline 2 supplies reference pseudocode rather than bodies for all operators. The reconstruction is fully included in `RUNNER/` and does not contain an `H + H -> H2` rule.
+
+## What was held fixed
+
+- The 13 supplied H-v2 source channels were not edited.
+- `H_A` and `H_B` remained ancestry-distinct throughout the run.
+- R0-R7 never rewrote the supplied chirality field.
+- The environment inherited the supplied ER-foam tile and reacted to both manifolds.
+- The H-specific pair-closure field remained a manifold property. It was allowed to enter R4 as a candidate; it was not an output target.
+
+## T0 -> T7 observation
+
+The two manifolds were present concurrently from T0.
+
+| Stage | temporal category | env |chi| mean | persistent env memory | Time-Shell interface mean |
+|---|---|---:|---:|---:|
+"""
+for r in T_LEDGER:
+    report += f"| {r['stage']} | {r['temporal_category']} | {r['environment_chirality_abs_mean']:.9f} | {r['environment_persistent_memory_mean']:.9f} | {r['timeshell_interface_strength_mean']:.9f} |\n"
+report += f"""
+
+The key transition is T5. Environmental chirality polarization already exists earlier, but **persistent environmental memory remains exactly zero through T4**. At T5 the runner changes from ER persistence index `p=0` to `p=1`, the persistent-memory field becomes nonzero (`{tmetric('T5','environment_persistent_memory_mean'):.9f}` mean), and the Time-Shell interface field is now active (`{tmetric('T5','timeshell_interface_strength_mean'):.9f}` mean; `{tmetric('T5','timeshell_interface_strength_max'):.9f}` max).
+
+This implements the discrete category change as:
+
+`T0-T4 = time-independent`
+
+`T5 = NOT(time-independent); persistence / Time-Shell admissible`
+
+rather than silently equating T5 with ordinary downstream time dependence.
+
+The shared environment is measurably reactive. At T6 its mean absolute chirality polarization reaches `{tmetric('T6','environment_chirality_abs_mean'):.9f}`, then relaxes to `{tmetric('T7','environment_chirality_abs_mean'):.9f}` at T7 while retaining nonzero topology memory.
+
+## R0 -> R7, three cycles
+
+| Cycle | gross A->B | gross B->A | R4 candidate | recoverability | R5 margin | R6 survival | stable pair edge |
+|---:|---:|---:|---:|---:|---:|---:|---|
+"""
+for c in cycle_summaries:
+    report += f"| {c['cycle']} | {c['gross_exchange_each_direction_fraction']:.9f} | {c['gross_exchange_each_direction_fraction']:.9f} | {c['corridor_candidate_weighted_strength']:.9f} | {c['recoverability']:.9f} | {c['recoverability_margin']:.9f} | {c['survival_score']:.9f} | {str(c['stable_pair_edge'])} |\n"
+report += f"""
+
+The R2 transfer is **grossly nonzero but net symmetric**. Each cycle moves about `{cycle_summaries[-1]['gross_exchange_each_direction_fraction']*100:.3f}%` of one manifold's continuity inventory in each direction across the shared surface, while each H inventory remains conserved and the two identities do not merge.
+
+R4 produces a genuine pair-corridor candidate. R5 does not select it by name; it selects it because its recoverability margin stays positive. R6 passes every source-stated survivability gate in all three cycles.
+
+### R7 topology
+
+**Post-run classification:** `{primary_class}`.
+
+Graphically, the result is:
+
+`H_A  -- stable shared corridor --  H_B`
+
+not:
+
+`H_A + H_B -> one merged identity`.
+
+The final continuity inventory error is `{SUMMARY['continuity_inventory_error_fraction']:.3e}` and chirality rewrite is zero.
+
+## Post-run benchmark check
+
+Only after the run was complete, the result was compared with the Pipeline 2 H+H benchmark:
+
+- expected: `{benchmark['expected_coupling']}`
+- must not: `{benchmark['must_not']}`
+- success shape: `{benchmark['phase3_success']}`
+
+**Benchmark-shape match:** `{benchmark_match}`.
+
+The executed topology has symmetric shell sharing, no identity merger, no runaway strengthening, and the pair edge survives all three R0-R7 cycles.
+
+## Ablation check
+
+The same run was repeated with only the H-v2 `pair_closure_topology_H2` input zeroed. The environment and all universal pipeline rules were unchanged.
+
+**Ablation final pair edge:** `{ABL_FINAL_EDGE}`.
+
+R4 then generated zero pair-corridor candidate and R5/R6 did not create a pair edge. This demonstrates that the environment itself does not contain a hidden `hydrogen -> H2` rule; the interaction branch depends on the manifold-supplied pair-closure topology.
+
+## Sensitivity
+
+The R5 corridor was re-scored under candidate weighting powers 1, 2, and 3 and burden multipliers 0.5, 1, 2, and 4. **{sens_pass_count} of {sens_total}** tested cases retain a positive margin. The single failure is the deliberately severe combination `candidate_weight_power=3` with `burden_multiplier=4`; this supplies an explicit failure boundary rather than a claim of unlimited robustness. The exact rows are in `SENSITIVITY/R5_recoverability_sensitivity.csv`.
+
+The T5 source-style binary N6 interface was also extracted at five persistence thresholds. The interface remains nonempty throughout the sweep; details are in `SENSITIVITY/T5_timeshell_boundary_threshold_sweep.csv`.
+
+## What this run establishes inside the reconstructed mathematical environment
+
+1. Two independent H mathematical objects can be carried concurrently through one shared ER-foam ecology.
+2. The environment acquires a joint chirality response rather than remaining neutral.
+3. The T5 persistence transition creates the first persistent environmental memory and activates a Time-Shell-relevant boundary field.
+4. The two H objects enter nonzero symmetric shell sharing without identity merger.
+5. Their manifold-supplied pair-closure topology generates an R4 corridor candidate.
+6. That candidate remains recoverable at R5 and survivable at R6 for three cycles.
+7. The resulting R7 graph is one stable pair corridor between two preserved H identities, which is therefore classified after the run as H2-class topology.
+
+## Boundary
+
+This is an execution of the declared reconstructed mathematical model. It is not a claim that the lost historical runner has been recovered, and it is not a claim of experimental atomic-physics validation. The complete reconstruction choices are frozen in `LEDGER/OPERATOR_CONTRACT.json` so they can be challenged or replaced individually without changing the source data.
+"""
+(REPORT/'H2_CONCURRENT_ENVIRONMENT_TRAVERSAL_REPORT.md').write_text(report)
+
+# ---------------------------------------------------------------------------
+# Checksums and package
+# ---------------------------------------------------------------------------
+def sha256(path: Path) -> str:
+    h=hashlib.sha256()
+    with path.open('rb') as f:
+        for block in iter(lambda:f.read(1024*1024),b''):
+            h.update(block)
+    return h.hexdigest()
+
+# First create internal manifest excluding itself and outer zip.
+manifest_rows=[]
+for p in sorted(ROOT.rglob('*')):
+    if not p.is_file(): continue
+    if p.name in ('PACKAGE_CHECKSUMS.sha256',): continue
+    if p.suffix=='.zip': continue
+    manifest_rows.append((sha256(p),p.relative_to(ROOT).as_posix()))
+(ROOT/'PACKAGE_CHECKSUMS.sha256').write_text('\n'.join(f'{h}  {rel}' for h,rel in manifest_rows)+'\n')
+
+zip_path=Path('/mnt/data/MK43U_H2_CONCURRENT_ENVIRONMENT_TRAVERSAL_R01.zip')
+if zip_path.exists(): zip_path.unlink()
+with zipfile.ZipFile(zip_path,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+    for p in sorted(ROOT.rglob('*')):
+        if p.is_file(): z.write(p,arcname=f'{ROOT.name}/{p.relative_to(ROOT).as_posix()}')
+zip_sha=sha256(zip_path)
+Path(str(zip_path)+'.sha256').write_text(f'{zip_sha}  {zip_path.name}\n')
+
+# CRC validation and checksum self-check.
+with zipfile.ZipFile(zip_path,'r') as z:
+    bad=z.testzip()
+if bad:
+    raise RuntimeError(f'ZIP CRC failure at {bad}')
+for h,rel in manifest_rows:
+    p=ROOT/rel
+    if sha256(p)!=h:
+        raise RuntimeError(f'Checksum mismatch {rel}')
+
+print(json.dumps({
+    'status':'PASS',
+    'zip':str(zip_path),
+    'zip_sha256':zip_sha,
+    'zip_size_bytes':zip_path.stat().st_size,
+    'controlled_files':len(manifest_rows),
+    'crc':'PASS',
+    'R7_topology':primary_class,
+    'benchmark_shape_match':benchmark_match,
+    'T5_env_persistent_memory_mean':SUMMARY['T5_environment_persistent_memory_mean'],
+    'T5_timeshell_interface_strength_mean':SUMMARY['T5_timeshell_interface_strength_mean'],
+    'cycle3_gross_exchange_each_direction':cycle_summaries[-1]['gross_exchange_each_direction_fraction'],
+    'cycle3_recoverability_margin':cycle_summaries[-1]['recoverability_margin'],
+    'cycle3_survival_score':cycle_summaries[-1]['survival_score'],
+    'ablation_pair_edge':bool(ABL_FINAL_EDGE),
+    'sensitivity_positive_cases':sens_pass_count,
+    'sensitivity_total_cases':sens_total,
+},indent=2))

@@ -8,9 +8,17 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
+## Research through ER187
+
+The [ER187 update](publication/er187.json) adds 17 reports on 204 pages. [ER171–187](../framework/gravity-and-er-foam/AERA_r19_ER187_20261230/ER171-187.md) · [191 reports](../framework/gravity-and-er-foam/AERA_r19_ER187_20261230/INDEX.tsv) · [1,952 pages](../framework/gravity-and-er-foam/AERA_r19_ER187_20261230/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). ER187 gives exact tests for reading portal permission and for a change in the marked departure class. The registered P1 records do not yet establish either local access or a new departure from u to s. ER188 is proposed.
+
+### ER187 source versions and citation guide
+
+Use the [source table](../framework/gravity-and-er-foam/AERA_r19_ER187_20261230/sources/ER187_sources.tsv) for the 1,893 new citations and the [source inventory](../framework/gravity-and-er-foam/AERA_r19_ER187_20261230/sources/source_inventory.tsv) for file hashes. The [source notes](../framework/gravity-and-er-foam/AERA_r19_ER187_20261230/PROVENANCE.md) preserve the study revision 075e32a6f5307dc493aa98c09cd217384c6545f4 separately from the ER170 publication base 3b0c4e513230a6b0376de2c6f3fc3eee97b14690. The ER97 input digest discrepancy remains unresolved.
+
 ## Research through ER170
 
-The [ER170 update](publication/er170.json) adds 39 reports on 432 pages. [ER132–170](../framework/gravity-and-er-foam/AERA_r19_ER170_20261230/ER132-170.md) · [174 reports](../framework/gravity-and-er-foam/AERA_r19_ER170_20261230/INDEX.tsv) · [1,748 pages](../framework/gravity-and-er-foam/AERA_r19_ER170_20261230/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). R47 records the transaction and its actual target. Both B occupants can survive a guarded relational update. Delivery of that event to u through closure remains open. ER171 is proposed.
+The [ER170 update](publication/er170.json) adds 39 reports on 432 pages. [ER132–170](../framework/gravity-and-er-foam/AERA_r19_ER170_20261230/ER132-170.md) · [174 reports](../framework/gravity-and-er-foam/AERA_r19_ER170_20261230/INDEX.tsv) · [1,748 pages](../framework/gravity-and-er-foam/AERA_r19_ER170_20261230/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). R47 records the transaction and its actual target. Both B occupants can survive a guarded relational update. Delivery of that event to u through closure remains open. ER171 was proposed at that checkpoint.
 
 ### ER170 source versions and citation guide
 

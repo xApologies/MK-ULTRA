@@ -1,0 +1,959 @@
+ER183 | Selected r19 and GR QMO source lines | Git revision 075e32a6f5307dc493aa98c09cd217384c6545f4
+Line numbers are one-based. See ER183_sources.tsv for the page map and full file digests.
+
+SOURCE  api/gr-qmo/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md
+63289	Rainbow Road retains the actual composable word and admitted generator actions.
+63290	Its scalar energy increments telescope; this does not collapse History into a
+63291	scalar. The chirality transport law for inheritance is retained. A universal
+63292	physical identification of all Rainbow Road generators is not inferred.
+63293	The rest-energy unit/source compatibility is recorded as a condition, not a
+63294	numerical derivation of c. Scalar Mass is not the complete stress-energy tensor.
+
+SOURCE  framework/aera/r19/edition/chapters/0008-DarkEnergy.md
+49	
+50	With the source's structural relation $R_{B_n}=H_{B_n}$, the available continuations are
+51	
+52	$$\begin{equation}
+53	 \operatorname{HistNext}(\mathrm{DecorState}_n)=
+54	 \{\mathrm{ContCand}\in\operatorname{NextOptions}(\mathrm{DecorState}_n):\mathrm{HistKeep}_n\star \mathrm{ContCand}\in \mathrm{WordFamily}_{\mathrm{StepBand}_n}\},
+55	 \qquad \mathrm{ContClasses}_n=\operatorname{HistNext}(\mathrm{DecorState}_n)/\!\sim_I .
+56	\end{equation} \tag{8.3}$$
+57	
+58	The realization rule $\mathrm{ChirTest}$ distinguishes a single class, several classes and the empty case. In the multiple-class case the verdict of potentiality selects no representative.
+59	
+60	When the quotient has no classes, UnrealOut records that no outcome is realized.
+61	
+62	The admitted identity/symmetry quotient determines the realization gate:
+63	
+64	$$\begin{equation}
+65	 \mathrm{ChirTest}(\mathrm{DecorState}_n)=
+66	 \begin{cases}
+67	  \operatorname{Complete}(\mathrm{ContCand}),&|\mathrm{ContClasses}_n|=1,\\
+68	  \operatorname{Potential}(\mathrm{ContClasses}_n),&|\mathrm{ContClasses}_n|>1,\\
+69	  \operatorname{UnrealOut},&|\mathrm{ContClasses}_n|=0.
+70	 \end{cases}
+71	\end{equation} \tag{8.4}$$
+72	
+73	Transport along $\mathrm{ContPick}_n$ changes the incident relations. Re-resolution reads the affected local organization again, including its seed, byte and block structure where present. The final operation $\mathrm{PathClosure}_c$ applies recursive closure to that result on its admitted domain.
+74	
+75	In the unique admitted case, ReReadMap takes the transported state to a new resolution before recursive closure.
+76	
+77	Multiple admissible classes are not resolved by an invented tie breaker. A singleton quotient supplies one admitted identity class. Writing $\operatorname{Complete}(\mathrm{ContCand})$ as one completed output additionally uses the admitted representative or selection witness, or a proof that completion is independent of representatives. Singleton cardinality alone supplies neither of those conditions. In the unique admitted case the update and history append are
+78	
+79	$$\begin{equation}
+80	 \mathrm{DecorState}_{n+1}=\mathrm{PathClosure}_c\circ\operatorname{ReReadMap}
+81	       \circ\operatorname{Transport}_{\mathrm{ContPick}_n}(\mathrm{DecorState}_n),\qquad
+82	 \mathrm{HistKeep}_{n+1}=\mathrm{HistKeep}_n\star \mathrm{ContPick}_n .
+83	\end{equation} \tag{8.5}$$
+84	
+85	Availability is recomputed from this new state. Bare fixed additive transfers commute whenever both orders are admissible: adding $\mathrm{FirstInc}$ then $\mathrm{SecondInc}$ gives the same sum as adding $\mathrm{SecondInc}$ then $\mathrm{FirstInc}$. Native order dependence, where present, therefore needs changed context, such as History, Bandwidth, adjacency, connection, stabilization or Portal availability. This statement does not remove the source's context-dependent update.
+
+SOURCE  framework/aera/r19/edition/chapters/0016-C01.md
+5526	## 16.670 RESOLUTION NETWORK AND RELATIONAL DEPTH {#section-16-670}
+5527	
+5528	### 16.671 Resolution network {#section-16-671}
+5529	
+5530	Let
+5531	
+5532	$$\mathrm{ViewNetwork}_R^{(d)}=(V_R,E_R,\rho_d,H_d) \tag{16.155}$$
+5533	
+5534	be a recursive Resolution-relation network. The first two entries specify vertices and shared edges. At recursive depth d the last two record distinctions on the shared relations and their ordered update History, respectively.
+5535	
+5536	Each shared relation carries distinguishability data and ordered update History.
+5537	
+5538	
+5539	
+5540	<!-- ATLAS-BEGIN AERA-V16-0217 -->
+5541	<figure class="atlas-figure" id="figure-16-163" data-atlas-id="AERA-V16-0217">
+5542	<img src="../assets/derived/2416ebb14bae35b4f458f25ff642d6a652f79a6942a0369dd7f942053d041df8.svg" style="width:100%" alt="Resolution network" />
+5543	<figcaption><strong>Figure 16.163. Resolution network.</strong> The left carrier has more addressed states than the two coarse classes on the right. The quotient q<sub>R</sub> illustrates how a resolution identifies certain representatives without implying that the readout recreates lost distinctions. <span class="figure-conditions">Conditions: A finite equivalence relation is declared for the example; The particular coordinates and multiplicities are illustrative.</span> <span class="figure-status">Source-scoped semantic/typed diagram.</span> <a class="figure-section" href="#section-16-671">§16.671</a></figcaption>
+5544	</figure>
+5545	<!-- ATLAS-END AERA-V16-0217 -->
+5546	
+5547	### 16.672 Theorem 48.1 --- Resolution can expose without causing {#section-16-672}
+5548	
+5549	A richer Resolution network can distinguish candidate states that collapse under a coarser readout.
+5550	
+5551	But distinguishability does not imply selection.
+5552	
+5553	$$\boxed{\text{Resolution exposes structure; it does not silently cause the event.}} \tag{16.156}$$
+
+SOURCE  framework/aera/r19/edition/chapters/0017-C02.md
+59	## 17.3 Composition and a history-sensitive counterexample {#section-17-3}
+60	
+61	For
+62	
+63	$$\widetilde x\xrightarrow f\widetilde y\xrightarrow g\widetilde z, \tag{17.5}$$
+64	
+65	the composite $g\circ f$ is licensed only if the output conditions of $f$ satisfy the input conditions of $g$. Its witness must contain the stage witnesses and the required compatibility information. Equal intermediate carriers need not be interchangeable if the domain of the next map depends on retained history.
+66	
+67	To see the obstruction, let $P,Q:u\leadsto v$ be witnessed paths with the same endpoint carrier and different intermediate events. Let the domain of a later operation $g$ require precisely the presence, at this carrier, of an event retained by $P$ but not by $Q$. The endpoint readout is equal, but admissibility of $g$ differs. The same example applies to lineage, chronology, causal history and recovery whenever the stated contract retains the differing event. It asserts no such dependence when the contract proves the histories interchangeable.
+68	
+69	
+70	
+71	<!-- ATLAS-BEGIN AERA-V17-0003 -->
+72	<figure class="atlas-figure" id="figure-17-3" data-atlas-id="AERA-V17-0003">
+73	<img src="../assets/derived/cbb5a9c42e4436428d170b136f31d4fe43378a5812db426203d494cfdbcff8a1.svg" style="width:100%" alt="Composition and a history-sensitive counterexample" />
+74	<figcaption><strong>Figure 17.3. Composition and a history-sensitive counterexample.</strong> Two witnessed paths share a terminal carrier but have distinct intermediate events. The later map may be admitted after one history and undefined after the other. <span class="figure-conditions">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class="figure-status">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class="figure-section" href="#section-17-3">§17.3</a></figcaption>
+75	</figure>
+76	<!-- ATLAS-END AERA-V17-0003 -->
+77	
+78	## 17.4 The no-erasure theorem {#section-17-4}
+79	
+80	Let $q:X\to Q$ identify two occurrences $x_1,x_2$ that belong to different required identity classes. There is no function $r:Q\to X$ satisfying $r(q(x_i))=x_i$ for both $i=1,2$.
+81	
+82	**Proof.** Since $q(x_1)=q(x_2)$, a function $r$ has one value on their common image. It cannot simultaneously return two distinct required antecedents. ∎
+83	
+84	The result is relative to the required identity relation. It does not forbid recovery of a coarser invariant, nor recovery with additional independent evidence. It forbids manufacturing an erased distinction from the common image alone.
+111	Preservation of a question under a partial map requires the declared invariant relation between every admitted source and image. A witness is required when preservation is not definitional. Preservation composes only when the intermediate witness contracts are compatible. The premise structure must distinguish definitions, derived premises, imported assumptions, computational witnesses and contextual authority; omitting a required premise does not remove the dependence.
+112	
+113	For a fixed set of questions there is an exact set-theoretic sufficiency construction. Let $X$ be the declared decorated carrier and let $d_j:X\rightharpoonup Y_j$ be the specified questions. Adjoin a distinct symbol $\bot_j$ for undefinedness and extend each question to $\widehat d_j:X\to Y_j\sqcup\{\bot_j\}$; this symbol is not a negative verdict. Define
+114	
+115	
+116	$$
+117	x\sim_J x'\quad\Longleftrightarrow\quad
+118	\widehat d_j(x)=\widehat d_j(x')\quad\text{for all }j\in J. \tag{17.6a}
+119	$$
+120	
+121	
+122	Equality of the answer families proves reflexivity, symmetry and transitivity. Each question descends uniquely to $X/{\sim_J}$, so the quotient answers every listed question and every deterministic function of the answer family. An additional question descends exactly when its answer, including definedness, is constant on each quotient class. If another statistic $t:X\to Z$ is sufficient, write $\widehat d_j=f_j\circ t$. Equal $t$-values then imply equal answers for every $j$, and hence equal $\sim_J$-classes. Thus
+123	
+124	
+125	$$
+126	\bar q:t(X)\to X/{\sim_J},\qquad \bar q(t(x))=[x]_J \tag{17.6b}
+127	$$
+128	
+129	
+130	is well-defined and unique, with $q=\bar q\circ t$. This proves that the answer quotient is the coarsest sufficient statistic in the ordering by deterministic factorization. It does not provide a smallest bit encoding, an effective algorithm, or a guarantee of sufficiency for arbitrary questions outside $J$. If future admissibility is relevant, its verdicts and definedness must be among the questions; source provenance or witnesses not determined by these answers must likewise be retained as additional required questions. Infinite or undecidable question families can yield a mathematically defined quotient without a computable representation.
+131	
+198	The notation alone does not choose a physical generator. A typed update family is nevertheless supplied by the Bandwidth path algebra. In a declared organizational domain, let $a:X\to Y$ be an admitted available generator and let $\mathrm{DerivHist}$ be a retained History ending at $X$. The event-indexed update is
+199	
+200	$$\mathrm{EventAppend}_a(X,\mathrm{DerivHist})=(Y,\mathrm{DerivHist}\cdot a). \tag{17.9a}$$
+201	
+202	Its domain consists precisely of the decorated states whose terminal object matches the source of $a$ and for which that event is currently admitted. For $b:Y\to Z$ admitted after the first update,
+203	
+204	$$(\mathrm{EventAppend}_b\circ\mathrm{EventAppend}_a)(X,\mathrm{DerivHist})
+205	  =(Z,(\mathrm{DerivHist}\cdot a)\cdot b)
+206	  =(Z,\mathrm{DerivHist}\cdot(a,b)). \tag{17.9b}$$
+207	
+208	The equality is associativity of the retained ordered word. It does not replace the two-event History $(a,b)$ by the single event represented by the endpoint composite $b\circ a$: the source explicitly retains words even when their endpoint operators agree. Identity events are typed self-transitions; whether an idle step is recorded remains part of the declared event record, not a reason to erase a witnessed event.
+209	
+210	This construction works for the source-defined family of admitted generators, including a declared History-dependent assignment $\operatorname{HistPresGen}(X,\mathrm{DerivHist})$. It defines the update and append operation for each admitted event. It does not choose which event occurs, determine the environment's generator assignment, or assert a universal single-valued $\mathcal G_D$. A selected rule must retain the event as well as its target to implement the ordered append in the family $\{\mathrm{EventAppend}_a\}$.
+211	
+212	
+419	## 17.19 Recursion inside a closure domain {#section-17-19}
+420	
+421	Closure bounds the admitted domain while recursion can change internal availability:
+422	
+423	$$(X_n,\mathrm{HistKeep}_n)\xrightarrow{E_n}(X_{n+1},\mathrm{HistKeep}_{n+1}). \tag{17.23}$$
+424	
+425	The next continuation must be generated from the new decorated occurrence, not retroactively selected from the old one.
+426	
+427	Closure does not imply eternity. Eternity/indefinite continuation requires additional earned conditions such as nonterminal reachable states or another adequate continuation theorem.
+474	## 17.22 History encoded in state {#section-17-22}
+475	
+476	Standing question:
+477	
+478	$$\boxed{\text{What portion of History has become state?}} \tag{17.26}$$
+479	
+480	For the event maps (17.9a) there is an exact answer for deterministic continuation on a declared set of decorated states. Fix the event alphabet and the observations to retain. Require each event to give a partial function on this set. For every finite event word, including the empty word, ask whether the word is executable and, when it is, record the specified answers at the reached state. Distinguish a failed execution from a successful execution with an undefined answer. Apply (17.6a) to this entire family of questions. Two states in the same class enable the same single events. After any common enabled event their successors are again equivalent, since a question about a subsequent word is answered by prefixing that event to the word. Thus each event gives a well-defined partial update on the classes. Conversely, any state description determining the observations, event availability and updated description for each enabled event determines all these answers by induction on word length. By (17.6b) the quotient is therefore the coarsest such deterministic description. A present carrier suffices for predicting these answers exactly when every pair with that carrier agrees on them. This result neither selects an event nor identifies the physical readout.
+
+SOURCE  framework/aera/r19/edition/chapters/0027-C12.md
+484	### 27.57 D44 --- History Transport {#section-27-57}
+485	
+486	HistWitMap(HistPath) denotes the supplied transport of Identity-Witness data along an admitted History path, from its initial witness fiber to its terminal fiber. Its domain consists of the inputs on which every successive step is defined.
+487	
+488	The later witness-transport construction gives a precise conditional result. Let $h=h_n\circ\cdots\circ h_1$ be an admitted finite History, with each $T_{\mathrm{Id}}(h_i)$ acting on its declared witness fiber. Require compatible intermediate fibers, $T_{\mathrm{Id}}(h_2\circ h_1)=T_{\mathrm{Id}}(h_2)\circ T_{\mathrm{Id}}(h_1)$, and closure of the identity-preserving witness class under these compositions. Induction on $n$ gives
+489	
+490	
+491	$$
+492	T_{\mathrm{Id}}(h)=T_{\mathrm{Id}}(h_n)\circ\cdots\circ T_{\mathrm{Id}}(h_1). \tag{27.57aa}
+493	$$
+494	
+495	
+496	The base case is one segment; adjoining the last segment uses the composition contract once, and witness closure preserves the identity predicate. This establishes global identity preservation from certified segments. It does not supply the maps for an uninstantiated history or identify every historical transport symbol with this candidate. The conclusion applies to the compatible segment maps supplied here. Transport on classes also requires that equivalent initial representatives give equivalent terminal data, with the same definedness.
+
+SOURCE  framework/aera/r19/edition/chapters/0030-C15.md
+76	## 30.7 Identity Witness and Transport {#section-30-7}
+77	
+78	### 30.8 Identity Witness {#section-30-8}
+79	
+80	A valid Identity Witness
+81	
+82	$$\mathrm{PathEvidence}_{\mathrm{Id}}(x,y;h) \tag{30.6}$$
+83	
+84	is recoverable data certifying that the endpoint realizations connected by History `h` belong to the same declared Identity class under the selected invariant contract.
+85	
+86	This is intentionally stronger than:
+87	
+88	same name,
+89	
+90	same coordinates,
+91	
+92	same rendered appearance.
+93	
+94	### 30.9 Witness transport {#section-30-9}
+95	
+96	The transport $\mathrm{HistWitMap}_{\mathrm{Id}}$ carries identity-witness data along the specified history.
+97	
+98	Let
+99	
+100	$$\mathrm{HistWitMap}_{\mathrm{Id}}(h) \tag{30.7}$$
+101	
+102	be the transport/action of History on Identity-Witness data.
+103	
+104	For composable histories require
+105	
+106	$$\mathrm{HistWitMap}_{\mathrm{Id}}(h_{2} \circ h_{1}) = \mathrm{HistWitMap}_{\mathrm{Id}}(h_{2}) \circ \mathrm{HistWitMap}_{\mathrm{Id}}(h_{1}) \tag{30.8}$$
+107	
+108	on the declared admissible sector.
+109	
+110	
+111	
+112	<!-- ATLAS-BEGIN AERA-V30-0007 -->
+113	<figure class="atlas-figure" id="figure-30-3" data-atlas-id="AERA-V30-0007">
+114	<img src="../assets/derived/dab195067908906f9569e7ddd52bce1c570ba78a96bbb619a57319f4cf87e391.svg" style="width:100%" alt="Witness transport" />
+115	<figcaption><strong>Figure 30.3. Witness transport.</strong> Four displayed states form an oriented closed cycle. Return to the initial state or identity class does not erase the intervening event history and does not establish equality with an unshown alternative history. <span class="figure-conditions">Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Universality, invertibility, faithfulness, loop triviality and physical realization require their separate source conditions.</span> <span class="figure-status">Source-scoped.</span> <a class="figure-section" href="#section-30-9">§30.9</a></figcaption>
+116	</figure>
+117	<!-- ATLAS-END AERA-V30-0007 -->
+118	
+119	### 30.10 Witness-chain theorem {#section-30-10}
+120	
+121	Let
+122	
+123	$$h = h_{n} \circ \cdots  \circ h_{1}. \tag{30.9}$$
+124	
+125	Suppose each segment carries a valid Identity Witness joining its own two endpoint realizations under (30.6). Moving a certificate about the initial state to a certificate about the final state alone does not certify equality between them. Require matched intermediate fibers and closure of the identity-preserving witness class under composition. By (30.8), the composite
+126	
+127	$$\mathrm{HistWitMap}_{\mathrm{Id}}(h)=\mathrm{HistWitMap}_{\mathrm{Id}}(h_n)\circ\cdots\circ\mathrm{HistWitMap}_{\mathrm{Id}}(h_1) \tag{30.10}$$
+128	
+129	is itself identity-preserving.
+130	
+131	The composition law applies successively to the finite chain. Closure preserves the identity certificate at each step. This is the construction of (27.57aa) when the same transport is supplied.
+180	### 30.14 Endpoint recovery {#section-30-14}
+181	
+182	For History
+183	
+184	$$h:x_{0} \to  x_{n}, \tag{30.13}$$
+185	
+186	endpoint recovery holds when the selected Identity invariants at $x_n$ admit a valid witness back to $x_0$.
+187	
+188	Write
+189	
+190	$$\mathrm{IdRecover}_{\mathrm{Id}}(h)=1. \tag{30.14}$$
+191	
+192	This permits intermediate reorganization. For the implication (30.16) below, require that the terminal prefix witness can be used in reverse as a certificate, as when the same record verifies equality of marks in either order. This does not require reversing the executed path. With directional certificates, a certificate from the start to the end alone need not supply one back.
+193	
+194	### 30.15 Strong History persistence {#section-30-15}
+195	
+196	Define
+197	
+198	$$\mathrm{IdPers}_{\mathrm{Id}}(h)=1 \tag{30.15}$$
+199	
+200	iff every prefix $h|k$ carries a valid Identity Witness from $x_0$ to $x_k$.
+201	
+202	Thus:
+203	
+204	$$\mathrm{IdPers}_{\mathrm{Id}}(h)=1 \Rightarrow  \mathrm{IdRecover}_{\mathrm{Id}}(h)=1, \tag{30.16}$$
+205	
+206	since the full path is one prefix and the stated certificate reversal applies. The converse can fail even for symmetric certificates. Starting at mark zero in §34.1741, two successive flips recover zero while the first prefix has mark one.
+728	### 30.45 Fixed ordering address {#section-30-45}
+729	
+730	For each admitted boundary representative b, specify its persistent History class as in (10.28). Restrict the slice below to representatives for which both the ordering label and the readout exist. Where that choice is left open, the label and readout must agree for every allowed choice. At Resolution R let the starred o be the requested label. Define the corresponding slice by
+731	
+732	$$\mathrm{HistSlice}_{R,o_*}=\{b\in\mathrm{PersBoundary}:\mathrm{HistLabel}_R([h_b])=o_*\}. \tag{30.43}$$
+733	
+734	### 30.46 Resolution Domain {#section-30-46}
+735	
+736	Define
+737	
+738	$$\mathrm{HistView}_R(o_*)=\{\mathrm{HistRead}_R([h_b]):b\in\mathrm{HistSlice}_{R,o_*}\}. \tag{30.44}$$
+739	
+740	HistRead acts on each History class. HistView collects the resulting values at this ordering address. Repeated values occur only once in the image.
+
+SOURCE  framework/aera/r19/edition/chapters/0031-C16.md
+492	### 31.42 Nonexistence and multiplicity {#section-31-42}
+493	
+494	Define disposition:
+495	
+496	$$\begin{gathered}
+497	\mathrm{NO}_{\mathrm{LIFT}}\\[0.3em]
+498	\mathrm{UNIQUE}_{\mathrm{LIFT}}\\[0.3em]
+499	\mathrm{MULTIPLE}_{\mathrm{LIFTS}}\\[0.3em]
+500	\mathrm{TYPE}_{\mathrm{MISMATCH}}\\[0.3em]
+501	\mathrm{ADMISSIBILITY}_{\mathrm{FAILURE}}\\[0.3em]
+502	\mathrm{COMPOSITION}_{\mathrm{FAILURE}}\\[0.3em]
+503	\mathrm{UNRESOLVED}.
+504	\end{gathered} \tag{31.32}$$
+505	
+506	`MULTIPLE_LIFTS` means branching survives; it is not automatically curvature.
+507	
+508	### 31.43 Connection is extra structure {#section-31-43}
+509	
+510	The source explicitly warns that a connection is additional structure unless native rules make the lift selection canonical. This book preserves that warning. A convenient formula is never a license to fabricate a connection instance.
+525	## 31.45 Parallel Transport {#section-31-45}
+526	
+527	### 31.46 Path transport {#section-31-46}
+528	
+529	For a composable path
+530	
+531	$$\gamma =f_{n} \circ \cdots  \circ f_{1}, \tag{31.33}$$
+532	
+533	from U to V, index the states x by the number of completed lifts, starting at zero. Select each lift $\mathrm{LiftArrow}_{f_i,x_{i-1}}$ at its actual source state with the controls for that step. Then
+534	
+535	$$\begin{gathered}\mathrm{LiftArrow}_{f_n,x_{n-1}}\circ\cdots\circ\mathrm{LiftArrow}_{f_1,x_0}\colon (U,x_0)\to(V,x_n),\\[0.3em]\mathrm{PickTrans}_{\gamma}^{\mathrm{Conn}}(x_0)=x_n.\end{gathered} \tag{31.34}$$
+536	
+537	Fix the selector, initial controls and rule for updating them. The first line of (31.34) gives a lifted arrow for each eligible start. The second defines a partial map on states. Its domain consists of the starts admitting all successive selections, each subsequent lift beginning at the actual target of the preceding lift with the updated controls.
+538	
+539	### 31.47 Path coherence {#section-31-47}
+540	
+541	For composable path segments $\gamma_1,\gamma_2$, compare the two evaluations only at starts where both exist and admit the stated equivalence. Pass the updated controls into the second segment. Coherence then requires
+542	
+543	$$\mathrm{PickTrans}_{\gamma _{2} \circ \gamma _{1}} \sim  \mathrm{PickTrans}_{\gamma_{2}} \circ \mathrm{PickTrans}_{\gamma_{1}}. \tag{31.35}$$
+544	
+545	This is composition coherence, not global flatness.
+556	### 31.48 Transported components {#section-31-48}
+557	
+558	A full transport event may carry several distinct records:
+559	
+560	state transport
+561	
+562	chirality transport
+563	
+564	Identity-Witness transport
+565	
+566	History append
+567	
+568	provenance append
+569	
+570	holonomy update.
+571	
+572	They must not be conflated.
+573	
+574	### 31.49 History update {#section-31-49}
+575	
+576	Unified Transduction Object law UTO-L3 requires successful transport to append the path to History and update relevant holonomy records. Readout closure therefore does not erase path provenance.
+1393	## 31.112 Rainbow Road as Transport Fabric {#section-31-112}
+1394	
+1395	### 31.113 Routing interpretation {#section-31-113}
+1396	
+1397	Current typed language:
+1398	
+1399	$$\begin{gathered}
+1400	\mathrm{Portal} =\text{one transaction}\\[0.3em]
+1401	\mathrm{Corridor} =\text{admissible route}\\[0.3em]
+1402	\mathrm{Rainbow}\ \mathrm{Bus} =\text{available routed transport fabric}\\[0.3em]
+1403	\mathrm{Rainbow}\ \mathrm{Road} =\text{persistent composed navigable route/history.}
+1404	\end{gathered} \tag{31.75}$$
+1405	
+1406	### 31.114 Route family {#section-31-114}
+1407	
+1408	For condition $\theta$, define surviving connected routes
+1409	
+1410	$$\Gamma _{\theta }(x). \tag{31.76}$$
+1411	
+1412	Persistent route family, counting routes that survive in at least one of the stated contexts:
+1413	
+1414	$$F_{\mathrm{route}}(x)=\cup _{\theta } \Gamma _{\theta }(x). \tag{31.77}$$
+1415	
+1416	Same-readout states may have different $F_{\mathrm{route}}$.
+1417	
+1418	### 31.115 Same-endpoint path words {#section-31-115}
+1419	
+1420	The Bandwidth Algebra permits route words in the typed operator algebra. Two path words can have the same source/target while preserving different History.
+1421	
+1422	This is the natural setting for holonomy comparison.
+
+SOURCE  framework/aera/r19/edition/chapters/0032-C17.md
+1261	### 32.82 Identity-preserving corridor condition {#section-32-82}
+1262	
+1263	At each endpoint, $\mathrm{IdEvidence}_{\mathrm{Id}}$ supplies the Identity Witness data used to compare the transported and receiving states.
+1264	
+1265	For the path in (32.88) represented in History, suppose HistWitMap from (31.51) carries source witnesses to receiving witnesses. Require that extracting a witness after transporting a state gives the same witness class as transporting its extracted witness. Compare the result with the witness of the independently specified receiving state.
+1266	
+1267	$$\mathrm{HistWitMap}(\gamma)(\mathrm{IdEvidence}_{\mathrm{Id}}(\alpha )) \sim _{\mathrm{Id}} \mathrm{IdEvidence}_{\mathrm{Id}}(\beta ). \tag{32.93}$$
+1268	
+1269	Test preservation along the path separately. For each protected invariant $J$, the condition is
+1270	
+1271	$$J(P_{\gamma }^{\chi } \chi _{\alpha }) = J(\chi _{\alpha }) \tag{32.94}$$
+1272	
+1273	when both values are defined in a common range.
+1274	
+1275	Preservation in (32.94) alone does not establish (32.93). For an equivalent test of endpoint agreement, evaluate the invariants at the receiving endpoint on both the transported state and the specified receiving state. This works when the invariants depend only on the witness class and together distinguish all admitted classes.
+
+SOURCE  framework/aera/r19/edition/chapters/0033-AtlasBecoming.md
+316	### 33.19 Two-level archive model {#section-33-19}
+317	
+318	Define a *certificate archive* as data $A=(G,L,Q)$:
+319	
+320	- G is the directed multigraph of event occurrences, as in the section "certified paths and their evaluation".
+321	- L assigns each edge e of G a triple $(f_e,p_e,r_e)$ consisting of an admissible C-morphism, a checked proof term $p_e:\operatorname{IsoCert}_F(f_e)$, and a provenance reference $r_e$. Distinct events may refer to the same $f_e$ and/or $p_e$.
+322	- Q is an append-only collection of proof derivation nodes and provenance assertions, with unique stable identifiers and explicit parent references. Provenance assertions are evidence records, not automatically verified mathematical claims.
+323	
+324	For a path $\gamma=(e_1,\ldots,e_n)$, define its *evaluated morphism* $E(\gamma )=f_{e_n}\circ \ldots \circ f_{e_1}$ and its *derived certificate* $P(\gamma )=\operatorname{CertCompose}(p_{e_n},\ldots \operatorname{CertCompose}(p_{e_2},p_{e_1})\ldots )$, with a documented parenthesization. For the empty path use the identity arrow and identity certificate. Different parenthesizations may yield different proof trees but the same conclusion. The raw event sequence $\gamma$, the derived proof $P(\gamma)$, and its provenance DAG are all stored separately.
+325	
+326	**Retention proposition.** For fixed G, distinct paths in $\operatorname{Path}(G)$ remain distinct in the archive, even if $E(\gamma)=E(\eta)$ and their proof conclusions coincide.
+327	
+328	**Reason.** Morphisms of the free category are literal finite edge sequences; the archive retains those sequences with their starting vertex, including the base of an empty path, and does not quotient them by evaluation. This is a property of the representation, not an information-theoretic guarantee against corrupt or incomplete external records.
+343	### 33.21 Boundary conditions and failure modes {#section-33-21}
+344	
+345	1.  A purported certificate with unchecked inverse equations must be labeled *claimed*, not *verified*.
+346	2.  A complete proof tree may still lack trustworthy provenance; proof validity and origin authenticity are separate questions.
+347	3.  A provenance record can document a false claim without making the claim true.
+348	4.  Distinct syntactic proofs may be mathematically equivalent under a chosen proof equivalence; the Atlas will not infer that equivalence automatically.
+349	5.  A composite proof alone need not determine the event sequence. Two occurrences can refer to the same checked proof term. Retain the ordered event record independently.
+350	6.  The current calculus addresses invertibility of $F(f)$, not partial preservation, stochastic transitions, or empirical uncertainty.
+646	<!-- ATLAS-END AERA-V33-0028 -->
+647	
+648	### 33.45 Relation to the linear recoverability theorem {#section-33-45}
+649	
+650	The section "state recovery and missing information" studies a *linear state channel* $A:V\to W$ with linear side record $S:V\to R$. Its condition $\operatorname{ker}(A)\cap \operatorname{ker}(S)=\{0\}$ means the joint linear map $(A,S)$ is injective, yielding exact state reconstruction. the section "exact recovery of histories" replaces the vector-space domain by the set of histories $\mathrm{AdmitHist}$, and permits recovery modulo $\sim$. There is no general kernel on arbitrary path sets. The common principle is that joint evidence must distinguish every pair of inequivalent targets; the linear kernel test is a special case when the target equivalence is equality and the joint map is linear.
+651	
+652	### 33.46 Provenance capacity and composition cautions {#section-33-46}
+653	
+654	For finite $\mathrm{AdmitHist}$, if there are $m$ equivalence classes that cannot already be distinguished by $O$, side records must distinguish the inequivalent histories within each observation fiber. In particular, if an observation fiber contains $k$ pairwise inequivalent histories, the record alphabet must offer at least $k$ distinct values on that fiber. This is a counting lower bound; it does not imply optimal coding or computational feasibility. For countably or uncountably infinite sets, cardinality and regularity constraints must be treated separately.
+655	
+656	A certificate proving that a composite map preserves an invariant is not automatically a certificate of the exact path that occurred. Likewise, concatenating two locally sufficient records does not automatically yield a globally sufficient record if boundaries, ordering, edge identities, or the equivalence relation are omitted. One must specify a compositional encoding and prove that the resulting $J$ satisfies Proposition A11A.
+657	
+696	### 33.50 Typed path records {#section-33-50}
+697	
+698	Let $G=(V,E,s,t)$ be a directed multigraph, with source and target maps $s,t:E\to V$. A path $\gamma$ of length $n$ consists of a start vertex $v_{0}$ and an ordered word $(e_{1},\ldots ,e_{n})$ with $s(e_{1})=v_{0}$ and $t(e_{i})=s(e_{i+1})$. The empty path $\operatorname{id}_v$ is allowed at each vertex $v$. Parallel edges are distinct members of $E$, even if they share endpoints or evaluate to the same underlying transformation.
+699	
+700	The length $n$ counts edges. The first-edge condition applies only for $n>0$, and consecutive edges must match for $1\le i<n$. For $n=0$ the record retains the starting vertex with no edge tokens.
+701	
+702	Assume an injective edge-token map $\tau :E\to \Sigma$ into an alphabet $\Sigma$. Define the **typed history record**
+703	
+704	$$R(\gamma )=(v_{0}; \tau (e_{1}),\ldots ,\tau (e_{n})). \tag{33.21}$$
+705	
+706	The record is valid only if the decoded edges form a path beginning at $v_{0}$. Its target is obtained by following the edges; alternatively it can be included as a checked redundant field. Tokens must be unambiguously delimited; concatenating arbitrary byte strings without framing is not sufficient. Empty paths at different vertices are distinguished by $v_{0}$.
+707	
+708	For paths $\gamma :v\to w$ and $\eta :w\to z$, use chronological concatenation $\gamma \cdot \eta$ (first $\gamma$, then $\eta$). Then
+709	
+710	$R(\gamma \cdot \eta )=(v; \operatorname{word}(R(\gamma )) \mathbin{\Vert} \operatorname{word}(R(\eta )))$,
+711	
+712	provided the computed target of $\gamma$ equals the recorded start of $\eta$. This is a *partial*, typed composition; it is undefined when endpoints mismatch. In category notation, $\eta \circ \gamma =\gamma \cdot \eta$.
+713	
+714	
+715	
+716	<!-- ATLAS-BEGIN AERA-V33-0032 -->
+717	<figure class="atlas-figure" id="figure-33-26" data-atlas-id="AERA-V33-0032">
+718	<img src="../assets/derived/8b1619423ed3db60284a29e3b260bdc5aaf254818674f352bd5382192da88da4.svg" style="width:100%" alt="Typed path records" />
+719	<figcaption><strong>Figure 33.26. Typed path records.</strong> The free category retains typed, ordered edge sequences with empty identity paths. All schematic arrows or coordinates must be read with the chapter’s stated map types and domains. <span class="figure-conditions">Conditions: The free category retains typed, ordered edge sequences with empty identity paths; Diagrammatic coordinates and colors are schematic unless an exact finite instance is declared.</span> <span class="figure-status">Source-scoped diagram.</span> <a class="figure-section" href="#section-33-50">§33.50</a></figcaption>
+720	</figure>
+721	<!-- ATLAS-END AERA-V33-0032 -->
+722	
+723	### 33.51 Proposition A12A --- Lossless compositional encoding {#section-33-51}
+724	
+725	**Statement.** With injective edge tokens, explicit framing, and the initial vertex, $R$ is injective on the set of all finite paths of $G$. It preserves typed concatenation and empty paths, and therefore defines a faithful representation of the free path category into a category of typed token words.
+726	
+727	**Proof.** Suppose $R(\gamma )=R(\eta )$. Equality of the first field gives the same initial vertex. Equality of the framed token sequences gives equal lengths and equal tokens position by position. Injectivity of $\tau$ gives the same edges at every position. Therefore $\gamma =\eta$. For composable paths, concatenating the edge lists yields exactly the edge list of their composite, with a matching intermediate vertex, so the stated composition identity holds. The empty word at $v$ represents $\operatorname{id}_v$ and is a two-sided identity for typed concatenation. Word concatenation is associative; hence the representation respects the free-category laws. QED.
+728	
+729	**Classification.** Standard fact about free categories and lossless sequence encoding, applied here as an Atlas design baseline; not claimed as a new mathematical discovery.
+740	### 33.52 Proposition A12B --- Recoverability after quotienting histories {#section-33-52}
+741	
+742	Let $\sim$ be an equivalence relation on paths. A record $J$ permits exact recovery *up to* $\sim$ if and only if $J(\gamma )=J(\eta )$ implies $\gamma \sim \eta$ (Proposition A11A). If $\sim$ relates only paths with the same source and target and is compatible with composition of composable paths, it is a **category congruence** and supports a quotient category. Without this compatibility, identifying paths may make composition ill-defined.
+743	
+744	For example, quotienting by the same **composite transformation** is a congruence when the evaluation is a functor and paths are compared only with the same source and target: equality of evaluations is preserved under composition. This quotient intentionally forgets distinct histories, so it cannot replace the raw path archive.
+745	
+746	
+747	
+748	<!-- ATLAS-BEGIN AERA-V33-0034 -->
+749	<figure class="atlas-figure" id="figure-33-28" data-atlas-id="AERA-V33-0034">
+750	<img src="../assets/derived/ad5e893b932421478a2bc54d28b0877d81802f73857dd9f35d90f1ca87b7af46.svg" style="width:100%" alt="Proposition A12B — Recoverability after quotienting histories" />
+751	<figcaption><strong>Figure 33.28. Proposition A12B — Recoverability after quotienting histories.</strong> Here the five records illustrate paths grouped into history classes. To compose classes at fixed objects, compare only parallel paths and require the comparison to respect concatenation. All schematic arrows or coordinates must be read with the chapter’s stated map types and domains. <span class="figure-conditions">Conditions: A certificate congruence identifies only those proof terms whose equality is declared or verified; Diagrammatic coordinates and colors are schematic unless an exact finite instance is declared.</span> <span class="figure-status">Source-scoped diagram.</span> <a class="figure-section" href="#section-33-52">§33.52</a></figcaption>
+752	</figure>
+753	<!-- ATLAS-END AERA-V33-0034 -->
+754	
+755	### 33.53 Counterexamples and failure conditions {#section-33-53}
+756	
+757	**Unordered event bag.** Take one vertex $v$ with two distinct self-loops $a,b$. Paths $ab$ and $ba$ are different, but their multisets of edge labels are identical. A bag-of-events record is not injective on paths.
+758	
+759	**Endpoint-only record.** With the same graph, $a$, $b$, $ab$, and $ba$ all start and end at $v$. Endpoint observations do not recover the path.
+760	
+761	**Ambiguous serialization.** With four loop identifiers encoded respectively by the digit strings 1, 23, 12 and 3, the two segmentations without stored separators $1|23$ and $12|3$ may both become $123$. Unique edge identities alone do not guarantee a uniquely decodable byte representation.
+762	
+763	**Unverified boundary.** Records of $\gamma :v\to w$ and $\eta :u\to z$ cannot be concatenated into an admissible history unless $w=u$; silently dropping this check fabricates paths.
+764	
+765	**False provenance.** Injective encoding proves recoverability *of the encoded claim*, not that the claimed events actually occurred. Authenticity, trustworthy timestamps, and certificate validation remain separate obligations.
+783	
+784	- the section "certified paths and their evaluation": The free path category retains distinct paths even if evaluation into $W_F$ identifies their composites.
+785	- the developments from "derivation trees and certificate composition" to "proof congruence without erasing histories": Proof certificates and proof equivalences are not replaced by edge identifiers; edges may reference separately preserved proof objects.
+786	- the section "state recovery and missing information": Linear recoverability concerns injectivity of $(A,S)$ on *states*; this construction concerns injectivity of a path record on *histories*.
+787	- the section "exact recovery of histories": Proposition A11A supplies the general decoder criterion; Proposition A12A gives one concrete construction satisfying it for exact paths.
+788	- Vera Books 01, 06, and 09: provenance, dependency, and continuity-recovery themes are relevant source context, but no theorem is attributed to them here without a corresponding source-level proof audit.
+789	- Rainbow Road: corridor/portal distinctions are possible comparative material, not assumed to instantiate the graph $G$ or its proof obligations.
+840	### 33.59 Trace theory and an important restriction {#section-33-59}
+841	
+842	For an alphabet $\Sigma$ of operation labels and a symmetric, irreflexive independence relation $I\subseteq\Sigma\times\Sigma$, the associated trace congruence on words is generated by $ab\sim ba$ whenever $(a,b)\in I$. Its quotient is a partially commutative (trace) monoid. This formalism can model reorderings when the declared independence is sound. But **poset incomparability by itself does not certify that operation labels commute semantically**. Two incomparable events might write the same mutable state, or the causal record may be incomplete. Hence the Atlas must store separate evidence of independence/commutation before identifying executable transformations by trace equivalence. The adjacent-swap theorem concerns abstract poset linear extensions and does not assert semantic confluence.
+843	
+844	Counterexample: two operations on an integer state, $a(x)=x+1$ and $b(x)=2x$, are incomparable in a poset with no edge. Yet $b(a(0))=2$ whereas $a(b(0))=1$. The serializations ab and ba share the same empty causal constraints but have different effects. The model must not equate their output behavior without additional assumptions.
+845	
+846	### 33.60 A lossless causal record {#section-33-60}
+847	
+848	Define a causal record C(EventOrder) consisting of (1) the finite set of unique event IDs, (2) a stable per-event label or payload reference, and (3) the directed covering relation (Hasse edges) of the finite poset. The reflexive transitive closure of the covering relation uniquely recovers $\le$. Thus, given unique IDs and an unambiguous encoding, C is injective on **ID-preserving labeled finite posets**.
+849	
+850	**Proposition A13B.** Two such causal records with the same event IDs, matching event labels/payload references, and the same covering edges encode the same labeled poset. **Proof:** their reflexive transitive closures agree; with identical vertex sets and labels, the reconstructed structures agree. QED.
+851	
+852	**Qualification:** For posets considered only up to relabeling/isomorphism, a canonical encoding or isomorphism test is additionally required. A causal record need not preserve the actual observed ingestion/serialization order unless that order is stored separately. Hashes alone do not prove event authenticity or causal truth.
+863	### 33.61 Merge criterion for compatible causal constraints {#section-33-61}
+864	
+865	Let $\mathrm{EventOrder}_A=(E_A,\le_A)$ and $\mathrm{EventOrder}_B=(E_B,\le_B)$ be finite posets with event identifiers in a common namespace. For shared IDs, require matching identity/payload semantics; otherwise the records have an identity conflict and must not be merged as though the occurrences were the same. Let $E=E_A\cup E_B$. Form a directed graph D on E whose edges are exactly the union of the two strict precedence relations. Equivalently, use the union of their covering edges. Define the proposed merged order as the reflexive transitive closure of D.
+866	
+867	**Proposition A13C --- Merge admissibility.** Assuming shared event IDs refer to the same occurrences with compatible metadata, the proposed closure is a partial order if and only if D has no directed cycle. **Proof:** The closure is reflexive and transitive by construction. If D has a directed cycle through distinct vertices, the closure contains $x\le y$ and $y\le x$ for some $x\ne y$, violating antisymmetry. Conversely, if the closure violates antisymmetry, there exist paths $x\to\cdots\to y$ and $y\to\cdots\to x$ with $x\ne y$, yielding a directed cycle in D. QED.
+868	
+869	**Example (conflict):** $\mathrm{EventOrder}_A$ requires $a<b$; $\mathrm{EventOrder}_B$ requires $b<a$ for distinct a,b. The union is cyclic, so no partial-order merge respecting both constraints exists. **Example (compatible):** $\mathrm{EventOrder}_A$ requires $a<b$; $\mathrm{EventOrder}_B$ requires $a<c$. Their merge requires $a<b$ and $a<c$ but leaves b,c incomparable.
+870	
+871	**Limits:** Acyclicity is only structural compatibility, not proof that the union is historically accurate. Additional checks are needed for source authentication, contradictory event contents, time intervals, missing events, and domain-specific feasibility. A merge can be a valid poset yet contain causal edges not justified by evidence.
+882	### 33.62 Relation to Atlas identity and witnesses {#section-33-62}
+883	
+884	Structural equivalence of final states, equality of evaluated transformations, equality of event occurrence sets, equivalence of causal posets, and equality of raw provenance logs are five distinct relations. None should be silently substituted for another. The Atlas may retain a specific recorded serialization L, a poset EventOrder, a transformation evaluation E(L) when defined, and supporting witnesses separately. If transformations are not semantically independent, the evaluation can depend on the selected linear extension; one must not define an unambiguous evaluation E(EventOrder) without demonstrating invariance across all permitted extensions or choosing a specific execution.
+885	
+886	A causal witness should state the edge or dependency it supports and reference its evidence. The existence of a directed path in a recorded dependency graph is evidence of a *modeled* causal relation, not a standalone proof of real-world causation. This is a continuation of the developments from "preservation evidence" to "proof congruence without erasing histories"'s separation of mathematical truth, certificates, and provenance.
+887	
+888	### 33.63 Connectivity of finite executions and causal merge {#section-33-63}
+889	
+890	The first event of a target linear extension is minimal. Any event preceding it in another extension is therefore neither below it nor above it. Any two linear extensions of a finite poset are connected by swaps of adjacent incomparable occurrences: move the first occurrence of one chosen extension leftward through the incomparable predecessors of the other, then induct on the remaining poset. If every such swap has equal typed composite maps on equal domains, evaluation is unchanged at each swap and hence independent of the linear extension. For state-indexed certificates, the same argument applies only to the connected certified-swap component at the specified incoming state; it does not turn a pointwise square into a global map equality.
+891	
+892	For compatible finite causal records, retain each source record and its inclusion in the combined event set. Take the union of the declared strict precedence edges and close it under paths of positive length. The resulting transitive relation is a strict partial order exactly when the union is acyclic. A cycle puts a diagonal pair in the closure. Conversely a diagonal pair supplies a nonempty closed walk, which contains a cycle. The inclusions retain source occurrences, payloads and origin labels in addition to the derived order. Conflicting payloads, an inconsistent identification of event IDs, or cyclic precedence must be reported rather than silently merged.
+893	
+894	These constructions answer the earlier finite path-independence and provenance-preserving merge questions. They do not reconstruct missing events uniquely, establish authenticity, or select the higher-categorical relations between different proofs of exchange. If exact recovery of each original order is required, use the retained source edges. Paths through another source can introduce new comparisons in the combined order.
+1555	### 33.121 Proposition A20B --- Provenance augmentation criterion {#section-33-121}
+1556	
+1557	**Statement.** Let $S_x:\mathrm{FullHist}_x\to R$ be any auxiliary provenance record. The pair $J_x(\gamma)=(\operatorname{nf}(x),S_x(\gamma))$ recovers exact histories if and only if $S_x$ is injective on $\mathrm{FullHist}_x$. More generally, it recovers histories up to ≈ if and only if $S_x(\gamma)=S_x(\eta)$ implies $\gamma\approx\eta$.
+1558	
+1559	**Proof.** The first component is constant on $\mathrm{FullHist}_x$, so equality of $J_x$ values is exactly equality of $S_x$ values. Apply the injectivity and quotient factorization criteria. □
+1560	
+1561	This makes provenance a mathematical requirement rather than a narrative supplement: the retained record must separate exactly those histories the Atlas promises to distinguish. Recording an ordered list of unique edge-occurrence identifiers suffices for exact finite-path recovery when the initial vertex and graph interpretation are retained (the section "compositional history records"). A hash or summary without collision guarantees does not constitute an exact proof of injectivity.
+1651	### 33.132 Distinguish identification from mathematical verification {#section-33-132}
+1652	
+1653	A *witnessed record* may be represented as $(O(h),C(h),\mathrm{ProofEntry},v)$, where $\mathrm{ProofEntry}$ is a proof or a stable proof reference and $v$ fixes the versioned definitions, mathematical context, and verifier. The decoder returns a history/class; a separate verifier checks the transformation's admissibility and the asserted preservation property. These are independent obligations.
+1654	
+1655	### 33.133 Proposition A21B --- exact identification does not imply valid certification {#section-33-133}
+1656	
+1657	Take two linear maps $\mathbb R^2\to\mathbb R^2$: $I(x,y)=(x,y)$ and $P(x,y)=(x,0)$. A one-bit code uniquely identifies either map, but cannot prove that both maps are invertible: P is not. Indeed the assertion that P is invertible is false. Thus perfect identification does not establish a preservation claim. Conversely, invertibility of the composite alone need not identify its history. Both a single identity and two successive reflections in the same line give the invertible identity on the plane. QED.
+1658	
+1659	Do not allow a successful decoder test to become a claim of proof validity. Do not allow a valid mathematical proof to become a claim of historical uniqueness.
+1671	### 33.135 Compositional records and boundary preservation {#section-33-135}
+1672	
+1673	A history is a typed finite path $\gamma=e_1\cdots e_n$. If the edge alphabet has m unique identifiers with m positive, a transparent fixed-width edge list requires $n\lceil\log_2m\rceil$ bits plus framing, initial vertex, and graph version. This is an upper bound, not generally optimal. The graph version is essential: the same ID can mean something else after a registry update.
+1674	
+1675	
+1676	
+1677	<!-- ATLAS-BEGIN AERA-V33-0073 -->
+1678	<figure class="atlas-figure" id="figure-33-62" data-atlas-id="AERA-V33-0073">
+1679	<img src="../assets/derived/72765b56d64fa5279aaf6138df7e9ad8b8f733e6ee6c33fdb51fdf29051017c1.svg" style="width:100%" alt="Compositional records and boundary preservation" />
+1680	<figcaption><strong>Figure 33.62. Compositional records and boundary preservation.</strong> Prefix-free or explicitly length-delimited typing lets composite event records be decoded. All schematic arrows or coordinates must be read with the chapter’s stated map types and domains. <span class="figure-conditions">Conditions: Prefix-free or explicitly length-delimited typing lets composite event records be decoded; Diagrammatic coordinates and colors are schematic unless an exact finite instance is declared.</span> <span class="figure-status">Source-scoped diagram.</span> <a class="figure-section" href="#section-33-135">§33.135</a></figcaption>
+1681	</figure>
+1682	<!-- ATLAS-END AERA-V33-0073 -->
+1683	
+1684	### 33.136 Proposition A21C --- lossless framed concatenation {#section-33-136}
+1685	
+1686	Assume a finite versioned graph with unique typed edge identifiers. Use a shared dictionary and fixed-width vertex and edge codes. For an edgeless graph only empty paths occur. Encode each path as a self-delimiting length, its initial vertex, and the ordered list of edge IDs. Store a composable pair as the two framed records in order. Then each path and its pair boundary are exactly recoverable.
+1687	
+1688	**Proof.** The first frame specifies how many IDs belong to the first path; the second does the same for the second. The versioned dictionary determines each edge and the initial vertex determines the typed traversal, which can be checked for validity. Each constituent sequence and their split point are recovered uniquely. QED.
+1689	
+1690	**Failure mode.** If we retain only the unframed concatenated list, the composite path may remain recoverable while the original split between $\gamma$ and $\eta$ is not. For example the same three-edge list can be split after the first or second edge. Thus exact path recovery is weaker than recovery of the *composition history* when the split itself is part of provenance.
+1691	
+1692	### 33.137 Three different meanings of compression {#section-33-137}
+1693	
+1694	**Lossless encoding:** each targeted history/class can be recovered using the code and the specified decoder/side information. **Semantic quotient:** intentionally identify histories under an explicitly justified equivalence; this can be lossless for quotient recovery but lossy for raw history recovery. **Lossy summary:** retain selected information without guaranteeing target recovery. These should never be conflated.
+1695	
+1696	For the Atlas, raw event records and derivation certificates must remain distinct from computed semantic equivalence classes. An identifier is an acceptable compact representation only when its dictionary, mathematical context, and verifier are preserved or accessible under an explicitly documented dependency.
+1711	### 33.139 History identifiers and proof records {#section-33-139}
+1712	
+1713	If two distinct admissible histories share a trace, the trace alone cannot identify their observed order.
+1714	
+1715	Identifying a history and proving a claim about it are different tasks. Proof length depends on the rule system and statement.
+1716	
+1717	A compact formal representation can coexist with a full explanatory derivation. The counting bound addresses distinguishable inputs.
+1718	
+1719	**Rejected shortcut 1:** Estimate the number of possible histories from the entropy of the final state. Multiple histories can have the same final state.
+1720	
+1721	**Rejected shortcut 2:** Treat a compressed proof reference as sufficient when the referenced object or its verifier may disappear.
+1722	
+1723	**Rejected shortcut 3:** Equate byte growth with completeness. File size is a useful warning indicator, not a proof that all assumptions and derivations are present.
+1724	
+1725	**A recoverable event record.** Preserve for each event a stable ID, source/target, transformation definition or content-addressed reference, preconditions, proof evidence, dependencies, versioned context, and actual occurrence status. This is an architectural proposal, not a new theorem.
+1740	### 33.141 Definition --- independence alphabet and trace {#section-33-141}
+1741	
+1742	Let $\Sigma$ be a finite set of event types, and $I\subseteq\Sigma\times\Sigma$ a symmetric, irreflexive independence relation. On the free monoid $\Sigma^*$, define the least monoid congruence $\equiv_I$ generated by $uabv\equiv_I ubav$ whenever $(a,b)\in I$. The quotient $M(\Sigma,I)=\Sigma^*/{\equiv_I}$ is the **trace monoid**. Its elements are equivalence classes of words, not execution records. Event *occurrences* remain distinguishable from event *types*, particularly when labels repeat. Independence is an assumption to certify, not an inference from missing dependency information.
+1743	
+1744	### 33.142 Definition --- dependence poset {#section-33-142}
+1745	
+1746	For $w=a_1\cdots a_n$, use positions to give the occurrences distinct identities in the initial word. Carry these identities through each swap. For words of types alone, match equal labels by their order of occurrence. Put $i\prec j$ for $i<j$ whenever the types $a_i$ and $a_j$ are dependent (not in I), and take transitive closure. This yields a labeled dependence poset $P_w$. Its linear extensions represent admissible serializations of the same trace, subject to correct occurrence matching.
+1747	
+1748	**Proposition A22A (trace--poset correspondence).** Two finite words represent the same trace iff their labeled dependence posets are isomorphic with occurrence labels respected. **Proof:** An allowed adjacent swap preserves the relative order of all dependent occurrences, hence the poset. Conversely, two linear extensions of a finite poset are connected by adjacent swaps of incomparable occurrences; in a dependence poset such adjacent incomparable occurrences have independent types. The resulting swaps generate $\equiv_I$. This is established trace theory, not a novel theorem. A fixed total order on $\Sigma$ permits a lexicographically least word $\operatorname{can}([w])$ for each finite trace class. This canonical representative is a chosen serialization, **not evidence of the observed execution order**.
+2722	### 33.219 Minimal specification commitments {#section-33-219}
+2723	
+2724	**A0 --- Typed transformation semantics.** Choose a category C of states and admissible morphisms. Composition $g\circ f$ means first $f$, then $g$. For concrete stateful examples, use deterministic partial functions, with domains explicitly retained. These are model choices, not claims about every conceivable transformation.
+2725	
+2726	**A1 --- Selected structural preservation.** A functor $F:\mathcal C\to\mathcal D$ extracts the structure of interest. An arrow f is strongly F-preserving if $F(f)$ is an isomorphism. Structural equivalence of endpoints does not imply that the actual arrow induces an isomorphism. An observational map $q:S\to Q$ belongs to a separate behavioral model and is not automatically such a functor.
+2727	
+2728	**A2 --- Raw history.** A versioned directed multigraph G has distinct event-occurrence IDs, typed endpoints, transformation interpretation references, and provenance references. The free category $\operatorname{Path}(G)$ preserves ordered event paths. Evaluation $E:\operatorname{Path}(G)\to\mathcal C$ composes interpreted arrows. Different paths may have identical evaluations.
+2729	
+2730	**A3 --- Proof judgments.** Certificates are formal proof objects checked under specified axioms, inference rules, and checker versions. Proof acceptance establishes derivability relative to those assumptions, not historical authenticity.
+2731	
+2732	**A4 --- Provenance.** Record actual occurrence claims, ordered history, source references, versions, evidence, dependencies, verification events, and immutable payload identifiers. Checksums support integrity comparisons but do not prove who created a record or whether its claimed event happened.
+2733	
+2734	**A5 --- Operational observations.** For deterministic partial operations on S and $q:S\to Q$, a safe observation quotient preserves observation, enabledness, and successor equivalence. Both execution orders must be defined at the prefix state. A full-state exchange requires equal resulting states. For an observational exchange the resulting states must instead be related by a separately proved observation-respecting strong congruence.
+2735	
+2736	**A6 --- Versioning.** A certificate's dependencies must be complete for unaffected-dependency reuse to be sound. A changed dependency triggers revalidation, not automatic mathematical falsity.
+2737	
+2738	**A7 --- Relative recoverability.** Specify the set of admissible histories, the retained observation, any auxiliary record, and the equivalence relation the decoder is expected to recover. Raw-path recovery and equivalence-class recovery are distinct tasks.
+
+SOURCE  framework/aera/r19/edition/chapters/0034-C19.md
+21758	### 34.898 But scaffold inversion is not yet neon inversion {#section-34-898}
+21759	
+21760	The source distinguishes:
+21761	
+21762	$$\begin{gathered}
+21763	\mathrm{white}\  \text{structural }0 = L / 10010110 = \mathrm{left}\text{-}\mathrm{handed}\  \mathrm{chirality} =\text{no basin allocation}\\[0.3em]
+21764	\mathrm{colored}\  \text{structural }1 = R / 01101001 = \mathrm{right}\text{-}\mathrm{handed}\  \mathrm{chirality} =\text{basin allocation permitted.}
+21765	\end{gathered} \tag{34.1192}$$
+21915	$$S_{\chi\text{-}\mathrm{basin}} = C_{\mathrm{scaffold}} \times B_{\mathrm{state}}. \tag{34.1205}$$
+21916	
+21917	Where:
+21918	
+21919	$$\begin{gathered}
+21920	C_{\mathrm{scaffold}} = \{R,L\}\\[0.3em]
+21921	\simeq  Z_{2}
+21922	\end{gathered} \tag{34.1206}$$
+21923	
+21924	and:
+21925	
+21926	$$B_{\mathrm{state}} \tag{34.1207}$$
+21927	
+21928	contains the basin distributions under consideration. Equation (34.1205) describes an ambient product. For a restricted state space the pair and its image in (34.1203) must both be admitted. An involution exchanging the scaffold labels would give a bijection between their permitted basin fibers. Under (34.1192) a normalized distribution cannot be an active allocation at L. If L has just one unallocated state and R has several allocations, this exchange is impossible on those states. Retaining a separate latent distribution would require a rule for reading it.
+30097	### 34.1200 Path semantics at the stratum level {#section-34-1200}
+30098	
+30099	A path:
+30100	
+30101	$$S_{0} \to  S_{1} \to  \cdots  \to  S_{n} \tag{34.1777}$$
+30102	
+30103	records the successive strata of a formal path. Consecutive vertices can agree. For a path with jointly compatible witnesses, distinguish the following movements.
+30104	
+30105	- A step within one identity orbit is a fiber step.
+30106	- A change of orbit within one stratum projects to a loop at that vertex.
+30107	- A change of stratum projects to an edge between distinct vertices.
+30108	
+30109	The vertex sequence alone does not identify the witnesses.
+30203	Composite:
+30204	
+30205	$$Q_{\mathrm{global}} = Q_{\mathrm{strata}} \circ Q_{\mathrm{ID}}. \tag{34.1783}$$
+30206	
+30207	For (34.1783) to be a composite of functors, the relevant categories and arrow maps must be specified. Both maps must respect identities and composition. An assignment on vertices and edges alone leaves these checks open.
+30208	
+30209	The graph in §34.1175 retains each admitted base change within a stratum as a loop. A local step that fixes the orbit gives no base change. Forgetting the loops would require a further reduction of the graph.
+30302	### 34.1207 History decomposes by level {#section-34-1207}
+30303	
+30304	History must now be layered.
+30305	
+30306	OrbitHist records what happens within a single identity orbit. OrbitMoves tracks every change of orbit, including a change that projects to a loop. StrataMoves records only crossings between distinct strata.
+30307	
+30308	Define:
+30309	
+30310	$$\begin{gathered}
+30311	\mathrm{OrbitHist}_{\mathrm{fiber}} =\text{history inside one identity orbit.}\\[0.3em]
+30312	\mathrm{OrbitMoves}_{\mathrm{orbit}} =\text{sequence of identity-orbit changes.}\\[0.3em]
+30313	\mathrm{StrataMoves}_{\mathrm{strata}} =\text{sequence of stratum crossings.}
+30314	\end{gathered} \tag{34.1788}$$
+30315	
+30316	LayerLog keeps three histories in order, one for events within fibers, one for orbit moves and one for changes of stratum. For a full record retain each event with its witness and original position, including the orbit in which a fiber event occurs. Separate lists without this information need not recover the interleaving.
+30317	
+30318	Then total history can be represented as a structured ledger:
+30319	
+30320	$$\begin{gathered}
+30321	\mathrm{LayerLog}_{\mathrm{total}} = ( \mathrm{OrbitHist}_{\mathrm{fiber}},\\[0.3em]
+30322	\mathrm{OrbitMoves}_{\mathrm{orbit}},\\[0.3em]
+30323	\mathrm{StrataMoves}_{\mathrm{strata}}
+30324	).
+30325	\end{gathered} \tag{34.1789}$$
+30326	
+30327	This is more precise than one undifferentiated history variable.
+30353	
+30354	closed sequence of stratum transitions
+30355	
+30356	returning to the same identity type.
+30357	
+30358	These can carry different memory.
+30359	
+30360	This suggests developmental recurrence can occur at multiple abstraction levels.
+30361	
+30362	------------------------------------------------------------------------
+30363	
+30364	### 34.1209 Global recursion operator {#section-34-1209}
+30365	
+30366	The first three entries distinguish the presentation $x$, its identity orbit $I$ and its stratum $S$. The three histories and the environment $E$ travel with them. Primes mark values after the update.
+30367	
+30368	For a fixed quotient tower with global base as in (34.1751), require the orbit and stratum to be the indicated projections of each state. The display gives the signature of an admitted update with the corresponding history changes. A particular update law is additional data:
+30369	
+30370	$$\begin{gathered}
+30371	D :\\[0.3em]
+30372	( x,\\[0.3em]
+30373	I,\\[0.3em]
+30374	S,\\[0.3em]
+30375	\mathrm{OrbitHist}_{\mathrm{fiber}},\\[0.3em]
+30376	\mathrm{OrbitMoves}_{\mathrm{orbit}},\\[0.3em]
+30377	\mathrm{StrataMoves}_{\mathrm{strata}},\\[0.3em]
+30378	E
+30379	)\\[0.3em]
+30380	\to \\[0.3em]
+30381	( x',\\[0.3em]
+30382	I',\\[0.3em]
+30383	S',\\[0.3em]
+30384	\mathrm{OrbitHist}_{\mathrm{fiber}}',\\[0.3em]
+30385	\mathrm{OrbitMoves}_{\mathrm{orbit}}',\\[0.3em]
+30386	\mathrm{StrataMoves}_{\mathrm{strata}}',\\[0.3em]
+30387	E'
+30388	).
+30389	\end{gathered} \tag{34.1790}$$
+30390	
+30391	Then:
+30392	
+30393	$$I'=I \tag{34.1791}$$
+30394	
+30395	is identity-preserving development.
+30396	
+30397	$$I'\neq I, S'=S \tag{34.1792}$$
+30398	
+30399	is same-stratum identity change.
+30400	
+30401	$$S'\neq S \tag{34.1793}$$
+30402	
+30403	is stratum-changing development.
+30404	
+30418	### 34.1210 Stratum-edge derivation rule {#section-34-1210}
+30419	
+30420	A stratum edge should not be manually inserted merely because two strata appear conceptually related.
+30421	
+30422	Require witness data:
+30423	
+30424	$$\begin{gathered}
+30425	\mathrm{there} \text{ exists }  \mathrm{an}\  \mathrm{admissible}\  \mathrm{transduction}\  \mathrm{witness}\\[0.3em]
+30426	\mathrm{StratumCross} : I_{\alpha } \to  I_{\beta }.
+30427	\end{gathered} \tag{34.1794}$$
+30428	
+30429	Then project:
+30430	
+30431	$$Q_{\mathrm{strata}}(\mathrm{StratumCross}) = F_{\alpha\beta}. \tag{34.1795}$$
+30432	
+30433	This is crucial.
+30434	
+30435	It means:
+30436	
+30437	$$G_{\mathrm{strata}} \tag{34.1796}$$
+30438	
+30439	has a witness for each edge admitted by this rule. A realized path requires a jointly composable sequence of witnesses, one for each step in order.
+30440	
+30441	------------------------------------------------------------------------
+30442	
+30443	### 34.1211 Provenance of stratum edges {#section-34-1211}
+30444	
+30445	Each stratum edge should carry:
+30446	
+30447	source and target orbits of each witness
+30448	
+30449	witness transduction(s)
+30450	
+30451	operator type
+30452	
+30453	changed invariant components
+30454	
+30455	preserved invariant components
+30456	
+30457	Bandwidth conditions
+30458	
+30459	environment/history conditions
+30460	
+30461	provenance links.
+30462	
+30463	Thus a global edge is an auditable compressed object.
+30464	
+30478	### 34.1212 Edge multiplicity {#section-34-1212}
+30479	
+30480	Different transductions can project to the same stratum edge.
+30481	
+30482	Therefore:
+30483	
+30484	$$F_{\alpha\beta} \tag{34.1797}$$
+30485	
+30486	may represent an equivalence class of lower-level witnesses.
+30487	
+30488	Do not lose multiplicity blindly.
+30489	
+30490	TransWitSet collects the witnesses for the indicated edge. To test a path, select witnesses jointly across these sets. A choice at one step must be compatible with both neighboring steps when present, and the whole composite must be admissible.
+30491	
+30492	Track:
+30493	
+30494	$$\mathrm{TransWitSet}(F_{\alpha\beta}). \tag{34.1798}$$
+30668	### 34.1218 Algebraic loss audit {#section-34-1218}
+30669	
+30670	Any algebra map established in (34.1809) must also be checked for information loss.
+30671	
+30672	At each quotient:
+30673	
+30674	$$\mathrm{what}\  \mathrm{is}\  \mathrm{forgotten}? \tag{34.1810}$$
+30675	
+30676	Expected:
+30677	
+30678	local presentation detail
+30679	
+30680	specific history
+30681	
+30682	individual morphism identity.
+30683	
+30684	Must preserve:
+30685	
+30686	operator class
+30687	
+30688	identity-change type
+30689	
+30690	provenance to witnesses
+30691	
+30692	composition compatibility
+30693	
+30694	stratum adjacency.
+30695	
+30696	If an algebraic quotient erases required transition semantics, it is too coarse.
+30738	### 34.1221 Failure conditions {#section-34-1221}
+30739	
+30740	Reject the Prime-to-stratum lift if:
+30741	
+30742	1.  stratum edges cannot be witnessed by lower-level transductions;
+30743	
+30744	2.  composition of stratum edges disagrees with composition of witness transductions;
+30745	
+30746	3.  quotienting creates edges with no ancestry;
+30747	
+30748	4.  Resolution refinement requires inventing new stratum relationships;
+30749	
+30750	5.  operator typing is lost;
+30751	
+30752	6.  identity-preserving local transformations induce false base changes.
+30753	
+30754	These are tests for the proposed lift. A lower-level witness establishes the origin of an edge. It leaves joint compatibility along paths, independence of representatives and the remaining tests to be verified.
+30755	
+30756	------------------------------------------------------------------------
+30757	
+30758	### 34.1222 Construction and qualifications {#section-34-1222}
+30759	
+30760	The construction has the following scope.
+30761	
+30762	- Each admitted edge of $G_{\mathrm{strata}}$ requires a lower-level transduction witness.
+30763	- Recording the witness sets preserves the evidence needed to test paths.
+30764	- Each specified quiver admits formal paths and, over a chosen field, a path algebra.
+30765	- Compatibility of quotient and refinement maps with realized composition, Bandwidth, Occupancy, Resolution and History requires separate checks.
+34436	but the formal object is categorical.
+34437	
+34438	### 34.1367 Connection and history {#section-34-1367}
+34439	
+34440	History can alter operative lift admissibility:
+34441	
+34442	$$\mathrm{ConnRule}_{\mathrm{oper}}(\cdots |\mathrm{HistLog}_{n}) \tag{34.2073}$$
+34443	
+34444	and selected transport updates history:
+34445	
+34446	$$\mathrm{HistLog}_{n} \to  \mathrm{HistLog}_{n+1}. \tag{34.2074}$$
+34447	
+34448	Thus the operative connection can evolve recursively.
+34449	
+34450	The candidate update uses the connection at step $n$ together with the History, environment and Bandwidth at step $n+1$. It describes a possible change in lift selection over the same dependency structure.
+34451	
+34452	Starting from the current operative connection ActiveConn, ConnStep combines that connection with the support data to obtain the next connection.
+34453	
+34454	Candidate:
+34455	
+34456	$$\begin{gathered}
+34457	\mathrm{ActiveConn}_{n+1} = \mathrm{ConnStep}_{\mathrm{Conn}}( \mathrm{ActiveConn}_{n},\\[0.3em]
+34458	\mathrm{HistLog}_{n+1},\\[0.3em]
+34459	E_{n+1},\\[0.3em]
+34460	B_{n+1}
+34461	).
+34462	\end{gathered} \tag{34.2075}$$
+34463	
+34591	### 34.1373 Connection on the stratum graph {#section-34-1373}
+34592	
+34593	At coarse scale, the connection induces allowed transport along:
+34594	
+34595	$$G_{\mathrm{strata}}. \tag{34.2084}$$
+34596	
+34597	A coarse connection edge must retain witness provenance to lower-level selected lifts.
+34598	
+34599	Retain such witnesses at each abstraction step. To lift a coarse path, consecutive witnesses must meet at compatible states with matching controls. A single transport rule on coarse classes also requires independence of representatives at that level.
+34600	
+34601	This matches Recursive Dependency Grammar v0.1.
+38162	On a valid overlap:
+38163	
+38164	$$O_{ij}, \tag{34.2260}$$
+38165	
+38166	define a transition map:
+38167	
+38168	$$g_{ij} \tag{34.2261}$$
+38169	
+38170	as a typed map carrying admissible local state presentations from chart $j$ to chart $i$.
+38171	
+38172	Candidate typing:
+38173	
+38174	$$\begin{gathered}
+38175	g_{ij} :\\[0.3em]
+38176	F_{j}(O_{ij})\\[0.3em]
+38177	\to \\[0.3em]
+38178	F_{i}(O_{ij}).
+38179	\end{gathered} \tag{34.2262}$$
+38180	
+38181	The precise local-state object may later be refined.
+38182	
+38183	The required semantic role is:
+38184	
+38185	change of local presentation,
+38186	
+38187	not change of underlying global identity by definition.
+40114	### 34.1667 Interaction with Bandwidth and Resolution {#section-34-1667}
+40115	
+40116	Under H1 through H5, T2 establishes a formal realization for the given family. Its proof constructs the quotient and invokes witness closure.
+40117	
+40118	Bandwidth and Resolution remain downstream operational/readout structures.
+40119	
+40120	Therefore:
+40121	
+40122	formal global existence
+40123	
+40124	does not imply:
+40125	
+40126	$$\mathrm{operative}\  \mathrm{accessibility} \tag{34.2359}$$
+40127	
+40128	or:
+40129	
+40130	$$\mathrm{readable}\  \mathrm{distinguishability}. \tag{34.2360}$$
+41227	### 34.1728 D44 --- History Transport {#section-34-1728}
+41228	
+41229	For an admitted History path with transport maps on successive witness fibers, write
+41230	
+41231	$$\mathrm{HistWitMap}(\mathrm{HistPath} ) \tag{34.2403}$$
+41232	
+41233	for the transport of Identity Witness data by successive evaluation in path order. Each step must receive an admitted output of the preceding step. Appending the next step composes its map after the current transport by (30.8), giving the finite path formula by induction as in (27.57aa). For an admitted empty path with the identity law the transport is the identity. Transport on classes also requires definedness and output class to be independent of the representative. The path alone supplies no step maps.
+41450	### 34.1738 L24 --- Bandwidth Can Hide the Path Responsible for Identity Change {#section-34-1738}
+41451	
+41452	Suppose the History loop traverses formal admissible paths that are not all contained in the current operative Bandwidth-restricted lift family at observation time.
+41453	
+41454	A later restriction can prevent exact replay of the recorded word using the excluded lift. It need not erase the historical record. Determine the information available to an observer as follows.
+41455	
+41456	Fix the admitted histories, the permitted endpoint observations and the question. The observation includes all information actually accessible at that endpoint, with readings compared in the declared classes. Examples of questions are whether a specified lift occurred and whether the starting Identity Witness returned to its class. For the latter, require the comparison in D46. Keep an undefined answer distinct from a negative answer as in (17.6a). A question can be answered exactly from the observations if and only if it has the same answer on all histories with the same observation. Necessity follows by applying the answer rule to equal inputs. Conversely, assign to each attained observation the answer on any history giving it. Constancy makes this a well-defined and unique rule on the image. This is the factorization in §17.5. To recover the whole ordered word, apply the test to the word itself. Where (30.44) applies, one may include the value of HistRead on the assigned History class. Such a class assignment and access to its reading are extra data.
+41457	
+41458	For an explicit example, vary the Bandwidth schedule of §34.1741. Keep the same formal arrows and selected lifts. At both endpoints allow only the selected identity lifts. During one intermediate step allow both selected arrows. Record the schedule and the ordered word. Start with mark zero. In one history take the generator at that step and in the other take the identity. Elsewhere use only identity steps. Allow these two histories and compare endpoint presentations by their common constant reading and the common set of available arrow labels. The generator is unavailable at observation time. Both histories close under this presentation, but only the generator moves the chosen self-certificate to the other mark. The endpoint presentation therefore answers neither question. Providing the recorded word as well distinguishes the two histories and answers both with the same final Bandwidth. This extra record can be read separately from the presentation used to test loop closure. Thus the present filter alone determines neither loss nor recovery of these answers. A particular application must supply its observation rule.
+41489	A finite-state example realizes both conditions under the following abstract rules. Use the marked singleton carriers and bit-zero quotients of §34.1664, retaining only those two global records as in §34.1634. Keep one chart, identity transitions, global equality and the same recovery rule. Give the sole dependency object a group of two arrows, the identity and a generator whose square is the identity. Admit every pair of marks for either arrow, with full Bandwidth. A0–A3 hold by typing, diagonal inclusion, closure of the full relations and unchanged presentations. A4 is immediate. The two singleton families still pass descent. The quotient and witness checks of §34.1664 apply with this updated table and version. Each family has one recovered record.
+41490	
+41491	Select the lift that preserves the mark over the identity and exchanges zero and one over the generator, with fixed external controls. Concretely a lift records its arrow, source mark and target mark. Compose by multiplying the arrows and retaining the outer marks when the intermediate marks match. Selection respects composition since the exchange squares to the identity. Admit all finite words of these selected steps and record each word in order. Give both marks the same reading. Compare operative presentations by that reading and the common availability of all targets, keeping the word separately.
+41492	
+41493	Let Identity be equality of marks. A certificate records its two endpoints and their common mark, checked from the global records. For witness transport take the two self-certificates and compare their classes by mark. Each selected step sends the self-certificate at its source to the one at its target. These actions compose on matched inputs as in (30.8), and the classes classify Identity exactly. Starting at zero, the single generator is a closed readable traversal under D43. It returns the certificate for one, outside the initial class. There is no certificate joining the two different marks. This verifies both (34.2409) and (34.2410) on one path and leaves T4 intact. A second traversal restores the initial class. This example establishes formal possibility only. A claim about the native system in §30.53 would additionally require an admitted loop in that system and its witness action.
+42019	A Rainbow Road is a path whose local portal segments are color-indexed. The labels need not vary continuously along a continuous path. In the discrete model, A and B denote the initial and final states, with B now an endpoint rather than the label set in (34.2428). PortalState denotes the full Geometric state at a given position, starting at zero. PortalStep denotes the admitted portal map from the preceding state to the current state. The index i counts steps. The color classes specify the source and target fibers independently.
+42020	
+42021	For a route of n admitted steps from A to B, the state at each step must lie in the domain of the next map whenever a next step is present.
+42022	
+42023	$$\begin{gathered}
+42024	\mathrm{PortalState}_{0}=A,\qquad \mathrm{PortalState}_{n}=B,\\[0.3em]
+42025	\mathrm{PortalState}_{i-1}\xrightarrow{\mathrm{PortalStep}_{i}}\mathrm{PortalState}_{i}
+42026	\qquad(1\le i\le n).
+42027	\end{gathered} \tag{34.2444}$$
+42028	
+42029	Each $\mathrm{PortalStep}_{i}$ preserves a color class or realizes an explicitly admitted color transformation. The witness must retain the actual intermediate states. In Figure 34.632, PortalMap denotes the ordered composite of the two steps, defined where the first step lands in the domain of the second.
