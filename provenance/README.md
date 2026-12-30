@@ -8,9 +8,17 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
+## Research through ER170
+
+The [ER170 update](publication/er170.json) adds 39 reports on 432 pages. [ER132–170](../framework/gravity-and-er-foam/AERA_r19_ER170_20261230/ER132-170.md) · [174 reports](../framework/gravity-and-er-foam/AERA_r19_ER170_20261230/INDEX.tsv) · [1,748 pages](../framework/gravity-and-er-foam/AERA_r19_ER170_20261230/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). R47 records the transaction and its actual target. Both B occupants can survive a guarded relational update. Delivery of that event to u through closure remains open. ER171 is proposed.
+
+### ER170 source versions and citation guide
+
+Use the [source table](../framework/gravity-and-er-foam/AERA_r19_ER170_20261230/sources/ER170_sources.tsv) for the 3,401 new citations and the [source inventory](../framework/gravity-and-er-foam/AERA_r19_ER170_20261230/sources/source_inventory.tsv) for file hashes. The [source notes](../framework/gravity-and-er-foam/AERA_r19_ER170_20261230/PROVENANCE.md) preserve the two study revisions and earlier qualifications. The ER97 input digest discrepancy remains unresolved.
+
 ## Research through ER131
 
-The [ER131 update](publication/er131.json) adds 11 reports on 138 pages. [ER121–131](../framework/gravity-and-er-foam/AERA_r19_ER131_20261229/ER121-131.md) · [135 reports](../framework/gravity-and-er-foam/AERA_r19_ER131_20261229/INDEX.tsv) · [1,316 pages](../framework/gravity-and-er-foam/AERA_r19_ER131_20261229/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). ER121–131 examine whether the registered Genesis contact permits a local continuation through the shared null. The registration alone does not establish an operative step at P1 or a subsequent transfer to v. The physical metric change remains open. ER132 is proposed.
+The [ER131 update](publication/er131.json) adds 11 reports on 138 pages. [ER121–131](../framework/gravity-and-er-foam/AERA_r19_ER131_20261229/ER121-131.md) · [135 reports](../framework/gravity-and-er-foam/AERA_r19_ER131_20261229/INDEX.tsv) · [1,316 pages](../framework/gravity-and-er-foam/AERA_r19_ER131_20261229/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). ER121–131 examine whether the registered Genesis contact permits a local continuation through the shared null. The registration alone does not establish an operative step at P1 or a subsequent transfer to v. The physical metric change remains open. ER132 was proposed at that checkpoint.
 
 ### ER131 source versions and citation guide
 

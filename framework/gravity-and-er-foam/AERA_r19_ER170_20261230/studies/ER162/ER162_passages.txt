@@ -1,0 +1,935 @@
+ER162 | Pinned r19 and API excerpts | 075e32a6f5307dc493aa98c09cd217384c6545f4
+Original line numbers. Gaps indicate omitted lines. See ER162_sources.tsv for page references.
+
+SOURCE  api/gr-qmo/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md
+65771	Atlas/50, /52 and /65 supply normalized admissible configurations and typed Bandwidth actions, while Astraeus Book 02 and S33 retain ordered histories even when endpoint operators agree. The newer Atlas chirality/transport records permit typed internal orientation decorations. They do not already supply the specific frame-to-Bandwidth bridge below.
+65772	
+65773	The primitive local update component \(U_A\), the complex interaction kernel and the configuration kernel remain distinct.
+65774	
+65775	## 2. One proposed correspondence premise
+65776	
+65777	**FB-01 — Fixed-geometry, retained-frame Bandwidth subsector.**
+65778	
+65779	Adopt a source-scoped sector in which a normalized Unit-String path carries its complete primitive frame decoration and a marked update site. A source-admissible local orientation re-expression, with its incident connections transformed covariantly and its ordered history retained, is realized by the corresponding typed Bandwidth action on that decorated configuration. The intrinsic path and its valuation are unchanged by a frame re-expression.
+65780	
+65781	This is one correspondence premise with scope clauses:
+65782	
+65783	- The retained decoration is part of the formal configuration description, not an arbitrarily chosen representative hidden from the state.
+65784	- The path, metric and primitive nonorientation labels remain fixed within this sector. A physical curve deformation or a chirality-changing update is outside this particular branch.
+65785	- The available re-expressions and their scalar weights are the declared primitive ones, with the actual sector's invariant/persistence requirements enforced.
+65786	- History is not erased because endpoint operators coincide.
+65787	
+65788	The algebraic formulas for re-expression and connection covariance are recovered. Identifying their lifted action with this Unit-String Bandwidth subsector is **new and unadopted**. Neither a boolean provenance field nor a successful evaluator proves FB-01 to be the intended native interpretation.
+65789	
+65790	This proposal is narrower than the complete geometry-changing configuration dynamics. It is not a replacement for every source-defined Bandwidth action.
+65791	
+65792	## 3. Retained carrier and parameters
+65793	
+65794	Fix a finite address/incidence set \(V\), a normalized admissible source path \(\gamma_U\), its metric/valuation data, and a marked site \(m\in V\). The mark and any finite update schedule are part of the stated realization; no random site law is introduced.
+65795	
+65796	A pointed retained configuration is
+65797	\[
+65798	\widehat c=
+65799	(\gamma_U,g_\tau,V,m,\{s_v\}_{v\in V},
+65800	 \{G_{uv}\}_{(u,v)\in E},H).
+65801	\]
+65802	The ordered history \(H\) contains the actual primitive transitions and their realized typed operators. Optional persistence/boundary data needed by the sector are retained as well.
+65803	
+65804	Let \(B\) be a finite set of distinct primitive states available at the marked site,
+65805	\[
+65806	s_i=(\chi_*,\rho_i,\sigma_*,a_*),\qquad i\in B,
+65807	\]
+65808	with the same protected nonorientation labels. Retaining distinctness in \(B\) prevents two labels for the same primitive event from receiving duplicate mass. Additional source-distinct microdata must remain in the state identity; equality of a visible orientation alone does not authorize merging it.
+65809	
+65810	The selected primitive kernel \(A\) is supplied on a finite or countable primitive carrier containing \(B\). It is real, nonnegative and already row-normalized. The family does not choose its numerical values or impose a new independent range on \(\theta_{ij}\). If source weights depend on retained context, that context dependence must be evaluated rather than silently replacing it by a fixed table. The finite implementation is the explicitly declared fixed-kernel/fixed-relation parameter sector; gauge invariance of the scalar weights is not inferred from covariance of the connection.
+65811	
+65812	Let \(E_B\subseteq B\times B\) be the declared admitted orientation steps for this Bandwidth sector. Admission includes availability and all required source predicates; it is not defined merely by a numerical threshold chosen to make normalization succeed.
+65813	
+65814	The richer carrier is denoted \(\widehat{\mathcal U}_1\), not silently identified with all unadorned Atlas configurations. Forgetting decorations or history is a separate projection whose independence conditions are addressed below.
+65815	
+65816	## 4. Explicit successor assembly
+65817	
+65818	Suppose the retained marked state is \(s_i\), and \((i,j)\in E_B\). Define
+65819	\[
+65820	g_{ij}=\rho_j\rho_i^{-1}.
+65821	\]
+65822	Because \(\rho_i,\rho_j\) are group elements, this is the unique left multiplication satisfying \(g_{ij}\rho_i=\rho_j\). No extra choice of rotation axis or averaging over group labels is required.
+65823	
+65824	Set \(h_m=g_{ij}\) and \(h_v=e\) for \(v\ne m\). Define \(F_{ij}(\widehat c)\) by:
+65825	
+65826	1. Retain \(\gamma_U,g_\tau,V,m\), all protected labels and all unmarked primitive states.
+65827	2. Replace the marked orientation by \(\rho_j\).
+65828	3. For every edge, set \(G_{uv}'=h_vG_{uv}h_u^{-1}\). Thus only incident connections change.
+65829	4. Append the primitive event \((i,j)\), the determined \(g_{ij}\), and its contextual source witness to \(H\).
+65830	
+65831	This is an actual assembly formula. It does not contain an unspecified configuration-output function or a fresh geometry-normalizing map. Under FB-01 it defines the typed lifted Bandwidth move.
+65832	
+65833	The implementation's group uses exact rational matrices in the \(SO(3)\) branch explicitly named in the master, Phase III.2, physical page 16. A finite supplied orientation block is selected within this group; no finite group restriction is inferred. That computational restriction is not a claim that the whole orientation group is finite or that all native sectors use \(SO(3)\).
+65834	
+65835	## 5. Valuation, transport and topology
+65836	
+65837	**FC-P1 — Intrinsic valuation.** Since the assembled successor has the same \(\gamma_U\) and \(g_\tau\),
+65838	\[
+65839	\ell(F_{ij}(\widehat c))=\ell(\gamma_U)=1.
+65840	\]
+65841	This uses the original intrinsic valuation, not the number of slots, a Bandwidth scalar, endpoint separation or a newly invented rescaling. It is a consequence of the fixed-geometry interpretation FB-01, not independent evidence that a physical orientation update leaves native geometry fixed.
+65842	
+65843	**FC-P2 — Covariance.** If \(\rho_v=G_{uv}\rho_u\) holds for a transported pair, then
+65844	\[
+65845	G_{uv}'\rho_u'
+65846	=h_vG_{uv}h_u^{-1}h_u\rho_u
+65847	=h_v\rho_v=\rho_v'.
+65848	\]
+65849	For a path \(v_0\to v_1\to\cdots\to v_n\), with transport ordered from right to left,
+65850	\[
+65851	G'(P)=h_{v_n}G(P)h_{v_0}^{-1}.
+65852	\]
+65853	The inner factors cancel. For a loop based at \(b\),
+65854	\[
+65855	G'(L)=h_bG(L)h_b^{-1}.
+65856	\]
+65857	Conjugacy class and conjugation-invariant readouts are preserved. Exact based holonomy is preserved only when \(h_b\) commutes with \(G(L)\), or when \(h_b=e\). Full matrix equality is not inferred from gauge equivalence.
+65858	
+65859	The path incidence, protected \(\sigma_v\) and \(\chi_v\), and the base curve topology remain fixed in this branch. Broader native identity/persistence predicates may require additional conditions; they cannot be replaced by conjugacy invariance unless their source definitions permit it.
+65860	
+65861	**Global transport caveat.** If group-valued \(\rho_v\) is a single global field and \(\rho_v=G_{uv}\rho_u\) is imposed on every edge, then
+65862	\[
+65863	G_{uv}=\rho_v\rho_u^{-1},
+65864	\]
+65865	so every loop telescopes to identity. This is a flat sector. A curved independent connection can still transform covariantly, but it cannot simultaneously be claimed to satisfy that global equality for all edges. The concrete executable branch may be restricted to the flat sector. No nonflat native realization is thereby supplied.
+66063	## 3. Binding the accepted frame correspondence to the fixed sector
+66064	
+66065	The author has now accepted the fixed-frame interpretation on its restricted intended domain. Replace the previous unresolved author-choice wording accordingly, while retaining the mathematical conditions and the distinction between adoption and verification of a particular instance.
+66066	
+66067	The current native construction, canonical lines 65745–65981, keeps the path and metric fixed and carries source-defined primitive states and incident connections. At a marked site, for a declared admitted primitive transition $i\to j$,
+66068	
+66069	$$g_{ij}=\rho_j\rho_i^{-1},\qquad
+66070	h_m=g_{ij},\quad h_v=1\ (v\ne m),\qquad
+66071	\rho'_v=h_v\rho_v,\quad G'_{uv}=h_vG_{uv}h_u^{-1}.$$
+66072	
+66073	The assembly retains the base path, metric, address/incidence set and protected nonorientation labels, and appends the complete primitive transition and frame word to history. If the relevant ER signature is also carried, its actual weights/path family/boundary data must be retained as separate data; the existing evaluator's `path_source` and `metric_source` strings alone are not numerical verification of an ER metric.
+66074	
+66075	**Transport.** If $\rho_v=G_{uv}\rho_u$, then
+66076	
+66077	$$G'_{uv}\rho'_u=h_vG_{uv}h_u^{-1}h_u\rho_u=h_v\rho_v=\rho'_v.$$
+66078	
+66079	**Paths and loops.** For an ordered path, intermediate frame factors cancel:
+66080	
+66081	$$G'_p=h_{v_n}G_ph_{v_0}^{-1}.$$
+66082	
+66083	Thus a closed-loop transport changes by conjugation; flat identity transport remains identity. In the executable synchronized-flat branch, $G_{uv}=\rho_v\rho_u^{-1}$ throughout. This is a constraint of that realization, not a theorem that every native connection is flat.
+66084	
+66085	**Intrinsic geometry.** The action does not move $\gamma_U$ or change $g_\tau$, so its original valuation integral remains one. It does not change incidence or the separately retained ER edge/path data. The preceding lemma therefore applies wherever the full geometry declaration is actually bound. The proof fixes real geometry by retaining those data; it does not infer geometry from equality of visible identifiers.
+66086	
+66087	**Weights and history.** With the supplied nonnegative normalized primitive kernel and declared admitted relation $E_B$, each finite history retains its product of original edge weights. The accepted configuration lift conditions their total admitted mass only after the actual assemblies and predicates are checked. A positive-successor covering relation yields $Z\ge\epsilon^h>0$, where $\epsilon$ is the minimum weight of its witnesses. This relation proves availability; it does not select a path or add probabilities. Distinct histories with one endpoint remain distinct. No extra geometry reset or uniform law is introduced.
+66088	
+66089	A physical projection may forget all these internal frame changes. That possibility is consistent with the restricted frame theorem and must not be advertised as changing organizational geometry or new physical motion. Conversely, a deformation of the path, incidence, metric or protected boundary is not brought inside this theorem by calling it a frame transformation.
+66149	
+66150	## Recovered carriers and successor data
+66151	
+66152	The Phase I–III master distinguishes a substrate state from its admissibility geometry. Its primitive site data are
+66153	
+66154	\[
+66155	s_i=(\chi_i,\rho_i,\sigma_i,A_i),\qquad
+66156	\chi_i\in\mathcal C_0,\quad \rho_i\in SO(3),\quad
+66157	\sigma_i\in\mathbb Z,\quad A_i\in\{0,1\},
+66158	\]
+66159	
+66160	with the stated possibility of a later orientation embedding group. The integer \(\sigma_i\) is the source's layer/depth index; it is not a topology variable. Topology admissibility belongs to separate compatibility conditions. The global state is the indexed family of these data. Compatibility determines the graph:
+66161	
+66162	\[
+66163	G(\mathbf s)=(\{s_i\}_{i\in I},E(\mathbf s)),\qquad
+66164	(i,j)\in E(\mathbf s)
+66165	\Longleftrightarrow \mathcal A(s_i,s_j,\rho_{ij})=1.
+66166	\]
+66167	
+66168	Here \(\mathcal A\) denotes the source's Boolean compatibility predicate, written with a distinct type from its activation flag \(A_i\), normalized transition weights \(A_{ij}\), and configuration kernel \(A_U\). This typographical distinction does not change any predicate. The source explicitly describes orientation-generated adjacency and supplies the conditional seed composition \(C_a\mathbin{\cdot_\rho}C_b=C_c\) when the corresponding Boolean compatibility is one. It does not evaluate that predicate for every composite.
+66169	
+66170	The source's geometric expression has local form
+66171	
+66172	\[
+66173	s_i^+=U_i(s_i,N(s_i)),\qquad
+66174	U=(U_\chi,U_\rho,U_\sigma,U_A).
+66175	\]
+66176	
+66177	Once an actual admitted event supplies its updated site and relative-orientation data, the successor graph is therefore assembled by reevaluating the same compatibility predicate:
+66178	
+66179	\[
+66180	E^+=\{(i,j):\mathcal A(s_i^+,s_j^+,\rho_{ij}^+)=1\},
+66181	\qquad G^+=(\{s_i^+\}_{i\in I},E^+).
+66182	\]
+66183	
+66184	This last formula is a direct consequence of the defining graph rule, not a recovered evaluation of \(U_i\). It shows exactly where genuine incidence change enters. The declaration of \(U_i\) alone does not determine \(s_i^+\), \(\rho_{ij}^+\), or an update schedule. No identity \(\rho_{ij}=\rho_j\rho_i^{-1}\) is imposed unless the particular source sector supplies it. A source event may preserve incidence; permitting change does not require every event to alter it.
+66185	
+66186	The current Mass source separately makes ER metric data explicit:
+66187	
+66188	\[
+66189	G_{\rm ER}=(V_{\rm ER},A_{\rm ER},W,\ell_{\rm edge},d_{\rm ER}),
+66190	\qquad W(i,j)=W(j,i)>0,
+66191	\]
+66249	
+66250	An admitted typed Bandwidth generator may transform \(c\) to \(d\) while preserving the required intrinsic valuation and chirality, topology and persistence conditions. The configuration graph records such generators; its edge weight can be a tuple of compatibility, witness, holonomy, persistence and cost information. A tuple is not automatically a scalar probability or an ER metric weight.
+66251	
+66252	For declared direction transport \(P_i\), Atlas finite-turning geometry defines
+66253	
+66254	\[
+66255	\delta_i=\operatorname{Dist}_{\rm Dir}\bigl(d_{i+1},P_i(d_i)\bigr).
+66256	\]
+66257	
+66258	This is a way to compare an assembled successor's direction data, not a formula that produces the successor. The optional score \(\sum_iw_i\delta_i^2\) and the generic \(\operatorname{ArgOpt}\) expressly leave the choice of admissible ordering to the local theory. They do not authorize new minimizing weights or a selector. Likewise the mode-conditioned relation in Atlas 69 restricts an allowed update by a compatible Helicon mode; it deliberately does not identify the spectral and update operators.
+66259	
+66260	The maintained smooth geodesic branch supplies \(\nabla_{\dot\gamma}\dot\gamma=0\) and its intrinsic measure. It does not supply a law evolving the metric, path or connection from a primitive chirality event. Preserving the geodesic definition does not complete the different changing-configuration problem.
+66261	
+66262	The exact remaining interface is a source-supported assembly taking a primitive event/history and the retained incoming configuration to its new addresses, local directions, incidence/connection data and metric-defining strengths, with proof of the required \(\ell=1\) and other admission constraints. Source realization of a typed Bandwidth generator, plus the inherited event weights and full history, must be established on that assembled carrier. The accepted conditional lift already explains how to transport genuinely supplied event weights; it does not supply the missing geometric assembly and must not be rewritten to hide that gap.
+66263	
+66264	## Suggested reader-facing integration
+66265	
+66266	The upstream corridors admit reorganization of the native compatibility geometry. Their maps amplify chirality admissibility, route adjacency and reinforce propagation before a localized lock is selected. A geometric change must be distinguished from a frame change: an admitted change of compatibility incidence or metric-defining relational strength alters the data from which native geometry is assembled, whereas an internal re-expression on a retained path need not alter intrinsic geometry at all. The author’s regime assignment permits the former upstream; it does not require every admitted event to change every geometric component.
+66267	
+66268	The native state rule determines successor adjacency by reevaluating compatibility on the actual updated states and orientations. Its operator components must therefore be supplied before a particular transition is evaluated. A historical continuity-driven chirality family provides one explicit partial action on weighted compatibility, with the parity relation derived above. It remains a partial action: the correspondence from that affinity to the current metric strengths and normalized Unit-String successor is still required. This limitation does not erase the upstream regime or convert it into fixed geometry. It identifies the outstanding construction precisely, while the recovered conditional internal-frame sector remains available after a successfully admitted lock.
+66269	
+66270	## Dispositions and integration boundaries
+66271	
+66272	1. **Author-directed, settled scope:** T0–T3 permits genuine changing organization; no requirement of nonidentity change at every step.
+66273	2. **Recovered source definitions:** primitive chirality state carrier, compatibility graph, named local update components, current Mass ER data, T0–T3 map roles, normalized Unit-String class and typed configuration graph.
+66274	3. **New source-supported derivations:** conditional successor compatibility reconstruction; Test 1 flip-parity affinity identity; the scoped pairwise continuity cancellation. No source parameters were invented.
+66275	4. **Recovered partial non-gauge mechanism:** Test 1 changes actual weighted compatibility under its declared conditions. Its historical provenance and incomplete orientation/scheduling data remain explicit.
+66276	5. **Not established:** a complete source-defined changing Unit-String assembly; identification of affinity, normalized transition weights, ER relational strength or intrinsic valuation; a numerical rule for the current T-stage maps; realized native/physical existence of every needed condition.
+
+SOURCE  framework/aera/r19/edition/chapters/0008-DarkEnergy.md
+36	At step $n$, the decorated state $\mathrm{DecorState}_n$ retains history $\mathrm{HistKeep}_n$. The Bandwidth $\mathrm{StepBand}_n$ restricts extensions of this history. The adjacency and Resolution entries $\operatorname{StepAdj}_n,R_n$ concern candidate relations and their renewed readout. In the earlier update the first argument $K_t$ carries the evolving configuration. Stabilization and local shell context occur in that construction, but their exact placement in this longer tuple is unspecified. The remaining decorations and any additional fields indicated by the ellipsis depend on the particular realization.
+37	
+38	At update n the first entry StepConfig gives the configuration then present.
+39	
+40	A decorated native state is
+41	
+42	$$\begin{equation}
+43	 \mathrm{DecorState}_n=(\mathrm{StepConfig}_n,\operatorname{StepAdj}_n,\mathrm{StepBand}_n,R_n,\mathrm{HistKeep}_n,P_n,\Sigma_n,V_n,\ldots).
+44	\end{equation} \tag{8.2}$$
+45	
+46	The candidate set lists the continuations before the history test. Appending $\mathrm{ContCand}$ to $\mathrm{HistKeep}_n$ must produce a word admitted by $\mathrm{WordFamily}_{\mathrm{StepBand}_n}$. The quotient $\mathrm{ContClasses}_n$ counts classes of available continuations under the stated equivalence.
+47	
+48	HistNext retains just those continuations from the candidate list NextOptions whose appended histories pass the Bandwidth test.
+49	
+50	With the source's structural relation $R_{B_n}=H_{B_n}$, the available continuations are
+51	
+52	$$\begin{equation}
+53	 \operatorname{HistNext}(\mathrm{DecorState}_n)=
+54	 \{\mathrm{ContCand}\in\operatorname{NextOptions}(\mathrm{DecorState}_n):\mathrm{HistKeep}_n\star \mathrm{ContCand}\in \mathrm{WordFamily}_{\mathrm{StepBand}_n}\},
+55	 \qquad \mathrm{ContClasses}_n=\operatorname{HistNext}(\mathrm{DecorState}_n)/\!\sim_I .
+56	\end{equation} \tag{8.3}$$
+57	
+58	The realization rule $\mathrm{ChirTest}$ distinguishes a single class, several classes and the empty case. In the multiple-class case the verdict of potentiality selects no representative.
+59	
+60	When the quotient has no classes, UnrealOut records that no outcome is realized.
+61	
+62	The admitted identity/symmetry quotient determines the realization gate:
+63	
+64	$$\begin{equation}
+65	 \mathrm{ChirTest}(\mathrm{DecorState}_n)=
+66	 \begin{cases}
+67	  \operatorname{Complete}(\mathrm{ContCand}),&|\mathrm{ContClasses}_n|=1,\\
+68	  \operatorname{Potential}(\mathrm{ContClasses}_n),&|\mathrm{ContClasses}_n|>1,\\
+69	  \operatorname{UnrealOut},&|\mathrm{ContClasses}_n|=0.
+70	 \end{cases}
+71	\end{equation} \tag{8.4}$$
+72	
+73	Transport along $\mathrm{ContPick}_n$ changes the incident relations. Re-resolution reads the affected local organization again, including its seed, byte and block structure where present. The final operation $\mathrm{PathClosure}_c$ applies recursive closure to that result on its admitted domain.
+74	
+75	In the unique admitted case, ReReadMap takes the transported state to a new resolution before recursive closure.
+76	
+77	Multiple admissible classes are not resolved by an invented tie breaker. A singleton quotient supplies one admitted identity class. Writing $\operatorname{Complete}(\mathrm{ContCand})$ as one completed output additionally uses the admitted representative or selection witness, or a proof that completion is independent of representatives. Singleton cardinality alone supplies neither of those conditions. In the unique admitted case the update and history append are
+78	
+79	$$\begin{equation}
+80	 \mathrm{DecorState}_{n+1}=\mathrm{PathClosure}_c\circ\operatorname{ReReadMap}
+81	       \circ\operatorname{Transport}_{\mathrm{ContPick}_n}(\mathrm{DecorState}_n),\qquad
+82	 \mathrm{HistKeep}_{n+1}=\mathrm{HistKeep}_n\star \mathrm{ContPick}_n .
+83	\end{equation} \tag{8.5}$$
+84	
+85	Availability is recomputed from this new state. Bare fixed additive transfers commute whenever both orders are admissible: adding $\mathrm{FirstInc}$ then $\mathrm{SecondInc}$ gives the same sum as adding $\mathrm{SecondInc}$ then $\mathrm{FirstInc}$. Native order dependence, where present, therefore needs changed context, such as History, Bandwidth, adjacency, connection, stabilization or Portal availability. This statement does not remove the source's context-dependent update.
+
+SOURCE  framework/aera/r19/edition/chapters/0010-Transduction.md
+850	
+851	The empty path is $1_x$. Concatenation requires the target of the first path to be the source of the next and the joined word to be admitted. Ordered concatenation is associative, but no inverse transition is assumed. Thus the native path structure is not automatically a groupoid. Replacing an actual word by its endpoint pair loses the ordered sequence.
+852	
+853	An identity witness $\mathrm{PathEvidence}_{\rm Id}(x,y;h)$ certifies membership in the same declared formal identity class under a specified invariant contract. Equal names, coordinates or images do not constitute such a witness. Witness transport $T_{\rm Id}(h)$ is distinct from state transport and obeys, on its stipulated domain,
+854	
+855	$$\begin{equation}
+856	 T_{\rm Id}(h_2h_1)=T_{\rm Id}(h_2)T_{\rm Id}(h_1).
+857	\end{equation} \tag{10.22}$$
+858	
+859	**Theorem.**
+860	
+861	Assume an identity certificate for the empty path. If each segment has a valid witness joining its endpoints, the intermediate witness fibers match and the transports compose within the identity-preserving class, the full finite path transports an identity-preserving witness.
+862	
+863	**Proof.**
+864	
+865	The first segment has the property by hypothesis. Composing a certified prefix with the next certified segment remains in the class by closure. Induction proves the property for every prefix and for the full path. Equation (10.22) identifies the resulting transport with the ordered product of the segment transports. ◻
+866	
+867	This is Book 4's Theorem A. It needs the witness closure law; admissible state transitions alone do not prove it.
+868	
+869	IdPers requires a witness at every prefix of the History, whereas IdRecover tests the endpoint against the chosen invariant contract.
+870	
+871	Endpoint recovery in §30.14 requires a certificate back to the start. For (10.23) assume the terminal certificate can be read in reverse. The last prefix gives a witness from $x_0$ to $x_n$. Strong History persistence requires one for every prefix:
+872	
+873	$$\begin{equation}
+874	 \mathrm{IdPers}_{\rm Id}(h)=1\ \Longrightarrow\
+875	 \mathrm{IdRecover}_{\rm Id}(h)=1.
+876	\end{equation} \tag{10.23}$$
+877	
+878	Reading its certificate in reverse proves recovery without reversing the History. Its converse is false without extra assumptions: a sequence of identity labels $A,B,A$ has endpoint recovery but fails persistence at its middle prefix when $A\ne B$ under the chosen classifier. The labels illustrate the logic; they are not unprovided physical states. The reported T0--T7--T0 correlation $0.9631099269$ is evidence for the supplied experiment's recovery diagnostic, not exact equality at every intermediate stage and not a universal physical coefficient.
+879	
+
+SOURCE  framework/aera/r19/edition/chapters/0017-C02.md
+381	
+382	Each member of NextPairs pairs a successor with its extended history. BandHistGen supplies the events permitted by Bandwidth and the history so far.
+383	
+384	The unrestricted symbol $\mathcal A$ does not impose one carrier type on every domain. In the admitted Bandwidth realization of §17.8, its one-step continuations have the explicit typed form
+385	
+386	$$\mathrm{NextPairs}_B(X,\mathrm{DerivHist})=
+387	\{(Y,\mathrm{DerivHist}\cdot a):a\in\operatorname{BandHistGen}_B(X,\mathrm{DerivHist}),\ a:X\to Y\}. \tag{17.22a}$$
+388	
+389	This is a set or class according to the declared generator family. If identity transformations are included, nonemptiness can hold even at an operatively saturated state. Nontrivial continuability is therefore tested using $\operatorname{HistNonId}_B(X,\mathrm{DerivHist})=\operatorname{BandHistGen}_B(X,\mathrm{DerivHist})\setminus\{\mathrm{id}_X\}$ instead. The distinction follows directly: every member of the displayed family has an admitted generator witness, and every admitted generator supplies such a member; removing the identity removes the trivial witness. No claim that a nontrivial continuation always exists is required. The general History framework remains open to other earned types.
+390	
+391	
+392	
+393	<!-- ATLAS-BEGIN AERA-V17-0028 -->
+394	<figure class="atlas-figure" id="figure-17-14" data-atlas-id="AERA-V17-0028">
+395	<img src="../assets/derived/de168fbfbc56c8ee571e4ab8a3271dff9105cd7096b2fb342333cf0957dd1221.svg" style="width:100%" alt="Continuability" />
+396	<figcaption><strong>Figure 17.14. Continuability.</strong> A transition can preserve a declared continuity invariant while reaching a terminal occurrence with no admitted successors in a model that omits identity events. If identities are included, terminality instead means that no nontrivial continuation is admitted. Continuity and nontrivial continuability therefore differ. <span class="figure-conditions">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class="figure-status">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class="figure-section" href="#section-17-17">§17.17</a></figcaption>
+397	</figure>
+398	<!-- ATLAS-END AERA-V17-0028 -->
+399	
+400	## 17.18 Composition of multiple histories {#section-17-18}
+401	
+402	An earned history string may behave as a thread. Multiple threads do not automatically form a yarn.
+403	
+404	> **The organization of threads is what can give rise to higher-order History.**
+405	
+406	The organizing relation must itself be earned. At another Resolution an earned yarn-like object may participate as a thread in a larger historical construction. Recursive promotion remains bounded by closure.
+407	
+408	
+409	
+410	Each index on HistThread identifies a separate history before any composition.
+411	
+412	<!-- ATLAS-BEGIN AERA-V17-0012 -->
+413	<figure class="atlas-figure" id="figure-17-15" data-atlas-id="AERA-V17-0012">
+414	<img src="../assets/derived/4c31e0cf2bb5dd09a648ee4487f3bd48bdf9e0dd0facf396ac05622148f95672.svg" style="width:95%" alt="Composition of multiple histories" />
+415	<figcaption><strong>Figure 17.15. Composition of multiple histories.</strong> Several history threads can be joined only if a new organizing relation is admitted. Graphical overlap or coincident endpoints is not a mathematical composition theorem. <span class="figure-conditions">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class="figure-status">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class="figure-section" href="#section-17-18">§17.18</a></figcaption>
+416	</figure>
+417	<!-- ATLAS-END AERA-V17-0012 -->
+418	
+419	## 17.19 Recursion inside a closure domain {#section-17-19}
+420	
+421	Closure bounds the admitted domain while recursion can change internal availability:
+422	
+423	$$(X_n,\mathrm{HistKeep}_n)\xrightarrow{E_n}(X_{n+1},\mathrm{HistKeep}_{n+1}). \tag{17.23}$$
+424	
+425	The next continuation must be generated from the new decorated occurrence, not retroactively selected from the old one.
+426	
+
+SOURCE  framework/aera/r19/edition/chapters/0025-C10.md
+1	# Chapter 25 --- Vera 8: Chronology & Causal Order {#chapter-25}
+2	
+3	The common definitions of [decorated occurrence and admissibility](#section-17-1), [equivalence](#section-17-2) and [question-relative sufficiency](#section-17-5) apply here.
+4	
+5	## 25.1 Precedence and causal dependence {#section-25-1}
+6	
+7	Chronology supplies precedence. A causal assertion additionally requires a specified dependence under an intervention or admissibility model. Earlier occurrence alone does not establish causation, and an event domain must be fixed before its causal relation can be evaluated.
+8	
+9	For partial event maps $A,B$, distinguish domain dependence, value dependence, history dependence and joint irreducibility. These are different mathematical questions and cannot in general be replaced by one numerical commutator.
+10	
+11	
+12	
+13	<!-- ATLAS-BEGIN AERA-V25-0001 -->
+14	<figure class="atlas-figure" id="figure-25-1" data-atlas-id="AERA-V25-0001">
+15	<img src="../assets/derived/2db5757f401a796a4b2ae37fd18b3117e32a2228a69877d1b9e4741fb9ba294f.svg" style="width:100%" alt="Precedence and causal dependence" />
+16	<figcaption><strong>Figure 25.1. Precedence and causal dependence.</strong> Nodes $a,b,c,d$ stand for events. Read the edges from left to right. The two middle events are incomparable in the pictured order. A precedence relation records temporal order only. Chronological precedence is not identical with causal dependence. The latter needs a specified intervention or admissibility model. <span class="figure-conditions">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class="figure-status">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class="figure-section" href="#section-25-1">§25.1</a></figcaption>
+17	</figure>
+18	<!-- ATLAS-END AERA-V25-0001 -->
+19	
+20	## 25.2 Interventions and context {#section-25-2}
+21	
+22	An intervention must say which context is held fixed and which conditions remain admissible after the change. That selection is part of the model. A comparison that silently changes the premise set does not establish the intended dependence.
+23	
+24	History-sensitive dynamics may assign different future generator families to equal visible carriers. The common two-path counterexample exhibits this possibility without specifying a physical law: the future map is admissible after one retained history and not after the other.
+25	
+26	
+27	
+28	<!-- ATLAS-BEGIN AERA-V25-0003 -->
+29	<figure class="atlas-figure" id="figure-25-2" data-atlas-id="AERA-V25-0003">
+30	<img src="../assets/derived/34e7999bb855fe6b61be188b91340f283ffcf8a1e87035d2e33fcff9b5af08a9.svg" style="width:95%" alt="Interventions and context" />
+31	<figcaption><strong>Figure 25.2. Interventions and context.</strong> Compare the baseline output in the upper row with the lower output after setting the input A to a in the same context. A causal comparison fixes a declared context and specifies an intervention; changing hidden premises at the same time invalidates the claimed contrast. <span class="figure-conditions">Conditions: Source statements are represented only under the local admissibility and identity contracts of the cited sections; Coordinates and colors on schematic carriers are illustrative, not measured quantities or a native metric; Readout agreement never implies history or provenance identity without a separately warranted relation.</span> <span class="figure-status">Source-scoped typed or finite illustrative mathematical diagram.</span> <a class="figure-section" href="#section-25-2">§25.2</a></figcaption>
+32	</figure>
+33	<!-- ATLAS-END AERA-V25-0003 -->
+
+SOURCE  framework/aera/r19/edition/chapters/0031-C16.md
+449	### 31.38 Why a connection is required {#section-31-38}
+450	
+451	A dependency arrow says where a state may continue. When more than one admissible lift exists, an additional rule is required to specify which lifted continuation is realized or compared.
+452	
+453	The Transduction Connection is that rule.
+454	
+455	### 31.39 Candidate lift family {#section-31-39}
+456	
+457	For $f:U\to V$ and $x\in F(U)$:
+458	
+459	$$\mathrm{LiftSet}_{f}(x)=\{y \in  \mathrm{StateAssign}(V)|\mathrm{LiftAdm}_{f}(x,y)\}. \tag{31.28}$$
+460	
+461	Under Bandwidth:
+462	
+463	$$\mathrm{LiftBand}_{f}^{B}(x) \subseteq  \mathrm{LiftSet}_{f}(x). \tag{31.29}$$
+464	
+465	### 31.40 Connection selection {#section-31-40}
+466	
+467	The ordered pair $(U,x)$ supplies the starting object and state. The endpoint $(V,y)$ records the actual choice, so $y$ need not be the canonical image of $x$.
+468	
+469	Recovered live-model form:
+470	
+471	$$\mathrm{GuardPick}(f,x | R,B,\mathrm{LiftHist},E,\chi ) \tag{31.30}$$
+472	
+473	selects an admissible horizontal lift
+474	
+475	$$\mathrm{LiftArrow} _{f,x}:(U,x)\to (V,y). \tag{31.31}$$
+476	
+477	The selector uses only the declared inputs. HorizPick in (31.3) and GuardPick here describe the same choice only if the admissible domain, control data and selection rule agree. Matching input lists alone do not imply that the chosen lifts coincide.
+478	
+479	### 31.41 Constraints on connection selection {#section-31-41}
+480	
+481	A connection selector must respect the declared ancestry, transported chirality class and invariant residue. Its input and output must have the required types, and its selected lift must satisfy Bandwidth, environmental and history admissibility. These constraints precede any domain-specific choice. They do not prove that an admissible lift exists or that it is unique.
+482	
+483	
+484	
+485	<!-- ATLAS-BEGIN AERA-V31-0025 -->
+486	<figure class="atlas-figure" id="figure-31-14" data-atlas-id="AERA-V31-0025">
+487	<img src="../assets/derived/60016a5a364f7319a25d908214df936aaea14fed6d998cd11a48d03f5ae941e6.svg" style="width:100%" alt="Constraints on connection selection" />
+488	<figcaption><strong>Figure 31.14. Constraints on connection selection.</strong> The admissibility relation supplies candidate continuations in a target state fiber. Bandwidth may restrict the operative subset; a Connection selector chooses only when a suitable member exists. Companion subjects incorporated here: Connection versus transduction. <span class="figure-conditions">Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Universality, invertibility, faithfulness, loop triviality and physical realization require their separate source conditions.</span> <span class="figure-status">Source-scoped.</span> <a class="figure-section" href="#section-31-41">§31.41</a></figcaption>
+489	</figure>
+490	<!-- ATLAS-END AERA-V31-0025 -->
+491	
+492	### 31.42 Nonexistence and multiplicity {#section-31-42}
+493	
+494	Define disposition:
+495	
+496	$$\begin{gathered}
+497	\mathrm{NO}_{\mathrm{LIFT}}\\[0.3em]
+498	\mathrm{UNIQUE}_{\mathrm{LIFT}}\\[0.3em]
+499	\mathrm{MULTIPLE}_{\mathrm{LIFTS}}\\[0.3em]
+500	\mathrm{TYPE}_{\mathrm{MISMATCH}}\\[0.3em]
+501	\mathrm{ADMISSIBILITY}_{\mathrm{FAILURE}}\\[0.3em]
+502	\mathrm{COMPOSITION}_{\mathrm{FAILURE}}\\[0.3em]
+503	\mathrm{UNRESOLVED}.
+504	\end{gathered} \tag{31.32}$$
+505	
+506	`MULTIPLE_LIFTS` means branching survives; it is not automatically curvature.
+507	
+508	### 31.43 Connection is extra structure {#section-31-43}
+509	
+510	The source explicitly warns that a connection is additional structure unless native rules make the lift selection canonical. This book preserves that warning. A convenient formula is never a license to fabricate a connection instance.
+1546	The restricted ancestry-access model of the Hydrogen lift-selection experiment E032 specifies the candidate lift families $\mathrm{Lift}_f(x)$ as follows. Fix the full Hydrogen and environment payload, its ancestry, transported chirality, invariant residue and formal identity. For any absent contextual feature admit exactly the target obtained by revealing that inherited feature and appending its reveal event to the ordered History. Assume each such addition remains operative at every intermediate context. The sole admitted target is then the sole available target. The prescribed reveal event realizes it and the Watcher rule has no competing choice. For any two distinct features, the two orders in (31.82) agree on the payload and the enlarged feature set. Their History words differ at the first event after the common prefix. Thus the identity and presentation defects vanish while the exact History comparison detects a difference on each of the six squares at the empty context. With the corresponding forgetful steps admitted and recorded, revealing both features and then hiding them in the order of their addition restores the initial access set while appending four events. Hiding a feature does not erase its reveal. These conclusions hold on both fresh and conditioned backgrounds. The shared defect class therefore cannot explain their different pre-gravitational responses.
+1547	
+1548	For a separate test of path independence, suppose each increasing edge of this four-feature lattice carries a total map of state fibers and path transport is their composite. Use equality of transported states for this test. Then all monotone paths with the same endpoints induce the same map exactly when both routes agree on every state of each of the 24 square faces. Necessity follows by taking the two routes on a face. For sufficiency, two orders of the missing features differ by adjacent swaps. Each swap traverses a square at the context already reached. Agreement on that square leaves the state unchanged at the start of the common remaining route.
+1549	
+1550	Even six agreements at the empty context would not suffice. Give each context two marks and copy the mark along every edge except one. Exchange the marks when adding the third feature to the context containing just the first two. The six empty-context squares never use this edge. Starting with the first feature present, adding the second and then the third exchanges the mark, while the opposite order preserves it. This example tests the inference only. It does not select the Hydrogen lifts.
+2134	### 31.175 Hydrogen lift families {#section-31-175}
+2135	
+2136	The restricted reveal action of §31.125 fixes the target for each permitted addition and appends its label to the history. Distinct orders can therefore agree on the state and differ on the record. A separate diagnostic in E033 retains a direction exactly when its environmental field has nonzero support in the tested two-by-two-by-two patch. In the reported scan the fresh background lacks corridor support, leaving three directions, and the conditioned background admits all four. The respective numbers of available pairs at the empty context are three and six. A pair involving the missing direction is undefined on the fresh background, not flat. Including all starting contexts gives six faces in the three-direction cube and twenty-four in the four-direction cube. The same availability pattern holds across all 29,791 reported patches in E035. It distinguishes the two backgrounds but cannot locate a spatially varying response. This diagnostic supplies neither a physical Bandwidth law nor a gravitational readout.
+2137	
+2138	
+2139	
+2140	<!-- ATLAS-BEGIN AERA-V31-0118 -->
+2141	<figure class="atlas-figure" id="figure-31-91" data-atlas-id="AERA-V31-0118">
+2142	<img src="../assets/derived/ccb3d09f6cfd02a665e058646d7e323f2d563df352b4f4b3c0abcd787a3b2d34.svg" style="width:100%" alt="The four-bit cube has 16 states and 32 edges. Its 24 square faces fall into six direction pairs. State transport is a separate question." />
+2143	<figcaption><strong>Figure 31.91. Hydrogen lift families.</strong> The four-channel access lattice has 24 square faces, all commuting under feature union. Six meet the empty context, one per pair of directions. For the reveal lifts in §31.125, both orders give the same payload and access set but different History words. Physical transport requires separate data. <span class="figure-conditions">Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Numerical values, finite state sets, reference geometries or matrices are declared examples unless explicitly cited as source values.</span> <span class="figure-status">Source-scoped.</span> <a class="figure-section" href="#section-31-175">§31.175</a></figcaption>
+
+SOURCE  framework/aera/r19/edition/chapters/0032-C17.md
+2283	### 32.136 Chirality orientation input {#section-32-136}
+2284	
+2285	Let
+2286	
+2287	$$\begin{gathered}
+2288	\pi _{\mathrm{chi3}} : E_{\mathrm{chi3}} \to  \mathrm{S3}\\[0.3em]
+2289	\chi _{3} \in  \Gamma _{\mathrm{adm}}(E_{\mathrm{chi3}}).
+2290	\end{gathered} \tag{32.161}$$
+2291	
+2292	HelOrientMap takes chirality to an orientation of the carrier in HelAxes. The more general action HelAction also takes a Helicon state as input.
+2293	
+2294	The source identifies chirality as contributing to Helicon orientation. This motivates a typed orientation morphism
+2295	
+2296	$$\mathrm{HelOrientMap} : E_{\mathrm{chi3}} \to  \mathrm{HelAxes}(\mathrm{HelBundle}) \tag{32.162}$$
+2297	
+2298	or, more generally, an admissible map
+2299	
+2300	$$\mathrm{HelAction} : E_{\mathrm{chi3}} \times \mathrm{HelBundle} \to  \mathrm{HelBundle} \tag{32.163}$$
+2301	
+2302	that constrains the local Helicon orientation class without identifying chirality with Helicon.
+2303	
+2333	### 32.138 Chirality-Helicon compatibility {#section-32-138}
+2334	
+2335	For (32.167), (32.168) and (32.274), use chirality data in the fiber of (32.161) at each address. Evaluate the maps in (32.162–163) at matching base points, preserving the address. Supply transport between those chirality fibers along the selected path. If using (32.88), first provide a compatible conversion from local sections to these fiber values. Transport of sections alone does not supply it. The right side of (32.167) uses a specified transport of orientations and the comparison is in the target orientation space. The minimal requirement is that these routes agree up to the chosen orientation equivalence:
+2336	
+2337	$$\mathrm{HelOrientMap}(P_{\gamma }^{\chi } \chi _{\alpha }) \simeq  P_{\gamma }^{\mathrm{Orient}}(\mathrm{HelOrientMap}(\chi _{\alpha })). \tag{32.167}$$
+2338	
+2339	For a starting chirality value and a Helicon mode at the same address, the full action has its own intertwining target. It implies the orientation comparison only if extracting orientations from the action and transporting them are compatible with (32.162). The target is
+2340	
+2341	$$\mathrm{HelParallel}_{\gamma }^{H} \mathrm{HelAction}(\chi ,\mathrm{HelAlong}) = \mathrm{HelAction}(P_{\gamma }^{\chi } \chi , \mathrm{HelParallel}_{\gamma }^{H} \mathrm{HelAlong}) \tag{32.168}$$
+2342	
+2343	whenever all terms are defined.
+2344	
+3588	## 32.224 Corridor Holonomy as Continuity Memory {#section-32-224}
+3589	
+3590	### 32.225 Corridor transport {#section-32-225}
+3591	
+3592	For a path
+3593	
+3594	$$\gamma  : [0,1] \to  \mathrm{S3}, \tag{32.268}$$
+3595	
+3596	the S3 Helicon connection defines parallel transport
+3597	
+3598	$$\mathrm{HelParallel}_{\gamma }^{H} = P \operatorname{exp}(-\int _{\gamma } \mathrm{HelConnForm}). \tag{32.269}$$
+3599	
+3600	The corresponding Time-Space corridor is
+3601	
+3602	$$\mathrm{PathPull}_{\gamma } = \gamma ^{*}({\mathrm{TimeTotal}^{5}}) \simeq  \mathrm{S2} \times [0,1] \tag{32.270}$$
+3603	
+3604	on the minimal branch.
+3605	
+3606	
+3607	
+3608	<!-- ATLAS-BEGIN AERA-V32-0223 -->
+3609	<figure class="atlas-figure" id="figure-32-122" data-atlas-id="AERA-V32-0223">
+3610	<img src="../assets/derived/514dce8332cb47015b8c71d0db598fc37278e64829ef0fefba63cd63b3efa2ee.svg" style="width:100%" alt="Finite trace of ordered noncommuting transports" />
+3611	<figcaption><strong>Figure 32.122. Finite trace of ordered noncommuting transports.</strong> For a finite example in common three-dimensional frames, assign right-handed quarter turns about the first and second axes in that order from a through b to d. Swap the order from a through c to d, traversing the left and upper arrows in reverse. Use inverse turns on reversed edges. The positive third basis vector arrives along the first route as the negative second vector and along the other as the positive first. Returning from the first along the reversed second sends it to the negative first vector at a. This tests composition order, without assigning a native connection. A transported frame along a closed or paired base path may acquire a nontrivial return action. Its value requires the specified connection and state representation; a simply connected base only precludes certain flat topological holonomies. <span class="figure-conditions">Conditions: All source maps require their declared domains; Colors, coordinates, embedding choices and line lengths are explanatory, not physical measurements; The worked instance or parameter choices are explicitly declared mathematical examples, not native observational predictions; Triviality, flatness, transport, local readout and physical identification are separate claims; no extra equivalence is inferred from the diagram.</span> <span class="figure-status">Declared example.</span> <a class="figure-section" href="#section-32-225">§32.225</a></figcaption>
+3612	</figure>
+3613	<!-- ATLAS-END AERA-V32-0223 -->
+3614	
+3615	### 32.226 Loop memory {#section-32-226}
+3616	
+3617	HelHol assigns to each closed loop the transformation of the starting fiber produced by parallel transport around that loop.
+3618	
+3619	For a closed loop $\ell$, define
+3620	
+3621	$$\mathrm{HelHol}(\ell) = P_{\ell}^{H}. \tag{32.271}$$
+3622	
+3623	If $\mathrm{HelCurv}\ne0$, a contractible loop may have
+3624	
+3625	$$\mathrm{HelHol}(\ell) \neq  \mathrm{identity}. \tag{32.272}$$
+3626	
+3627	Thus a state can return to the same S3 address while retaining a changed internal Helicon/chirality orientation.
+3628	
+3629	
+3630	
+3631	<!-- ATLAS-BEGIN AERA-V32-0132 -->
+3632	<figure class="atlas-figure" id="figure-32-123" data-atlas-id="AERA-V32-0132">
+3633	<img src="../assets/derived/542a5cc41b63c790d237ea73b1ab4f4e79b56061a67c7c17d9c7224e228520a8.svg" style="width:100%" alt="Loop memory" />
+3634	<figcaption><strong>Figure 32.123. Loop memory.</strong> A transported frame along a closed or paired base path may acquire a nontrivial return action. Its value requires the specified connection and state representation; a simply connected base only precludes certain flat topological holonomies. <span class="figure-conditions">Conditions: All source maps require their declared domains; Colors, coordinates, embedding choices and line lengths are explanatory, not physical measurements; Triviality, flatness, transport, local readout and physical identification are separate claims; no extra equivalence is inferred from the diagram.</span> <span class="figure-status">Source-scoped visualization.</span> <a class="figure-section" href="#section-32-226">§32.226</a></figcaption>
+3635	</figure>
+3636	<!-- ATLAS-END AERA-V32-0132 -->
+3637	
+3638	### 32.227 Small-loop law {#section-32-227}
+3639	
+3640	For an infinitesimal surface $\Sigma$ bounded by $\ell$,
+3641	
+3642	$$\mathrm{HelHol}(\ell) = \mathrm{identity} - \int _{\Sigma } \mathrm{HelCurv} + \mathrm{higher}\text{-}\mathrm{order}\ \mathrm{area}\ \mathrm{terms} \tag{32.273}$$
+3643	
+3644	in an appropriate local trivialization.
+3645	
+3646	This makes curvature the local generator of corridor memory.
+3647	
+3648	
+3649	
+3650	<!-- ATLAS-BEGIN AERA-V32-0133 -->
+3651	<figure class="atlas-figure" id="figure-32-124" data-atlas-id="AERA-V32-0133">
+3652	<img src="../assets/derived/0fde331b46c5756aa0510e1f977a7cc9aeeba6e01adbb739a4c6bd59958efa4d.svg" style="width:100%" alt="Small-loop law" />
+3653	<figcaption><strong>Figure 32.124. Small-loop law.</strong> A transported frame along a closed or paired base path may acquire a nontrivial return action. Its value requires the specified connection and state representation; a simply connected base only precludes certain flat topological holonomies. <span class="figure-conditions">Conditions: All source maps require their declared domains; Colors, coordinates, embedding choices and line lengths are explanatory, not physical measurements; Triviality, flatness, transport, local readout and physical identification are separate claims; no extra equivalence is inferred from the diagram.</span> <span class="figure-status">Source-scoped visualization.</span> <a class="figure-section" href="#section-32-227">§32.227</a></figcaption>
+3654	</figure>
+3655	<!-- ATLAS-END AERA-V32-0133 -->
+3656	
+3657	### 32.228 Relation to chirality transport {#section-32-228}
+3658	
+3659	With the address and chirality transport conditions of §32.138, the required compatibility remains
+3660	
+3661	$$\mathrm{HelParallel}_{\gamma }^{H} \mathrm{HelAction}(\chi ,\mathrm{HelAlong}) = \mathrm{HelAction}(P_{\gamma }^{\chi } \chi , \mathrm{HelParallel}_{\gamma }^{H} \mathrm{HelAlong}) \tag{32.274}$$
+3662	
+3663	on the admitted sector.
+3664	
+3665	### 32.229 Cartographic interpretation {#section-32-229}
+3666	
+3667	$$\mathrm{address} \to  \mathrm{path} \to  \mathrm{return}\ \mathrm{to}\ \mathrm{address} \tag{32.275}$$
+3668	
+3669	need not mean
+3670	
+3671	$$\mathrm{state} \to  \mathrm{no}\ \mathrm{change}. \tag{32.276}$$
+3672	
+3673	The address can close while orientation/history does not. This is the first precise Atlas mechanism for **continuity memory without exotic topology**.
+4375	
+4376	### 32.286 Direction transport {#section-32-286}
+4377	
+4378	Let $h_3$ be the positive-definite metric defining the unit tangent spheres, and let $\nabla^3$ be an admitted connection on $TS^3$ that is metric-compatible, $\nabla^3h_3=0$. Along a piecewise smooth path on which parallel transport exists, a unit direction $v_\alpha\in S(T_{p_\alpha}S^3)$ can then be transported by
+4379	
+4380	$$\begin{gathered}
+4381	\nabla ^{3}_{\dot{\gamma}} v = 0,\\[0.3em]
+4382	h_3(v,v)=1.
+4383	\end{gathered} \tag{32.332}$$
+4384	
+4385	This defines a map
+4386	
+4387	$$P_{\gamma }^{\mathrm{dir}} : S(T_{p_\alpha} S^3) \to  S(T_{p_\beta} S^3). \tag{32.333}$$
+4388	
+4389	Indeed, $\frac{d}{dt}h_3(v,v)=(\nabla^3_{\dot\gamma}h_3)(v,v)+2h_3(\nabla^3_{\dot\gamma}v,v)=0$, so (32.333) has the stated unit-sphere codomain. For a general admitted connection without metric compatibility, the map is asserted only for separately verified norm-preserving transports and initial data; no normalization dynamics is silently added. A chirality/Helicon connection may carry additional internal orientation/history data, but it must satisfy the same norm condition if it is to refine this unit-direction transport.
+4479	Because the base is three-dimensional, the Hodge dual maps a two-form to a one-form:
+4480	
+4481	$$\mathrm{HelDual} := \ast _{3} \mathrm{HelCurv}. \tag{32.341}$$
+4482	
+4483	In an Abelian component or after invariant contraction, the directional load has the familiar geometric form
+4484	
+4485	$$\mathrm{HelLoad}^{\mathrm{load}}(p,v) = |\mathrm{HelDual}|^{2} - |<\mathrm{HelDual},v>|^{2}. \tag{32.342}$$
+4486	
+4487	Thus the local S2 projection records a squared directional dependence. Reversing the direction or the entire curvature leaves the load unchanged, so the measurement alone cannot recover a signed orientation.
+4488	
+4489	
+4490	
+4491	<!-- ATLAS-BEGIN AERA-V32-0160 -->
+4492	<figure class="atlas-figure" id="figure-32-150" data-atlas-id="AERA-V32-0160">
+4493	<img src="../assets/derived/243e6b8e6f3d3d78b2ebe19b7114c3041220e65bf2a7db323d2fe13af548883b.svg" style="width:95%" alt="Three-dimensional dual form" />
+4494	<figcaption><strong>Figure 32.150. Three-dimensional dual form.</strong> A finite typed graph illustrates composition/dependency. Arrows are not physical geodesics, an absolute time parameter, or a source theorem without explicit admissibility. <span class="figure-conditions">Conditions: All source maps require their declared domains; Colors, coordinates, embedding choices and line lengths are explanatory, not physical measurements.</span> <span class="figure-status">Source-scoped visualization.</span> <a class="figure-section" href="#section-32-292">§32.292</a></figcaption>
+4495	</figure>
+4496	<!-- ATLAS-END AERA-V32-0160 -->
+4497	
+4498	### 32.293 Zeroth and second moments {#section-32-293}
+4499	
+4500	Define
+4501	
+4502	$$\mathrm{M0}(p) = \int _{\mathrm{S2}_{p}} \mathrm{HelLoad}^{\mathrm{load}}(p,v) \,\mathrm{d}\Omega(v) \tag{32.343}$$
+4503	
+4504	and
+4505	
+4506	$$\begin{gathered}
+4507	\mathrm{M2}_{ab}(p) = \int _{\mathrm{S2}_{p}}\\[0.3em]
+4508	(v_{a} v_{b} - h_{ab}/3) \mathrm{HelLoad}^{\mathrm{load}}(p,v) \,\mathrm{d}\Omega(v).
+4509	\end{gathered} \tag{32.344}$$
+4510	
+4511	For (32.343–346) use the area measure on the unit sphere with total area 4π. The indices in the second moment refer to covector components in the base metric h. For the single Abelian component take the one-form $\mathrm{HelDual}$. Spherical integration gives
+4512	
+4513	$$\mathrm{M0} = \frac{8\pi}{3} |\mathrm{HelDual}|^{2} \tag{32.345}$$
+4514	
+4515	and
+4516	
+4517	$$\mathrm{M2}_{ab}=-\frac{8\pi}{15}
+4518	\left(\mathrm{HelDual}_{a}\mathrm{HelDual}_{b}
+4519	-\frac{|\mathrm{HelDual}|^{2}}{3}h_{ab}\right).\tag{32.346}$$
+5026	MicroUnit denotes a Unit-String with its normalized path, metric, incidences, local records, connections, history and boundary inputs retained. GraphHist stores the order of the graph history alongside the site, edge and boundary data.
+5027	
+5028	An explicit retained-frame family provides a restricted realization inside the admitted fixed local sector. It retains a normalized source path, its metric/valuation data, address and incidence sets, a marked update site, primitive decorations, incident connections and the complete ordered history:
+5029	
+5030	$$\widehat {\mathrm{MicroUnit}}=
+5031	(\gamma_U,g_\tau,V,E,m,\{\mathrm{SiteState}_v\},\{G_{uv}\},\mathrm{GraphHist};\mathfrak b_U),
+5032	\qquad \mathrm{SiteState}_v=(\chi_v,\rho_v,\sigma_v,a_v).
+5033	\tag{32.380a}$$
+5034	
+5035	The datum $\mathfrak b_U$ stands only for boundary or tangent information actually supplied by the realization. It is retained when it belongs to the geometry. In this family the original path and metric are fixed; they are not reconstructed from an occupancy count or from the value one. The formal states carry their microscopic information, so no new hidden representative or random site selection is introduced. A finite marked-site schedule, when used, is part of the declared realization.
+5036	
+5037	For an admitted primitive event $i\to j$ at the marked site, with compatible protected nonorientation labels, group multiplication determines the successor assembly:
+5038	
+5039	$$\begin{aligned}
+5040	g_{ij}&=\rho_j\rho_i^{-1},\qquad h_m=g_{ij},\quad h_v=1\ (v\ne m),\\
+5041	\rho'_v&=h_v\rho_v,\qquad
+5042	G'_{uv}=h_vG_{uv}h_u^{-1},\\
+5043	\mathrm{GraphHist}'&=\mathrm{GraphHist}\mathbin{\|}(i,j,g_{ij};\text{retained event context}).
+5044	\end{aligned}\tag{32.380b}$$
+5045	
+5046	All other retained path, metric, incidence and protected label data remain unchanged. The event is identified by its actual primitive transition and context, not by a second alias for the same group element. The frame-to-Bandwidth correspondence is adopted only on the source-admissible restricted sector satisfying its invariant and persistence conditions. This scope does not assert that every post-lock physical process is a frame re-expression.
+5047	
+5048	For a transported pair and then an ordered path, substitution and cancellation give
+5049	
+5050	$$\begin{aligned}
+5051	G'_{uv}\rho'_u
+5052	 &=h_vG_{uv}h_u^{-1}h_u\rho_u=\rho'_v,\\
+5053	G'(v_0\rightsquigarrow v_n)
+5054	 &=h_{v_n}G(v_0\rightsquigarrow v_n)h_{v_0}^{-1}.
+5055	\end{aligned}\tag{32.380c}$$
+5056	
+5057	The first equality assumes the source transport relation before the move. A loop therefore transforms by conjugation, not in general by entrywise equality. If connections are included in retained geometry, the admissible equivalence must be the source's frame equivalence preserving the required invariant set. Arbitrary conjugacy alone is not a physical equivalence theorem. In the globally synchronized branch $G_{uv}=\rho_v\rho_u^{-1}$, loop transport telescopes to identity; this is a flat realization, not proof of a general nonflat native model.
+
+SOURCE  framework/aera/r19/edition/chapters/0034-C19.md
+20170	
+20171	The question is whether retained History can change while the declared identity class is preserved:
+20172	
+20173	$$\begin{gathered}
+20174	\mathrm{What}\  \mathrm{nontrivial}\  \mathrm{degree}\  \mathrm{of}\  \mathrm{freedom}\  \mathrm{permits}\\[0.3em]
+20175	\mathrm{HistInc} (C) \neq  0\\[0.3em]
+20176	\mathrm{while}\\[0.3em]
+20177	\mathrm{IdShift} _{\mathrm{ID}}(C) = 0?
+20178	\end{gathered} \tag{34.1086}$$
+20179	
+20180	There is now a precise restricted answer for retained histories. In the admitted fixed-geometry frame family, write a configuration as in (32.380a). An admitted event acts by $\rho'_v=h_v\rho_v$, $G'_{uv}=h_vG_{uv}h_u^{-1}$ and the history append in (32.380b), while retaining the underlying path, metric, incidence, protected chirality, layer and status data. Where the declared identity equivalence admits this frame action and preserves its required invariant set, the endpoint remains in the same identity class. The cancellation proof (32.380c) gives covariance of path transport and conjugacy of loop transport under precisely that admitted equivalence.
+20181	
+20182	For a finite retained history $\mathrm{CycleHist}$ and a nonempty finite admitted word $w=(a_1,\ldots,a_n)$ in this family, the retained history is $\mathrm{CycleHist}'=\mathrm{CycleHist}\mathbin{\|}w$. Its finite word length satisfies $|\mathrm{CycleHist}'|=|\mathrm{CycleHist}|+n$, hence $\mathrm{CycleHist}'\ne \mathrm{CycleHist}$. Meanwhile composition of the admitted identity-preserving transformations gives the same declared identity class at the endpoint. Thus the conditions in (34.1086) hold on this parameter family: History changes while the declared identity class is retained. No additive vector space of histories is assumed.
+20183	
+20184	This argument is not a claim that chirality must flip: the inherited chirality remains unchanged on this branch. The changed internal frame is not automatically a changed physical direction, and permitted frame equivalence is not arbitrary physical equivalence. Nor does retained history alone supply a feedback law that changes future transition weights, environment or basin structure. Those stronger developmental couplings remain separate from the proven retained-history mechanism.
+20185	
+20343	<!-- ATLAS-END AERA-V34-0508 -->
+20344	
+20345	### 34.845 Bandwidth also becomes history-conditioned {#section-34-845}
+20346	
+20347	Persistent structures consume, redirect, stabilize, or release organizational capacity.
+20348	
+20349	Therefore:
+20350	
+20351	$$B_{n}(U) \tag{34.1099}$$
+20352	
+20353	may depend on history:
+20354	
+20355	$$B_{n}(U) = B(U | \mathrm{HistLog}_{n},E_{n}). \tag{34.1100}$$
+20356	
+20357	This closes another loop:
+20358	
+20359	$$\begin{gathered}
+20360	\mathrm{history}\\[0.3em]
+20361	\to  \mathrm{Bandwidth}\  \mathrm{landscape}\\[0.3em]
+20362	\to  \mathrm{realizable}\  \mathrm{paths}\\[0.3em]
+20363	\to  \mathrm{new}\  \mathrm{history}.
+20364	\end{gathered} \tag{34.1101}$$
+20365	
+20366	------------------------------------------------------------------------
+20367	
+20368	### 34.846 Active graph revision {#section-34-846}
+20369	
+20370	Revise:
+20371	
+20372	$$G_{\mathrm{active}}(R,B,E_{\mathrm{env}},\chi ) \tag{34.1102}$$
+20373	
+20374	to:
+20375	
+20376	$$G_{\mathrm{active}}(R,B,E_{\mathrm{env}},\chi ,\mathrm{HistLog}). \tag{34.1103}$$
+20377	
+20378	In the history-dependent version of the comparison in §§34.579–582 and §34.588, also use one common history ledger at both Resolutions. A comparison that varies history, environment or chirality must specify the two contexts separately. The history ledger can influence which paths are
+20379	
+20380	preferred
+20381	
+20382	reinforced
+20383	
+20384	suppressed
+20385	
+20386	already stabilized
+20387	
+20388	or newly admissible.
+20389	
+20390	This is consistent with the narrative basin feedback and runtime environmental memory.
+20391	
+34348	### 34.1363 Conditions on connection selection {#section-34-1363}
+34349	
+34350	Consider the proposed lexicographic rule. The first five tests are all required. The sixth needs a specified comparison and may leave ties or have no minimizer:
+34351	
+34352	1.  preserve declared ancestry;
+34353	
+34354	2.  preserve transported chirality class;
+34355	
+34356	3.  preserve invariant residue;
+34357	
+34358	4.  satisfy operator typing;
+34359	
+34360	5.  satisfy Bandwidth/environment/history admissibility;
+34361	
+34362	6.  minimize unsupported additional structure.
+34363	
+34364	Only after these constraints may a domain-specific preference select among remaining lifts.
+34365	
+34366	This prevents the connection from becoming an arbitrary optimization engine.
+34367	
+34368	
+34369	
+34370	<!-- ATLAS-BEGIN AERA-V34-0841 -->
+34371	<figure class="atlas-figure" id="figure-34-504" data-atlas-id="AERA-V34-0841">
+34372	<img src="../assets/derived/055dd45a4f7a323bde7021f71efd311630688a772d096d78e6b1f91e93a04067.svg" style="width:100%" alt="Conditions on connection selection" />
+34373	<figcaption><strong>Figure 34.504. Conditions on connection selection.</strong> Loop noncommutativity is a diagnostic; differential curvature and physical stress are separate constructions. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1363">§34.1363</a></figcaption>
+34374	</figure>
+34375	<!-- ATLAS-END AERA-V34-0841 -->
+34376	
+34377	### 34.1364 Connection and Resolution {#section-34-1364}
+34378	
+34379	Resolution must not select a fine lift merely because coarse readout merges alternatives.
+34380	
+34381	So:
+34382	
+34383	$$\mathrm{ContextPick} \tag{34.2067}$$
+34384	
+34385	acts upstairs.
+34386	
+34387	Then:
+34388	
+34389	$$R_{R} \tag{34.2068}$$
+34390	
+34391	reads the selected transport.
+34392	
+34393	A Resolution-conditioned connection is allowed only when Resolution changes actual admissibility/available information in a declared way.
+34394	
+34395	This preserves the no-invented-ancestry rule.
+34438	### 34.1367 Connection and history {#section-34-1367}
+34439	
+34440	History can alter operative lift admissibility:
+34441	
+34442	$$\mathrm{ConnRule}_{\mathrm{oper}}(\cdots |\mathrm{HistLog}_{n}) \tag{34.2073}$$
+34443	
+34444	and selected transport updates history:
+34445	
+34446	$$\mathrm{HistLog}_{n} \to  \mathrm{HistLog}_{n+1}. \tag{34.2074}$$
+34447	
+34448	Thus the operative connection can evolve recursively.
+34449	
+34450	The candidate update uses the connection at step $n$ together with the History, environment and Bandwidth at step $n+1$. It describes a possible change in lift selection over the same dependency structure.
+34451	
+34452	Starting from the current operative connection ActiveConn, ConnStep combines that connection with the support data to obtain the next connection.
+34453	
+34454	Candidate:
+34455	
+34456	$$\begin{gathered}
+34457	\mathrm{ActiveConn}_{n+1} = \mathrm{ConnStep}_{\mathrm{Conn}}( \mathrm{ActiveConn}_{n},\\[0.3em]
+34458	\mathrm{HistLog}_{n+1},\\[0.3em]
+34459	E_{n+1},\\[0.3em]
+34460	B_{n+1}
+34461	).
+34462	\end{gathered} \tag{34.2075}$$
+34463	
+34464	The static dependency skeleton need not change.
+34465	
+34466	### 34.1368 Dynamic connection {#section-34-1368}
+34467	
+34468	This produces:
+34469	
+34470	- static connection law
+34471	- dynamic admissibility mask.
+34472	
+34473	A stronger model may allow the connection law itself to evolve.
+34474	
+34475	Use the weaker architecture first.
+34476	
+34477	This keeps recursive geometry controlled.
+34478	
+41227	### 34.1728 D44 --- History Transport {#section-34-1728}
+41228	
+41229	For an admitted History path with transport maps on successive witness fibers, write
+41230	
+41231	$$\mathrm{HistWitMap}(\mathrm{HistPath} ) \tag{34.2403}$$
+41232	
+41233	for the transport of Identity Witness data by successive evaluation in path order. Each step must receive an admitted output of the preceding step. Appending the next step composes its map after the current transport by (30.8), giving the finite path formula by induction as in (27.57aa). For an admitted empty path with the identity law the transport is the identity. Transport on classes also requires definedness and output class to be independent of the representative. The path alone supplies no step maps.
+41234	
+41235	------------------------------------------------------------------------
+41236	
+41237	
+41238	
+41239	<!-- ATLAS-BEGIN AERA-V34-0981 -->
+41240	<figure class="atlas-figure" id="figure-34-607" data-atlas-id="AERA-V34-0981">
+41241	<img src="../assets/derived/00aa19813c8d38c61801e860a357d6e6e157c502f93617cc4fdda93a9ede7bd8.svg" style="width:100%" alt="D44 — History Transport" />
+41242	<figcaption><strong>Figure 34.607. D44 — History Transport.</strong> Event occurrence and route order are separate from endpoint equality or representational agreement. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1728">§34.1728</a></figcaption>
+41243	</figure>
+41244	<!-- ATLAS-END AERA-V34-0981 -->
+41245	
+41246	### 34.1729 D45 --- History Holonomy {#section-34-1729}
+41247	
+41248	For a Closed History Loop $\mathrm{HistPath}$, define the History Holonomy:
+41249	
+41250	$$\mathrm{HistHol}(\mathrm{HistPath} ) \tag{34.2404}$$
+41251	
+41252	as the equivalence class of the induced Identity-Witness transformation after transport around the loop.
+41253	
+41254	Conceptually:
+41255	
+41256	$$\begin{gathered}
+41257	\mathrm{start}\  \mathrm{witness}\\[0.3em]
+41258	\to  \mathrm{history}\  \mathrm{transport}\\[0.3em]
+41259	\to  \mathrm{returned}\  \mathrm{witness}\  \mathrm{class}.
+41260	\end{gathered} \tag{34.2405}$$
+41261	
+41262	------------------------------------------------------------------------
+41263	
+41264	
+41265	
+41266	<!-- ATLAS-BEGIN AERA-V34-0978 -->
+41267	<figure class="atlas-figure" id="figure-34-608" data-atlas-id="AERA-V34-0978">
+41268	<img src="../assets/derived/7eb665a7fee948ffb695bf799b2383fd8bf1b894af3f74bc63414496f0aa7030.svg" style="width:100%" alt="GLOBAL TRANSDUCTION PASS 30" />
+41269	<figcaption><strong>Figure 34.608. GLOBAL TRANSDUCTION PASS 30.</strong> Structural preservation, physical correspondence, and observation require separately typed maps and hypotheses. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1729">§34.1729</a></figcaption>
+41270	</figure>
+41271	<!-- ATLAS-END AERA-V34-0978 -->
+41272	
+41273	
+41274	
+41275	<!-- ATLAS-BEGIN AERA-V34-0982 -->
+41276	<figure class="atlas-figure" id="figure-34-609" data-atlas-id="AERA-V34-0982">
+41277	<img src="../assets/derived/71064dd8dbfbb5fd3311d261c0f20d80dfde025aa3bfdea958bbcb018456f336.svg" style="width:100%" alt="D45 — History Holonomy" />
+41278	<figcaption><strong>Figure 34.609. D45 — History Holonomy.</strong> A closed loop in a base can retain nontrivial lifted action or provenance; transport must be typed. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1729">§34.1729</a></figcaption>
+41279	</figure>
+41280	<!-- ATLAS-END AERA-V34-0982 -->
+41281	
+41282	### 34.1730 D46 --- Identity Holonomy Triviality {#section-34-1730}
+41283	
+41284	Here IdEvidence denotes the Identity Witness data at the chosen start of HistPath. Compare returned and initial witnesses under the declared identity equivalence. Evaluation must be defined at that start and independent, up to witness equivalence, of all representative choices. The loop is trivial at this start when
+41285	
+41286	$$\mathrm{HistWitMap}(\mathrm{HistPath})(\mathrm{IdEvidence}_{\mathrm{Id}})\sim_{\mathrm{Id}} \mathrm{IdEvidence}_{\mathrm{Id}}. \tag{34.2406}$$
+41287	
+41288	Here and in the witness comparisons that follow, HistWitMap in (34.2403) represents the class HistHol in (34.2404). A global transformation may be nontrivial while the test at the chosen start still passes. The inference to Formal Identity requires the declared witness classes to classify the identities being compared.
+42774	Let $\mathrm{MatchCoords}_H=\{c_1,\ldots,c_{13}\}$ be the thirteen retained Hydrogen source channels. Let $\mathrm{DistCoords}_H=\{e_1,e_2,e_3,e_4\}$ denote the four context channels: chirality history, adjacency memory, corridor memory and persistence memory. Assume two states have identical values on every coordinate of $\mathrm{MatchCoords}_H$ and different arrays on each coordinate of $\mathrm{DistCoords}_H$. For $S\subseteq \mathrm{MatchCoords}_H\cup \mathrm{DistCoords}_H$, define the readout to be the exact named tuple of coordinates in $S$. Then
+42775	
+42776	$$R_S(x)=R_S(y)\quad\Longleftrightarrow\quad S\cap \mathrm{DistCoords}_H=\varnothing. \tag{34.2464}$$
+42777	
+42778	For the forward implication, if $e\in S\cap \mathrm{DistCoords}_H$, the $e$-coordinate already distinguishes the tuples. For the reverse implication every selected coordinate is one of the identical intrinsic channels. Thus the intrinsic lattice $\mathcal P(\mathrm{MatchCoords}_H)$ has $2^{13}=8192$ nodes, all identifying the pair, and the extended lattice has
+42779	
+42780	$$\begin{aligned}
+42781	 2^{17}&=131072\text{ nodes},\\
+42782	 2^{13}&=8192\text{ equal-readout nodes},\\
+42783	 2^{17}-2^{13}&=122880\text{ distinguishing nodes}.
+42784	\end{aligned} \tag{34.2465}$$
+42785	
+42786	Its minimal distinguishing sets are the four singleton context sets. They form an antichain. Along a monotone refinement chain distinction first appears when its first context feature is admitted; under coarsening it disappears when the last such feature is forgotten. This is observational disappearance, not deletion of the context data. The result would fail for an arbitrary noninjective aggregation of a selected array: the named-tuple readout is part of the hypothesis.
+42787	
+42831	$$v^TC_2v=\sum_eL_e(v\cdot n_e)^2\ge0,
+42832	 \qquad \operatorname{tr}C_2=\sum_e L_e. \tag{34.2469}$$
+42833	
+42834	Thus $C_2$ is positive semidefinite, while $C_{2,0}$ is symmetric and trace free but need not be positive semidefinite. Under an orthogonal coordinate change $O$, $C_2\mapsto OC_2O^T$, and the same covariance holds for its trace-free part. Its nonzero anisotropy is a geometric diagnostic, not by itself a gravitationally admitted mode.
+42835	
+42836	For three nonnegative memory fields, four admitted endpoint-to-edge lifts are the arithmetic mean, geometric mean, minimum and maximum. For nonnegative endpoint data $a,b$, all four yield nonnegative weights, so the preceding proof applies. It does not prove that the four tensors coincide or select one as a physical constitutive law. The separate spatial-moment construction centers a specified weighted position distribution and subtracts one third of its trace; its positions and dimensions must not be substituted for these unit edge directions. Neither diagnostic is automatically the full action-derived sector stress tensor.
+42837	
+
+SOURCE  framework/aera/r19/edition/chapters/N-Nature.md
+253	At either endpoint, SiteSign supplies the chirality sign used in the affinity product. SiteOrient records orientation, SiteLayer gives the layer or depth and SiteActive records activation. The incidence test takes PairOrient together with the two updated site states.
+254	
+255	There is a genuine distinction between changing compatibility geometry and re-expressing an unchanged frame. The primitive state description separates chirality, orientation, layer/depth and activation data. Writing its Boolean compatibility predicate as $\mathrm{PairGate}$ to distinguish it from a transition probability, a supplied local event determines successor incidence by
+256	
+257	$$\begin{aligned}
+258	\mathrm{SiteState}_i&=(\mathrm{SiteSign}_i,\mathrm{SiteOrient}_i,\mathrm{SiteLayer}_i,\mathrm{SiteActive}_i),\qquad
+259	\mathrm{SiteState}_i^+=U_i(\mathrm{SiteState}_i,\mathrm{SiteAdjSet}(\mathrm{SiteState}_i)),\\
+260	E^+&=\{(i,j):\mathrm{PairGate}(\mathrm{SiteState}_i^+,\mathrm{SiteState}_j^+,\mathrm{PairOrient}_{ij}^+)=1\}.
+261	\end{aligned}\tag{N.7a}$$
+262	
+263	Thus actual updated states and relative-orientation data are needed to evaluate the successor graph. Naming the components of $U_i$ does not supply their values or an update schedule. If a supplied event changes metric-defining adjacency or strength, the corresponding edge lengths and path infima must also be evaluated. Unchanged total length alone is insufficient.
+264	
+265	For each pair, the historical affinity weights the signed difference between continuity values $\mathrm{SiteCont}_j$ and $\mathrm{SiteCont}_i$. Multiplication by the coupling $\mathrm{FluxPair}$ gives the flux into $i$. Local stress $\mathrm{CtyStress}_i$ instead sums weighted magnitudes. The indicator $\mathrm{SiteFlip}_i$ records a flip only above the threshold $\mathrm{FlipLimit}_c$.
+266	
+267	PastAffinity measures the historical orientation affinity of a pair of sites. The signed contribution from site j to the continuity update at i is SiteFlux.
+268	
+269	An earlier continuity-driven chirality family supplies an explicit partial action with binary chirality $\mathrm{SiteSign}_i\in\{-1,+1\}$ and a real orientation mismatch $\theta_{ij}$. Its threshold and coupling parameters remain those of the declared source family. Its local weighted affinity, flux and stress rule are
+270	
+271	$$\begin{aligned}
+272	\mathrm{PastAffinity}_{ij}^{\mathrm{hist}}&=\tfrac12(1+\mathrm{SiteSign}_i\mathrm{SiteSign}_j\cos\theta_{ij}),\\
+273	\mathrm{SiteFlux}_{ij}&=\mathrm{FluxPair}\,\mathrm{PastAffinity}_{ij}^{\mathrm{hist}}(\mathrm{SiteCont}_j-\mathrm{SiteCont}_i),\qquad
+274	\mathrm{SiteCont}_i^+=\mathrm{SiteCont}_i+\sum_j\mathrm{SiteFlux}_{ij},\\
+275	\mathrm{CtyStress}_i&=\sum_j \mathrm{PastAffinity}_{ij}^{\mathrm{hist}}|\mathrm{SiteCont}_j-\mathrm{SiteCont}_i|,\qquad
+276	\mathrm{SiteFlip}_i=\mathbf1_{\{\mathrm{CtyStress}_i>\mathrm{FlipLimit}_c\}},\qquad
+277	\mathrm{SiteSign}_i^+=(-1)^{\mathrm{SiteFlip}_i}\mathrm{SiteSign}_i.
+278	\end{aligned}\tag{N.7b}$$
+279	
+280	For the component calculation holding the orientation mismatch fixed, direct substitution gives
+281	
+282	$$\mathrm{PastAffinity}_{ij}^{\mathrm{hist},+}=
+283	\begin{cases}
+284	\mathrm{PastAffinity}_{ij}^{\mathrm{hist}},&\mathrm{SiteFlip}_i+\mathrm{SiteFlip}_j\text{ is even},\\
+285	1-\mathrm{PastAffinity}_{ij}^{\mathrm{hist}},&\mathrm{SiteFlip}_i+\mathrm{SiteFlip}_j\text{ is odd}.
+286	\end{cases}\tag{N.7c}$$
+287	
+288	A single-endpoint flip therefore changes this weighted compatibility except at one half; the endpoint values zero and one exchange, so even its positive support can change. This is not a gauge-frame effect. It is conditional on the actual stress pattern and the stated orientation treatment. Simultaneous incoming-state evaluation and successive local reevaluation need not give the same trajectory.
+289	
+290	This historical affinity is neither generally row-normalized nor identified with the current metric-defining $\mathrm{EdgeWeight}$ or the normalized primitive transition kernel. For the conservation claim on a finite closed interaction graph, symmetry includes both reverse edges and equal affinity in the two directions, as when $\cos\theta_{ij}=\cos\theta_{ji}$. With a common $\mathrm{FluxPair}$ and simultaneous evaluation, the continuity difference reverses sign while its coefficient stays fixed. Thus $\mathrm{SiteFlux}_{ij}+\mathrm{SiteFlux}_{ji}=0$ for every pair, preserving $\sum_i \mathrm{SiteCont}_i$. That continuity total is not the Unit-String intrinsic valuation. The remaining interface is an actual source-supported assembly of the updated addresses, directions, metric and boundary data, with its valuation and admission proof. The recovered partial action shows where genuine upstream reorganization enters; it does not complete that distinct interface or turn the internal-frame family into a changing-geometry realization.
+291	
+292	Figure N.9 evaluates the affinity and its endpoint-flip parity relation under the stated fixed-orientation condition.
+293	
+294	Flipping just one endpoint reverses PairChirProd, the product of the two chirality signs.

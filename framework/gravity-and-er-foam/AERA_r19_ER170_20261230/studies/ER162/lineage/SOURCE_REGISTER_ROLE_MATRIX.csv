@@ -1,0 +1,14 @@
+domain,adj_memory_role,equation,source_parameter
+T1,DIRECT_WRITE,adj <- (1-g) adj + g normalize(|chi_env|),admissibility_amplification
+T2,DIRECT_WRITE,adj <- (1-g) adj + g boundary_gradient,local_adjacency_weight
+T3,DIRECT_WRITE,corridor <- (1-m)corridor + m proto; adj <- (1-g)adj + g normalize(grad+corridor),propagation_reinforcement / corridor_memory
+T4,DIRECT_WRITE,adj <- (1-pb)adj + pb boundary_strength(P),persistence_bias_strength
+T5,DIRECT_WRITE,persistent <- ...; adj <- (1-cg)adj + cg normalize(corridor+boundary),continuity_gradient_strength
+T6,DIRECT_WRITE,corridor/persistent updated; adj <- (1-st)adj + st normalize(corridor+boundary),dynamic_equilibrium_stabilizer
+T7,DECAY_WRITE,adj <- 0.90 adj,dynamic_history_retention interpreted as 10% relaxation
+R2,DIRECT_WRITE,adj <- 0.90 adj + 0.10 exchange_map,reconstructed controlled continuity exchange
+R3,NO_DIRECT_WRITE,corridor <- (1-m)corridor + m surface,corridor_memory
+R4,READ_ONLY_CONTEXT,env_context uses normalize(adj+corridor),corridor candidate formation
+R5,NO_DIRECT_WRITE,selects candidate using strain/recoverability; environment registers unchanged,ordered topology resolution
+R6,NO_DIRECT_WRITE,"if edge survives, corridor/persistent updated; adj unchanged",survivability stabilization
+R7,DECAY_WRITE,adj <- 0.90 adj,slow environmental relaxation

@@ -1,0 +1,2052 @@
+ER139 | Pinned r19 and API excerpts | 075e32a6f5307dc493aa98c09cd217384c6545f4
+Original line numbers. Gaps indicate omitted lines. See ER139_sources.tsv for page references.
+
+SOURCE  api/gr-qmo/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md
+48530	## Left-Handed Seed
+48531	
+48532	```text
+48533	{∅}   ∅
+48534	 ∅   {∅}
+48535	```
+48536	
+48537	Equivalent occupancy form:
+48538	
+48539	```text
+48540	1 0
+48541	0 1
+48542	```
+48543	
+48544	## Right-Handed Seed
+48545	
+48546	```text
+48547	 ∅   {∅}
+48548	{∅}   ∅
+48549	```
+48550	
+48551	Equivalent occupancy form:
+48552	
+48553	```text
+48554	0 1
+48555	1 0
+48556	```
+48557	
+48558	## Mirror Relation
+48559	
+48560	```text
+48561	Left Seed
+48562	↔ mirror reflection ↔
+48563	Right Seed
+48564	```
+48565	
+48566	The seed pair preserves occupancy count while reversing oriented arrangement.
+48567	
+48568	## Orientation
+48569	
+48570	```text
+48571	Left-handed seed:
+48572	    counterclockwise orientation
+48573	
+48574	Right-handed seed:
+48575	    clockwise orientation
+48576	```
+48577	
+48578	The image source supplies the visual mirror relation between these two arrangements.
+48579	
+48580	# New Handle — @chirality_byte
+48581	
+48582	## Canonical Byte States
+48583	
+48584	```text
+48585	RIGHT = 01101001
+48586	LEFT  = 10010110
+48587	```
+48588	
+48589	These byte strings are retained as serialized representations.
+48590	
+48591	They are not the primary geometric objects.
+48592	
+48593	## Layered Projection
+48594	
+48595	### LEFT
+48596	
+48597	```text
+48598	Layer 0:
+48599	    1 0
+48600	    0 1
+48601	
+48602	Layer 1:
+48603	    0 1
+48604	    1 0
+48605	```
+48606	
+48607	### RIGHT
+48608	
+48609	```text
+48610	Layer 0:
+48611	    0 1
+48612	    1 0
+48613	
+48614	Layer 1:
+48615	    1 0
+48616	    0 1
+48617	```
+48618	
+48619	## Serialization Rule
+48620	
+48621	```text
+48622	2×2×2 occupancy structure
+48623	→ chosen traversal order
+48624	→ 8-bit serialization
+48625	```
+48626	
+48627	The serialization depends upon projection and traversal convention.
+48628	
+48629	Therefore:
+48630	
+48631	```text
+48632	geometric arrangement is canonical;
+48633	serialized bit order is representational.
+48634	```
+48737	# New Handle — @chirality_layer_complement
+48738	
+48739	## Complementary-Layer Rule
+48740	
+48741	The recovered left and right bytes consist of two 2×2 layers where the second layer complements the first.
+48742	
+48743	Working relation:
+48744	
+48745	```latex
+48746	L_1 = 1 - L_0
+48747	```
+48748	
+48749	for the left-handed byte, and:
+48750	
+48751	```latex
+48752	R_1 = 1 - R_0
+48753	```
+48754	
+48755	for the right-handed byte.
+48756	
+48757	This relation is provisional until the later symbol and convention audit fixes exact layer indexing.
+63289	Rainbow Road retains the actual composable word and admitted generator actions.
+63290	Its scalar energy increments telescope; this does not collapse History into a
+63291	scalar. The chirality transport law for inheritance is retained. A universal
+63292	physical identification of all Rainbow Road generators is not inferred.
+63293	The rest-energy unit/source compatibility is recorded as a condition, not a
+63294	numerical derivation of c. Scalar Mass is not the complete stress-energy tensor.
+
+SOURCE  framework/aera/r19/edition/chapters/0008-DarkEnergy.md
+36	At step $n$, the decorated state $\mathrm{DecorState}_n$ retains history $\mathrm{HistKeep}_n$. The Bandwidth $\mathrm{StepBand}_n$ restricts extensions of this history. The adjacency and Resolution entries $\operatorname{StepAdj}_n,R_n$ concern candidate relations and their renewed readout. In the earlier update the first argument $K_t$ carries the evolving configuration. Stabilization and local shell context occur in that construction, but their exact placement in this longer tuple is unspecified. The remaining decorations and any additional fields indicated by the ellipsis depend on the particular realization.
+37	
+38	At update n the first entry StepConfig gives the configuration then present.
+39	
+40	A decorated native state is
+41	
+42	$$\begin{equation}
+43	 \mathrm{DecorState}_n=(\mathrm{StepConfig}_n,\operatorname{StepAdj}_n,\mathrm{StepBand}_n,R_n,\mathrm{HistKeep}_n,P_n,\Sigma_n,V_n,\ldots).
+44	\end{equation} \tag{8.2}$$
+45	
+46	The candidate set lists the continuations before the history test. Appending $\mathrm{ContCand}$ to $\mathrm{HistKeep}_n$ must produce a word admitted by $\mathrm{WordFamily}_{\mathrm{StepBand}_n}$. The quotient $\mathrm{ContClasses}_n$ counts classes of available continuations under the stated equivalence.
+47	
+48	HistNext retains just those continuations from the candidate list NextOptions whose appended histories pass the Bandwidth test.
+49	
+50	With the source's structural relation $R_{B_n}=H_{B_n}$, the available continuations are
+51	
+52	$$\begin{equation}
+53	 \operatorname{HistNext}(\mathrm{DecorState}_n)=
+54	 \{\mathrm{ContCand}\in\operatorname{NextOptions}(\mathrm{DecorState}_n):\mathrm{HistKeep}_n\star \mathrm{ContCand}\in \mathrm{WordFamily}_{\mathrm{StepBand}_n}\},
+55	 \qquad \mathrm{ContClasses}_n=\operatorname{HistNext}(\mathrm{DecorState}_n)/\!\sim_I .
+56	\end{equation} \tag{8.3}$$
+57	
+58	The realization rule $\mathrm{ChirTest}$ distinguishes a single class, several classes and the empty case. In the multiple-class case the verdict of potentiality selects no representative.
+59	
+60	When the quotient has no classes, UnrealOut records that no outcome is realized.
+61	
+62	The admitted identity/symmetry quotient determines the realization gate:
+63	
+64	$$\begin{equation}
+65	 \mathrm{ChirTest}(\mathrm{DecorState}_n)=
+66	 \begin{cases}
+67	  \operatorname{Complete}(\mathrm{ContCand}),&|\mathrm{ContClasses}_n|=1,\\
+68	  \operatorname{Potential}(\mathrm{ContClasses}_n),&|\mathrm{ContClasses}_n|>1,\\
+69	  \operatorname{UnrealOut},&|\mathrm{ContClasses}_n|=0.
+70	 \end{cases}
+71	\end{equation} \tag{8.4}$$
+72	
+73	Transport along $\mathrm{ContPick}_n$ changes the incident relations. Re-resolution reads the affected local organization again, including its seed, byte and block structure where present. The final operation $\mathrm{PathClosure}_c$ applies recursive closure to that result on its admitted domain.
+74	
+75	In the unique admitted case, ReReadMap takes the transported state to a new resolution before recursive closure.
+76	
+77	Multiple admissible classes are not resolved by an invented tie breaker. A singleton quotient supplies one admitted identity class. Writing $\operatorname{Complete}(\mathrm{ContCand})$ as one completed output additionally uses the admitted representative or selection witness, or a proof that completion is independent of representatives. Singleton cardinality alone supplies neither of those conditions. In the unique admitted case the update and history append are
+78	
+79	$$\begin{equation}
+80	 \mathrm{DecorState}_{n+1}=\mathrm{PathClosure}_c\circ\operatorname{ReReadMap}
+81	       \circ\operatorname{Transport}_{\mathrm{ContPick}_n}(\mathrm{DecorState}_n),\qquad
+82	 \mathrm{HistKeep}_{n+1}=\mathrm{HistKeep}_n\star \mathrm{ContPick}_n .
+83	\end{equation} \tag{8.5}$$
+84	
+85	Availability is recomputed from this new state. Bare fixed additive transfers commute whenever both orders are admissible: adding $\mathrm{FirstInc}$ then $\mathrm{SecondInc}$ gives the same sum as adding $\mathrm{SecondInc}$ then $\mathrm{FirstInc}$. Native order dependence, where present, therefore needs changed context, such as History, Bandwidth, adjacency, connection, stabilization or Portal availability. This statement does not remove the source's context-dependent update.
+
+SOURCE  framework/aera/r19/edition/chapters/0016-C01.md
+1043	## 16.125 Axiom A14 --- Realization Descent {#section-16-125}
+1044	
+1045	**A realization claimed on a quotient/readout domain must be representative-independent or satisfy the required equivariance/descent law.**
+1046	
+1047	If it does not descend, it remains a boundary-level or representative-dependent construction.
+1048	
+1049	## 16.126 Axiom A15 --- Gluing Witness {#section-16-126}
+1050	
+1051	**Fusion/gluing requires a declared interface and witness in addition to the carrier quotient/colimit.**
+1052	
+1053	In the null-interface construction, a single address identifies one site in each carrier. Its interpreted state is the empty set and remains so after gluing. The relation between the sites is recorded in external witness data.
+1064	## 16.127 Axiom A16 --- Provenance Preservation {#section-16-127}
+1065	
+1066	**Derived Genesis objects retain parent objects, admitted operations, scope, status, and source receipts.**
+1067	
+1068	Provenance is not mathematical truth but is mandatory for an auditable Genesis derivation.
+1069	
+1070	## 16.128 Axiom A17 --- Intertwining Honesty {#section-16-128}
+1071	
+1072	**Transport compatibility is never assumed. A claimed intertwining square must commute in the declared equivalence or carry an explicit defect.**
+1073	
+1074	Approximate commutation requires a declared comparison and tolerance.
+1075	
+1076	## 16.129 Axiom A18 --- No Target Smuggling {#section-16-129}
+1077	
+1078	**A target-specific structure may not be described as source-derived unless the source plus declared realization witness determines that structure up to the stated equivalence.**
+1079	
+1080	This is the formal anti-insertion rule used by later applications.
+3147	## 16.478 CRADLE, RAINBOW STRUCTURE, WHITE CARRIER, AND ORIENTATION {#section-16-478}
+3148	
+3149	The boundary, ordered Cradle and structural identification in CR0–CR2 are primitive assumptions. The White interval, midpoint readout and complement are model choices. Interval closure follows from convexity, while reversal and complement act on the full ordered square. Neither closure nor symmetric readout determines an update of the underlying state.
+3150	
+3151	### 16.479 Lock CR0 --- First Fold {#section-16-479}
+3152	
+3153	$$\mathrm{Fold}_1=|. \tag{16.8}$$
+3154	
+3155	The first fold is boundary. The bar is structural data.
+3156	
+3157	### 16.480 Lock CR1 --- Cradle {#section-16-480}
+3158	
+3159	$$\mathrm{CradlePair}:=0|0. \tag{16.9}$$
+3160	
+3161	The two occurrences may share identity while differing by boundary address.
+3162	
+3163	### 16.481 Lock CR2 --- Rainbow Structural Symbol {#section-16-481}
+3164	
+3165	$$\text{🌀} \tag{16.10}$$
+3166	
+3167	denotes the whole structural object manifested by a rainbow, not merely six visible colors.
+3168	
+3169	Working Genesis structural identification:
+3170	
+3171	$$0|0:=\text{🌀}:=\text{🤍}|\text{🤍}. \tag{16.11}$$
+3172	
+3173	The symbol `:=` here denotes a Genesis structural identification contract, not ordinary numerical equality.
+3174	
+3175	### 16.482 Definition CR3 --- White Carrier Candidate {#section-16-482}
+3176	
+3177	$$\mathcal W=[0,1]. \tag{16.12}$$
+3178	
+3179	The six coarse basin anchors are
+3180	
+3181	$$R=\frac17,\quad O=\frac27,\quad Y=\frac37,\quad
+3182	G=\frac47,\quad B=\frac57,\quad V=\frac67. \tag{16.13}$$
+3183	
+3184	White is not a seventh basin. It is the candidate superposed carrier in which finer states may remain unresolved by coarse color readout.
+3185	
+3186	### 16.483 Definition CR4 --- Ordered Occupied Cradle {#section-16-483}
+3187	
+3188	For admissible occupancies $a,b$,
+3189	
+3190	$$C(a,b)=a|b. \tag{16.14}$$
+3191	
+3192	Order matters. For unequal occupancies,
+3193	
+3194	$$a|b\not\equiv b|a \tag{16.15}$$
+3195	
+3196	unless an equivalence witness is supplied.
+3207	### 16.484 Lemma CRL1 --- Equal-Occupancy Reversal Fixity {#section-16-484}
+3208	
+3209	Define reversal
+3210	
+3211	$$\rho(a|b)=b|a. \tag{16.16}$$
+3212	
+3213	Then
+3214	
+3215	$$\rho(a|a)=a|a. \tag{16.17}$$
+3216	
+3217	The boundary remains present.
+3218	
+3219	### 16.485 Candidate CR5 --- Midpoint Readout {#section-16-485}
+3220	
+3221	$$\mu(a,b)=\frac{a+b}{2}. \tag{16.18}$$
+3222	
+3223	This candidate agrees with supplied examples
+3224	
+3225	$$R|Y:O,\qquad V|G:B. \tag{16.19}$$
+3226	
+3227	
+3228	
+3229	<!-- ATLAS-BEGIN AERA-V16-0130 -->
+3230	<figure class="atlas-figure" id="figure-16-87" data-atlas-id="AERA-V16-0130">
+3231	<img src="../assets/derived/122907568cd811bf94070237ca5db1f7c9cb216b78106dfb8e8db864105de27c.svg" style="width:100%" alt="Candidate CR5 — Midpoint Readout" />
+3232	<figcaption><strong>Figure 16.87. Candidate CR5 — Midpoint Readout.</strong> The ordered state (a,b) retains orientation while the symmetric midpoint μ(a,b)=(a+b)/2 forgets it. The two highlighted reversed pairs have the same scalar midpoint despite remaining distinct ordered carriers. <span class="figure-conditions">Conditions: a,b∈[0,1] and ordinary real arithmetic in the displayed model; This example is not a universal law of native closure.</span> <span class="figure-status">Conventional mathematical realization / calculated example.</span> <a class="figure-section" href="#section-16-485">§16.485</a></figcaption>
+3233	</figure>
+3234	<!-- ATLAS-END AERA-V16-0130 -->
+3235	
+3236	### 16.486 Theorem CRT1 --- White Midpoint Closure {#section-16-486}
+3237	
+3238	For $a,b\in[0,1]$,
+3239	
+3240	$$\mu(a,b)\in[0,1]. \tag{16.20}$$
+3241	
+3242	#### 16.487 Proof {#section-16-487}
+3243	
+3244	The arithmetic mean of two numbers in a closed interval lies in that interval. ∎
+3245	
+3246	
+3247	
+3248	<!-- ATLAS-BEGIN AERA-V16-0131 -->
+3249	<figure class="atlas-figure" id="figure-16-88" data-atlas-id="AERA-V16-0131">
+3250	<img src="../assets/derived/30c6f4782266583d115a8386cffdcb80735302f2ba30f14c25c0e9bb90207951.svg" style="width:100%" alt="Theorem CRT1 — White Midpoint Closure" />
+3251	<figcaption><strong>Figure 16.88. Theorem CRT1 — White Midpoint Closure.</strong> The ordered state (a,b) retains orientation while the symmetric midpoint μ(a,b)=(a+b)/2 forgets it. The two highlighted reversed pairs have the same scalar midpoint despite remaining distinct ordered carriers. <span class="figure-conditions">Conditions: a,b∈[0,1] and ordinary real arithmetic in the displayed model; This example is not a universal law of native closure.</span> <span class="figure-status">Conventional mathematical realization / calculated example.</span> <a class="figure-section" href="#section-16-486">§16.486</a></figcaption>
+3252	</figure>
+3253	<!-- ATLAS-END AERA-V16-0131 -->
+3254	
+3255	### 16.488 Lemma CRL2 --- Idempotence and Symmetric Readout {#section-16-488}
+3256	
+3257	$$\mu(a,a)=a,\qquad \mu(a,b)=\mu(b,a). \tag{16.21}$$
+3258	
+3259	Thus the scalar readout can erase orientation retained by the ordered carrier.
+3278	### 16.490 Definition CR6 --- Möbius Complement Candidate {#section-16-490}
+3279	
+3280	On the White coordinate,
+3281	
+3282	$$J(x)=1-x. \tag{16.23}$$
+3283	
+3284	Then $J^2=\mathrm{id}$ and the basin anchors pair
+3285	
+3286	$$R\leftrightarrow V,\quad O\leftrightarrow B,\quad Y\leftrightarrow G. \tag{16.24}$$
+3287	
+3288	Lift to an ordered Cradle by
+3289	
+3290	$$J(a|b)=(1-a)|(1-b). \tag{16.25}$$
+3291	
+3292	### 16.491 Theorem CRT2 --- Klein Four Closure {#section-16-491}
+3293	
+3294	The reversal $\rho$ and complement $J$ commute and are involutions. As transformations of the full ordered square,
+3295	
+3296	$$\langle\rho,J\rangle\cong \mathbb Z_2\times\mathbb Z_2=V_4. \tag{16.26}$$
+3297	
+3298	#### 16.492 Proof {#section-16-492}
+3299	
+3300	$\rho^2=J^2=\mathrm{id}$. Direct evaluation gives
+3301	
+3302	$$\rho J(a|b)=(1-b)|(1-a)=J\rho(a|b). \tag{16.27}$$
+3303	
+3304	Every word reduces to the identity, reversal, complement or their product. Applied to the ordered red and orange anchors these give red and orange, orange and red, violet and blue, and blue and violet, respectively. The four distinct maps therefore generate $V_4$. ∎
+3305	
+5100	### 16.633 Definition 39.3 --- Cradle {#section-16-633}
+5101	
+5102	$$\boxed{\mathfrak C:=0|0.} \tag{16.127}$$
+5103	
+5104	The Cradle is the primitive bounded relation between two addressed non-existence roles.
+5105	
+5106	The two sides have distinct addresses even when their displayed values agree. For two distinct addressed occurrences, reversal is not silently identified:
+5107	
+5108	$$A|B\not\equiv B|A \tag{16.128}$$
+5109	
+5110	unless an explicit quotient or symmetry licenses it.
+5111	
+5112	### 16.634 Definition 39.4 --- Chirality seed {#section-16-634}
+5113	
+5114	The **chirality seed** is the minimal ordered orientation data induced by the Cradle under address-preserving recursive self-inheritance.
+5115	
+5116	Chirality therefore enters Genesis as ordered geometry.
+5117	
+5118	It is not introduced here as a physical helicity, spin label, particle property, or field coupling.
+5119	
+5120	
+5121	
+5122	<!-- ATLAS-BEGIN AERA-V16-0201 -->
+5123	<figure class="atlas-figure" id="figure-16-149" data-atlas-id="AERA-V16-0201">
+5124	<img src="../assets/repaired/AERA-V16-0201-r02.svg" style="width:95%" alt="Definition 39.4 — Chirality seed" />
+5125	<figcaption><strong>Figure 16.149. Definition 39.4 — Chirality seed.</strong> The smooth surface is an explicit illustrative scalar field over a two-coordinate domain. Height encodes scalar value only; it is not a recovered Genesis spacetime metric or experimentally calibrated field. <span class="figure-conditions">Conditions: Dimensionless sample coordinates and heights; No source potential or dynamical law is inferred from this surface.</span> <span class="figure-status">Declared illustrative geometrical model.</span> <a class="figure-section" href="#section-16-634">§16.634</a></figcaption>
+5126	</figure>
+5127	<!-- ATLAS-END AERA-V16-0201 -->
+5128	
+5129	### 16.635 Closure {#section-16-635}
+5130	
+5131	$$\boxed{
+5132	0\to |\to \mathfrak C\to \chi_{\rm seed}
+5133	} \tag{16.129}$$
+5134	
+5135	is the foundational Genesis chirality chain.
+5205	### 16.643 Definition 41.1 --- Rainbow structure {#section-16-643}
+5206	
+5207	The canonical rainbow object is
+5208	
+5209	$$\boxed{\text{🌀}} \tag{16.134}$$
+5210	
+5211	representing the full structural rainbow rather than merely six color names.
+5212	
+5213	The visible basin ordering is
+5214	
+5215	$$R\to O\to Y\to G\to B\to V. \tag{16.135}$$
+5216	
+5217	These are structural basins / energy-accessibility addresses.
+5218	
+5219	### 16.644 Definition 41.2 --- Basin address {#section-16-644}
+5220	
+5221	A basin address is a coarse structural coordinate in the rainbow organization.
+5222	
+5223	The six visible basin addresses need not exhaust the underlying continuous carrier.
+5224	
+5225	### 16.645 Principle 41.3 --- Structural before physical {#section-16-645}
+5226	
+5227	The rainbow basins are part of Genesis as geometry of accessibility and organization.
+5228	
+5229	A later physical theory may interpret or instantiate these basins as particular energy states, but that application is downstream of the mathematical structure.
+5230	
+5231	## 16.646 WHITE CARRIER AND MÖBIUS REORIENTATION {#section-16-646}
+5232	
+5233	### 16.647 Definition 42.1 --- White carrier {#section-16-647}
+5234	
+5235	Use a continuous carrier
+5236	
+5237	$$W=[0,1] \tag{16.136}$$
+5238	
+5239	as a working representation of the White structural band.
+5240	
+5241	The visible rainbow basins are coarse addresses within this continuous carrier.
+5242	
+5243	### 16.648 Definition 42.2 --- Ordered pair readout {#section-16-648}
+5244	
+5245	For $a,b\in W$,
+5246	
+5247	$$\mu(a,b)=\frac{a+b}{2} \tag{16.137}$$
+5248	
+5249	is a working symmetric readout.
+5250	
+5251	It is not the complete identity of the ordered pair.
+5252	
+5253	
+5254	
+5255	<!-- ATLAS-BEGIN AERA-V16-0205 -->
+5256	<figure class="atlas-figure" id="figure-16-152" data-atlas-id="AERA-V16-0205">
+5257	<img src="../assets/derived/b313611bd93d5d213a2421a3d123bfbdd93c0c7791f654247a8f2698318868e0.svg" style="width:100%" alt="Definition 42.2 — Ordered pair readout" />
+5258	<figcaption><strong>Figure 16.152. Definition 42.2 — Ordered pair readout.</strong> The ordered state (a,b) retains orientation while the symmetric midpoint μ(a,b)=(a+b)/2 forgets it. The two highlighted reversed pairs have the same scalar midpoint despite remaining distinct ordered carriers. <span class="figure-conditions">Conditions: a,b∈[0,1] and ordinary real arithmetic in the displayed model; This example is not a universal law of native closure.</span> <span class="figure-status">Conventional mathematical realization / calculated example.</span> <a class="figure-section" href="#section-16-648">§16.648</a></figcaption>
+5259	</figure>
+5260	<!-- ATLAS-END AERA-V16-0205 -->
+5261	
+5262	### 16.649 Definition 42.3 --- Reversal {#section-16-649}
+5263	
+5264	PairSwap reverses the order of the two arguments.
+5265	
+5266	$$\mathrm{PairSwap}(a,b)=(b,a). \tag{16.138}$$
+5267	
+5268	It is possible that
+5269	
+5270	$$\mu(a,b)=\mu(b,a) \tag{16.139}$$
+5271	
+5272	while the ordered History or orientation differs.
+5273	
+5274	### 16.650 Möbius principle {#section-16-650}
+5275	
+5276	A Möbius-type reorientation may preserve coarse carrier/readout while reversing ordered orientation.
+5277	
+5278	Therefore:
+5279	
+5280	$$\boxed{
+5281	\text{readout}
+5282	\neq
+5283	\text{ordered identity}
+5284	\neq
+5285	\text{orientation History}.
+5609	### 16.676 Definition 49.2 --- Ordered pair torus {#section-16-676}
+5610	
+5611	For two ordered cyclic Resolution coordinates,
+5612	
+5613	$$\boxed{
+5614	T^2=S^1_A\times S^1_B.
+5615	} \tag{16.158}$$
+5616	
+5617	With six rainbow sectors on each factor, the coarse ordered basin-pair partition contains
+5618	
+5619	$$6\times6=36 \tag{16.159}$$
+5620	
+5621	cells.
+5622	
+5623	
+5624	
+5625	<!-- ATLAS-BEGIN AERA-V16-0221 -->
+5626	<figure class="atlas-figure" id="figure-16-168" data-atlas-id="AERA-V16-0221">
+5627	<img src="../assets/derived/fb0f4f6d9f00c0ea3ec1174b881cd3285975063e37579e651b57db36ac43e851.svg" style="width:95%" alt="Definition 49.2 — Ordered pair torus" />
+5628	<figcaption><strong>Figure 16.168. Definition 49.2 — Ordered pair torus.</strong> Two cyclic resolution phases form S¹×S¹. The displayed six-by-six partition has 36 ordered coarse cells; a closed phase coordinate does not encode a unique unbounded ordered history. <span class="figure-conditions">Conditions: The torus is a declared conventional embedding of two phase circles; Six sectors per factor and sample winding path are illustrative.</span> <span class="figure-status">Conventional mathematical realization / calculated example.</span> <a class="figure-section" href="#section-16-676">§16.676</a></figcaption>
+5629	</figure>
+5630	<!-- ATLAS-END AERA-V16-0221 -->
+5631	
+5632	### 16.677 Principle 49.3 --- Winding is not full History {#section-16-677}
+5633	
+5634	Winding or net displacement is a quotient of ordered path History.
+5635	
+5636	Different route words can have the same winding signature.
+5637	
+5638	Therefore:
+5639	
+5640	$$\boxed{\text{winding}\neq\text{full ordered History}.} \tag{16.160}$$
+5641	
+5642	
+5643	
+5644	<!-- ATLAS-BEGIN AERA-V16-0222 -->
+5645	<figure class="atlas-figure" id="figure-16-169" data-atlas-id="AERA-V16-0222">
+5646	<img src="../assets/derived/abe7fb84bddad09e57f70fdff1a248bb36d2c6ec44183c1ca33d15912c444519.svg" style="width:95%" alt="Principle 49.3 — Winding is not full History" />
+5647	<figcaption><strong>Figure 16.169. Principle 49.3 — Winding is not full History.</strong> Two cyclic resolution phases form S¹×S¹. The displayed six-by-six partition has 36 ordered coarse cells; a closed phase coordinate does not encode a unique unbounded ordered history. <span class="figure-conditions">Conditions: The torus is a declared conventional embedding of two phase circles; Six sectors per factor and sample winding path are illustrative.</span> <span class="figure-status">Conventional mathematical realization / calculated example.</span> <a class="figure-section" href="#section-16-677">§16.677</a></figcaption>
+5648	</figure>
+5649	<!-- ATLAS-END AERA-V16-0222 -->
+5650	
+5651	### 16.678 Scope firewall {#section-16-678}
+5652	
+5653	This chapter makes no claim that the torus is a fiber of any particular physical projection or natural-law domain.
+5688	## 16.683 PROJECTION, SEED, LIFT, AND PREIMAGE {#section-16-683}
+5689	
+5690	Let
+5691	
+5692	$$\Pi:X\rightsquigarrow Y \tag{16.162}$$
+5693	
+5694	be a declared projection profile.
+5695	
+5696	For $y\in Y$, define the compatible preimage family
+5697	
+5698	$$\Pi^{-1}(y). \tag{16.163}$$
+5699	
+5700	A projected state is a seed/readout, not automatically the whole identity.
+5701	
+5702	The notation $\operatorname{HistPreimage}_{R}$ keeps the resolution visible. The bandwidth and history conditions still apply.
+5703	
+5704	At Resolution $R$, with Bandwidth and History constraints,
+5705	
+5706	$$\operatorname{HistPreimage}_{R}(y)
+5707	\subseteq
+5708	\Pi^{-1}(y). \tag{16.164}$$
+5709	
+5710	Recursive refinement can narrow the admissible lift family.
+5711	
+5712	The full projection/lift ancestry may therefore preserve information not present in the visible shadow alone.
+5717	<figure class="atlas-figure" id="figure-16-171" data-atlas-id="AERA-V16-0224">
+5718	<img src="../assets/derived/c470d512e7ab6ce913c85982ab58fcbeaab13b102bb00b563193ac9b7518f0a4.svg" style="width:100%" alt="PROJECTION, SEED, LIFT, AND PREIMAGE" />
+5719	<figcaption><strong>Figure 16.171. PROJECTION, SEED, LIFT, AND PREIMAGE.</strong> The conventional 3D bundle sketch places several vertical fibers over a lower-dimensional base. It demonstrates why a projection can have nontrivial preimages and why choosing a lift requires an additional rule. <span class="figure-conditions">Conditions: The embedding is an illustrative bundle chart; No native fiber dimension, metric or global bundle is inferred.</span> <span class="figure-status">Declared illustrative geometrical model.</span> <a class="figure-section" href="#section-16-683">§16.683</a></figcaption>
+5720	</figure>
+5721	<!-- ATLAS-END AERA-V16-0224 -->
+5722	
+5723	## 16.684 CONNECTION AND LIFT SELECTION {#section-16-684}
+5724	
+5725	The Genesis selection architecture is:
+5726	
+5727	$$\boxed{
+5728	\text{History-decorated candidate lifts}
+5729	\to
+5730	\text{Bandwidth filter}
+5731	\to
+5732	\text{connection selection}
+5733	\to
+5734	\text{witness/completion gate}.
+5735	} \tag{16.165}$$
+5736	
+5737	Bandwidth restricts the family of currently available lifts.
+5738	
+5739	It does not choose among all surviving lifts.
+5740	
+5741	Where a connection is supplied and defined, it selects an operative lift among the Bandwidth-surviving candidates with their recorded histories. An empty surviving family permits no selection.
+5742	
+5743	A witness/completion gate then determines whether the selected event is admitted into completed History.
+5744	
+5745	This factorization is mathematical and does not require a physical field realization.
+
+SOURCE  framework/aera/r19/edition/chapters/0031-C16.md
+225	<figcaption><strong>Figure 31.6. Resolution equivalence.</strong> Six illustrative inputs, numbered 0 through 5, are assigned to three readout classes Q0, Q1 and Q2. This finite assignment distinguishes representatives from their observed classes; it does not identify their histories or certify an inverse. <span class="figure-conditions">Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Numerical values, finite state sets, reference geometries or matrices are declared examples unless explicitly cited as source values.</span> <span class="figure-status">Source-scoped.</span> <a class="figure-section" href="#section-31-16">§31.16</a></figcaption>
+226	</figure>
+227	<!-- ATLAS-END AERA-V31-0009 -->
+228	
+229	### 31.17 Connection selector {#section-31-17}
+230	
+231	The family in (31.11) lists targets, whereas (31.31) displays an arrow. In a target-based reading of (31.16), the selected endpoint must pass the restricted membership test. Using a family of arrows instead requires its own lift data. No uniqueness of an arrow follows from its target.
+232	
+233	The Transduction Connection is a typed selector
+234	
+235	$$\mathrm{GuardPick}(\mathrm{LiftStep},\mathrm{LiftStart} | \mathrm{LiftRes},\mathrm{LiftBudget},\mathrm{LiftHist},\mathrm{LiftEnv},\mathrm{LiftChir} ) \tag{31.15}$$
+236	
+237	that may select a horizontal lift
+238	
+239	$$\lambda _{f,x} \in  \mathrm{Lift}_{f}^{B}(x). \tag{31.16}$$
+240	
+241	The Lift family in (31.16) is written LiftBand in (31.12), where its members are available target states. If the selected lift is an arrow, the target set can test membership of its endpoint, not membership of the arrow itself. In the arrow convention one first takes the endpoint. Conversely, specifying an endpoint alone gives no arrow.
+242	
+243	On the target reading of (31.11)–(31.16), the membership test is well typed. For the arrow reading of (31.31), fix the base arrow, starting state and controls. Group the arrows passing §31.41 by their targets. A selected target has an admitted arrow above it exactly when its group is nonempty. Its arrow is determined exactly when this group is a singleton. To lift all selected targets coherently, a rule choosing one arrow in each relevant group is required, with (31.35) checked separately. Two parallel arrows with different histories can have the same target. Their next selections may differ because (31.30) uses History. Consequently the endpoint alone need not determine the next step.
+492	### 31.42 Nonexistence and multiplicity {#section-31-42}
+493	
+494	Define disposition:
+495	
+496	$$\begin{gathered}
+497	\mathrm{NO}_{\mathrm{LIFT}}\\[0.3em]
+498	\mathrm{UNIQUE}_{\mathrm{LIFT}}\\[0.3em]
+499	\mathrm{MULTIPLE}_{\mathrm{LIFTS}}\\[0.3em]
+500	\mathrm{TYPE}_{\mathrm{MISMATCH}}\\[0.3em]
+501	\mathrm{ADMISSIBILITY}_{\mathrm{FAILURE}}\\[0.3em]
+502	\mathrm{COMPOSITION}_{\mathrm{FAILURE}}\\[0.3em]
+503	\mathrm{UNRESOLVED}.
+504	\end{gathered} \tag{31.32}$$
+505	
+506	`MULTIPLE_LIFTS` means branching survives; it is not automatically curvature.
+507	
+508	### 31.43 Connection is extra structure {#section-31-43}
+509	
+510	The source explicitly warns that a connection is additional structure unless native rules make the lift selection canonical. This book preserves that warning. A convenient formula is never a license to fabricate a connection instance.
+511	
+512	### 31.44 Connection versus transduction {#section-31-44}
+513	
+514	Transport moves state along a declared dependency/base context. Transduction may change the dependency/base context itself. Connection-selected transport is therefore a suboperation inside the larger transduction architecture.
+
+SOURCE  framework/aera/r19/edition/chapters/0032-C17.md
+5026	MicroUnit denotes a Unit-String with its normalized path, metric, incidences, local records, connections, history and boundary inputs retained. GraphHist stores the order of the graph history alongside the site, edge and boundary data.
+5027	
+5028	An explicit retained-frame family provides a restricted realization inside the admitted fixed local sector. It retains a normalized source path, its metric/valuation data, address and incidence sets, a marked update site, primitive decorations, incident connections and the complete ordered history:
+5029	
+5030	$$\widehat {\mathrm{MicroUnit}}=
+5031	(\gamma_U,g_\tau,V,E,m,\{\mathrm{SiteState}_v\},\{G_{uv}\},\mathrm{GraphHist};\mathfrak b_U),
+5032	\qquad \mathrm{SiteState}_v=(\chi_v,\rho_v,\sigma_v,a_v).
+5033	\tag{32.380a}$$
+5034	
+5035	The datum $\mathfrak b_U$ stands only for boundary or tangent information actually supplied by the realization. It is retained when it belongs to the geometry. In this family the original path and metric are fixed; they are not reconstructed from an occupancy count or from the value one. The formal states carry their microscopic information, so no new hidden representative or random site selection is introduced. A finite marked-site schedule, when used, is part of the declared realization.
+5036	
+5037	For an admitted primitive event $i\to j$ at the marked site, with compatible protected nonorientation labels, group multiplication determines the successor assembly:
+5038	
+5039	$$\begin{aligned}
+5040	g_{ij}&=\rho_j\rho_i^{-1},\qquad h_m=g_{ij},\quad h_v=1\ (v\ne m),\\
+5041	\rho'_v&=h_v\rho_v,\qquad
+5042	G'_{uv}=h_vG_{uv}h_u^{-1},\\
+5043	\mathrm{GraphHist}'&=\mathrm{GraphHist}\mathbin{\|}(i,j,g_{ij};\text{retained event context}).
+5044	\end{aligned}\tag{32.380b}$$
+5045	
+5046	All other retained path, metric, incidence and protected label data remain unchanged. The event is identified by its actual primitive transition and context, not by a second alias for the same group element. The frame-to-Bandwidth correspondence is adopted only on the source-admissible restricted sector satisfying its invariant and persistence conditions. This scope does not assert that every post-lock physical process is a frame re-expression.
+5047	
+5048	For a transported pair and then an ordered path, substitution and cancellation give
+5049	
+5050	$$\begin{aligned}
+5051	G'_{uv}\rho'_u
+5052	 &=h_vG_{uv}h_u^{-1}h_u\rho_u=\rho'_v,\\
+5053	G'(v_0\rightsquigarrow v_n)
+5054	 &=h_{v_n}G(v_0\rightsquigarrow v_n)h_{v_0}^{-1}.
+5055	\end{aligned}\tag{32.380c}$$
+5056	
+5057	The first equality assumes the source transport relation before the move. A loop therefore transforms by conjugation, not in general by entrywise equality. If connections are included in retained geometry, the admissible equivalence must be the source's frame equivalence preserving the required invariant set. Arbitrary conjugacy alone is not a physical equivalence theorem. In the globally synchronized branch $G_{uv}=\rho_v\rho_u^{-1}$, loop transport telescopes to identity; this is a flat realization, not proof of a general nonflat native model.
+
+SOURCE  framework/aera/r19/edition/chapters/0034-C19.md
+3003	### 34.189 Axiom A6 --- Recursive Generativity {#section-34-189}
+3004	
+3005	Every admissible occurrence may undergo recursive boundary expansion.
+3006	
+3007	$x\mapsto x_L\mid x_R$
+3008	
+3009	Recursive expansion introduces addressable structure without changing the identity inherited from $x$.
+3010	
+3011	------------------------------------------------------------------------
+3012	
+3013	### 34.190 Axiom A7 --- Structural Renaming Invariance {#section-34-190}
+3014	
+3015	The mathematical structure does not depend upon the accidental names assigned to its occurrences.
+3016	
+3017	Any bijective renaming that preserves:
+3018	
+3019	- identity classes,
+3020	- boundaries,
+3021	- source incidence,
+3022	- target incidence,
+3023	- orientation,
+3024	- declared dependencies,
+3025	
+3026	produces an equivalent dependency graph.
+21758	### 34.898 But scaffold inversion is not yet neon inversion {#section-34-898}
+21759	
+21760	The source distinguishes:
+21761	
+21762	$$\begin{gathered}
+21763	\mathrm{white}\  \text{structural }0 = L / 10010110 = \mathrm{left}\text{-}\mathrm{handed}\  \mathrm{chirality} =\text{no basin allocation}\\[0.3em]
+21764	\mathrm{colored}\  \text{structural }1 = R / 01101001 = \mathrm{right}\text{-}\mathrm{handed}\  \mathrm{chirality} =\text{basin allocation permitted.}
+21765	\end{gathered} \tag{34.1192}$$
+21900	
+21901	$\mathrm{ByteFlip}$ is source-grounded.
+21902	
+21903	$J_{\mathrm{basin}}$ is a separate input on the basin domain. No action on that domain follows from the byte complement.
+21904	
+21905	------------------------------------------------------------------------
+21906	
+21907	### 34.907 Better state space {#section-34-907}
+21908	
+21909	Instead of Test 01's bare:
+21910	
+21911	$$B_{6} \tag{34.1204}$$
+21912	
+21913	use a product / fibered state:
+21914	
+21915	$$S_{\chi\text{-}\mathrm{basin}} = C_{\mathrm{scaffold}} \times B_{\mathrm{state}}. \tag{34.1205}$$
+21916	
+21917	Where:
+21918	
+21919	$$\begin{gathered}
+21920	C_{\mathrm{scaffold}} = \{R,L\}\\[0.3em]
+21921	\simeq  Z_{2}
+21922	\end{gathered} \tag{34.1206}$$
+21923	
+21924	and:
+21925	
+21926	$$B_{\mathrm{state}} \tag{34.1207}$$
+21927	
+21928	contains the basin distributions under consideration. Equation (34.1205) describes an ambient product. For a restricted state space the pair and its image in (34.1203) must both be admitted. An involution exchanging the scaffold labels would give a bijection between their permitted basin fibers. Under (34.1192) a normalized distribution cannot be an active allocation at L. If L has just one unallocated state and R has several allocations, this exchange is impossible on those states. Retaining a separate latent distribution would require a rule for reading it.
+21929	
+21930	This is more faithful to source because:
+21931	
+21932	binary scaffold
+21933	
+21934	and
+21935	
+21936	basin payload
+21937	
+21938	are explicitly distinct.
+21939	
+21940	Recovered rule:
+21941	
+21942	binary is demoted from payload to scaffold;
+21943	
+21944	basin values provide runtime-visible state.
+25787	### 34.1046 Basin placement {#section-34-1046}
+25788	
+25789	Likewise, basin information has:
+25790	
+25791	local/readable basin distribution
+25792	
+25793	in the fiber.
+25794	
+25795	Whether basin ancestry contributes to the base identity depends on whether changing basin orbit changes:
+25796	
+25797	continuation ancestry
+25798	
+25799	chirality transport class
+25800	
+25801	or
+25802	
+25803	invariant residue.
+25804	
+25805	This is now a derived question rather than an assumption.
+
+SOURCE  framework/chirality-fabric/collections/out-41572c0a440d54b49cfa63c3f6f65f6e__e78e38015e21/GENESIS_CHIRALITY_FABRIC_FULL_THREAD_RECOVERY_R61_v1_0_20260829/04_MATHEMATICS/R61_MULTISCALE_TORUS_UPDATE_FORMALIZATION.md
+1	# R61 — MULTISCALE TORUS CHIRALITY UPDATE FORMALIZATION
+2	
+3	**Status:** working mathematical formalization / candidate mechanism localization  
+4	**QCD status:** downstream comparison only  
+5	**Primary address:** `@qmo/native_update_mechanism_r61`
+6	
+7	## 1. Native domains
+8	
+9	Let `D_tile` denote a chirality tile position.
+10	
+11	Let one seed contain four tile positions:
+12	
+13	`S = {TL,TR,BL,BR}`.
+14	
+15	A current right-handed occupancy projection is:
+16	
+17	```
+18	0 1
+19	1 0
+20	```
+21	
+22	A byte/bite is a set-lifted `2 x 2 x 2` domain. A block is a native `4 x 4 x 4` domain with 64 tile positions.
+23	
+24	Under the current half-occupancy toy profile:
+25	
+26	`|Occ(K)| = 32`.
+27	
+28	## 2. Tile state
+29	
+30	For an occupied tile `tau`, define a working decorated state:
+31	
+32	`X_tau = (tau, occ_tau, c_tau, Adj_tau, R_tau, B_tau, H_tau, P_tau)`.
+33	
+34	Here:
+35	
+36	- `occ_tau in {0,1}`;
+37	- when `occ_tau=1`, `c_tau` is one of `R,O,Y,G,B,V`;
+38	- `Adj_tau` records native geometric incidence;
+39	- `R_tau` is Resolution context;
+40	- `B_tau` is available organizational freedom;
+41	- `H_tau` is ordered provenance;
+42	- `P_tau` records persistence/closure context.
+44	## 3. Toy color weights and readout
+45	
+46	Define:
+47	
+48	`w(R)=1, w(O)=2, w(Y)=3, w(G)=4, w(B)=5, w(V)=6`.
+49	
+50	For a domain `D` with contributing occupied colors:
+51	
+52	`C_D = trunc((1/N_D) sum_i w(c_i))`.
+53	
+54	This is a discrete toy readout, not a continuous field law.
+55	
+56	### Example A
+57	
+58	`(O,G)` gives `(2+4)/2=3`, hence Yellow.
+59	
+60	### Example B
+61	
+62	`(R,V)` gives `3.5`, truncated to `3`, hence Yellow.
+63	
+64	### Example C
+65	
+66	`(Y,R)` gives `2`, hence Orange.
+
+SOURCE  framework/chirality-fabric/collections/out-c56362d794545bd7867b1c2b14235139__2c9853d7a974/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.8.0/canonical/VERA_RAINBOW_ROAD_LIVE_MODEL.md
+961	The support book distinguishes the formal horizontal-lift family from the currently Bandwidth-available family:
+962	
+963	`Hor_Conn^B(U,x) subseteq Hor_Conn(U,x)`.
+964	
+965	Bandwidth loss removes operative transport directions; it does not by itself erase the formal fabric or previously recorded History. Resolution is separately represented by a quotient/readout map `rho_R`, which may hide a formally nontrivial holonomy distinction.
+966	
+967	**Status:** SOURCE-BACKED WORK-LAYER STRUCTURE.
+968	
+969	### 26.2 Type the chart-to-lift bridge
+970	
+971	The neon chart coordinate `eta` is not itself a horizontal lift. Introduce, for each basin anchor `b`, a selected chart-lift realization:
+972	
+973	`lambda_b : (-1,1) -> Hor_Conn(U_b,x_b)`
+974	
+975	where `lambda_b(eta)` is the formal horizontal lift represented by transverse parameter `eta` in the basin-anchored chart.
+976	
+977	No global uniqueness is assumed. `lambda_b` is a selected compatible lift family for the current chart.
+978	
+979	Define the Bandwidth-available parameter set by pullback:
+980	
+981	`A_B(b) := lambda_b^(-1)(Hor_Conn^B(U_b,x_b))`.
+982	
+983	Then define the Bandwidth-operative region of the neon chart:
+984	
+985	`Dom_B(b) := N_b(A_B(b))`.
+986	
+987	This closes the type gap in RR-004. Bandwidth acts on available lifts; `A_B(b)` and `Dom_B(b)` are induced representations of that availability in chart coordinates.
+988	
+989	**Status:** DERIVED TYPE CLOSURE, conditional on selection of compatible `lambda_b`.
+990	
+991	### 26.3 Empty / partial / full availability
+992	
+993	The construction admits without numerical measurement:
+994	
+995	- `A_B(b) = empty` — no chart lift is currently operative;
+996	- proper `A_B(b) subset (-1,1)` — partial operative chart;
+997	- `A_B(b) = (-1,1)` — the full selected chart-lift family is operative.
+998	
+999	These are structural availability classes, not numerical Bandwidth values.
+1000	
+1001	**Status:** DERIVED.
+1252	### 32.2 Portal generator
+1253	
+1254	Let `x,y` be resolved Rainbow states and let:
+1255	
+1256	`ell in Hor_Conn^B(U_x,x)`
+1257	
+1258	be a selected Bandwidth-available horizontal lift that transports `x` toward `y` under the declared connection/transport law.
+1259	
+1260	Define a portal generator token:
+1261	
+1262	`p := (id_p, x, ell, y, h_p)`
+1263	
+1264	where:
+1265	
+1266	- `id_p` is the portal/edge-token identity;
+1267	- `x=s(p)` is source state;
+1268	- `ell` is the selected operative lift;
+1269	- `y=t(p)` is target state;
+1270	- `h_p` is the minimal History/provenance record needed to distinguish this transaction from another same-endpoint transaction.
+1271	
+1272	Two portals may therefore satisfy:
+1273	
+1274	`s(p1)=s(p2)` and `t(p1)=t(p2)`
+1275	
+1276	while:
+1277	
+1278	`p1 != p2`
+1279	
+1280	because their selected lift or History differs.
+1281	
+1282	**Status:** DERIVED TYPE CONSTRUCTION, source-aligned with PRIME edge-token separation and Rainbow Road History preservation.
+1283	
+1284	### 32.3 Admissibility predicate
+1285	
+1286	Write:
+1287	
+1288	`Adm_(R,B)(p)`
+1289	
+1290	when the portal token satisfies the active Corridor requirements at the local transaction scale, including at minimum:
+1291	
+1292	- selected lift exists in the Bandwidth-available family;
+1293	- source/target states are distinguishable enough for the declared transaction at Resolution `R`;
+1294	- chirality transport is compatible;
+1295	- declared invariant residue is preserved;
+1296	- recursive closure required by the transaction exists;
+1297	- the target is the target actually produced by the selected transport.
+
+SOURCE  framework/chirality-fabric/collections/recon-1088de86e2af5b82bbeb4acdeb547860__f0c63cabf18a/GENESIS_CHIRALITY_FABRIC_FULL_CHECKPOINT_R62_v1_0_20260829/01_CANON/CANONICAL_STATE_R62.md
+13	## 2. Native Chirality Fabric geometry
+14	
+15	- Chirality tile: one geometric position with occupancy and, when occupied, local chromatic/energy-density state.
+16	- Chirality seed: a native 2×2 arrangement of four tiles.
+17	- Right-handed toy profile: `[[0,1],[1,0]]`.
+18	- Left-handed mirror profile: `[[1,0],[0,1]]`; chromatic rule remains open.
+19	- Chirality byte/bite: set-lift of the seed into a 2×2×2 three-dimensional organization. Exact set-lift remains open.
+20	- Chirality block: native 4×4×4 domain with 64 tile positions. Current working profile uses 32 occupied and 32 unoccupied positions.
+21	- Chirality fabric: recursive extension of native blocks; no imported machine ontology may define it.
+22	
+23	Coordinates are optional charts. They are not tile identity, occupancy, or foundational zero.
+24	
+25	## 3. Chromatic toy model
+26	
+27	Active toy weights:
+28	
+29	Red=1, Orange=2, Yellow=3, Green=4, Blue=5, Violet=6.
+30	
+31	An occupied tile carries one current chromatic anchor. A larger domain may resolve a local color charge by the truncated arithmetic mean of its contributing occupied colors. This is a toy readout, not yet the physical density law.
+32	
+33	Examples:
+34	
+35	- Orange(2)+Green(4) → mean 3 → Yellow seed.
+36	- Red(1)+Violet(6) → mean 3.5 → truncate to 3 → Yellow seed.
+37	- Two Yellow seed layers → Yellow byte/bite.
+38	
+39	The MK147 Density Ladder is fantasy/currency canon and is excluded from physical Chirality Fabric derivations.
+40	
+41	## 4. Energy
+42	
+43	Recovered API objects include local energy density and native energy:
+44	
+45	- `rho_E = R T / V` in the recovered API notation.
+46	- `epsilon_MK = Delta Pi_min`.
+47	- `Pi = sum_d I_d B_d R_d O_d C_d`.
+48	
+49	Discovery provenance matters: native energy/unit energy emerged when independent API calls for unit strength and energy density were combined as seeds in a dependency landscape/QMO closure. The mature dependency graph is not identical to that discovery history.
+50	
+51	Working association: each occupied tile state may carry local energy density; chromatic basin/color is investigated as a readout of that density. The exact map remains open.
+67	- the tile state,
+68	- every incident relationship involving that tile,
+69	- the complete seed configuration.
+70	
+71	It does not, by itself, prove that a related tile changes color. The partner may remain stable, gain different future availability, or be forced to compensate only if closure/persistence requires it.
+72	
+73	A block-level change is not primitive repainting. It is the resolved outcome of local tile paths, relationship propagation, seed re-resolution, byte/bite re-resolution, block re-resolution, recursive closure, History append, and changed future generator availability.
+74	
+75	Multiple local updates may be:
+76	
+77	- independent and commuting,
+
+SOURCE  framework/chirality-fabric/collections/recon-1088de86e2af5b82bbeb4acdeb547860__f0c63cabf18a/GENESIS_CHIRALITY_FABRIC_FULL_CHECKPOINT_R62_v1_0_20260829/03_MATHEMATICS/FULL_EQUATION_LEDGER.md
+93	## @eq/color_circle_phase — Tile color phase
+94	
+95	**Expression:** `theta_tau in S1`  
+96	**Status:** CANDIDATE  
+97	**Authority:** R36/R62  
+98	**Source:** 03_MATHEMATICS/TORUS_AND_MULTISCALE_UPDATE_MODEL.md
+99	
+100	Continuous tile phase; discrete colors are sector readouts.
+
+SOURCE  framework/chirality-fabric/collections/src-f1754b2ad08355ca8360a6dfad2d8314__aae667101e8a/GENESIS_CHIRALITY_FULL_CUMULATIVE_QMO_HISTORY_v9_0_20260828/models/prior_v8/GENESIS_CHIRALITY_FULL_CUMULATIVE_QMO_HISTORY_v8_0_20260828/models/prior/V7_FULL_CUMULATIVE/GENESIS_CHIRALITY_FULL_CUMULATIVE_QMO_HISTORY_v7_0_20260827/models/TORUS_v6/models/PRIOR_LIVE_QMO_v5_1/reports/ASTRAEUS_HG1_CRADLE_TO_CHIRALITY_CARRIER_R13_20260827.md
+68	# 2. Recursive self-inheritance
+69	
+70	Apply the same Cradle grammar to the Cradle itself:
+71	
+72	`𝔠^(2) := 𝔠 | 𝔠`.
+73	
+74	This does not mean arithmetic duplication.
+75	
+76	Each outer role contains an inner Cradle address.
+77	
+78	Thus a second-order address is determined by:
+79	
+80	- outer boundary address;
+81	- inner boundary address.
+82	
+83	Therefore:
+84	
+85	`Addr(𝔠^(2)) = Addr(𝔠) × Addr(𝔠)`.
+86	
+87	Hence:
+88	
+89	`Addr(𝔠^(2)) = {L,R} × {L,R}`.
+90	
+91	Explicitly:
+92	
+93	`(L,L), (L,R), (R,L), (R,R)`.
+94	
+95	## Theorem R13.2 — Product Address Theorem
+96	
+97	If recursive self-inheritance preserves both outer and inner boundary address, the second-order Cradle has exactly four addresses arranged as the Cartesian product of two binary address sets.
+98	
+99	### Proof
+100	Each second-order occurrence is uniquely specified by choosing one of two outer roles and one of two inner roles. There are `2×2=4` ordered address pairs.
+101	
+102	### Verdict
+103	**CLOSED RELATIVE TO ADDRESS-PRESERVING SELF-INHERITANCE.**
+104	
+105	---
+106	
+107	# 3. Why the 2×2 matrix appears
+108	
+109	The object:
+110	
+111	`{L,R} × {L,R}`
+112	
+113	is not fundamentally a matrix.
+114	
+115	A 2×2 array is merely a faithful tabular representation:
+116	
+117	|      | inner L | inner R |
+118	|------|---------|---------|
+119	| outer L | (L,L) | (L,R) |
+120	| outer R | (R,L) | (R,R) |
+121	
+122	Thus:
+123	
+124	`2×2`
+125	
+126	is representation syntax for a second-order binary address product.
+127	
+128	## Theorem R13.3 — Matrix Nonprimitivity
+129	
+130	The 2×2 layout is representationally induced by two independently retained binary address coordinates; it need not be assumed as primitive structure.
+172	# 5. Address distance
+173	
+174	Define temporary address distance:
+175	
+176	`d((a1,a2),(b1,b2))`
+177	
+178	as the number of coordinates in which the two addresses differ.
+179	
+180	This is Hamming distance on the temporary binary address representation.
+181	
+182	Possible values:
+183	
+184	`0,1,2`.
+185	
+186	Adjacent row/column pairs differ in one coordinate.
+187	
+188	Opposite-corner pairs differ in both coordinates.
+189	
+190	Examples:
+191	
+192	`d((L,L),(L,R))=1`
+193	
+194	`d((L,L),(R,L))=1`
+195	
+196	`d((L,L),(R,R))=2`.
+197	
+198	## Theorem R13.5 — Maximal Opposition
+199	
+200	The maximally separated pairs in the second-order Cradle are exactly:
+201	
+202	`{(L,L),(R,R)}`
+203	
+204	and
+205	
+206	`{(L,R),(R,L)}`.
+207	
+208	### Proof
+209	Distance 2 requires both coordinates to differ. Each address has a unique distance-2 complement, producing exactly the two unordered opposite-corner pairs above.
+210	
+211	### Verdict
+212	**CLOSED.**
+213	
+214	---
+215	
+216	# 6. The two diagonal classes
+217	
+218	Define:
+219	
+220	`D0 = {(L,L),(R,R)}`
+221	
+222	`D1 = {(L,R),(R,L)}`.
+223	
+224	These two classes:
+225	
+226	1. partition the four addresses;
+227	2. each contain two addresses;
+228	3. each consists of maximally opposed addresses;
+229	4. are exchanged by reversal of exactly one coordinate;
+230	5. are preserved by simultaneous reversal of both coordinates.
+231	
+232	This is already enough to serve as the source chirality pair.
+233	
+234	## Definition R13.D1 — Second-Order Chirality Classes
+235	
+236	A second-order chirality class is a maximal-opposition two-site subset of the second-order Cradle.
+237	
+238	Then there are exactly two such classes:
+239	
+240	`χ+ := D0`
+241	
+242	`χ- := D1`.
+246	The second-order Cradle admits exactly two maximal-opposition two-site occupancy classes.
+247	
+248	### Verdict
+249	**CLOSED.**
+250	
+251	---
+252	
+253	# 7. Mirror operation
+254	
+255	Define outer reversal:
+256	
+257	`ρ_o(a,b) = (bar(a),b)`
+258	
+259	and inner reversal:
+260	
+261	`ρ_i(a,b) = (a,bar(b))`
+262	
+263	where:
+264	
+265	`bar(L)=R`,
+266	`bar(R)=L`.
+267	
+268	Then either single-coordinate reversal exchanges the two diagonal classes:
+269	
+270	`ρ_o(D0)=D1`
+271	
+272	`ρ_i(D0)=D1`.
+273	
+274	But simultaneous reversal:
+275	
+276	`ρ_o ρ_i`
+277	
+278	preserves each class as a set.
+279	
+280	## Theorem R13.7 — Minimal Mirror Exchange
+281	
+282	A single inherited boundary reversal exchanges the two chirality classes.
+283	
+284	### Verdict
+285	**CLOSED.**
+286	
+287	This gives a native mirror mechanism from inherited boundary action alone.
+327	# 9. Occupancy realization
+328	
+329	Now attach realized/unrealized occupancy to the four addresses.
+330	
+331	Let:
+332	
+333	`Occ_χ+(q)=𝔠` if `q in D0`, else `0`.
+334	
+335	`Occ_χ-(q)=𝔠` if `q in D1`, else `0`.
+336	
+337	Then, in tabular representation:
+338	
+339	`χ+ = [[𝔠,0],[0,𝔠]]`
+340	
+341	`χ- = [[0,𝔠],[𝔠,0]]`.
+342	
+343	This exactly recovers the source chirality seed form without assuming the matrix as primitive.
+344	
+345	## Theorem R13.8 — Source Seed Recovery
+346	
+347	The source 2×2 diagonal chirality seed is faithfully represented by realized occupancy on the two derived maximal-opposition classes of the second-order Cradle.
+348	
+349	### Verdict
+350	**CLOSED RELATIVE TO THE REALIZATION MARKER 𝔠/0 INTERFACE.**
+351	
+352	---
+353	
+354	# 10. Chirality is not occupancy count
+355	
+356	Both classes contain exactly two realized and two unrealized sites.
+357	
+358	Therefore any count-only invariant gives the same value for both.
+359	
+360	Their distinction lies solely in ordered second-order address arrangement.
+361	
+362	## Theorem R13.9 — Arrangement Necessity
+363	
+364	No occupancy-count function can distinguish `χ+` from `χ-`.
+365	
+366	### Verdict
+367	**CLOSED.**
+
+SOURCE  framework/chirality-fabric/collections/src-f1754b2ad08355ca8360a6dfad2d8314__aae667101e8a/GENESIS_CHIRALITY_FULL_CUMULATIVE_QMO_HISTORY_v9_0_20260828/models/prior_v8/GENESIS_CHIRALITY_FULL_CUMULATIVE_QMO_HISTORY_v8_0_20260828/models/prior/V7_FULL_CUMULATIVE/GENESIS_CHIRALITY_FULL_CUMULATIVE_QMO_HISTORY_v7_0_20260827/models/TORUS_v6/reports/ASTRAEUS_RESOLUTION_HISTORY_NETWORK_R34_20260827.md
+25	# 1. Minimal Resolution-network object
+26	
+27	Let the occupied tiles be vertices V.
+28	
+29	For every admitted shared boundary `(0, 3)`, attach a Resolution relation:
+30	
+31	`R_ij`.
+32	
+33	The local Resolution network is:
+34	
+35	`G_R=(V,E_R)`.
+36	
+37	A decorated Resolution edge carries at minimum:
+38	
+39	`R_ij = (basin_i, basin_j, H_ij, provenance_ij)`.
+40	
+41	When tile i changes, every incident Resolution relation in:
+42	
+43	`Star_R(i)={R_ij : j~i}`
+44	
+45	must update its relational state/History.
+46	
+47	This creates a dense responsibility network without requiring Resolution itself to be another occupied color.
+103	The connection can now act on a richer decorated object:
+104	
+105	`Lift_f(x, G_R, H, Prov, ...)`
+106	
+107	rather than:
+108	
+109	`Lift_f(x)`.
+110	
+111	That may give the connection enough information to select a unique horizontal lift.
+112	
+113	---
+114	
+115	# 5. Why this matters for R33
+116	
+117	R33 found:
+118	
+119	`candidate lifts -> Bandwidth filter -> connection selection -> KOR gate`.
+120	
+121	R34 supplies a candidate location for the History/provenance data on which that connection operates:
+122	
+123	**the shared Resolution network.**
+124	
+125	So revise the decorated transport state to:
+126	
+127	`X~ = (tile basins, Bandwidths, G_R, global/local History, witnesses)`.
+128	
+129	Then:
+130	
+131	`Lift_f(X~)`
+132	`-> Bandwidth`
+133	`-> connection λ_f`
+134	`-> KOR/A19`.
+
+SOURCE  framework/chirality-fabric/collections/src-f1754b2ad08355ca8360a6dfad2d8314__aae667101e8a/GENESIS_CHIRALITY_FULL_CUMULATIVE_QMO_HISTORY_v9_0_20260828/models/prior_v8/GENESIS_CHIRALITY_FULL_CUMULATIVE_QMO_HISTORY_v8_0_20260828/models/runs/GENESIS_TORUS_LIFT_PORTAL_CARRIER_BRIDGE_R47_v1_0_20260827/GENESIS_TORUS_LIFT_PORTAL_CARRIER_BRIDGE_R47_v1_0_20260827/reports/R47_TORUS_LIFT_PORTAL_CARRIER_BRIDGE.md
+13	Rainbow Road v0.8 explicitly types a basin-anchored chart-to-lift realization:
+14	
+15	`lambda_b : (-1,1) -> Hor_Conn(U_b,x_b)`.
+16	
+17	`lambda_b(eta)` is the formal horizontal lift represented by chart parameter `eta`.
+18	
+19	Bandwidth then acts on the lift family, not directly on the chart:
+20	
+21	`A_B(b)=lambda_b^{-1}(Hor_Conn^B(U_b,x_b))`.
+22	
+23	So a local T2 direction must first be realized as a chart/lift direction and then restricted to an operative lift.
+24	
+25	The source then defines the local transaction carrier:
+26	
+27	`p=(id_p,x,ell,y,h_p)`,
+28	
+29	where:
+30	- `ell` is a selected Bandwidth-available horizontal lift;
+31	- `x` is source;
+32	- `y` is target;
+33	- `id_p` is transaction/edge identity;
+34	- `h_p` is minimal ordered History/provenance needed to distinguish same-endpoint transactions.
+35	
+36	This is exactly the carrier R46 was looking for.
+37	
+38	## Why the portal matters
+39	
+40	The source explicitly says a portal cannot be represented only by its ordered endpoints.
+41	
+42	Two portal transactions may share:
+43	
+44	`source(p1)=source(p2)`
+45	and
+46	`target(p1)=target(p2)`
+47	
+48	while remaining distinct because their selected lift or History differs.
+49	
+50	Thus:
+51	
+52	**portal = local History-bearing continuation/transaction edge token.**
+53	
+54	The torus direction is geometric availability.
+55	The horizontal lift is formal transport.
+56	The portal token is the typed transaction carrier.
+57	
+58	## Local admissibility is already present
+59	
+60	The source defines a local portal predicate:
+61	
+62	`Adm_(R,B)(p)`.
+63	
+64	At minimum it requires:
+65	- selected lift exists in the Bandwidth-available family;
+66	- source/target are distinguishable enough under Resolution;
+67	- chirality transport is compatible;
+68	- invariant residue is preserved;
+69	- required recursive closure exists;
+70	- target equals the target actually produced by selected transport.
+71	
+72	An operative portal is then a generating morphism in the Bandwidth-filtered Rainbow path category.
+73	
+74	So part of the R45/R46 localization mask is already native to the portal object.
+
+SOURCE  framework/chirality-fabric/collections/src-f1754b2ad08355ca8360a6dfad2d8314__aae667101e8a/GENESIS_CHIRALITY_FULL_CUMULATIVE_QMO_HISTORY_v9_0_20260828/models/prior_v8/GENESIS_CHIRALITY_FULL_CUMULATIVE_QMO_HISTORY_v8_0_20260828/reports/ASTRAEUS_GENESIS_SHARED_RESOLUTION_DEPTH_R35_20260827.md
+9	With six structural basin identities on each side of an **ordered** chirality boundary, there are exactly:
+10	
+11	`6 × 6 = 36`
+12	
+13	ordered shared-Resolution profiles.
+14	
+15	There are 6 equal-basin profiles and 30 unequal ordered profiles. If orientation were later quotiented there would be 21 unordered profiles, but the current `A|B may not equal B|A` / History firewall does not license that quotient automatically.
+16	
+17	## 1. Shared Resolution profile space
+18	
+19	Let:
+20	
+21	`C = {R,O,Y,G,B,V}`.
+22	
+23	Define the ordered pair-profile space:
+24	
+25	`R0 = C × C`.
+26	
+27	An element `R[A,B]` means the shared Resolution relation available between an occurrence anchored in basin A and an occurrence anchored in basin B.
+28	
+29	It is not a seventh color.
+30	
+31	## 2. Current occupancy is not the whole available Resolution family
+32	
+33	At one presentation the seat may be:
+34	
+35	`R|R`.
+36	
+37	Its current shared profile is `R[R,R]`.
+38	
+39	If one side updates:
+40	
+41	`R|R -> R|O`,
+42	
+43	the R/O relation need not be created from nothing. Under the recursive-Genesis interpretation being tested, the update changes which inherited basin-pair Resolution profile is currently instantiated/addressed.
+44	
+45	Then:
+46	
+47	`R|O -> V|O`
+48	
+49	changes the current profile again.
+79	## 4. Resolution is graph-valued, not naturally one scalar
+80	
+81	For a chirality seed/block with several occupied tiles, every admitted boundary can carry a shared Resolution relation.
+82	
+83	Define a Resolution network at recursive depth d:
+84	
+85	`G_R(d) = (V, E_R, rho_d)`,
+86	
+87	where `rho_d(i,j)` records the shared basin-pair Resolution profile on boundary `(i,j)`.
+88	
+89	Recursive inheritance produces:
+90	
+91	`G_R(0), G_R(1), ..., G_R(D)`.
+92	
+93	That sequence is a candidate mathematical realization of Resolution depth.
+94	
+95	A scalar D can summarize how many inherited layers remain accessible, but the actual information is the graph-valued History.
+96	
+97	## 5. Bandwidth coupling
+98	
+99	Each basin occurrence has its own operative Bandwidth.
+100	
+101	At depth d, the local decorated object should therefore retain at least:
+102	
+103	`D_d = (R[A_d,B_d], B_A(d), B_B(d), H_R(d))`.
+104	
+105	So two locally present structures can share a Resolution domain while having different recursive support profiles.
+106	
+107	Presence is not depth.
+108	
+109	Basin identity is not depth.
+110	
+111	Bandwidth is not depth.
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/01_MATH/03_CHIRALITY_HIERARCHY.md
+19	## Tile
+20	
+21	One address/position in a declared Chirality domain; either realized or Void.
+22	
+23	## Seed
+24	
+25	A native \(2\times2\) four-address Chirality organization.
+26	
+27	Canonical complementary occupancy presentation:
+28	
+29	\[
+30	\begin{pmatrix}
+31	0&1\\
+32	1&0
+33	\end{pmatrix}
+34	\]
+35	
+36	or its mirror, where `0` here is an occupancy indicator for the Void presentation, not an ordinary chromatic value.
+37	
+38	## Chirality byte
+39	
+40	Canonical spelling:
+41	
+42	\[
+43	\boxed{\text{chirality byte}}
+44	\]
+45	
+46	A native \(2\times2\times2\) eight-address local Chirality domain.
+47	
+48	## Chirality block
+49	
+50	A native shared
+51	
+52	\[
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/01_MATH/04_SHARED_RESOLUTION.md
+3	Let the six Rainbow basin labels be
+4	
+5	\[
+6	C=\{R,O,Y,G,B,V\}.
+7	\]
+8	
+9	The ordered shared-Resolution pair space is
+10	
+11	\[
+12	\boxed{\mathcal R_0=C\times C}
+13	\]
+14	
+15	with \(36\) ordered profiles.
+16	
+17	Write
+18	
+19	\[
+20	R[A,B]
+21	\]
+22	
+23	for the ordered shared-Resolution relation between an occurrence anchored in basin \(A\) and one anchored in basin \(B\).
+24	
+25	Do not automatically identify
+26	
+27	\[
+28	R[A,B]=R[B,A].
+29	\]
+30	
+31	A multi-tile Resolution object may be represented graphically as
+32	
+33	\[
+34	\boxed{G_R(d)=(V,E_R,\rho_d)}
+35	\]
+36	
+37	with \(\rho_d(i,j)\) the ordered shared-Resolution profile across an admitted relation/boundary.
+38	
+39	Recursive inherited Resolution History is
+40	
+41	\[
+42	\boxed{
+43	\Pi_R=(G_R(0),G_R(1),\ldots,G_R(D)).
+44	}
+45	\]
+46	
+47	Current closure identifies this inherited History object with the Resolution maintained by the relevant Bandwidth rather than treating Resolution depth as an independent primitive scalar.
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/01_MATH/05_RESOLUTION_OPERATOR.md
+3	For a declared domain \(D\) and requested readout Resolution \(R\),
+4	
+5	\[
+6	\boxed{
+7	\mathfrak R_D^{(R)}:\mathcal X_D\rightharpoonup\mathcal Y_D.
+8	}
+9	\]
+10	
+11	It maps exact realized lower-level organization to a domain-level readout while preserving lower-level configuration and History upstream.
+12	
+13	Hard firewall:
+14	
+15	\[
+16	\boxed{
+17	\mathfrak R_D(X)=\mathfrak R_D(X')
+18	\not\Rightarrow
+19	X=X'.
+20	}
+21	\]
+22	
+23	Resolution is not selection:
+24	
+25	\[
+26	\boxed{\mathfrak R_D\neq\operatorname{Select}.}
+27	\]
+28	
+29	Resolution is not the native update law:
+30	
+31	\[
+32	\boxed{\mathfrak R_D\neq U_\chi.}
+33	\]
+34	
+35	## Readout composition
+36	
+37	For nested/coarsened readouts,
+38	
+39	\[
+40	q_{R_2}=q_{R_2R_1}\circ q_{R_1}
+41	\]
+42	
+43	whenever \(R_2\) is genuinely a lawful coarsening of \(R_1\).
+44	
+45	The native shared-Resolution object is richer than any one coarse Rainbow color.
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/01_MATH/06_TORUS_CONTINUITY.md
+3	For one realized tile,
+4	
+5	\[
+6	\theta\in S^1.
+7	\]
+8	
+9	Lifted phase History:
+10	
+11	\[
+12	\Theta\in\mathbb R,\qquad \theta=\Theta\bmod2\pi.
+13	\]
+14	
+15	For two occupied tile phases,
+16	
+17	\[
+18	\boxed{
+19	T^2=S_A^1\times S_B^1.
+20	}
+21	\]
+22	
+23	The torus supplies continuity, orientation, cyclic traversal, reachability, winding, and History.
+24	
+25	It does not uniquely select a realized path.
+26	
+27	A coarse Rainbow color update may occur when continuous phase transport crosses a Resolution-sector boundary.
+28	
+29	Thus color-update-by-sector-crossing is structurally closed as a candidate mechanism, while exact path selection/calibration remains representation/realization work.
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/01_MATH/08_CHROMATIC_SET_LIFT.md
+1	# Shared-Resolution / Chromatic Seed → Byte Lift
+2	
+3	Let a realized oriented seed carry two coarse basin occurrences \(a,b\in C\).
+4	
+5	Do not create a new independent chromatic rule at the lift stage.
+6	
+7	Use the ordered shared-Resolution states already present in the mathematics:
+8	
+9	\[
+10	\rho_+(a,b):=R[a,b]
+11	\]
+12	
+13	and
+14	
+15	\[
+16	\rho_-(a,b):=R[b,a].
+17	\]
+18	
+19	Define
+20	
+21	\[
+22	\boxed{
+23	\Lambda_R(a,b)
+24	=
+25	\big(
+26	a,b,R[a,b],R[b,a]
+27	\big).
+28	}
+29	\]
+30	
+31	The coarse color readout is downstream:
+32	
+33	\[
+34	q_{\mathrm{col}}:\mathcal R_0\rightharpoonup C.
+35	\]
+36	
+37	Thus
+38	
+39	\[
+40	R[A,B]\neq R[B,A]
+41	\]
+42	
+43	may still satisfy
+44	
+45	\[
+46	q_{\mathrm{col}}(R[A,B])
+47	=
+48	q_{\mathrm{col}}(R[B,A]).
+49	\]
+50	
+51	History is lifted simultaneously, so reversed ordered relations remain distinct even under identical coarse color readout.
+52	
+53	The exact seed→byte shared-Resolution lift is structurally closed.
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/01_MATH/09_BLOCK_GLUING.md
+3	Cover the block by compatible local chirality-byte charts \(\{U_i\}\).
+4	
+5	Each local chart carries realized/Void partition, Resolution relation data, and History:
+6	
+7	\[
+8	G_i=(E_i,V_i,\rho_i,H_i).
+9	\]
+10	
+11	Require compatibility on overlaps:
+12	
+13	\[
+14	E_i|_{U_i\cap U_j}=E_j|_{U_i\cap U_j},
+15	\]
+16	
+17	\[
+18	\rho_i|_{U_i\cap U_j}=\rho_j|_{U_i\cap U_j},
+19	\]
+20	
+21	with compatible History restriction.
+22	
+23	Then the compatible family glues to a block-level state:
+24	
+25	\[
+26	\boxed{
+27	G_B=\operatorname{Glue}\{G_i\}.
+28	}
+29	\]
+30	
+31	The gluing law is closed. Particular candidate gluings may still pass or fail compatibility.
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/01_MATH/10_PORTAL_RAINBOW_ROAD.md
+3	Let \(E=\operatorname{dom}(s)\) and \(V=B\setminus E\).
+4	
+5	The structural realization/Void boundary is
+6	
+7	\[
+8	\partial E=\partial V
+9	\]
+10	
+11	inside the enclosing address topology.
+12	
+13	A Portal is a candidate admissible boundary-to-boundary communication relation:
+14	
+15	\[
+16	\boxed{
+17	P_{\alpha\to\beta}:\partial E_\alpha\rightharpoonup\partial E_\beta.
+18	}
+19	\]
+20	
+21	The Void itself remains DNE.
+22	
+23	Rainbow Road is the global admissible Portal-road / information-topography structure.
+24	
+25	A realized road may be written
+26	
+27	\[
+28	\gamma=P_n\circ\cdots\circ P_1.
+29	\]
+30	
+31	Native coexistence of admissible roads is not automatically a Hilbert-space quantum superposition.
+32	
+33	Portal ontology/type is closed; exact physical Portal transport/calibration remains a downstream realization problem.
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/01_MATH/11_HISTORY.md
+3	History is an operative state variable, not merely an after-the-fact log.
+4	
+5	A History may be represented as an ordered path word or more general provenance-bearing path object.
+6	
+7	Same endpoint/readout does not imply same History.
+8	
+9	For transport event \(e\),
+10	
+11	\[
+12	H'\;=\;H\star[e].
+13	\]
+14	
+15	A closed route may return the carrier to the same resolved endpoint while retaining nontrivial History/holonomy residual.
+16	
+17	## Time-independent History
+18	
+19	For a time-independent Bandwidth domain,
+20	
+21	\[
+22	\boxed{
+23	R_B^P=\mathscr H_B
+24	}
+25	\]
+26	
+27	is the admissible History/path structure.
+28	
+29	Traversal of one path
+30	
+31	\[
+32	\gamma\in\mathscr H_B
+33	\]
+34	
+35	does not reduce the Resolution object to \(\{\gamma\}\).
+36	
+37	## Time-Shell History
+38	
+39	For a localized persistent Time-Shell domain, temporal continuation distinguishes an ordered realized trajectory while the underlying Chirality/History organization remains present.
+40	
+41	Thus History precedes and survives temporal localization.
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/01_MATH/13_NATIVE_UPDATE_LAW.md
+3	Let
+4	
+5	\[
+6	\Xi_n=
+7	(K_n,\operatorname{Adj}_n,B_n,R_n,H_n,P_n,\Sigma_n,V_n,\ldots)
+8	\]
+9	
+10	be a decorated admissible state inside an admitted Time-Space domain.
+11	
+12	## Candidate generation
+13	
+14	\[
+15	\operatorname{Cand}(\Xi_n)
+16	=
+17	\text{geometrically adjacent admissible local/joint continuations}.
+18	\]
+19	
+20	## Bandwidth / Resolution / History admissibility
+21	
+22	Current structural closure:
+23	
+24	\[
+25	\boxed{R_{B_n}=H_{B_n}.}
+26	\]
+27	
+28	Therefore the operative candidate family is
+29	
+30	\[
+31	\boxed{
+32	\operatorname{Avail}(\Xi_n)
+33	=
+34	\{
+35	a\in\operatorname{Cand}(\Xi_n):
+36	H_n\star a\in R_{B_n}
+37	\}.
+38	}
+39	\]
+40	
+41	This is the structural Bandwidth filter: a candidate is available exactly when it is an admissible History extension inside the Resolution/History maintained by the operative Bandwidth.
+42	
+43	## Realization gate
+44	
+45	Quotient by admitted identity/symmetry equivalence \(\sim_I\).
+46	
+47	Let
+48	
+49	\[
+50	\mathcal W_n=
+51	\operatorname{Avail}(\Xi_n)/\!\sim_I.
+52	\]
+53	
+54	Then:
+55	
+56	\[
+57	\mathcal A_\chi(\Xi_n)=
+58	\begin{cases}
+59	\operatorname{Complete}(a),&|\mathcal W_n|=1,\\
+60	\operatorname{Potential}(\mathcal W_n),&|\mathcal W_n|>1,\\
+61	\operatorname{Unrealized/Fail},&|\mathcal W_n|=0.
+62	\end{cases}
+63	\]
+64	
+65	Unresolved multiplicity is a lawful state; no arbitrary first-event/tie-break miracle is required.
+66	
+67	## Unique realization case
+68	
+69	\[
+70	\boxed{
+71	\Xi_{n+1}
+72	=
+73	R_c\circ
+74	\operatorname{ReResolve}\circ
+75	\operatorname{Transport}_{a_n}(\Xi_n).
+76	}
+77	\]
+78	
+79	Append History:
+80	
+81	\[
+82	\boxed{
+83	H_{n+1}=H_n\star a_n.
+84	}
+85	\]
+86	
+87	Then recompute future availability from the updated History/Resolution.
+88	
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/01_MATH/14_CONNECTION_HOLONOMY.md
+1	# Connection and Holonomy
+2	
+3	The connection does not require a primitive scalar "greater depth wins" rule.
+4	
+5	Because Resolution is the History structure maintained by a Bandwidth,
+6	
+7	\[
+8	R_B=H_B,
+9	\]
+10	
+11	the connection acts structurally on admissible Resolution/History classes.
+12	
+13	Write schematically
+14	
+15	\[
+16	\nabla_B:\mathscr H_B\to\mathscr H_B
+17	\]
+18	
+19	or the appropriate path/category/groupoid generalization.
+20	
+21	For a closed traversal \(\gamma\),
+22	
+23	\[
+24	\operatorname{Hol}_B(\gamma)
+25	\]
+26	
+27	records the History-sensitive residual after closed transport.
+28	
+29	This closes the structural target and role of connection/holonomy.
+30	
+31	A concrete physical/gauge representation of this structure remains downstream realization theory.
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/01_MATH/18_EQUATION_LEDGER.md
+83	E017:
+84	\[
+85	Q_3=Q_2\square K_2
+86	\]
+87	
+88	E018:
+89	\[
+90	\widetilde o(v,\varepsilon)=o(v)\oplus\varepsilon
+91	\]
+92	
+93	E019:
+94	\[
+95	\Lambda_R(a,b)=\big(a,b,R[a,b],R[b,a]\big)
+96	\]
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/02_CLOSURE/CLOSURE_LEDGER.md
+3	## CLOSED / CURRENT
+4	
+5	1. Chirality hierarchy.
+6	2. Canonical term `chirality byte`.
+7	3. Void ontology: DNE / absence of realized structure.
+8	4. No privileged spatial center.
+9	5. Resolution identity firewall.
+10	6. Shared Resolution ordered-pair architecture.
+11	7. Resolution operator type.
+12	8. Toroidal continuity candidate geometry.
+13	9. Color update by Resolution-sector crossing (structural candidate mechanism).
+14	10. Relationship-first propagation.
+15	11. Multiscale propagation architecture.
+16	12. Fixed-transfer commutativity result.
+17	13. Joint-event semantics.
+18	14. Seed→byte occupancy set-lift.
+19	15. Seed→byte shared-Resolution/chromatic set-lift.
+20	16. History lift across set-lift.
+21	17. Orientation covariance.
+22	18. Left/right chromatic orientation branch at structural level.
+23	19. Byte→block gluing law.
+24	20. Block 32/32 parity consistency under current half-occupancy model.
+25	21. Readout composition law.
+26	22. Bandwidth–Resolution structural coupling.
+27	23. Time-independent Resolution semantics.
+28	24. Time-Shell Resolution semantics.
+29	25. Structural target/role of connection and holonomy.
+30	26. Structural Bandwidth filter as admissible History extension.
+31	27. Native Chirality multiscale update law.
+32	28. Recursive closure integration.
+33	29. Portal/Void boundary ontology/type.
+34	30. Structural nucleation mechanism candidate.
+35	31. Structural role of Time Shell as localized persistence of continuously updating Chirality.
+36	32. Structural Chirality Fabric closure under the admitted `Let G be the Genesis Field` scope.
+37	
+38	## CLOSED WITH HISTORICAL / WORKING PROTOTYPE DEBT
+39	
+40	These are structurally closed but older source equations/definitions remain historical prototypes rather than current authority:
+41	- old Resolution master equations;
+42	- old Bandwidth master equations;
+43	- older local kernel implementations;
+44	- old serialized byte presentations;
+45	- early toy chromatic averaging conventions.
+46	
+47	## DOWNSTREAM / CALIBRATION WORK, NOT STRUCTURAL BLOCKERS
+48	
+49	- canonical numerical coarse color quotient \(q_{\rm col}\);
+50	- exact physical transport magnitudes and kernels;
+51	- exact physical Portal transport calibration;
+52	- exact dark-energy term / nucleation threshold-rate calibration;
+53	- SU(2), SU(3), SU(6), QCD, and other representation-theory mappings;
+54	- field-by-field QFT projection maps;
+55	- Higgs-corridor T4 physical interpretation;
+56	- empirical parameter fitting.
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/03_PROVENANCE/AUTHORITY_LEDGER.md
+3	## CURRENT / STRUCTURALLY CLOSED
+4	- Let \(G\) be the Genesis Field.
+5	- canonical `chirality byte`.
+6	- Void = DNE / absence of realized structure.
+7	- no privileged spatial center.
+8	- partial realization semantics.
+9	- shared Resolution ordered-pair architecture.
+10	- Resolution identity/readout firewall.
+11	- \(R_B=H_B\) structural principle.
+12	- time-independent Resolution as admissible History structure.
+13	- Time-Shell persistent temporal continuation with underlying Chirality retained.
+14	- seed→byte occupancy lift.
+15	- seed→byte shared-Resolution lift.
+16	- byte→block gluing law.
+17	- joint-event semantics.
+18	- structural native update law.
+19	- structural role of connection/holonomy.
+20	- structural nucleation candidate.
+21	
+22	## SOURCE-CURRENT / SOURCE-CANDIDATE CARRIED FORWARD
+23	- R62 current hierarchy / update frontier.
+24	- R60/R61 torus and update-mechanism candidates.
+25	- shared Resolution / History / holonomy lineage.
+26	- historical Genesis Field / Bandwidth / Resolution source materials.
+27	
+28	## HISTORICAL PROTOTYPE
+29	- old Bandwidth master equation / "Available Organizational Freedom".
+30	- old Resolution master equation / "Distinguishable Organization".
+31	- old toy chromatic averaging/truncation formulas.
+32	- old serialized byte presentations.
+33	
+34	## RETIRED
+
+SOURCE  framework/dark-energy/collections/out-58fdd2ad54cc59d4b72f12842d1a3472__518eebfa32f7/03_PROVENANCE/MISTAKES_AND_RECOVERY.md
+147	## 10. Set-lift assumed privileged "up"
+148	
+149	Mistake:
+150	- seed→byte lift was treated visually as upward layer duplication.
+151	
+152	Correction:
+153	- lift is \(Q_2\square K_2\), where \(K_2\) is a transverse adjacency relation, not a privileged Cartesian axis.
+154	
+155	Recovery:
+156	\[
+157	\widetilde o(v,\epsilon)=o(v)\oplus\epsilon.
+158	\]
+159	
+160	Impact:
+161	- closes center-free seed→byte geometry.
+162	
+163	## 11. Chromatic lift initially tried to invent a new \(\rho\)
+164	
+165	Mistake:
+166	- complementary byte face was assigned an unknown new chromatic combination map.
+167	
+168	Correction:
+169	- use already-defined ordered shared-Resolution profiles \(R[A,B]\).
+170	
+171	Recovery:
+172	\[
+173	\Lambda_R(a,b)=(a,b,R[a,b],R[b,a]).
+174	\]
+175	
+176	Impact:
+177	- closes chromatic/shared-Resolution lift without inventing another primitive.
+
+SOURCE  framework/propagation-engine/collections/out-c9b7e5114475565c8aca62389849cf86__9ee687f29e4f/GENESIS_SHARED_RELATIONAL_RESOLUTION_TRANSPORT_R63_v1_0_20260828/reports/R63_SHARED_RELATIONAL_RESOLUTION_TRANSPORT.md
+1	# R63 — SHARED RELATIONAL RESOLUTION TRANSPORT
+2	## Rainbow Road stripped to its pre-chirality information-transport skeleton
+3	
+4	### Scope
+5	Pure theoretical mathematics.
+6	
+7	No energy model.
+8	No physical transduction requirement.
+9	No chirality variable is needed in the minimal derivation.
+10	
+11	The source architecture retained is:
+12	
+13	- Genesis Field: Resolution, Bandwidth, Occupancy, Inheritance, History/readout structure.
+14	- Rainbow Road: bus/fabric, portal transaction, persistent composable route.
+15	- Corridor factorization: lift -> transport -> projection/readout.
+16	
+17	---
+18	
+19	# 1. The key object is the relation, not the two objects separately
+20	
+21	Let the two identity-bearing objects be:
+22	
+23	`B1`, `B2`.
+24	
+25	Define the pair relational state space:
+26	
+27	`Rel_12`.
+28	
+29	A concrete pair state is:
+30	
+31	`rho in Rel_12`.
+32	
+33	The current candidate pair QMO is:
+34	
+35	`G_12 = (B1,B2; R_12, B_12, H_12, O_12)`.
+36	
+37	The important upgrade is:
+38	
+39	`R_12` is not merely `R_1 + R_2`.
+40	
+41	It is the Resolution of the **relationship itself**.
+42	
+43	---
+44	
+45	# 2. Shared relational Resolution is a quotient
+46	
+47	Define a Resolution-dependent equivalence relation:
+48	
+49	`rho ~_{R12} sigma`
+50	
+51	iff the active relational Resolution cannot distinguish the pair states `rho` and `sigma`.
+52	
+53	Then define the readout quotient:
+54	
+55	`q_{R12} : Rel_12 -> Rel_12 / ~_{R12}`.
+56	
+57	This is the clean mathematical object for shared Resolution.
+58	
+59	Two deep pair states can differ while sharing one resolved relationship:
+60	
+391	### CLOSED-63-A
+392	Shared relational Resolution has an exact mathematical role:
+393	an equivalence relation / quotient on pair relational state space.
+394	
+395	### CLOSED-63-B
+396	Shared relational Bandwidth has an exact operational role:
+397	the admissible family of Rainbow-Bus transformations/routes available from the pair state.
+398	
+399	### CLOSED-63-C
+400	Rainbow Road cleanly supplies information transport without energy or chirality:
+401	Portal = transaction, Road = History-bearing path, Bus = available fabric.
+402	
+403	### CLOSED-63-D
+404	Resolved motion is not identical to propagation:
+405	it is propagation that crosses the active relational Resolution quotient.
+406	
+407	---
+408	
+409	# 15. Roadblock / branch audit
+410	
+411	No blocking roadblock.
+412	
+413	One significant branch appears:
+414	
+415	## BRANCH — What is the exact native state space `Rel_12`?
+416	
+417	Several choices are compatible with the current derivation:
+418	
+419	1. distance-only relation;
+420	2. oriented distance/phase;
+421	3. full relative configuration modulo common ambient symmetry;
+422	4. richer Genesis occupancy relation including inheritance/address metadata.
+423	
+424	The theorem does not depend on choosing one yet.
+425	
+426	This is an earned branch, not a failure.
+427	
+428	The next QMO should determine the minimal `Rel_12` required by the house, two-ball, and Riemann-sphere models simultaneously.

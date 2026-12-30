@@ -1,0 +1,773 @@
+ER152 | Pinned r19 and API excerpts | 075e32a6f5307dc493aa98c09cd217384c6545f4
+Original line numbers. Gaps indicate omitted lines. See ER152_sources.tsv for page references.
+
+SOURCE  api/gr-qmo/api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md
+48670	        0 = ∅
+48671	        1 = {∅}
+48672	
+48673	    layer_structure:
+48674	        k ∈ {0,1}
+48675	
+48676	    adjacency:
+48677	        nearest-site relation
+48678	
+48679	    orientation:
+48680	        left or right
+48681	
+48682	    mirror_operation:
+48683	        Mχ
+48684	
+48685	    serialization:
+48686	        σ_serial(Cχ)
+48687	
+48688	    closure_status:
+48689	        seed or byte closure
+48690	}
+48691	```
+48692	
+48693	## Structural Data Carried
+48694	
+48695	```text
+48696	occupancy
+48697	adjacency
+48698	layer relation
+48699	diagonal relation
+48700	complementarity
+48701	orientation
+48702	handedness
+48703	mirror equivalence
+48704	projection rule
+48705	closure condition
+48706	```
+48707	
+48708	# New Handle — @chirality_mirror_operator
+48709	
+48710	## Mirror Map
+48711	
+48712	```text
+48713	Mχ : Cχ → Cχ
+48714	```
+48715	
+48716	with working requirement:
+48717	
+48718	```text
+48719	Mχ(LEFT) = RIGHT
+48720	Mχ(RIGHT) = LEFT
+48721	```
+48722	
+48723	and involution condition:
+48724	
+48725	```latex
+48726	M_\chi^2 = \operatorname{id}_{C_\chi}.
+48727	```
+48728	
+48729	The mirror operator preserves occupancy cardinality while reversing handedness.
+48730	
+48731	```text
+48732	occupancy count preserved
+48733	orientation reversed
+48734	chirality class exchanged
+48735	```
+
+SOURCE  framework/aera/r19/edition/chapters/0006-Mass.md
+1200	## 6.45 Layer decomposition {#section-6-45}
+1201	
+1202	If sites are organized into disjoint layers $\mathcal S_\ell$, then
+1203	
+1204	$$\mathcal S=\bigsqcup_{\ell\in L}\mathcal S_\ell,
+1205	\qquad
+1206	N_\ell[o]=\sum_{s\in\mathcal S_\ell}o(s). \tag{6.72}$$
+1207	
+1208	The partition alone supplies no adjacency or inter-layer map. For the native mote the bottom and top are binary two-by-two layers, with top the bitwise complement of bottom. Each has two occupied sites. The full-diagonal example underlying (7.10) has diagonal counts two and zero in some order. The separate one-site-per-diagonal conditions would give one and one. They cannot be imposed together. Complementation preserves each convention separately.
+
+SOURCE  framework/aera/r19/edition/chapters/0007-Chirality.md
+12	 0:=\mathrm{PrimeAbsent},\qquad \mathrm{CradlePair}:=0|0.
+13	\end{equation} \tag{7.1}$$
+14	
+15	The boundary has ordered addresses. Thus $A|B$ and $B|A$ are not identified unless the declared symmetry or quotient admits reversal. The chirality seed is the minimal ordered orientation data induced by the Cradle under address-preserving recursive self-inheritance. This is ordered geometry; it asserts neither particle helicity nor a spinor field. The chain $0\to |\to\mathrm{CradlePair}\to\mathrm{SeedOrient}_{\rm seed}$ records those dependencies, not a numerical time evolution.
+16	
+17	The oriented occupancy words are
+18	
+19	$$\begin{equation}
+20	 \texttt{RIGHT}=01101001,\qquad \texttt{LEFT}=10010110.
+21	\end{equation} \tag{7.2}$$
+22	
+23	They are complementary words, each of weight four: digitwise addition is the all-one word. Equal weight therefore does not distinguish their arrangements. These facts follow by inspecting the eight positions. No integer magnitude or spacetime tensor is assigned to the words. A bridge from a word to a particular bottom-layer diagonal requires its serialization order; the words alone do not settle provisional orientation names.
+24	
+25	The subscript r denotes the relative placement $\mathrm{OrientEmb}$. The output $\mathrm{CellJoin}_c$ requires an admitted input pair and a rule for constructing the resulting cell.
+26	
+27	For cells $C_a,C_b$ and a relative orientation embedding $\mathrm{OrientEmb}$, the recovered composition is partial:
+28	
+29	$$\begin{equation}
+30	 C_a\mathbin{\cdot_r}C_b=\mathrm{CellJoin}_c
+31	 \quad\hbox{only when}\quad A(C_a,C_b,\mathrm{OrientEmb})=1.
+32	\end{equation} \tag{7.3}$$
+33	
+34	As in (31.20), the predicate equals one exactly when attachment is admissible. It must be evaluated on the actual cells and embedding. It does not follow from adjacency of their names. Associativity, identity elements and idempotence are not consequences of this notation. The current Genesis fusion interface explicitly retains its restricted domain and does not promote it to a universal monoid.
+35	
+36	FabRecord begins with domain and carrier, then records the Fabric’s chirality FabChir, its admission of local configurations FabAdmit and the gluing data.
+37	
+38	Astraeus writes the descriptive Fabric tuple
+39	
+40	$$\begin{equation}
+41	 \mathrm{FabRecord}_{\chi}=(D,F,\mathrm{FabChir},\mathrm{FabAdmit},\mathsf{Gluing\,Data}).
+42	\end{equation} \tag{7.4}$$
+43	
+44	This tuple separates the domain, carrier, chirality, admissibility and transition data. A local pattern can occur in different global Fabrics, so equal local readouts need not identify global History. A subsequent transformation may read inherited chirality and constrain occupancy, but it must respect the declared ancestry-preservation conditions.
+
+SOURCE  framework/aera/r19/edition/chapters/0008-DarkEnergy.md
+36	At step $n$, the decorated state $\mathrm{DecorState}_n$ retains history $\mathrm{HistKeep}_n$. The Bandwidth $\mathrm{StepBand}_n$ restricts extensions of this history. The adjacency and Resolution entries $\operatorname{StepAdj}_n,R_n$ concern candidate relations and their renewed readout. In the earlier update the first argument $K_t$ carries the evolving configuration. Stabilization and local shell context occur in that construction, but their exact placement in this longer tuple is unspecified. The remaining decorations and any additional fields indicated by the ellipsis depend on the particular realization.
+37	
+38	At update n the first entry StepConfig gives the configuration then present.
+39	
+40	A decorated native state is
+41	
+42	$$\begin{equation}
+43	 \mathrm{DecorState}_n=(\mathrm{StepConfig}_n,\operatorname{StepAdj}_n,\mathrm{StepBand}_n,R_n,\mathrm{HistKeep}_n,P_n,\Sigma_n,V_n,\ldots).
+44	\end{equation} \tag{8.2}$$
+45	
+46	The candidate set lists the continuations before the history test. Appending $\mathrm{ContCand}$ to $\mathrm{HistKeep}_n$ must produce a word admitted by $\mathrm{WordFamily}_{\mathrm{StepBand}_n}$. The quotient $\mathrm{ContClasses}_n$ counts classes of available continuations under the stated equivalence.
+47	
+48	HistNext retains just those continuations from the candidate list NextOptions whose appended histories pass the Bandwidth test.
+49	
+50	With the source's structural relation $R_{B_n}=H_{B_n}$, the available continuations are
+51	
+52	$$\begin{equation}
+53	 \operatorname{HistNext}(\mathrm{DecorState}_n)=
+54	 \{\mathrm{ContCand}\in\operatorname{NextOptions}(\mathrm{DecorState}_n):\mathrm{HistKeep}_n\star \mathrm{ContCand}\in \mathrm{WordFamily}_{\mathrm{StepBand}_n}\},
+55	 \qquad \mathrm{ContClasses}_n=\operatorname{HistNext}(\mathrm{DecorState}_n)/\!\sim_I .
+56	\end{equation} \tag{8.3}$$
+57	
+58	The realization rule $\mathrm{ChirTest}$ distinguishes a single class, several classes and the empty case. In the multiple-class case the verdict of potentiality selects no representative.
+59	
+60	When the quotient has no classes, UnrealOut records that no outcome is realized.
+61	
+62	The admitted identity/symmetry quotient determines the realization gate:
+63	
+64	$$\begin{equation}
+65	 \mathrm{ChirTest}(\mathrm{DecorState}_n)=
+66	 \begin{cases}
+67	  \operatorname{Complete}(\mathrm{ContCand}),&|\mathrm{ContClasses}_n|=1,\\
+68	  \operatorname{Potential}(\mathrm{ContClasses}_n),&|\mathrm{ContClasses}_n|>1,\\
+69	  \operatorname{UnrealOut},&|\mathrm{ContClasses}_n|=0.
+70	 \end{cases}
+71	\end{equation} \tag{8.4}$$
+72	
+73	Transport along $\mathrm{ContPick}_n$ changes the incident relations. Re-resolution reads the affected local organization again, including its seed, byte and block structure where present. The final operation $\mathrm{PathClosure}_c$ applies recursive closure to that result on its admitted domain.
+74	
+75	In the unique admitted case, ReReadMap takes the transported state to a new resolution before recursive closure.
+76	
+77	Multiple admissible classes are not resolved by an invented tie breaker. A singleton quotient supplies one admitted identity class. Writing $\operatorname{Complete}(\mathrm{ContCand})$ as one completed output additionally uses the admitted representative or selection witness, or a proof that completion is independent of representatives. Singleton cardinality alone supplies neither of those conditions. In the unique admitted case the update and history append are
+78	
+79	$$\begin{equation}
+80	 \mathrm{DecorState}_{n+1}=\mathrm{PathClosure}_c\circ\operatorname{ReReadMap}
+81	       \circ\operatorname{Transport}_{\mathrm{ContPick}_n}(\mathrm{DecorState}_n),\qquad
+82	 \mathrm{HistKeep}_{n+1}=\mathrm{HistKeep}_n\star \mathrm{ContPick}_n .
+83	\end{equation} \tag{8.5}$$
+84	
+85	Availability is recomputed from this new state. Bare fixed additive transfers commute whenever both orders are admissible: adding $\mathrm{FirstInc}$ then $\mathrm{SecondInc}$ gives the same sum as adding $\mathrm{SecondInc}$ then $\mathrm{FirstInc}$. Native order dependence, where present, therefore needs changed context, such as History, Bandwidth, adjacency, connection, stabilization or Portal availability. This statement does not remove the source's context-dependent update.
+86	
+87	The labels $\alpha,\beta$ identify the source and receiving domains of a partial boundary map. In the history $\mathrm{PortalPath}$ the first Portal to act is $P_1$. The index on the last factor counts steps in this composition.
+88	
+89	PortalRel connects the source boundary to the receiving boundary only where admission succeeds. On a composable path, LastPortal takes the last admitted input to the endpoint boundary.
+90	
+91	The Time Shell preserves domain identity while local chirality may continue through $\mathrm{DomainChir}_X^{(0)}\to\mathrm{DomainChir}_X^{(1)}\to\cdots$: persistence is not stasis. For realized domain $\mathrm{RealAddr}=\operatorname{dom}s$ in an address space $\mathrm{AddrSpace}$ and complementary unrealized domain $\mathrm{UnrealDom}=\mathrm{AddrSpace}\setminus \mathrm{RealAddr}$, their topological boundaries coincide. A Portal is the source's partial boundary relation
+92	
+93	$$\begin{equation}
+94	 \mathrm{PortalRel}_{\alpha\to\beta}:\partial E_\alpha\rightharpoonup\partial E_\beta,
+95	 \qquad \mathrm{PortalPath}=\mathrm{LastPortal}_n\circ\cdots\circ P_1 .
+96	\end{equation} \tag{8.6}$$
+97	
+
+SOURCE  framework/aera/r19/edition/chapters/0010-Transduction.md
+557	## 10.12 Projection, lift selection and completion gates {#section-10-12}
+558	
+559	The subscript R denotes the chosen Resolution, $\mathrm{LiftScale}$. The set $\operatorname{AdmitPre}_R(y)$ contains exactly the admissible lifts of the readout $y$. The inclusion permits a proper subset of the inverse image.
+560	
+561	For a declared projection profile $\Pi:X\rightsquigarrow Y$, a readable seed $y$ has compatible preimage family $\Pi^{-1}(y)$. When the profile is a relation this is its inverse image relation, not an inverse function. Under the stated Resolution, capacity and History constraints,
+562	
+563	$$\begin{equation}
+564	 \mathrm{AdmitPre}_R(y)\subseteq\Pi^{-1}(y).
+565	\end{equation} \tag{10.7}$$
+566	
+567	Additional consistent constraints can intersect and narrow this family; they need not leave it nonempty. A singleton supplies uniqueness in that scope; multiplicity preserves unresolved alternatives. Neither is proved by the word "seed."
+568	
+569	Genesis, native §52 factors selection into History-decorated candidates, a Bandwidth filter, a connection selector and a witness/completion gate. The first two stages do not choose among all surviving lifts. The selector supplies additional declared structure. The final gate decides whether the selected event can enter completed History. A selected but unwitnessed candidate remains distinct from a completed event. This is the operational reason source ancestry and identity witnesses cannot be replaced by a numerical score.
+
+SOURCE  framework/aera/r19/edition/chapters/0012-FormalFoundations.md
+133	The Bridge Core specifies an order of operations for (12.10). In this presentation OrgEvol first applies inheritance, then a supplied transformation and finally recursive closure. Agreement with (3.54), (10.229) or a bounded unitary model requires separate justification. On its handoff carrier the Bridge Core writes $\mathrm{OrgEvol}=R_c\circ O\circ\iota_T$, with $R_c^2=R_c$. For its structured-time handoff $\mathrm{BridgePass}$, consistency with the admitted continuation $C$ is $\mathrm{OrgEvol}\,\mathrm{BridgePass}=\mathrm{BridgePass}\,C$. Here $\mathrm{BridgePass}$ is the Bridge Core handoff, not the Helicon one-form of (12.8). The source expressly makes this equality conditional on its update-indexing convention. Its quotient-conjugacy expression can be completed into a precise criterion without choosing a missing update law.
+134	
+135	**Factorization criterion.** Let $X$ be an admitted state set, let $U:X\to X$ be its specified update, and let $\Pi:X\to Y$ be a specified surjection onto the represented image $Y$. There exists a unique map $\overline U:Y\to Y$ satisfying
+136	
+137	$$\overline U\Pi=\Pi U \tag{12.10a}$$
+138	
+139	if and only if the update preserves the equivalence of states with the same representation:
+140	
+141	$$\Pi x=\Pi x'\quad\Longrightarrow\quad\Pi Ux=\Pi Ux'. \tag{12.10b}$$
+142	
+143	**Proof.** If the intertwining map exists, equality of the two input representations gives $\Pi Ux=\overline U\Pi x=\overline U\Pi x'=\Pi Ux'$. Conversely, define $\overline U(y)=\Pi Ux$ for any $x$ with $\Pi x=y$. Surjectivity provides such an $x$, and the stated condition makes its value independent of the choice. This gives the intertwining identity. Any other map satisfying it agrees at every $y=\Pi x$, proving uniqueness. Induction then gives $\overline U^n\Pi=\Pi U^n$ for every admitted nonnegative integer iterate. If $X,Y,U,\Pi$ are linear and $\Pi$ is onto $Y$, the condition is equivalently $U(\ker\Pi)\subseteq\ker\Pi$: differences of representatives lie in the kernel, and applying $\Pi U$ to those differences is precisely the required test. ∎
+144	
+145	Equivalently, on the quotient $X/{\sim}$ defined by $x\sim x'$ when $\Pi x=\Pi x'$, the same condition permits the update $[x]\mapsto[Ux]$. The bijection $[x]\mapsto\Pi x$ then conjugates this quotient update to $\overline U$. This establishes the mathematical content of the recovered Bridge Core conjugacy under its exact fiber-consistency hypothesis. It does not prove that a supplied independent $\mathrm{QuantumEvol}$ equals the resulting $\overline U$. That identification still requires the source-defined carriers, the actual boundary projection and update maps, the appropriate linear/topological/operator domains if claimed, and verification of fiber consistency. Thus (12.10) is the compatibility condition for the specified triple. The image-sector construction above proves the corresponding identity for its own maps.
+
+SOURCE  framework/aera/r19/edition/chapters/0016-C01.md
+1049	## 16.126 Axiom A15 --- Gluing Witness {#section-16-126}
+1050	
+1051	**Fusion/gluing requires a declared interface and witness in addition to the carrier quotient/colimit.**
+1052	
+1053	In the null-interface construction, a single address identifies one site in each carrier. Its interpreted state is the empty set and remains so after gluing. The relation between the sites is recorded in external witness data.
+1054	
+1055	
+1056	
+1057	<!-- ATLAS-BEGIN AERA-V16-0039 -->
+1058	<figure class="atlas-figure" id="figure-16-33" data-atlas-id="AERA-V16-0039">
+1059	<img src="../assets/derived/915573b9f52983c62255643ac428f30f7518abda1ff28d590997d2790964096c.svg" style="width:100%" alt="Axiom A15 — Gluing Witness" />
+1060	<figcaption><strong>Figure 16.33. Axiom A15 — Gluing Witness.</strong> The upper chain carries explicit local identity witnesses, while the lower arrow shows why matching endpoint labels alone do not provide a valid transport proof. Persistence is recoverability under declared invariants. <span class="figure-conditions">Conditions: Witness composition must exist on the admitted path; No unique physical identity map is asserted.</span> <span class="figure-status">Source-scoped semantic/typed diagram.</span> <a class="figure-section" href="#section-16-126">§16.126</a></figcaption>
+1061	</figure>
+1062	<!-- ATLAS-END AERA-V16-0039 -->
+1063	
+1064	## 16.127 Axiom A16 --- Provenance Preservation {#section-16-127}
+1065	
+1066	**Derived Genesis objects retain parent objects, admitted operations, scope, status, and source receipts.**
+1067	
+1068	Provenance is not mathematical truth but is mandatory for an auditable Genesis derivation.
+1069	
+1070	## 16.128 Axiom A17 --- Intertwining Honesty {#section-16-128}
+1071	
+1072	**Transport compatibility is never assumed. A claimed intertwining square must commute in the declared equivalence or carry an explicit defect.**
+1073	
+1074	Approximate commutation requires a declared comparison and tolerance.
+1075	
+1076	## 16.129 Axiom A18 --- No Target Smuggling {#section-16-129}
+1077	
+1078	**A target-specific structure may not be described as source-derived unless the source plus declared realization witness determines that structure up to the stated equivalence.**
+1079	
+1080	This is the formal anti-insertion rule used by later applications.
+5526	## 16.670 RESOLUTION NETWORK AND RELATIONAL DEPTH {#section-16-670}
+5527	
+5528	### 16.671 Resolution network {#section-16-671}
+5529	
+5530	Let
+5531	
+5532	$$\mathrm{ViewNetwork}_R^{(d)}=(V_R,E_R,\rho_d,H_d) \tag{16.155}$$
+5533	
+5534	be a recursive Resolution-relation network. The first two entries specify vertices and shared edges. At recursive depth d the last two record distinctions on the shared relations and their ordered update History, respectively.
+5535	
+5536	Each shared relation carries distinguishability data and ordered update History.
+5537	
+5538	
+5539	
+5540	<!-- ATLAS-BEGIN AERA-V16-0217 -->
+5541	<figure class="atlas-figure" id="figure-16-163" data-atlas-id="AERA-V16-0217">
+5542	<img src="../assets/derived/2416ebb14bae35b4f458f25ff642d6a652f79a6942a0369dd7f942053d041df8.svg" style="width:100%" alt="Resolution network" />
+5543	<figcaption><strong>Figure 16.163. Resolution network.</strong> The left carrier has more addressed states than the two coarse classes on the right. The quotient q<sub>R</sub> illustrates how a resolution identifies certain representatives without implying that the readout recreates lost distinctions. <span class="figure-conditions">Conditions: A finite equivalence relation is declared for the example; The particular coordinates and multiplicities are illustrative.</span> <span class="figure-status">Source-scoped semantic/typed diagram.</span> <a class="figure-section" href="#section-16-671">§16.671</a></figcaption>
+5544	</figure>
+5545	<!-- ATLAS-END AERA-V16-0217 -->
+5546	
+5547	### 16.672 Theorem 48.1 --- Resolution can expose without causing {#section-16-672}
+5548	
+5549	A richer Resolution network can distinguish candidate states that collapse under a coarser readout.
+5550	
+5551	But distinguishability does not imply selection.
+5552	
+5553	$$\boxed{\text{Resolution exposes structure; it does not silently cause the event.}} \tag{16.156}$$
+5554	
+5555	
+5556	
+5557	<!-- ATLAS-BEGIN AERA-V16-0218 -->
+5558	<figure class="atlas-figure" id="figure-16-164" data-atlas-id="AERA-V16-0218">
+5559	<img src="../assets/derived/dae8fa66476f95aaba82b9dd3d0e4587512d69a599dae32c96f67dbd75f26b77.svg" style="width:100%" alt="Theorem 48.1 — Resolution can expose without causing" />
+5560	<figcaption><strong>Figure 16.164. Theorem 48.1 — Resolution can expose without causing.</strong> The left carrier has more addressed states than the two coarse classes on the right. The quotient q<sub>R</sub> illustrates how a resolution identifies certain representatives without implying that the readout recreates lost distinctions. <span class="figure-conditions">Conditions: A finite equivalence relation is declared for the example; The particular coordinates and multiplicities are illustrative.</span> <span class="figure-status">Source-scoped semantic/typed diagram.</span> <a class="figure-section" href="#section-16-672">§16.672</a></figcaption>
+5561	</figure>
+5562	<!-- ATLAS-END AERA-V16-0218 -->
+5563	
+5564	### 16.673 No-motion theorem {#section-16-673}
+5565	
+5566	A pure Resolution refinement changes the readout regime while preserving the underlying relational state.
+5567	
+5568	Therefore Resolution depth is not relational distance.
+
+SOURCE  framework/aera/r19/edition/chapters/0017-C02.md
+105	The information requirement $I_j(\widetilde x)$ denotes the retained information needed for the distinctions relevant to question $j$. For a fixed question set the order used below is deterministic factorization on attained values. The necessary criterion is definite: a projection that identifies occurrences with different relevant verdicts or future admissibility is insufficient.
+106	
+107	**Sufficiency lemma.** A representation sufficient for one question class may be insufficient for another.
+108	
+109	**Proof.** Question classes can induce different equivalence relations. A map that separates the classes needed for one readout need not separate the finer or different classes required for chronology, reconstruction, authority or future admissibility. The separation proposition applies to any pair identified by the map but distinguished by the second question. ∎
+110	
+111	Preservation of a question under a partial map requires the declared invariant relation between every admitted source and image. A witness is required when preservation is not definitional. Preservation composes only when the intermediate witness contracts are compatible. The premise structure must distinguish definitions, derived premises, imported assumptions, computational witnesses and contextual authority; omitting a required premise does not remove the dependence.
+112	
+113	For a fixed set of questions there is an exact set-theoretic sufficiency construction. Let $X$ be the declared decorated carrier and let $d_j:X\rightharpoonup Y_j$ be the specified questions. Adjoin a distinct symbol $\bot_j$ for undefinedness and extend each question to $\widehat d_j:X\to Y_j\sqcup\{\bot_j\}$; this symbol is not a negative verdict. Define
+114	
+115	
+116	$$
+117	x\sim_J x'\quad\Longleftrightarrow\quad
+118	\widehat d_j(x)=\widehat d_j(x')\quad\text{for all }j\in J. \tag{17.6a}
+119	$$
+120	
+121	
+122	Equality of the answer families proves reflexivity, symmetry and transitivity. Each question descends uniquely to $X/{\sim_J}$, so the quotient answers every listed question and every deterministic function of the answer family. An additional question descends exactly when its answer, including definedness, is constant on each quotient class. If another statistic $t:X\to Z$ is sufficient, write $\widehat d_j=f_j\circ t$. Equal $t$-values then imply equal answers for every $j$, and hence equal $\sim_J$-classes. Thus
+123	
+124	
+125	$$
+126	\bar q:t(X)\to X/{\sim_J},\qquad \bar q(t(x))=[x]_J \tag{17.6b}
+127	$$
+128	
+129	
+130	is well-defined and unique, with $q=\bar q\circ t$. This proves that the answer quotient is the coarsest sufficient statistic in the ordering by deterministic factorization. It does not provide a smallest bit encoding, an effective algorithm, or a guarantee of sufficiency for arbitrary questions outside $J$. If future admissibility is relevant, its verdicts and definedness must be among the questions; source provenance or witnesses not determined by these answers must likewise be retained as additional required questions. Infinite or undecidable question families can yield a mathematically defined quotient without a computable representation.
+181	
+182	The history construction is
+183	
+184	$$\boxed{\mathrm{HistKeep}_{n+1}=\mathrm{HistKeep}_n\cdot E_n} \tag{17.8}$$
+185	
+186	with $E_n$ and the append/composition operation $\cdot$ required to be earned in the active domain.
+187	
+188	The next admissible configuration may depend not only on an instantaneous chirality readout but also on inherited historical structure.
+189	
+190	Suppose a rule chooses one admitted outgoing event at each decorated state in its domain. Taking its target gives the conditional state update
+191	
+192	$$\boxed{X_{n+1}=\mathcal G_D(X_n,\mathrm{HistKeep}_n)} \tag{17.9}$$
+193	
+194	where $D$ denotes the active domain and $\mathcal G_D$ denotes this selected state map. With two outgoing events of different targets, (17.8) alone permits either continuation. At a state without an admitted event this selection has no value.
+195	
+196	Where the update is defined, EventAppend returns the receiving state with the admitted event appended to its history.
+197	
+198	The notation alone does not choose a physical generator. A typed update family is nevertheless supplied by the Bandwidth path algebra. In a declared organizational domain, let $a:X\to Y$ be an admitted available generator and let $\mathrm{DerivHist}$ be a retained History ending at $X$. The event-indexed update is
+199	
+200	$$\mathrm{EventAppend}_a(X,\mathrm{DerivHist})=(Y,\mathrm{DerivHist}\cdot a). \tag{17.9a}$$
+201	
+202	Its domain consists precisely of the decorated states whose terminal object matches the source of $a$ and for which that event is currently admitted. For $b:Y\to Z$ admitted after the first update,
+203	
+204	$$(\mathrm{EventAppend}_b\circ\mathrm{EventAppend}_a)(X,\mathrm{DerivHist})
+205	  =(Z,(\mathrm{DerivHist}\cdot a)\cdot b)
+206	  =(Z,\mathrm{DerivHist}\cdot(a,b)). \tag{17.9b}$$
+207	
+208	The equality is associativity of the retained ordered word. It does not replace the two-event History $(a,b)$ by the single event represented by the endpoint composite $b\circ a$: the source explicitly retains words even when their endpoint operators agree. Identity events are typed self-transitions; whether an idle step is recorded remains part of the declared event record, not a reason to erase a witnessed event.
+209	
+210	This construction works for the source-defined family of admitted generators, including a declared History-dependent assignment $\operatorname{HistPresGen}(X,\mathrm{DerivHist})$. It defines the update and append operation for each admitted event. It does not choose which event occurs, determine the environment's generator assignment, or assert a universal single-valued $\mathcal G_D$. A selected rule must retain the event as well as its target to implement the ordered append in the family $\{\mathrm{EventAppend}_a\}$.
+478	$$\boxed{\text{What portion of History has become state?}} \tag{17.26}$$
+479	
+480	For the event maps (17.9a) there is an exact answer for deterministic continuation on a declared set of decorated states. Fix the event alphabet and the observations to retain. Require each event to give a partial function on this set. For every finite event word, including the empty word, ask whether the word is executable and, when it is, record the specified answers at the reached state. Distinguish a failed execution from a successful execution with an undefined answer. Apply (17.6a) to this entire family of questions. Two states in the same class enable the same single events. After any common enabled event their successors are again equivalent, since a question about a subsequent word is answered by prefixing that event to the word. Thus each event gives a well-defined partial update on the classes. Conversely, any state description determining the observations, event availability and updated description for each enabled event determines all these answers by induction on word length. By (17.6b) the quotient is therefore the coarsest such deterministic description. A present carrier suffices for predicting these answers exactly when every pair with that carrier agrees on them. This result neither selects an event nor identifies the physical readout.
+481	
+
+SOURCE  framework/aera/r19/edition/chapters/0031-C16.md
+229	### 31.17 Connection selector {#section-31-17}
+230	
+231	The family in (31.11) lists targets, whereas (31.31) displays an arrow. In a target-based reading of (31.16), the selected endpoint must pass the restricted membership test. Using a family of arrows instead requires its own lift data. No uniqueness of an arrow follows from its target.
+232	
+233	The Transduction Connection is a typed selector
+234	
+235	$$\mathrm{GuardPick}(\mathrm{LiftStep},\mathrm{LiftStart} | \mathrm{LiftRes},\mathrm{LiftBudget},\mathrm{LiftHist},\mathrm{LiftEnv},\mathrm{LiftChir} ) \tag{31.15}$$
+236	
+237	that may select a horizontal lift
+238	
+239	$$\lambda _{f,x} \in  \mathrm{Lift}_{f}^{B}(x). \tag{31.16}$$
+240	
+241	The Lift family in (31.16) is written LiftBand in (31.12), where its members are available target states. If the selected lift is an arrow, the target set can test membership of its endpoint, not membership of the arrow itself. In the arrow convention one first takes the endpoint. Conversely, specifying an endpoint alone gives no arrow.
+242	
+243	On the target reading of (31.11)–(31.16), the membership test is well typed. For the arrow reading of (31.31), fix the base arrow, starting state and controls. Group the arrows passing §31.41 by their targets. A selected target has an admitted arrow above it exactly when its group is nonempty. Its arrow is determined exactly when this group is a singleton. To lift all selected targets coherently, a rule choosing one arrow in each relevant group is required, with (31.35) checked separately. Two parallel arrows with different histories can have the same target. Their next selections may differ because (31.30) uses History. Consequently the endpoint alone need not determine the next step.
+244	
+245	### 31.18 Defect comparator {#section-31-18}
+246	
+247	Let
+248	
+249	$$\mathrm{LiftMismatch}(a,b) \tag{31.17}$$
+250	
+251	be the declared same-type comparison used to test equality or admissible equivalence. It may be a typed symbolic defect rather than a number.
+252	
+253	### 31.19 Identity witness {#section-31-19}
+254	
+255	An Identity Witness is recoverable data certifying that two states/realizations belong to the same declared Formal Identity class. Identity Witness transport is distinct from state transport.
+280	### 31.23 Seed pair {#section-31-23}
+281	
+282	Canonical right/left byte states recovered in the project are:
+283	
+284	$$\begin{gathered}
+285	\mathrm{RIGHT} = 01101001\\[0.3em]
+286	\mathrm{LEFT} = 10010110.
+287	\end{gathered} \tag{31.19}$$
+288	
+289	They are interpreted as oriented occupancy structures rather than ordinary binary integers.
+290	
+291	### 31.24 Chirality cell composition {#section-31-24}
+292	
+293	Let $C_a,C_b$ be chirality cells and $\rho$ a relative orientation embedding. The recovered companion gives an admissibility test for their composition.
+294	
+295	$$\begin{gathered}
+296	C_{a}\mathbin{\cdot_{\rho}}C_{b}\ \text{is admissible}\Longleftrightarrow\\[0.3em]
+297	A(C_{a},C_{b},\rho )=1.
+298	\end{gathered} \tag{31.20}$$
+299	
+300	The test decides whether the attachment is allowed. Determining a unique output cell requires a separate single-valued composition rule.
+301	
+302	The rule emphasizes that orientation generates adjacency only when admissibility permits the attachment.
+303	
+304	### 31.25 Fabric {#section-31-25}
+305	
+306	A Chirality Fabric is the distributed chirality/admissibility organization represented through local admissibility data plus transition/gluing structure.
+307	
+308	ChirFabric collects the domain, state fibers, chirality carriers, admissibility conditions and gluing data describing a local Fabric. FabAdmit records the admissibility conditions.
+309	
+310	Book notation:
+311	
+312	$$\mathrm{ChirFabric} = (D,F,\mathrm{ChirCarrier},\mathrm{FabAdmit},\mathrm{Gluing\,Data}). \tag{31.21}$$
+313	
+314	The tuple is a convenience, not a replacement for the source Unified Transduction Object.
+315	
+316	### 31.26 Local versus global chirality {#section-31-26}
+317	
+318	Local chirality states may vary while belonging to one global chirality fabric. Conversely, two locally similar chirality readouts need not imply identical global fabric/history.
+492	### 31.42 Nonexistence and multiplicity {#section-31-42}
+493	
+494	Define disposition:
+495	
+496	$$\begin{gathered}
+497	\mathrm{NO}_{\mathrm{LIFT}}\\[0.3em]
+498	\mathrm{UNIQUE}_{\mathrm{LIFT}}\\[0.3em]
+499	\mathrm{MULTIPLE}_{\mathrm{LIFTS}}\\[0.3em]
+500	\mathrm{TYPE}_{\mathrm{MISMATCH}}\\[0.3em]
+501	\mathrm{ADMISSIBILITY}_{\mathrm{FAILURE}}\\[0.3em]
+502	\mathrm{COMPOSITION}_{\mathrm{FAILURE}}\\[0.3em]
+503	\mathrm{UNRESOLVED}.
+504	\end{gathered} \tag{31.32}$$
+505	
+506	`MULTIPLE_LIFTS` means branching survives; it is not automatically curvature.
+507	
+508	### 31.43 Connection is extra structure {#section-31-43}
+509	
+510	The source explicitly warns that a connection is additional structure unless native rules make the lift selection canonical. This book preserves that warning. A convenient formula is never a license to fabricate a connection instance.
+511	
+
+SOURCE  framework/aera/r19/edition/chapters/0032-C17.md
+5026	MicroUnit denotes a Unit-String with its normalized path, metric, incidences, local records, connections, history and boundary inputs retained. GraphHist stores the order of the graph history alongside the site, edge and boundary data.
+5027	
+5028	An explicit retained-frame family provides a restricted realization inside the admitted fixed local sector. It retains a normalized source path, its metric/valuation data, address and incidence sets, a marked update site, primitive decorations, incident connections and the complete ordered history:
+5029	
+5030	$$\widehat {\mathrm{MicroUnit}}=
+5031	(\gamma_U,g_\tau,V,E,m,\{\mathrm{SiteState}_v\},\{G_{uv}\},\mathrm{GraphHist};\mathfrak b_U),
+5032	\qquad \mathrm{SiteState}_v=(\chi_v,\rho_v,\sigma_v,a_v).
+5033	\tag{32.380a}$$
+5034	
+5035	The datum $\mathfrak b_U$ stands only for boundary or tangent information actually supplied by the realization. It is retained when it belongs to the geometry. In this family the original path and metric are fixed; they are not reconstructed from an occupancy count or from the value one. The formal states carry their microscopic information, so no new hidden representative or random site selection is introduced. A finite marked-site schedule, when used, is part of the declared realization.
+5036	
+5037	For an admitted primitive event $i\to j$ at the marked site, with compatible protected nonorientation labels, group multiplication determines the successor assembly:
+5038	
+5039	$$\begin{aligned}
+5040	g_{ij}&=\rho_j\rho_i^{-1},\qquad h_m=g_{ij},\quad h_v=1\ (v\ne m),\\
+5041	\rho'_v&=h_v\rho_v,\qquad
+5042	G'_{uv}=h_vG_{uv}h_u^{-1},\\
+5043	\mathrm{GraphHist}'&=\mathrm{GraphHist}\mathbin{\|}(i,j,g_{ij};\text{retained event context}).
+5044	\end{aligned}\tag{32.380b}$$
+5045	
+5046	All other retained path, metric, incidence and protected label data remain unchanged. The event is identified by its actual primitive transition and context, not by a second alias for the same group element. The frame-to-Bandwidth correspondence is adopted only on the source-admissible restricted sector satisfying its invariant and persistence conditions. This scope does not assert that every post-lock physical process is a frame re-expression.
+5047	
+5048	For a transported pair and then an ordered path, substitution and cancellation give
+5049	
+5050	$$\begin{aligned}
+
+SOURCE  framework/aera/r19/edition/chapters/0034-C19.md
+21758	### 34.898 But scaffold inversion is not yet neon inversion {#section-34-898}
+21759	
+21760	The source distinguishes:
+21761	
+21762	$$\begin{gathered}
+21763	\mathrm{white}\  \text{structural }0 = L / 10010110 = \mathrm{left}\text{-}\mathrm{handed}\  \mathrm{chirality} =\text{no basin allocation}\\[0.3em]
+21764	\mathrm{colored}\  \text{structural }1 = R / 01101001 = \mathrm{right}\text{-}\mathrm{handed}\  \mathrm{chirality} =\text{basin allocation permitted.}
+21765	\end{gathered} \tag{34.1192}$$
+21766	
+21793	### 34.899 Domain collision: two meanings of white {#section-34-899}
+21794	
+21795	Cross-representation recovery exposes an important tension.
+21796	
+21797	#### 34.900 Scaffold-state convention {#section-34-900}
+21798	
+21799	One state convention uses white for a structural-zero, left-handed configuration with no basin allocation. This convention specifies a scaffold state, not a superposition of basin states.
+21800	
+21801	#### 34.901 Basin-state convention {#section-34-901}
+21802	
+21803	A different convention uses white for a superposition of the red-through-violet basin modes. These statements concern different carriers and cannot be identified without a map between scaffold states and basin distributions.
+21804	
+21805	
+21806	
+21807	<!-- ATLAS-BEGIN AERA-V34-0547 -->
+21808	<figure class="atlas-figure" id="figure-34-343" data-atlas-id="AERA-V34-0547">
+21809	<img src="../assets/derived/a611ab4e85c16f59ade15eeff3fbb5b9ddbd0ac0831430f2ae7412ed59395a0e.svg" style="width:100%" alt="Basin-state convention" />
+21810	<figcaption><strong>Figure 34.343. Basin-state convention.</strong> Orientation, handedness, and class labels are encoded without promoting them to unprovided physical spin laws. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-901">§34.901</a></figcaption>
+21811	</figure>
+21812	<!-- ATLAS-END AERA-V34-0547 -->
+21813	
+21814	### 34.902 A common parent requires a map {#section-34-902}
+21815	
+21816	The scaffold-state and basin-state conventions use different representations. A candidate common-parent interpretation would require a Resolution map relating an unallocated scaffold state to a superposed basin description. No such equivalence follows from the shared word white. The two definitions remain separate until that map is specified.
+21817	
+21818	### 34.903 Six basin coordinates {#section-34-903}
+21819	
+21820	Use six normalized labels:
+21821	
+21822	$$\frac17=\mathrm{red},\quad\frac27=\mathrm{orange},\quad\frac37=\mathrm{yellow},\quad\frac47=\mathrm{green},\quad\frac57=\mathrm{blue},\quad\frac67=\mathrm{violet}. \tag{34.1195}$$
+21823	
+21824	The symbol $B_6$ represents six distinguishable structural basin coordinates. These are labels in the present algebraic model, not calibrated voltages or a physical topology-generating mechanism. A field or ring realization is additional mathematical structure.
+21825	
+21899	\end{gathered} \tag{34.1203}$$
+21900	
+21901	$\mathrm{ByteFlip}$ is source-grounded.
+21902	
+21903	$J_{\mathrm{basin}}$ is a separate input on the basin domain. No action on that domain follows from the byte complement.
+21904	
+21905	------------------------------------------------------------------------
+21906	
+21907	### 34.907 Better state space {#section-34-907}
+21908	
+21909	Instead of Test 01's bare:
+21910	
+21911	$$B_{6} \tag{34.1204}$$
+21912	
+21913	use a product / fibered state:
+21914	
+21915	$$S_{\chi\text{-}\mathrm{basin}} = C_{\mathrm{scaffold}} \times B_{\mathrm{state}}. \tag{34.1205}$$
+21916	
+21917	Where:
+21918	
+21919	$$\begin{gathered}
+21920	C_{\mathrm{scaffold}} = \{R,L\}\\[0.3em]
+21921	\simeq  Z_{2}
+21922	\end{gathered} \tag{34.1206}$$
+21923	
+21924	and:
+21925	
+21926	$$B_{\mathrm{state}} \tag{34.1207}$$
+21927	
+21928	contains the basin distributions under consideration. Equation (34.1205) describes an ambient product. For a restricted state space the pair and its image in (34.1203) must both be admitted. An involution exchanging the scaffold labels would give a bijection between their permitted basin fibers. Under (34.1192) a normalized distribution cannot be an active allocation at L. If L has just one unallocated state and R has several allocations, this exchange is impossible on those states. Retaining a separate latent distribution would require a rule for reading it.
+21929	
+21930	This is more faithful to source because:
+21931	
+21932	binary scaffold
+21933	
+21934	and
+21935	
+21936	basin payload
+21937	
+21938	are explicitly distinct.
+21939	
+21940	Recovered rule:
+21941	
+21942	binary is demoted from payload to scaffold;
+21943	
+21944	basin values provide runtime-visible state.
+22228	- chirality scaffold
+22229	- basin distribution
+22230	- history.
+22231	
+22232	BasinRec records the scaffold and basin state together with PathPart, the extra component that retains traversal history.
+22233	
+22234	That is:
+22235	
+22236	$$\mathrm{BasinRec} = (C_{\mathrm{scaffold}}, B_{\mathrm{state}}, \mathrm{PathPart}). \tag{34.1225}$$
+22237	
+22238	In this candidate $c$ records the chirality scaffold, $b$ the basin distribution and $n$ the traversal count. The byte complement $\mathrm{ByteFlip}$ acts on $c$, while $J_{\mathrm{basin}}$ acts on $b$.
+22239	
+22240	On the ambient product or a domain closed under this update, one traversal candidate is:
+22241	
+22242	$$\begin{gathered}
+22243	T:
+22244	(c,b,n)
+22245	\to 
+22246	( \mathrm{ByteFlip}(c),
+22247	J_{\mathrm{basin}}(b),
+22248	n+1
+22249	).
+22250	\end{gathered} \tag{34.1226}$$
+22251	
+22252	Two traversals:
+22253	
+22254	$$\begin{gathered}
+22255	T^{2}(c,b,n) = ( c,\\[0.3em]
+22256	J_{\mathrm{basin}}^{2}(b),\\[0.3em]
+22257	n+2
+22258	).
+23235	\mathrm{chirality}\  \mathrm{structure}\\[0.3em]
+23236	\to  \mathrm{allowed}\  \mathrm{spectral}\  \mathrm{mode}\\[0.3em]
+23237	\to  \mathrm{admissible}\  \mathrm{update}.
+23238	\end{gathered} \tag{34.1321}$$
+23239	
+23240	It also states:
+23241	
+23242	a chirality structure does not randomly flip.
+23243	
+23244	This is crucial.
+23245	
+23246	It means scaffold chirality and basin/spectral structure are not simply two arbitrary independent toggle bits.
+23247	
+23248	At minimum:
+23249	
+23250	chirality update is conditioned by spectral state.
+23251	
+23252	So the naive independent symmetry model:
+23253	
+23254	$$(\mathbb{Z}_{2})_{\mathrm{scaffold}} \times (\mathbb{Z}_{2})_{\mathrm{basin}} \tag{34.1322}$$
+23255	
+23256	alone omits the mode test. Commutation itself is not excluded, nor does the test imply that some particular move is forbidden in every state.
+23305	
+23306	Let:
+23307	
+23308	$$G_{\mathrm{raw}} = (\mathbb{Z}_{2})_{\mathrm{scaffold}} \times (\mathbb{Z}_{2})_{\mathrm{basin}}. \tag{34.1323}$$
+23309	
+23310	This is the unconstrained formal product.
+23311	
+23312	Introduce an admissibility predicate:
+23313	
+23314	$$\begin{gathered}
+23315	A_{\mathrm{spec}\text{-}\chi}(g_{\mathrm{scaffold}},g_{\mathrm{basin}}\mid \mathrm{state})\\[0.3em]
+23316	\in  \{0,1\}.
+23317	\end{gathered} \tag{34.1324}$$
+23318	
+23319	At a given state, retain the pairs for which (34.1324) is one:
+23320	
+23321	$$\begin{gathered}
+23322	G_{\mathrm{adm}}\\[0.3em]
+23323	\subseteq \\[0.3em]
+23324	G_{\mathrm{raw}}.
+23325	\end{gathered} \tag{34.1325}$$
+23326	
+23327	If only:
+23328	
+23329	$$\begin{gathered}
+23330	(\mathrm{id},\mathrm{id})\\[0.3em]
+23331	\ \text{and}\  \\[0.3em]
+23332	(\mathrm{ByteFlip},J_{\mathrm{basin}})
+23333	\end{gathered} \tag{34.1326}$$
+23334	
+23335	are admissible, then:
+23336	
+23337	$$G_{\mathrm{adm}} \simeq  \mathrm{diagonal}\  \mathbb{Z}_{2}. \tag{34.1327}$$
+23338	
+23339	Here (34.1327) describes the two retained labels under the product law. Additional labels enlarge the permitted set. For a group action on a domain the transformations must preserve it, and identity, inverse and composition must be admitted where used. An arbitrary selection of three of the four labels is not a subgroup.
+23340	
+23341	This permits a source-compatible test of coupling without assuming it.
+23633	### 34.972 Coupling and distinct involutions {#section-34-972}
+23634	
+23635	Current best mathematical answer:
+23636	
+23637	The source motivates testing a coupling,
+23638	
+23639	but not yet a literal identity of the two involutions.
+23640	
+23641	More precisely:
+23642	
+23643	chirality update is spectrally conditioned.
+23644	
+23645	the proposed basin inversions have order two. To connect them with chirality, one must specify how the allowed mode acts on the basin distribution.
+23646	
+23647	We therefore test scaffold and basin updates in one admissibility-controlled
+23648	
+23649	transition architecture.
+23650	
+23651	whether that architecture reduces exactly to one diagonal Z2
+23652	
+23653	depends on the recovered spectral mode.
+23654	
+23655	An actual restriction on independent toggles requires a mode test that excludes some otherwise available action.
+25787	### 34.1046 Basin placement {#section-34-1046}
+25788	
+25789	Likewise, basin information has:
+25790	
+25791	local/readable basin distribution
+25792	
+25793	in the fiber.
+25794	
+25795	Whether basin ancestry contributes to the base identity depends on whether changing basin orbit changes:
+25796	
+25797	continuation ancestry
+25798	
+25799	chirality transport class
+25800	
+25801	or
+25802	
+25803	invariant residue.
+25804	
+25805	This is now a derived question rather than an assumption.
+34948	<!-- ATLAS-END AERA-V34-0857 -->
+34949	
+34950	### 34.1390 Bandwidth compatibility {#section-34-1390}
+34951	
+34952	Bandwidth constrains available local morphisms/lifts.
+34953	
+34954	On overlaps, hold environment/history fixed. A comparison requires declared carriers $\mathcal L_j$ and $\mathcal L_i$ of categorical horizontal-lift families, with $\mathrm{LocalHoriz}_{B,k}\in\mathcal L_k$, and an admitted induced chart action $g^{\mathrm{Hor}}_{ij}:\mathcal L_j\to\mathcal L_i$. If that action and a comparison in $\mathcal L_i$ are supplied, require:
+34955	
+34956	$$g^{\mathrm{Hor}}_{ij}(\mathrm{LocalHoriz}_{B,j})\sim\mathrm{LocalHoriz}_{B,i}. \tag{34.2106}$$
+34957	
+34958	Here $g^{\mathrm{Hor}}_{ij}$ is a local label for the required action on categorical lift families, not an action inferred from the state map $g_{ij}$. No differential, transport functor, or new native transport rule is supplied by this notation.
+34959	
+34960	The defect label
+34961	
+34962	$$D_{B,ij} \tag{34.2107}$$
+34963	
+34964	remains undefined until that admitted action and a typed defect comparison are supplied. Only then can the mismatch distinguish genuine local capacity variation from inconsistent descriptions of the same capacity.
+34965	
+39465	holds while:
+39466	
+39467	$$\mathrm{Realizable}(X) \tag{34.2323}$$
+39468	
+39469	fails.
+39470	
+39471	**Finite interpretation of the local data.** Use the one-object category with only the identity arrow. There is one chart with state labels $0,1$ and full self-overlaps. All transitions preserve labels. Take equality for states, parallel maps and identity data. Histories are finite ordered records of admitted steps. The local admissibility data admit all ordered pairs along the identity arrow. A0–A2 hold by typing, reflexivity and transitivity, A3 holds because transitions preserve labels, and every admissible triple composite is the identity as required by A4.
+39472	
+39473	For D0–D5 retain all formal targets at the chosen Bandwidth, use the full label readout and select the current state. For D6–D12 selected transport is stationary, loop actions are identities, selected path comparisons have no defect, each formal lift family has two members, and the selected histories preserve the starting identity. Use the stated local relations and transitions as the fabric. Admitted state steps are the typed transformations. For D13–D14 one can record the diagonal admissibility check with the input label, the relation membership test, its true result, the one-chart scope, this relation table as provenance and the diagonal entry as witness. A macro stores that record with its full expansion. For D15–D21 the two singleton families with respective labels 0 and 1 exhaust the families on the chart. Both satisfy every overlap and descent test.
+39474	
+39475	**Global data.** For D22–D27 take the allowed global objects to be records of a recovered label and a supplementary bit, with equality on both fields. Local recovery returns the first field. In this first model the entire allowed list consists of $(0,0)$. A witness contains the family identifier and label, chart and transition table, successful descent checks, object handle, recovery rule and value, equivalence declarations, the model table as provenance and its version. It is valid precisely when these data check against this model and the recovered label is the family label. Let GlueReal choose the first matching record when one exists. The label 0 family has one witnessed class. For $X=\{1\}$ no allowed record recovers 1, so (34.2305) fails irrespective of how the partial selector is implemented.
+39476	
+39477	$$\text{A0–A4 and D0–D27 do not entail T0.} \tag{34.2324}$$
+41450	### 34.1738 L24 --- Bandwidth Can Hide the Path Responsible for Identity Change {#section-34-1738}
+41451	
+41452	Suppose the History loop traverses formal admissible paths that are not all contained in the current operative Bandwidth-restricted lift family at observation time.
+41453	
+41454	A later restriction can prevent exact replay of the recorded word using the excluded lift. It need not erase the historical record. Determine the information available to an observer as follows.
+41455	
+41456	Fix the admitted histories, the permitted endpoint observations and the question. The observation includes all information actually accessible at that endpoint, with readings compared in the declared classes. Examples of questions are whether a specified lift occurred and whether the starting Identity Witness returned to its class. For the latter, require the comparison in D46. Keep an undefined answer distinct from a negative answer as in (17.6a). A question can be answered exactly from the observations if and only if it has the same answer on all histories with the same observation. Necessity follows by applying the answer rule to equal inputs. Conversely, assign to each attained observation the answer on any history giving it. Constancy makes this a well-defined and unique rule on the image. This is the factorization in §17.5. To recover the whole ordered word, apply the test to the word itself. Where (30.44) applies, one may include the value of HistRead on the assigned History class. Such a class assignment and access to its reading are extra data.
+41457	
+41458	For an explicit example, vary the Bandwidth schedule of §34.1741. Keep the same formal arrows and selected lifts. At both endpoints allow only the selected identity lifts. During one intermediate step allow both selected arrows. Record the schedule and the ordered word. Start with mark zero. In one history take the generator at that step and in the other take the identity. Elsewhere use only identity steps. Allow these two histories and compare endpoint presentations by their common constant reading and the common set of available arrow labels. The generator is unavailable at observation time. Both histories close under this presentation, but only the generator moves the chosen self-certificate to the other mark. The endpoint presentation therefore answers neither question. Providing the recorded word as well distinguishes the two histories and answers both with the same final Bandwidth. This extra record can be read separately from the presentation used to test loop closure. Thus the present filter alone determines neither loss nor recovery of these answers. A particular application must supply its observation rule.
+41770	## 34.1757 Cross-Resolution Bandwidth {#section-34-1757}
+41771	
+41772	Let one formal Bandwidth $B$ admit Resolution presentations indexed by $R$. A coarsening map $q_{ji}$ relates a finer presentation to a coarser one, and a Resolution persistence witness certifies that both presentations arise from the same formal Bandwidth. The same formal corridor can therefore have several distinguishable readouts. Coarsening can identify branches; it cannot create new formal transformations. Equality of observational Bandwidth does not imply equality of formal Bandwidth.
+41773	
+41774	
+41775	
+41776	<!-- ATLAS-BEGIN AERA-V34-0999 -->
+41777	<figure class="atlas-figure" id="figure-34-624" data-atlas-id="AERA-V34-0999">
+41778	<img src="../assets/derived/9f36aecf718b5a7669516e57e0473dd5ebe1a5805b4a4d20111834a022f5f4f1.svg" style="width:100%" alt="Cross-Resolution Bandwidth" />
+41779	<figcaption><strong>Figure 34.624. Cross-Resolution Bandwidth.</strong> Points and contours mark schematic positions only. They do not give values of a cross-resolution map. The phase-plane contours are dimensionless explanatory examples, not a calibrated phase transition. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1757">§34.1757</a></figcaption>
+41780	</figure>
+41781	<!-- ATLAS-END AERA-V34-0999 -->
+41782	
+41783	## 34.1758 Bandwidth algebra and compatible representations {#section-34-1758}
+41784	
+41785	Let $\mathrm{BandAlgebra}_B$ be the typed algebra generated by the admitted transformations of $B$, with composition defined only on compatible pairs and with the admitted identities. Resolution is represented by $\mathrm{BandRead}_R:\mathrm{BandAlgebra}_B\to \mathrm{ReadBand}_B^R$. Compatible readouts satisfy
+41786	
+41787	$$\mathrm{BandRead}_{R_i}=\mathrm{CoarsenMap}_{ji}\circ\mathrm{BandRead}_{R_j}. \tag{34.2426}$$
+41788	
+41789	Restriction cannot add a formal transformation; a representation can identify distinct transformations. For a composable formal pair, if both readouts preserve the composition, (34.2426) takes its fine reading to the composite of the two coarse readings. A formal distinction hidden by both readouts is not thereby absent from $\mathrm{BandAlgebra}_B$.
+41894	A class-specific map has a restricted domain:
+41895	
+41896	$$P_{\mathrm{Green}}:\Gamma_{\mathrm{Green}}\longrightarrow\mathrm{Target}. \tag{34.2435}$$
+41897	
+41898	GeomTest is the admission predicate for the Green-specific map. Its color requirement may be only part of the test.
+41899	
+41900	Membership in $\Gamma_{\mathrm{Green}}$ is necessary for admission:
+41901	
+41902	$$\operatorname{GeomTest}(G)\ \Longrightarrow\ \mathrm{Color}(G)=\mathrm{Green}. \tag{34.2436}$$
+41903	
+41904	The map acts on a complete Geometric state in that domain. Its value must retain the full invariant family required by the specified preservation relation; the coarse label alone cannot determine or reconstruct that state.
+41905	
+41906	### 34.1766 Candidate portal behaviors {#section-34-1766}
+41907	
+41908	#### 34.1767 Color selection {#section-34-1767}
+41909	
+41910	The color-only gate selects exactly the fiber:
+41911	
+41912	$$G\in\operatorname{dom}_{\mathrm{color}}(P_k)\ \Longleftrightarrow\ \mathrm{Color}(G)=B_k. \tag{34.2437}$$
+41913	
+41914	A fully admissible transformation can impose additional conditions within this color-selected domain.
+41915	
+41916	#### 34.1768 Color-preserving portal {#section-34-1768}
+41917	
+41918	Accepts one color class and requires the destination to retain the same resolved color.
+41919	
+41920	$$P_{k} : \Gamma _{k} \to  \Gamma _{k} \tag{34.2438}$$

@@ -1,0 +1,1373 @@
+ER132 | Pinned r19 and API excerpts | 97b4b6cc9476ea427347312d66c4a4512e3d8772
+Original line numbers. Gaps indicate omitted lines. See ER132_sources.tsv for page references.
+
+SOURCE  framework/aera/r19/edition/chapters/0007-Chirality.md
+283	### 7.9 Recursive occupancy and the localized-shell boundary {#section-7-9}
+284	
+285	Before projection, OccCoeff scales the current occupancy subtracted at the vertex.
+286	
+287	The recursive occupancy update is
+288	
+289	$$\begin{equation}
+290	 X^{\rm occ}_{n+1}(v)=\Pi_{\rm occ}\left(
+291	 \sum_{w\in N(v)}a_wX^{\rm occ}_n(w)-\mathrm{OccCoeff} X^{\rm occ}_n(v)\right).
+292	\end{equation} \tag{7.18}$$
+293	
+294	The local display $X^{\rm occ}$ denotes the recursively structured occupancy object; $\Pi_{\rm occ}$ is its occupancy projection. These aliases do not replace organizational $\chi$ or its geometry. The sum, weights and subtraction need an actual carrier and operations for a concrete instance. The source expressly rejects treating this object as a flat occupancy scalar. No norm-contraction, stability, convergence or physical clock law follows before those operations and projection properties are supplied.
+
+SOURCE  framework/aera/r19/edition/chapters/0010-Transduction.md
+978	$$\begin{equation}
+979	 \mathrm{LiftAdm}_f\subseteq F(U)\times F(V),\qquad
+980	 \mathrm{LiftSet}_f(x)=\{y:\mathrm{LiftAdm}_f(x,y)\},\qquad
+981	 \mathrm{LiftBand}_f^B(x)\subseteq\mathrm{LiftSet}_f(x).
+982	\end{equation} \tag{10.29}$$
+983	
+984	Given a proposed base step and starting state, $\mathrm{GuardPick}$ selects a lift only if at least one candidate meets the displayed conditions. Identifying the selected transport with smooth parallel transport requires a separate correspondence.
+985	
+986	Typed admissibility, identity admissibility, compositional closure, gluing compatibility and transition-cocycle coherence are the recovered contracts A0--A4. They do not assert universal lift existence, uniqueness or invertibility. A connection selector
+987	
+988	$$\begin{equation}
+989	 \mathrm{GuardPick}(f,x\mid R,B,h,E,\chi)
+990	\end{equation} \tag{10.30}$$
+991	
+992	may select a horizontal lift in the restricted family. The source's selection policy preserves ancestry, transported chirality, invariant residue, typing and contextual admissibility before minimizing unsupported additional structure. This is a constraint order, not an algorithm that guarantees a unique minimizer. Hidden tie-breakers are not allowed.
+993	
+994	The outcomes distinguish no lift, unique lift, multiple lifts, type mismatch, admissibility failure, composition failure and unresolved selection. Multiplicity is branching data, not automatically curvature. Once selections are supplied along a path $\gamma=f_n\cdots f_1$, PickTrans carries the initial state through the chosen lifts in order. Its domain consists of starts at which each step accepts the state and controls reached so far. Fix the same selector, initial controls and update rule for both routes. Pass the updated controls to the second segment. At starts where both evaluations exist and can be compared, composition coherence gives the declared transport equivalence
+995	
+996	$$\begin{equation}
+997	 \mathrm{PickTrans}^{\mathsf{Conn}}_{\gamma_2\gamma_1}
+998	   \sim\mathrm{PickTrans}^{\mathsf{Conn}}_{\gamma_2}\circ\mathrm{PickTrans}^{\mathsf{Conn}}_{\gamma_1}.
+999	\end{equation} \tag{10.31}$$
+1000	
+1001	For a longer word, assume equivalent partial results remain comparable and equivalent after every required continuation. Apply (10.31) to the last segment and the prefix. Substitution of the prefix product under this compatibility gives HC-T1 by induction from a single step. Strict coherence on the common domain suffices for literal equality there. If a selected lift becomes unavailable under capacity restriction, that selected execution becomes unavailable in that regime, though a different lift of the same base path may remain while its already recorded History remains provenance. This proves HC-T4 without deleting the earlier event.
+2691	On a declared domain let an occurrence have the record
+2692	
+2693	$$\begin{equation}
+2694	 \widetilde {\mathrm{OccurProv}}=(x,\mathrm{DerivHist}_x,W_x,A_x;P_x).
+2695	\end{equation} \tag{10.141}$$
+2696	
+2697	The carrier is $x$, the retained History is $\mathrm{DerivHist}_x$, the witness data are $W_x$, and $A_x$ records authority and context. The extended schema adds the persistence or closure contract $P_x$; the semicolon marks this extension of the four-field chapter schema. None of the fields is silently inferred from the carrier. A transition $\widetilde {\mathrm{OccurProv}}\xrightarrow{f,w_f}\widetilde y$ may be partial. It is admitted only when source and target are typed, the required premises are available under the active authority, the invariant contract is preserved, an adequate witness exists or is reconstructible, and the output remains in the declared closure domain.
+2698	
+2699	These conditions distinguish an available possibility, an admitted event and an event that actually occurred. In particular, a successful type check does not establish that a proposed witness exists. Composition requires that the output obligations of the first event discharge the input obligations of the second. For partial maps, its carrier domain is
+2700	
+2701	$$\begin{equation}
+2702	 \operatorname{Dom}(g\circ f)
+2703	 =\{u\in\operatorname{Dom}f:f(u)\in\operatorname{Dom}g\},
+2704	\end{equation} \tag{10.142}$$
+2705	
+2706	further restricted by the witness, authority and invariant conditions. The composite certificate retains both event certificates and the interface certificate. Equal endpoints alone do not discharge that interface.
+
+SOURCE  framework/aera/r19/edition/chapters/0017-C02.md
+95	## 17.5 Question-relative sufficiency {#section-17-5}
+96	
+97	The index $j$ identifies the question being posed about a decorated occurrence. A result of $\mathrm{ma}$ records an unresolved verdict. Outside its domain there is no verdict.
+98	
+99	For a specified question $j$, write the partial evidence decision as
+100	
+101	$$D_j:\widetilde X\rightharpoonup\{\mathrm{ta},\mathrm{ma},\mathrm{nai}\}. \tag{17.6}$$
+102	
+103	Here $\mathrm{ta}$ denotes a witnessed positive result, $\mathrm{ma}$ unresolved or insufficient evidence, and $\mathrm{nai}$ a witnessed rejection. These are evidence dispositions, not a claim that unresolved propositions are false. The notation does not supply a decision algorithm or prove that every question is decidable.
+104	
+105	The information requirement $I_j(\widetilde x)$ denotes the retained information needed for the distinctions relevant to question $j$. For a fixed question set the order used below is deterministic factorization on attained values. The necessary criterion is definite: a projection that identifies occurrences with different relevant verdicts or future admissibility is insufficient.
+106	
+107	**Sufficiency lemma.** A representation sufficient for one question class may be insufficient for another.
+108	
+109	**Proof.** Question classes can induce different equivalence relations. A map that separates the classes needed for one readout need not separate the finer or different classes required for chronology, reconstruction, authority or future admissibility. The separation proposition applies to any pair identified by the map but distinguished by the second question. ∎
+110	
+111	Preservation of a question under a partial map requires the declared invariant relation between every admitted source and image. A witness is required when preservation is not definitional. Preservation composes only when the intermediate witness contracts are compatible. The premise structure must distinguish definitions, derived premises, imported assumptions, computational witnesses and contextual authority; omitting a required premise does not remove the dependence.
+112	
+113	For a fixed set of questions there is an exact set-theoretic sufficiency construction. Let $X$ be the declared decorated carrier and let $d_j:X\rightharpoonup Y_j$ be the specified questions. Adjoin a distinct symbol $\bot_j$ for undefinedness and extend each question to $\widehat d_j:X\to Y_j\sqcup\{\bot_j\}$; this symbol is not a negative verdict. Define
+114	
+115	
+116	$$
+198	The notation alone does not choose a physical generator. A typed update family is nevertheless supplied by the Bandwidth path algebra. In a declared organizational domain, let $a:X\to Y$ be an admitted available generator and let $\mathrm{DerivHist}$ be a retained History ending at $X$. The event-indexed update is
+199	
+200	$$\mathrm{EventAppend}_a(X,\mathrm{DerivHist})=(Y,\mathrm{DerivHist}\cdot a). \tag{17.9a}$$
+201	
+202	Its domain consists precisely of the decorated states whose terminal object matches the source of $a$ and for which that event is currently admitted. For $b:Y\to Z$ admitted after the first update,
+203	
+204	$$(\mathrm{EventAppend}_b\circ\mathrm{EventAppend}_a)(X,\mathrm{DerivHist})
+205	  =(Z,(\mathrm{DerivHist}\cdot a)\cdot b)
+206	  =(Z,\mathrm{DerivHist}\cdot(a,b)). \tag{17.9b}$$
+207	
+208	The equality is associativity of the retained ordered word. It does not replace the two-event History $(a,b)$ by the single event represented by the endpoint composite $b\circ a$: the source explicitly retains words even when their endpoint operators agree. Identity events are typed self-transitions; whether an idle step is recorded remains part of the declared event record, not a reason to erase a witnessed event.
+209	
+210	This construction works for the source-defined family of admitted generators, including a declared History-dependent assignment $\operatorname{HistPresGen}(X,\mathrm{DerivHist})$. It defines the update and append operation for each admitted event. It does not choose which event occurs, determine the environment's generator assignment, or assert a universal single-valued $\mathcal G_D$. A selected rule must retain the event as well as its target to implement the ordered append in the family $\{\mathrm{EventAppend}_a\}$.
+376	## 17.17 Continuability {#section-17-17}
+377	
+378	If $\mathcal A(\mathrm{HistKeep}_n)$ provisionally denotes earned continuations, a minimal candidate condition for continuability is
+379	
+380	$$\mathcal A(\mathrm{HistKeep}_n)\neq\varnothing. \tag{17.22}$$
+381	
+382	Each member of NextPairs pairs a successor with its extended history. BandHistGen supplies the events permitted by Bandwidth and the history so far.
+383	
+384	The unrestricted symbol $\mathcal A$ does not impose one carrier type on every domain. In the admitted Bandwidth realization of §17.8, its one-step continuations have the explicit typed form
+385	
+386	$$\mathrm{NextPairs}_B(X,\mathrm{DerivHist})=
+387	\{(Y,\mathrm{DerivHist}\cdot a):a\in\operatorname{BandHistGen}_B(X,\mathrm{DerivHist}),\ a:X\to Y\}. \tag{17.22a}$$
+388	
+389	This is a set or class according to the declared generator family. If identity transformations are included, nonemptiness can hold even at an operatively saturated state. Nontrivial continuability is therefore tested using $\operatorname{HistNonId}_B(X,\mathrm{DerivHist})=\operatorname{BandHistGen}_B(X,\mathrm{DerivHist})\setminus\{\mathrm{id}_X\}$ instead. The distinction follows directly: every member of the displayed family has an admitted generator witness, and every admitted generator supplies such a member; removing the identity removes the trivial witness. No claim that a nontrivial continuation always exists is required. The general History framework remains open to other earned types.
+419	## 17.19 Recursion inside a closure domain {#section-17-19}
+420	
+421	Closure bounds the admitted domain while recursion can change internal availability:
+422	
+423	$$(X_n,\mathrm{HistKeep}_n)\xrightarrow{E_n}(X_{n+1},\mathrm{HistKeep}_{n+1}). \tag{17.23}$$
+424	
+425	The next continuation must be generated from the new decorated occurrence, not retroactively selected from the old one.
+426	
+427	Closure does not imply eternity. Eternity/indefinite continuation requires additional earned conditions such as nonterminal reachable states or another adequate continuation theorem.
+
+SOURCE  framework/aera/r19/edition/chapters/0027-C12.md
+31	### 27.3 P1 --- State fibers {#section-27-3}
+32	
+33	The assignment $F=\mathrm{StateAssign}$ supplies a domain $\mathrm{StateAssign}(U)$ of local states for each object $U$. Identity data specify which presentations count as the same. History preserves the order of the actual steps.
+34	
+35	The assignment $U\mapsto \mathrm{StateAssign}(U)$ associates a local state domain with every object $U$ of $D$. It depends on the dependency category; functorial structure is not inferred from the assignment alone.
+125	### 27.13 D0 --- Admissibility Relation {#section-27-13}
+126	
+127	For $f\colon U\to V$, $x\in F(U)$, $y\in F(V)$, $\mathrm{LiftAdm}_f(x,y)$ means y is an admissible continuation/realization of x along f according to the Chirality/Admissibility structure and applicable transition data.
+128	
+129	### 27.14 D1 --- Formal Lift Family {#section-27-14}
+130	
+131	LiftStart is the starting point of the lift of the given base arrow.
+132	
+133	$\mathrm{LiftSet}(f,\mathrm{LiftStart})$ $=\{y\in F(V)\mid \mathrm{LiftAdm}_f(\mathrm{LiftStart},y)\}$.
+134	
+144	### 27.15 D2 --- Operative Lift Family {#section-27-15}
+145	
+146	$\mathrm{LiftBand}_B(f,x)$ is the subset of $\mathrm{LiftSet}(f,x)$ operationally available under Bandwidth B. The operative subset is supplied for this comparison. Deriving a general selection law is a separate research question.
+2317	### 27.184 UTO-L3 --- Transport updates History {#section-27-184}
+2318	
+2319	A successful transport of `T` along the specified path must: 1. validate admissibility; 2. select/execute permitted transport; 3. append the path to History; 4. update relevant holonomy records; 5. preserve or explicitly revise Identity Witness status; 6. preserve provenance.
+
+SOURCE  framework/aera/r19/edition/chapters/0030-C15.md
+194	### 30.15 Strong History persistence {#section-30-15}
+195	
+196	Define
+197	
+198	$$\mathrm{IdPers}_{\mathrm{Id}}(h)=1 \tag{30.15}$$
+199	
+200	iff every prefix $h|k$ carries a valid Identity Witness from $x_0$ to $x_k$.
+201	
+202	Thus:
+203	
+204	$$\mathrm{IdPers}_{\mathrm{Id}}(h)=1 \Rightarrow  \mathrm{IdRecover}_{\mathrm{Id}}(h)=1, \tag{30.16}$$
+205	
+206	since the full path is one prefix and the stated certificate reversal applies. The converse can fail even for symmetric certificates. Starting at mark zero in §34.1741, two successive flips recover zero while the first prefix has mark one.
+
+SOURCE  framework/aera/r19/edition/chapters/0031-C16.md
+229	### 31.17 Connection selector {#section-31-17}
+230	
+231	The family in (31.11) lists targets, whereas (31.31) displays an arrow. In a target-based reading of (31.16), the selected endpoint must pass the restricted membership test. Using a family of arrows instead requires its own lift data. No uniqueness of an arrow follows from its target.
+232	
+233	The Transduction Connection is a typed selector
+234	
+235	$$\mathrm{GuardPick}(\mathrm{LiftStep},\mathrm{LiftStart} | \mathrm{LiftRes},\mathrm{LiftBudget},\mathrm{LiftHist},\mathrm{LiftEnv},\mathrm{LiftChir} ) \tag{31.15}$$
+236	
+237	that may select a horizontal lift
+238	
+239	$$\lambda _{f,x} \in  \mathrm{Lift}_{f}^{B}(x). \tag{31.16}$$
+240	
+241	The Lift family in (31.16) is written LiftBand in (31.12), where its members are available target states. If the selected lift is an arrow, the target set can test membership of its endpoint, not membership of the arrow itself. In the arrow convention one first takes the endpoint. Conversely, specifying an endpoint alone gives no arrow.
+242	
+243	On the target reading of (31.11)–(31.16), the membership test is well typed. For the arrow reading of (31.31), fix the base arrow, starting state and controls. Group the arrows passing §31.41 by their targets. A selected target has an admitted arrow above it exactly when its group is nonempty. Its arrow is determined exactly when this group is a singleton. To lift all selected targets coherently, a rule choosing one arrow in each relevant group is required, with (31.35) checked separately. Two parallel arrows with different histories can have the same target. Their next selections may differ because (31.30) uses History. Consequently the endpoint alone need not determine the next step.
+479	### 31.41 Constraints on connection selection {#section-31-41}
+480	
+481	A connection selector must respect the declared ancestry, transported chirality class and invariant residue. Its input and output must have the required types, and its selected lift must satisfy Bandwidth, environmental and history admissibility. These constraints precede any domain-specific choice. They do not prove that an admissible lift exists or that it is unique.
+482	
+483	
+484	
+485	<!-- ATLAS-BEGIN AERA-V31-0025 -->
+486	<figure class="atlas-figure" id="figure-31-14" data-atlas-id="AERA-V31-0025">
+487	<img src="../assets/derived/60016a5a364f7319a25d908214df936aaea14fed6d998cd11a48d03f5ae941e6.svg" style="width:100%" alt="Constraints on connection selection" />
+488	<figcaption><strong>Figure 31.14. Constraints on connection selection.</strong> The admissibility relation supplies candidate continuations in a target state fiber. Bandwidth may restrict the operative subset; a Connection selector chooses only when a suitable member exists. Companion subjects incorporated here: Connection versus transduction. <span class="figure-conditions">Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry; Universality, invertibility, faithfulness, loop triviality and physical realization require their separate source conditions.</span> <span class="figure-status">Source-scoped.</span> <a class="figure-section" href="#section-31-41">§31.41</a></figcaption>
+489	</figure>
+490	<!-- ATLAS-END AERA-V31-0025 -->
+491	
+492	### 31.42 Nonexistence and multiplicity {#section-31-42}
+493	
+494	Define disposition:
+495	
+496	$$\begin{gathered}
+497	\mathrm{NO}_{\mathrm{LIFT}}\\[0.3em]
+498	\mathrm{UNIQUE}_{\mathrm{LIFT}}\\[0.3em]
+499	\mathrm{MULTIPLE}_{\mathrm{LIFTS}}\\[0.3em]
+500	\mathrm{TYPE}_{\mathrm{MISMATCH}}\\[0.3em]
+501	\mathrm{ADMISSIBILITY}_{\mathrm{FAILURE}}\\[0.3em]
+502	\mathrm{COMPOSITION}_{\mathrm{FAILURE}}\\[0.3em]
+503	\mathrm{UNRESOLVED}.
+504	\end{gathered} \tag{31.32}$$
+505	
+506	`MULTIPLE_LIFTS` means branching survives; it is not automatically curvature.
+507	
+508	### 31.43 Connection is extra structure {#section-31-43}
+509	
+510	The source explicitly warns that a connection is additional structure unless native rules make the lift selection canonical. This book preserves that warning. A convenient formula is never a license to fabricate a connection instance.
+511	
+512	### 31.44 Connection versus transduction {#section-31-44}
+513	
+514	Transport moves state along a declared dependency/base context. Transduction may change the dependency/base context itself. Connection-selected transport is therefore a suboperation inside the larger transduction architecture.
+527	### 31.46 Path transport {#section-31-46}
+528	
+529	For a composable path
+530	
+531	$$\gamma =f_{n} \circ \cdots  \circ f_{1}, \tag{31.33}$$
+532	
+533	from U to V, index the states x by the number of completed lifts, starting at zero. Select each lift $\mathrm{LiftArrow}_{f_i,x_{i-1}}$ at its actual source state with the controls for that step. Then
+534	
+535	$$\begin{gathered}\mathrm{LiftArrow}_{f_n,x_{n-1}}\circ\cdots\circ\mathrm{LiftArrow}_{f_1,x_0}\colon (U,x_0)\to(V,x_n),\\[0.3em]\mathrm{PickTrans}_{\gamma}^{\mathrm{Conn}}(x_0)=x_n.\end{gathered} \tag{31.34}$$
+536	
+537	Fix the selector, initial controls and rule for updating them. The first line of (31.34) gives a lifted arrow for each eligible start. The second defines a partial map on states. Its domain consists of the starts admitting all successive selections, each subsequent lift beginning at the actual target of the preceding lift with the updated controls.
+538	
+539	### 31.47 Path coherence {#section-31-47}
+540	
+541	For composable path segments $\gamma_1,\gamma_2$, compare the two evaluations only at starts where both exist and admit the stated equivalence. Pass the updated controls into the second segment. Coherence then requires
+542	
+543	$$\mathrm{PickTrans}_{\gamma _{2} \circ \gamma _{1}} \sim  \mathrm{PickTrans}_{\gamma_{2}} \circ \mathrm{PickTrans}_{\gamma_{1}}. \tag{31.35}$$
+544	
+545	This is composition coherence, not global flatness.
+556	### 31.48 Transported components {#section-31-48}
+557	
+558	A full transport event may carry several distinct records:
+559	
+560	state transport
+561	
+562	chirality transport
+563	
+564	Identity-Witness transport
+565	
+566	History append
+567	
+568	provenance append
+569	
+570	holonomy update.
+571	
+572	They must not be conflated.
+573	
+574	### 31.49 History update {#section-31-49}
+575	
+576	Unified Transduction Object law UTO-L3 requires successful transport to append the path to History and update relevant holonomy records. Readout closure therefore does not erase path provenance.
+1101	### 31.88 Bandwidth loss {#section-31-88}
+1102	
+1103	Bandwidth loss is loss of available horizontal transport directions. It does not, by itself, delete the formal path/fabric from ontology.
+1104	
+1105	This restates recovered Lemma L17 in connection language:
+1106	
+1107	Bandwidth restriction does not create a new formal fabric.
+1108	
+1109	### 31.89 Hidden paths {#section-31-89}
+1110	
+1111	Recovered L24/L28 allow the operative Bandwidth to hide paths involved in Identity/chirality change. A History record may contain a formally traversed path that is no longer available in the current Bandwidth view.
+1112	
+1113	
+1114	
+1115	<!-- ATLAS-BEGIN AERA-V31-0061 -->
+1116	<figure class="atlas-figure" id="figure-31-37" data-atlas-id="AERA-V31-0061">
+1117	<img src="../assets/derived/57cdf1ccfb2ca3b58477e362de79f8bed4e3dcc59583842883933093ca386982.svg" style="width:100%" alt="Hidden paths" />
+1118	<figcaption><strong>Figure 31.37. Hidden paths.</strong> A finite dependency/path category is depicted with typed arrows and composed paths. A drawn edge carries no metric distance or automatic physical dynamical law. <span class="figure-conditions">Conditions: The source object, identity and transport domains are those admitted by the cited sections; no global existence follows from a diagram; Coordinates, colors and shape are illustrative and not a calibrated native geometry.</span> <span class="figure-status">Source-scoped.</span> <a class="figure-section" href="#section-31-89">§31.89</a></figcaption>
+1119	</figure>
+1120	<!-- ATLAS-END AERA-V31-0061 -->
+1121	
+1122	### 31.90 Bandwidth and holonomy visibility {#section-31-90}
+1123	
+1124	A loop can become operationally unrepeatable when Bandwidth removes one required lift. This does not imply the historical holonomy never occurred.
+1546	The restricted ancestry-access model of the Hydrogen lift-selection experiment E032 specifies the candidate lift families $\mathrm{Lift}_f(x)$ as follows. Fix the full Hydrogen and environment payload, its ancestry, transported chirality, invariant residue and formal identity. For any absent contextual feature admit exactly the target obtained by revealing that inherited feature and appending its reveal event to the ordered History. Assume each such addition remains operative at every intermediate context. The sole admitted target is then the sole available target. The prescribed reveal event realizes it and the Watcher rule has no competing choice. For any two distinct features, the two orders in (31.82) agree on the payload and the enlarged feature set. Their History words differ at the first event after the common prefix. Thus the identity and presentation defects vanish while the exact History comparison detects a difference on each of the six squares at the empty context. With the corresponding forgetful steps admitted and recorded, revealing both features and then hiding them in the order of their addition restores the initial access set while appending four events. Hiding a feature does not erase its reveal. These conclusions hold on both fresh and conditioned backgrounds. The shared defect class therefore cannot explain their different pre-gravitational responses.
+1547	
+1548	For a separate test of path independence, suppose each increasing edge of this four-feature lattice carries a total map of state fibers and path transport is their composite. Use equality of transported states for this test. Then all monotone paths with the same endpoints induce the same map exactly when both routes agree on every state of each of the 24 square faces. Necessity follows by taking the two routes on a face. For sufficiency, two orders of the missing features differ by adjacent swaps. Each swap traverses a square at the context already reached. Agreement on that square leaves the state unchanged at the start of the common remaining route.
+1549	
+1550	Even six agreements at the empty context would not suffice. Give each context two marks and copy the mark along every edge except one. Exchange the marks when adding the third feature to the context containing just the first two. The six empty-context squares never use this edge. Starting with the first feature present, adding the second and then the third exchanges the mark, while the opposite order preserves it. This example tests the inference only. It does not select the Hydrogen lifts.
+
+SOURCE  framework/aera/r19/edition/chapters/0032-C17.md
+1261	### 32.82 Identity-preserving corridor condition {#section-32-82}
+1262	
+1263	At each endpoint, $\mathrm{IdEvidence}_{\mathrm{Id}}$ supplies the Identity Witness data used to compare the transported and receiving states.
+1264	
+1265	For the path in (32.88) represented in History, suppose HistWitMap from (31.51) carries source witnesses to receiving witnesses. Require that extracting a witness after transporting a state gives the same witness class as transporting its extracted witness. Compare the result with the witness of the independently specified receiving state.
+1266	
+1267	$$\mathrm{HistWitMap}(\gamma)(\mathrm{IdEvidence}_{\mathrm{Id}}(\alpha )) \sim _{\mathrm{Id}} \mathrm{IdEvidence}_{\mathrm{Id}}(\beta ). \tag{32.93}$$
+1268	
+1269	Test preservation along the path separately. For each protected invariant $J$, the condition is
+1270	
+1271	$$J(P_{\gamma }^{\chi } \chi _{\alpha }) = J(\chi _{\alpha }) \tag{32.94}$$
+1272	
+1273	when both values are defined in a common range.
+1274	
+1275	Preservation in (32.94) alone does not establish (32.93). For an equivalent test of endpoint agreement, evaluate the invariants at the receiving endpoint on both the transported state and the specified receiving state. This works when the invariants depend only on the witness class and together distinguish all admitted classes.
+5026	MicroUnit denotes a Unit-String with its normalized path, metric, incidences, local records, connections, history and boundary inputs retained. GraphHist stores the order of the graph history alongside the site, edge and boundary data.
+5027	
+5028	An explicit retained-frame family provides a restricted realization inside the admitted fixed local sector. It retains a normalized source path, its metric/valuation data, address and incidence sets, a marked update site, primitive decorations, incident connections and the complete ordered history:
+5029	
+5030	$$\widehat {\mathrm{MicroUnit}}=
+5031	(\gamma_U,g_\tau,V,E,m,\{\mathrm{SiteState}_v\},\{G_{uv}\},\mathrm{GraphHist};\mathfrak b_U),
+5032	\qquad \mathrm{SiteState}_v=(\chi_v,\rho_v,\sigma_v,a_v).
+5033	\tag{32.380a}$$
+5034	
+5035	The datum $\mathfrak b_U$ stands only for boundary or tangent information actually supplied by the realization. It is retained when it belongs to the geometry. In this family the original path and metric are fixed; they are not reconstructed from an occupancy count or from the value one. The formal states carry their microscopic information, so no new hidden representative or random site selection is introduced. A finite marked-site schedule, when used, is part of the declared realization.
+5036	
+5037	For an admitted primitive event $i\to j$ at the marked site, with compatible protected nonorientation labels, group multiplication determines the successor assembly:
+5038	
+5039	$$\begin{aligned}
+5040	g_{ij}&=\rho_j\rho_i^{-1},\qquad h_m=g_{ij},\quad h_v=1\ (v\ne m),\\
+5041	\rho'_v&=h_v\rho_v,\qquad
+5042	G'_{uv}=h_vG_{uv}h_u^{-1},\\
+5043	\mathrm{GraphHist}'&=\mathrm{GraphHist}\mathbin{\|}(i,j,g_{ij};\text{retained event context}).
+5044	\end{aligned}\tag{32.380b}$$
+5045	
+5046	All other retained path, metric, incidence and protected label data remain unchanged. The event is identified by its actual primitive transition and context, not by a second alias for the same group element. The frame-to-Bandwidth correspondence is adopted only on the source-admissible restricted sector satisfying its invariant and persistence conditions. This scope does not assert that every post-lock physical process is a frame re-expression.
+
+SOURCE  framework/aera/r19/edition/chapters/0034-C19.md
+1085	#### 34.59 Current weak Fusion carrier {#section-34-59}
+1086	
+1087	The certified binary structural carrier is the labeled one-interface pushout
+1088	
+1089	$$Q=A\sqcup_{J_N}B
+1090	\cong
+1091	(A\sqcup B)/(a_\star\sim b_\star), \tag{34.46}$$
+1092	
+1093	with a null-labeled shared locus and external Fusion witness/provenance.
+1094	
+1095	#### 34.60 Source-image survival {#section-34-60}
+1096	
+1097	For the certified one-interface mode the canonical source maps remain injective, so the two source images survive as overlapping subobjects intersecting at the seam.
+1812	### 34.114 Canonical recursive carrier {#section-34-114}
+1813	
+1814	$$Q_G=
+1815	\left(\bigsqcup_{v\in V}X_v\right)/\!\sim_G. \tag{34.90}$$
+1816	
+1817	For $n$ primitive four-locus seeds and $k$ independent two-point seams whose equivalence classes do not overlap,
+1818	
+1819	$$|Q_G|=4n-k. \tag{34.91}$$
+1820	
+1821	More generally, if the seam equivalence classes are $S$,
+1822	
+1823	$$|Q_G|
+1824	=
+1825	\sum_v|X_v|
+1826	-
+1827	\sum_{C\in S}(|C|-1). \tag{34.92}$$
+1828	
+1829	### 34.115 Composition law {#section-34-115}
+1830	
+1831	For a fixed compatible interface graph $G$, any legal sequence that executes exactly the edges of $G$ realizes the same generated equivalence relation and therefore the same structural quotient up to the canonical source tagging/isomorphism.
+1832	
+1833	The **full** Fusion record also stores execution History:
+1834	
+1835	$$\mathfrak F_G^{\mathrm{rec}}
+1836	=(Q_G,\mathrm{QuotLabels}_G,\mathbf X_G,W_G^{\mathrm{net}},h,\mathrm{FusionInv}_G,R,B). \tag{34.93}$$
+1837	
+1838	Thus the correct algebraic slogan is:
+1839	
+1840	$$\boxed{
+1841	\text{carrier confluence does not imply provenance confluence.}
+1842	} \tag{34.94}$$
+3111	### 34.198 Lemma L4 --- First Node Lemma {#section-34-198}
+3112	
+3113	The endpoints of the first edge determine addressable nodes.
+3114	
+3115	#### 34.199 Proof {#section-34-199}
+3116	
+3117	The endpoint occurrences $0_L,0_R$ have declared realizations $\nu(0_L),\nu(0_R)$ and incidences with $e_0$. D3 defines the corresponding vertex classes with those incidences. If the two realizations differ, the edge connects two vertices; if they agree, it is a loop at one vertex. Both are admitted by A4R, and both preserve the two original boundary occurrences. Thus the first edge has well-typed source and target nodes. **QED**
+3894	## 34.262 Corridor Composition {#section-34-262}
+3895	
+3896	Consider the admissible corridors $C_{\alpha\beta}$ and $C_{\beta\gamma}$.
+3897	
+3898	At a given start, the first corridor must be defined and its output must lie in the domain of the second. In addition, the arrival and departure residues at the intermediate address must agree
+3899	
+3900	$\mathrm{Inv}_{\beta}^{\mathrm{arrival}}=\mathrm{Inv}_{\beta}^{\mathrm{departure}}$, and the intermediate chirality states must be admissibly equivalent. Use a common residue readout. To join inherited histories, start the second leg at the actual arrival or provide an admissible change of representative preserving the required data, history and onward transport. A new lift of the intermediate point can have the right chirality and residue but the wrong order or no continuation from the original arrival.
+3901	
+3902	Then:
+3903	
+3904	
+3905	
+3906	<!-- ATLAS-BEGIN AERA-V34-0140 -->
+3907	<figure class="atlas-figure" id="figure-34-101" data-atlas-id="AERA-V34-0140">
+3908	<img src="../assets/derived/cb924831ceac6edc45b3dfb9756d8b5d93f5d34d50214452058e62ebd6a2c6ef.svg" style="width:100%" alt="Corridor Composition" />
+3909	<figcaption><strong>Figure 34.101. Corridor Composition.</strong> Dependency paths compose only on compatible source-target types; acyclicity and well-foundedness need proof. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-262">§34.262</a></figcaption>
+3910	</figure>
+3911	<!-- ATLAS-END AERA-V34-0140 -->
+3912	
+3913	## 34.263 Composition through an intermediate domain {#section-34-263}
+3914	
+3915	$$C_{\beta\gamma}\circ C_{\alpha\beta}=C_{\alpha\gamma}^{(\beta)}.$$
+3916	
+3917	The superscript $\beta$ marks passage through $\Sigma_\beta$. The equation defines the projected composite on its common domain. The inherited route also requires the join above. A choice-independent route requires a proof that the allowed changes of representative preserve both admissibility and the resulting output up to the declared equivalence.
+8147	### 34.436 Coupled recursion equations {#section-34-436}
+8148	
+8149	Introduce a candidate coupled system:
+8150	
+8151	$$\begin{gathered}
+8152	G_{d+1} = F_{G}(G_{d}, R_{d}, B_{d}, \mathrm{ChirPattern}_{d}, E_{d})\\[0.3em]
+8153	R_{d+1} = F_{R}(R_{d}, G_{d+1}, \mathrm{ChirPattern}_{d})\\[0.3em]
+8154	B_{d+1} = F_{B}(B_{d}, \mathrm{occupancy}_{d}, \mathrm{closure}_{d}, E_{d})\\[0.3em]
+8155	\mathrm{ChirPattern}_{d+1} = F_{\chi }(\mathrm{ChirPattern}_{d}, G_{d+1}, R_{d+1}, B_{d+1}, \mathrm{adjacency}_{d})\\[0.3em]
+8156	E_{d+1} = F_{E}(E_{d}, G_{d+1}, \mathrm{ChirPattern}_{d+1})
+8157	\end{gathered} \tag{34.375}$$
+8158	
+8159	The key feature is coupling.
+8160	
+8161	Each line permits dependence on other data. Effective coupling requires that varying an admitted input can change the corresponding output. With the current occupancy, closure and adjacency supplied, compute the new organization and Bandwidth, then Resolution, then the chirality pattern, then the environment. The next step requires fresh auxiliary data or rules to obtain them.
+9662	The Bandwidth path structure supplies a native algebraic carrier. Fix a typed organizational state class $X$ and the available generators $\mathrm{BWGens}_B$. Each generator has a declared source, target and admissibility condition. Identities and admissible typed composition generate the category-like core $C_B$ and its operative closure
+9663	
+9664	$$\mathrm{BandAlgebra}_B=\operatorname{Cl}_{\mathrm{comp}}\bigl(\mathrm{BWGens}_B\cup\{\mathrm{id}_x:x\in X\}\bigr).\tag{34.475a}$$
+9665	
+9666	For $a:x\to y$ and $b:y\to z$, the composite $b\circ a:x\to z$ is defined when the pair is admitted. Associativity applies on the common domain of the two admitted bracketings. These are the native data developed in [the Bandwidth Algebra](#section-28-12), not an arbitrary polynomial ring. A corridor is a composable word in the admitted generators. The ordered history word remains retained even if its endpoint composite equals another word's endpoint composite.
+9667	
+9668	The remaining bridge is more specific: the Prime dependency region must supply the particular generator assignment, relations and admissibility data, and an algebra-to-geometric-readout map must connect that carrier to the proposed Resolution geometry. The existing typed carrier does not choose those maps. Optional coefficient linearization, made explicit below, also does not turn every Bandwidth state into a commutative coordinate ring.
+11583	### 34.537 Candidate recursive capacity map {#section-34-537}
+11584	
+11585	At depth $d$, the candidate rule $\Phi_B$ uses current Bandwidth, Occupancy, closure and persistence to describe the Bandwidth available at the next depth. The argument list leaves the numerical rule open.
+11586	
+11587	Introduce schematically:
+11588	
+11589	$$\begin{gathered}
+11590	B_{d+1} = \Phi _{B}( B_{d},\\[0.3em]
+11591	O_{d},\\[0.3em]
+11592	C_{d},\\[0.3em]
+11593	P_{d}
+11594	)
+11595	\end{gathered} \tag{34.596}$$
+11596	
+11597	Expected qualitative behavior:
+11598	
+11599	persistent closed organization
+11600	
+11601	may consume Bandwidth
+11602	
+11603	stable organization
+11604	
+11605	may redirect Bandwidth
+11606	
+11607	some closure events
+11608	
+11609	may release Bandwidth
+11610	
+11611	artifacts / environmental structure
+11612	
+11613	may increase local supportability
+30700	### 34.1219 Categorical interpretation {#section-34-1219}
+30701	
+30702	The strongest abstract picture is now:
+30703	
+30704	$$\begin{gathered}\text{local transformation category/groupoid}\\[0.2em]\downarrow\;\text{quotient / localization}\\[0.2em]\text{identity category}\\[0.2em]\downarrow\;\text{orbit-type stratification}\\[0.2em]\text{stratum category/graph.}\end{gathered} \tag{34.1811}$$
+30705	
+30706	Read (34.1811) as a proposed organization. A graph gives objects and arrows. Its formal path category supplies identities and associative concatenation. To describe realized paths one must also check the lifts. Any proposed category of transition classes requires well-defined composition, associativity and units under the stated identifications.
+30954	### 34.1233 Dependency category {#section-34-1233}
+30955	
+30956	Define:
+30957	
+30958	$$C_{\mathrm{dep}} \tag{34.1816}$$
+30959	
+30960	with dependency contexts $U,V,\ldots$ as objects and typed admissible dependencies:
+30961	
+30962	$$f : U \to  V \tag{34.1817}$$
+30963	
+30964	as morphisms.
+30965	
+30966	Take the typed dependencies to contain the units and to be closed under associative, unital composition at matching contexts, as required for a category. One formal choice is the path category of §34.1219. Claiming realization of its composites still requires compatible witnesses.
+30967	
+30968	
+30969	
+30970	<!-- ATLAS-BEGIN AERA-V34-0765 -->
+30971	<figure class="atlas-figure" id="figure-34-461" data-atlas-id="AERA-V34-0765">
+30972	<img src="../assets/derived/ab733d182db887ca583aa04b1b12b069bee840cd3172577eb201dcdaafc5c2b1.svg" style="width:100%" alt="Dependency category" />
+30973	<figcaption><strong>Figure 34.461. Dependency category.</strong> A commuting square is an equation to establish; mere drawing does not assert an equivalence. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1233">§34.1233</a></figcaption>
+30974	</figure>
+30975	<!-- ATLAS-END AERA-V34-0765 -->
+30976	
+30977	### 34.1234 State assignment {#section-34-1234}
+30978	
+30979	Assign each dependency context a state groupoid/category:
+30980	
+30981	$$F(U). \tag{34.1818}$$
+30982	
+30983	Its objects are admissible states over $U$.
+30984	
+30985	Its morphisms are admissible state transformations internal to that context.
+30986	
+30987	For dependency arrow:
+30988	
+30989	$$f : U \to  V \tag{34.1819}$$
+30990	
+30991	assign transport:
+30992	
+30993	$$F(f) : F(U) \to  F(V). \tag{34.1820}$$
+30994	
+30995	For a second arrow $g$ starting where $f$ ends, the comparison follows $f$ first and $g$ second. The identity on the right of the first equality acts on the assigned state object $F(U)$.
+30996	
+30997	Require:
+30998	
+30999	$$\begin{gathered}
+31000	F(\mathrm{id}_{U})=\mathrm{id}\\[0.3em]
+31001	F(g \circ f)=F(g) \circ F(f).
+31002	\end{gathered} \tag{34.1821}$$
+31003	
+31004	This is the first exact compatibility law joining the two spines.
+31005	
+31006	Variance remains operator-dependent: restriction-style domains may use $\mathcal C_{\mathrm{dep}}^{\mathrm{op}}$.
+31008	### 34.1235 Total object {#section-34-1235}
+31009	
+31010	Projecting LiftTotalCat onto the dependency category forgets the lifted local data in the fibers.
+31011	
+31012	For the strict covariant functor just specified, construct the full Grothendieck total category:
+31013	
+31014	$$\mathrm{LiftTotalCat} = \int _{C} F. \tag{34.1822}$$
+31015	
+31016	Objects are pairs:
+31017	
+31018	$$(U,x) \tag{34.1823}$$
+31019	
+31020	where $U$ is a dependency context and $x$ is a state in $F(U)$.
+31021	
+31022	A morphism:
+31023	
+31024	$$(U,x) \to  (V,y) \tag{34.1824}$$
+31025	
+31026	contains:
+31027	
+31028	$$\mathrm{dependency}\  \text{arrow }f : U \to  V + \mathrm{compatible}\  \mathrm{state}\  \text{transformation }F(f)(x) \to  y. \tag{34.1825}$$
+31029	
+31030	Here every pair $(f,\alpha)$ with $\alpha:F(f)x\to y$ a morphism of $F(V)$ is admitted in the full construction. Composition is $(g,\beta)\circ(f,\alpha)=(gf,\beta\circ F(g)(\alpha))$. A physically operative subcategory may impose further restrictions; it is not silently identified with this full category.
+31031	
+31032	### 34.1236 Projection {#section-34-1236}
+31033	
+31034	Project each arrow in (34.1825) to its dependency arrow. This preserves identities and composition by the pair formula. The fiber in (34.1827) uses precisely the arrows above the identity and is canonically identified with the assigned state category. The projection on objects is
+31035	
+31036	$$\begin{gathered}
+31037	p : \mathrm{LiftTotalCat} \to  C_{\mathrm{dep}}\\[0.3em]
+31038	p(U,x)=U.
+31039	\end{gathered} \tag{34.1826}$$
+31040	
+31041	For each $f:U\to V$ and $x\in F(U)$ the arrow $(f,\mathrm{id}_{F(f)x}):(U,x)\to(V,F(f)x)$ is cocartesian. Indeed any arrow $(hf,\alpha):(U,x)\to(W,z)$ factors uniquely as $(h,\alpha)\circ(f,\mathrm{id}_{F(f)x})$, because $F(hf)x=F(h)F(f)x$. The chosen lifts of identities and composites agree strictly. Thus this projection is a split opfibration under the stated strict-functor and full-arrow hypotheses.
+31042	
+31043	Its fiber over $U$ is:
+31044	
+31045	$$p^{\mathrm{-1}}(U)=F(U). \tag{34.1827}$$
+31084	### 34.1238 Vertical and horizontal motion {#section-34-1238}
+31085	
+31086	Vertical:
+31087	
+31088	$$(U,x) \to  (U,x') \tag{34.1831}$$
+31089	
+31090	lies over the identity of the given context. Equal endpoint contexts alone permit nonidentity base loops.
+31091	
+31092	Horizontal:
+31093	
+31094	$$(U,x) \to  (V,y) \tag{34.1832}$$
+31095	
+31096	has a component over the indicated dependency arrow. In the full construction factor it as the chosen cocartesian lift followed by the vertical state transformation in (34.1825). Only the first factor is the chosen horizontal lift of the arrow $U\to V$.
+31097	
+31098	Möbius monodromy represented internally over a fixed context is vertical when its dependency arrow is the identity. When the circuit itself is a nonidentity base loop as in §34.1281, the lift is not vertical, although the induced return acts within the same fiber.
+31099	
+31100	Cross-context transduction has a horizontal component.
+31104	### 34.1239 Bandwidth {#section-34-1239}
+31105	
+31106	The pair $(U,x)$ records an active dependency context and a state in it. Its Bandwidth here is the family of admissible outgoing morphisms.
+31107	
+31108	OutFamily describes available Bandwidth by the family of admitted transformations leaving a given object.
+31109	
+31110	Bandwidth becomes the admissible outgoing morphism family from $(U,x)$:
+31111	
+31112	$$\mathrm{OutFamily}(U,x) = \mathrm{available}\  \mathrm{composable}\  \mathrm{freedom}\  \mathrm{from} (U,x). \tag{34.1833}$$
+31113	
+31114	It can contain:
+31115	
+31116	- vertical freedom
+31117	- horizontal dependency-transition freedom.
+31118	
+31119	A scalar Bandwidth is optional derived metadata.
+31120	
+31121	### 34.1240 Occupancy {#section-34-1240}
+31122	
+31123	In the realized pair, ActiveCtx specifies the dependency context in which the local state RealState occurs.
+31124	
+31125	Occupancy selects the realized object:
+31126	
+31127	$$(\mathrm{ActiveCtx},\mathrm{RealState}) \tag{34.1834}$$
+31128	
+31129	or a compatible family/section for distributed systems.
+31209	### 34.1244 History {#section-34-1244}
+31210	
+31211	History is one composable path in the total category:
+31212	
+31213	$$\begin{gathered}
+31214	(U_{0},x_{0})\\[0.3em]
+31215	\to  \cdots \\[0.3em]
+31216	\to  (U_{n},x_{n}).
+31217	\end{gathered} \tag{34.1840}$$
+31218	
+31219	Keep the ordered arrows, not just their composite. Project to dependency arrows and, with the identity data of §34.1237 and the original event information of §34.1207, record orbit and stratum labels at each step. To identify labels across contexts require a stated comparison. The resulting ledgers are:
+31220	
+31221	dependency history
+31222	
+31223	identity-orbit history
+31224	
+31225	stratum history
+31226	
+31227	within-context developmental history.
+31228	
+31229	So multiple history variables can be derived from one total path.
+31257	### 34.1246 Closure {#section-34-1246}
+31258	
+31259	Suppose a closure endofunctor is given
+31260	
+31261	$$\mathrm{Cl} : \mathrm{LiftTotalCat} \to  \mathrm{LiftTotalCat} \tag{34.1842}$$
+31262	
+31263	with a specified natural isomorphism
+31264	
+31265	$$\mathrm{Cl}^{2} \simeq  \mathrm{Cl}. \tag{34.1843}$$
+31266	
+31267	Vertical closure keeps the dependency context fixed. To stabilize the identity as well, require preservation of its projection. Idempotence up to isomorphism alone gives neither restriction.
+31268	
+31269	Horizontal closure can select/form a new dependency or identity context.
+31270	
+31271	Application to any particular closure requires its action on objects and arrows, the functor laws and the indicated comparisons.
+31499	### 34.1257 Universal lifts after restriction {#section-34-1257}
+31500	
+31501	To apply the formal construction to a restricted system, test
+31502	
+31503	$$\text{Does the operative restriction retain the canonical lifts and their universal factorizations?} \tag{34.1855}$$
+31504	
+31505	The full strict covariant construction already supplies a split opfibration. A separately defined native or operative restriction is an
+31506	
+31507	$$\text{operative opfibration} \tag{34.1856}$$
+31508	
+31509	only if there are cocartesian lifts of all required arrows at the specified sources, with the universal factorizations among admitted arrows. They could differ from the displayed choices. A native application needs the state categories, functors and admissibility restrictions. Cartesian lifts require their own universal-property argument.
+31617	### 34.1262 Cocartesian lift candidate {#section-34-1262}
+31618	
+31619	The proposed forward image $f_!x$ lies over $V$. For the factorization test, the next arrow $g$ must start at $V$. The competing arrow starts at the same source as the lift, and its factor after the lift lies over $g$.
+31620	
+31621	For forward realization/transduction arrow:
+31622	
+31623	$$f : U \to  V \tag{34.1863}$$
+31624	
+31625	and state:
+31626	
+31627	$$x \in  F(U), \tag{34.1864}$$
+31628	
+31629	the candidate cocartesian lift CoCartLift sends the starting pair to the target object with its forward state
+31630	
+31631	$$\begin{gathered}
+31632	\mathrm{CoCartLift} _{f,x} :\\[0.3em]
+31633	(U,x)\\[0.3em]
+31634	\to \\[0.3em]
+31635	(V,f_{!}x)
+31636	\end{gathered} \tag{34.1865}$$
+31637	
+31638	lying over $f$.
+31639	
+31640	Intuitively:
+31641	
+31642	$$\begin{gathered}f_{!}x=\text{the most universal admissible forward realization}\\ \text{of }x\text{ in context } V.\end{gathered} \tag{34.1866}$$
+31643	
+31644	The lift is cocartesian if every competing arrow over:
+31645	
+31646	$$g \circ f \tag{34.1867}$$
+31647	
+31648	factors uniquely through:
+31649	
+31650	$$\mathrm{CoCartLift} _{f,x}. \tag{34.1868}$$
+31651	
+31652	This is the formal universal-property test.
+31808	Arbitrary selected transport, or an operative subset of the full arrows, need not retain this universal property. For that subset one must verify that both the lift and every required factorization remain admitted. For example, let the base have just one nonidentity arrow between two distinct objects. Take a constant fiber consisting of two objects 0 and 1 with one arrow from 0 to 1 besides identities. Keep all arrows over the nonidentity base arrow but only identities in the fibers. This is a subcategory because two base changes cannot compose. It retains every chosen lift. From 0 there are now two competing arrows over the base change, ending at 0 and at 1. Neither factors through the other over the target identity. Thus there is no cocartesian lift at that start. This is the remaining obstruction; it is not a failure of the full Grothendieck construction to produce an opfibration.
+31810	### 34.1268 Provenance as part of the lifting condition {#section-34-1268}
+31811	
+31812	A native lift must preserve source ancestry.
+31813	
+31814	LiftOrigin denotes the provenance recorded for the indicated state in its own context, wherever that assignment is defined. LiftSrcProv denotes the source provenance assignment for an admitted forward input. Identification of these assignments would require a separate convention.
+31815	
+31816	For the declared dependency $f:U\to V$ and input $x$ in $F(U)$, the provenance of the forward output in $F(V)$ is
+31817	
+31818	$$\mathrm{LiftOrigin}(f_{!}x) \tag{34.1885}$$
+31819	
+31820	Generate this provenance from $\mathrm{LiftSrcProv}(x)$ and the declared dependency $f$ alone. No additional ancestry may appear silently.
+31821	
+31822	For restriction of a state $y$ in $F(V)$, the provenance of the result in $F(U)$ is
+31823	
+31824	$$\mathrm{LiftOrigin}(f^{*}y) \tag{34.1886}$$
+31825	
+31826	This must be inherited through the declared context map from the original provenance
+31827	
+31828	$$\mathrm{LiftOrigin}(y) \tag{34.1887}$$
+31829	
+31830	Both tests require the indicated provenance data and the corresponding rule of inheritance.
+31831	
+31832	This makes lifting provenance-aware.
+31833	
+31834	------------------------------------------------------------------------
+31835	
+31836	
+31837	
+31838	<!-- ATLAS-BEGIN AERA-V34-0785 -->
+31839	<figure class="atlas-figure" id="figure-34-472" data-atlas-id="AERA-V34-0785">
+31840	<img src="../assets/derived/ff8a5ed333c746e5c5bfd87593a698453dc0bca39e1d807e39a6edb565f8a366.svg" style="width:100%" alt="Provenance as part of the lifting condition" />
+31841	<figcaption><strong>Figure 34.472. Provenance as part of the lifting condition.</strong> Horizontal or cartesian/cocartesian lifts require source-target typing and an actual admissibility witness. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1268">§34.1268</a></figcaption>
+31842	</figure>
+31843	<!-- ATLAS-END AERA-V34-0785 -->
+31844	
+31845	### 34.1269 Chirality transport condition {#section-34-1269}
+31846	
+31847	A valid lift must carry chirality according to the domain's admissible transport law.
+31848	
+31849	Forward:
+31850	
+31851	$$\begin{gathered}
+31852	\chi (f_{!}x)\\[0.3em]
+31853	\sim \\[0.3em]
+31854	\tau _{f}(\chi (x)).
+31855	\end{gathered} \tag{34.1888}$$
+31856	
+31857	Restriction:
+31858	
+31859	$$\chi (f^{*}y) \tag{34.1889}$$
+31860	
+31861	must agree with the restriction of the transported chirality class.
+31862	
+31863	Thus a lift can fail even if the underlying dependency arrow exists.
+31869	### 34.1270 Bandwidth condition {#section-34-1270}
+31870	
+31871	A candidate forward lift may be algebraically definable but unavailable because Bandwidth does not support the required state transition.
+31872	
+31873	Therefore distinguish:
+31874	
+31875	$$\mathrm{formal}\  \mathrm{lift} \tag{34.1890}$$
+31876	
+31877	from:
+31878	
+31879	currently admissible lift.
+31880	
+31881	Let:
+31882	
+31883	$$\mathrm{Lift}_{f}(x) \tag{34.1891}$$
+31884	
+31885	be the formal candidate family.
+31886	
+31887	CondLifts restricts the available lifts according to retained History and environment.
+31888	
+31889	Then:
+31890	
+31891	$$\begin{gathered}
+31892	\mathrm{CondLifts}_{f}^{B}(x)\\[0.3em]
+31893	\subseteq \\[0.3em]
+31894	\mathrm{Lift}_{f}(x)
+31895	\end{gathered} \tag{34.1892}$$
+31896	
+31897	contains Bandwidth-supported lifts.
+31898	
+31899	A canonical operative lift exists only if the admissible family contains a distinguished universal representative.
+31957	### 34.1273 History condition {#section-34-1273}
+31958	
+31959	History can change admissibility of future lifts:
+31960	
+31961	$$\mathrm{CondLifts}_{f}^{B}(x | \mathrm{LiftHist},E). \tag{34.1898}$$
+31962	
+31963	Even when the formal indexed category is stationary, these constraints can change the operative family. At each setting, verify identities and closure under composition before treating it as a subcategory, and verify the required universal lifts before calling the projection a fibration or opfibration.
+31964	
+31965	This suggests:
+31966	
+31967	- static categorical skeleton
+31968	- dynamic admissibility layer.
+31969	
+31970	That distinction is important.
+31971	
+31972	------------------------------------------------------------------------
+31973	
+31974	### 34.1274 Static vs operative fibration {#section-34-1274}
+31975	
+31976	Define:
+31977	
+31978	$$p_{\mathrm{static}} : T_{\mathrm{static}} \to  C_{\mathrm{dep}} \tag{34.1899}$$
+31979	
+31980	using all formally admissible state transports.
+31981	
+31982	Define:
+31983	
+31984	$$p_{\mathrm{oper}}(\mathrm{LiftHist},E,B) \tag{34.1900}$$
+31985	
+31986	as the currently available substructure after history/environment/Bandwidth constraints.
+31987	
+31988	Then:
+31989	
+31990	$$p_{\mathrm{static}} \tag{34.1901}$$
+31991	
+31992	is a split opfibration when it is the full strict covariant construction specified above; any further cartesian property requires its own proof. By contrast:
+31993	
+31994	$$p_{\mathrm{oper}} \tag{34.1902}$$
+31995	
+31996	may temporarily lack some lifts.
+31997	
+31998	This is a strong candidate architecture.
+34162	The five inputs after the bar are Resolution, Bandwidth, History, Environment and chirality. Where a lift is selected, $\mathrm{LiftArrow}_{f,x}$ names the arrow over $f$ starting at $\mathrm{LiftStart}$. Its endpoint carries the selected target state.
+34163	
+34164	Given an arrow and initial state, ContextPick would select a lift subject to Resolution, Bandwidth, history, environment and chirality.
+34165	
+34166	Define:
+34167	
+34168	$$\mathrm{ContextPick}(f,\mathrm{LiftStart} | \mathrm{LiftRes},\mathrm{LiftBudget},\mathrm{LiftHist},\mathrm{LiftEnv},\mathrm{LiftChir} ) \tag{34.2051}$$
+34169	
+34170	to select an admissible lift:
+34171	
+34172	$$\begin{gathered}
+34173	\mathrm{LiftArrow} _{f,x} :\\[0.3em]
+34174	(U,\mathrm{LiftStart}) \to  (V,y).
+34175	\end{gathered} \tag{34.2052}$$
+34176	
+34177	Here f is the base step and x the starting state LiftStart. ContextPick selects a lift subject to the displayed context. Agreement with GuardPick and HorizPick requires matching control data, admissible choices and selection rules.
+34178	
+34179	Write the selected target as $\mathrm{ChosenEnd}_f$. In the full Grothendieck construction a general selected lift is $(f,\mathrm{LiftCompare}_f)$, with $\mathrm{LiftCompare}_f:F(f)\mathrm{LiftStart}\to \mathrm{ChosenEnd}_f$; it need not have $\mathrm{ChosenEnd}_f=F(f)\mathrm{LiftStart}$. A following selected lift must therefore start at $\mathrm{ChosenEnd}_f$, with its context data updated as required. The canonical lift is the special case $\mathrm{LiftCompare}_f=\mathrm{id}$.
+34221	### 34.1357 Horizontal morphisms {#section-34-1357}
+34222	
+34223	A selected lift is a candidate horizontal arrow.
+34224	
+34225	$$\mathrm{LiftArrow} _{f,x} \in  \mathrm{FormHoriz}_{\mathrm{Conn}}. \tag{34.2055}$$
+34226	
+34227	A vertical arrow projects to the identity at its base object. Such an arrow has the form
+34228	
+34229	$$(U,x) \to  (U,x'). \tag{34.2056}$$
+34230	
+34231	This distinguishes horizontal candidates from vertical arrows. To factor every arrow over a step through its selected lift followed by a vertical arrow, prove that each required vertical factor exists and remains admissible. A cocartesian lift in the full construction supplies the universal factorization there.
+34232	
+34233	The canonical case in §§34.1235–1236 has that property. A general selection need not have it.
+34234	
+34235	### 34.1358 Path transport {#section-34-1358}
+34236	
+34237	For dependency path:
+34238	
+34239	$$\gamma  = f_{n} \circ \cdots  \circ f_{1}, \tag{34.2057}$$
+34240	
+34241	from U to V, fix the selector, initial controls and update rule. Index the states x by the number of completed lifts, starting at zero. Compose the selected horizontal lifts in order, passing the updated controls to each successive step.
+34242	
+34243	$$\begin{gathered}\mathrm{LiftArrow}_{f_n,x_{n-1}}\circ\cdots\circ\mathrm{LiftArrow}_{f_1,x_0}\colon (U,x_0)\to(V,x_n),\\[0.3em]\mathrm{PickTrans}_{\gamma}^{\mathrm{Conn}}(x_0)=x_n.\end{gathered} \tag{34.2058}$$
+34244	
+34245	Each selected lift starts at the actual target state of its predecessor. The composition exists only when these typed endpoints and the required context data agree. For a given start, the composite is an arrow. PickTrans evaluated at that start returns the state at its target as in §31.46. This state map is defined only at starts admitting the entire sequence of lifts.
+34348	### 34.1363 Conditions on connection selection {#section-34-1363}
+34349	
+34350	Consider the proposed lexicographic rule. The first five tests are all required. The sixth needs a specified comparison and may leave ties or have no minimizer:
+34351	
+34352	1.  preserve declared ancestry;
+34353	
+34354	2.  preserve transported chirality class;
+34355	
+34356	3.  preserve invariant residue;
+34357	
+34358	4.  satisfy operator typing;
+34359	
+34360	5.  satisfy Bandwidth/environment/history admissibility;
+34361	
+34362	6.  minimize unsupported additional structure.
+34363	
+34364	Only after these constraints may a domain-specific preference select among remaining lifts.
+34365	
+34366	This prevents the connection from becoming an arbitrary optimization engine.
+34367	
+34368	
+34369	
+34370	<!-- ATLAS-BEGIN AERA-V34-0841 -->
+34371	<figure class="atlas-figure" id="figure-34-504" data-atlas-id="AERA-V34-0841">
+34372	<img src="../assets/derived/055dd45a4f7a323bde7021f71efd311630688a772d096d78e6b1f91e93a04067.svg" style="width:100%" alt="Conditions on connection selection" />
+34373	<figcaption><strong>Figure 34.504. Conditions on connection selection.</strong> Loop noncommutativity is a diagnostic; differential curvature and physical stress are separate constructions. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1363">§34.1363</a></figcaption>
+34374	</figure>
+34375	<!-- ATLAS-END AERA-V34-0841 -->
+34376	
+34377	### 34.1364 Connection and Resolution {#section-34-1364}
+34378	
+34379	Resolution must not select a fine lift merely because coarse readout merges alternatives.
+34380	
+34381	So:
+34382	
+34383	$$\mathrm{ContextPick} \tag{34.2067}$$
+34384	
+34385	acts upstairs.
+34386	
+34387	Then:
+34388	
+34389	$$R_{R} \tag{34.2068}$$
+34390	
+34391	reads the selected transport.
+34392	
+34393	A Resolution-conditioned connection is allowed only when Resolution changes actual admissibility/available information in a declared way.
+34394	
+34395	This preserves the no-invented-ancestry rule.
+34397	### 34.1365 Connection and Bandwidth {#section-34-1365}
+34398	
+34399	Bandwidth determines which horizontal directions are available:
+34400	
+34401	$$\begin{gathered}
+34402	\mathrm{AvailHoriz}_{\mathrm{Conn}}^{B}(U,x)\\[0.3em]
+34403	\subseteq \\[0.3em]
+34404	\mathrm{FormHoriz}_{\mathrm{Conn}}(U,x).
+34405	\end{gathered} \tag{34.2069}$$
+34406	
+34407	Bandwidth collapse can therefore remove horizontal lifts.
+34408	
+34409	In (34.2070), loss means a reduction that actually removes available lifts. A smaller budget need not cross a support threshold. With other controls fixed, the interpretation in that case of lost support is:
+34410	
+34411	$$\mathrm{Bandwidth}\  \mathrm{loss} =\text{loss of horizontal transport directions.} \tag{34.2070}$$
+34422	### 34.1366 Connection and Occupancy {#section-34-1366}
+34423	
+34424	The connection selects/defines admissible transport structure.
+34425	
+34426	Occupancy identifies the realized state. Distinguishing corridors to the same state also requires the retained transition history.
+34427	
+34428	Therefore:
+34429	
+34430	$$\mathrm{connection} \neq  \mathrm{trajectory}. \tag{34.2071}$$
+34431	
+34432	This is analogous to:
+34433	
+34434	$$\text{road network} \neq \text{vehicle path.} \tag{34.2072}$$
+34435	
+34436	but the formal object is categorical.
+34437	
+34438	### 34.1367 Connection and history {#section-34-1367}
+34439	
+34440	History can alter operative lift admissibility:
+34441	
+34442	$$\mathrm{ConnRule}_{\mathrm{oper}}(\cdots |\mathrm{HistLog}_{n}) \tag{34.2073}$$
+34443	
+34444	and selected transport updates history:
+34445	
+34446	$$\mathrm{HistLog}_{n} \to  \mathrm{HistLog}_{n+1}. \tag{34.2074}$$
+34447	
+34448	Thus the operative connection can evolve recursively.
+34449	
+34450	The candidate update uses the connection at step $n$ together with the History, environment and Bandwidth at step $n+1$. It describes a possible change in lift selection over the same dependency structure.
+34451	
+34452	Starting from the current operative connection ActiveConn, ConnStep combines that connection with the support data to obtain the next connection.
+34453	
+34454	Candidate:
+34455	
+34456	$$\begin{gathered}
+34457	\mathrm{ActiveConn}_{n+1} = \mathrm{ConnStep}_{\mathrm{Conn}}( \mathrm{ActiveConn}_{n},\\[0.3em]
+34458	\mathrm{HistLog}_{n+1},\\[0.3em]
+34459	E_{n+1},\\[0.3em]
+34460	B_{n+1}
+34461	).
+34462	\end{gathered} \tag{34.2075}$$
+34463	
+34464	The static dependency skeleton need not change.
+34465	
+34466	### 34.1368 Dynamic connection {#section-34-1368}
+34467	
+34468	This produces:
+34469	
+34470	- static connection law
+34471	- dynamic admissibility mask.
+34472	
+34473	A stronger model may allow the connection law itself to evolve.
+34474	
+34475	Use the weaker architecture first.
+34476	
+34477	This keeps recursive geometry controlled.
+34669	### 34.1377 Connection object {#section-34-1377}
+34670	
+34671	Consider the following candidate construction.
+34672	
+34673	$$\mathrm{TRANSDUCTION}\  \mathrm{CONNECTION}\  \mathrm{v0}.1 \tag{34.2090}$$
+34674	
+34675	defined as:
+34676	
+34677	a typed, provenance-preserving,
+34678	
+34679	admissibility-aware selection rule
+34680	
+34681	for horizontal lifts of dependency arrows
+34682	
+34683	into the Global Transduction Object.
+34684	
+34685	This defines a candidate categorical connection in the native organizational terminology. The signature alone does not supply a source-defined selector, prove that every required lift exists, or establish its coherence.
+34686	
+34687	### 34.1378 Construction and qualifications {#section-34-1378}
+34688	
+34689	The construction supplies a pre-differential connection architecture.
+34690	
+34691	A specified choice of admissible lifts has the following consequences.
+34692	
+34693	- The rule requires only the stated objects, lifts and coherence laws.
+34694	
+34695	- Transport follows by composing chosen lifts along paths where each next step is defined.
+34696	
+34697	- Transduction Curvature compares the two lifted results by the specified mismatch.
+34698	
+34699	- A closed base path can have a nontrivial lift. Its return map gives the holonomy on the admitted domain.
+34700	
+34701	- Bandwidth controls the available lifts.
+34702	
+34703	- Occupancy records which are realized.
+34704	
+34705	- The adjoint comparison and the mismatch between paths test different properties.
+34706	
+34707	- Global assembly of local choices requires descent.
+34708	
+34709	Extensions beyond this construction depend on additional data.
+34710	
+34711	- A canonical choice would need a selection criterion.
+34712	
+34713	- Global existence and uniqueness require separate arguments.
+34714	
+34715	- Local choices must agree under the specified transitions and glue within the admitted family.
+34800	### 34.1384 Local cover and connection data {#section-34-1384}
+34801	
+34802	Let the dependency domain be covered by local contexts:
+34803	
+34804	$$\{U_{i}\}. \tag{34.2091}$$
+34805	
+34806	Each context carries a local state geometry $F(U_i)$ and local connection:
+34807	
+34808	$$\mathrm{LocalConn}_{i}. \tag{34.2092}$$
+34809	
+34810	On overlaps $U_{ij}$, descriptions are related by admissible transition maps:
+34811	
+34812	$$g_{ij}:F(U_j)|_{U_{ij}}\longrightarrow F(U_i)|_{U_{ij}}. \tag{34.2093}$$
+34813	
+34814	We use the later D16 convention throughout: the right-hand index is the source chart, the left-hand index the target chart, and products act rightmost first. A forward-labelled transition from chart $i$ to chart $j$ is therefore $g_{ji}$ in this convention. The inverse below is used only on an overlap where that transition is admitted as invertible.
+34815	
+34816	The invariant requirement is:
+34817	
+34818	local lift selections represent the same transport law
+34819	
+34820	after admissible change of local presentation.
+34821	
+34822	Schematic connection compatibility:
+34823	
+34824	$$\mathrm{LocalConn}_{i}\sim g_{ij}\,\mathrm{LocalConn}_{j}\,g_{ij}^{-1}. \tag{34.2094}$$
+34825	
+34826	### 34.1385 Descent cocycle {#section-34-1385}
+34901	### 34.1388 Recursive chirality evolution must descend {#section-34-1388}
+34902	
+34903	Let $E_{i}$ denote the local recursive chirality evolution rule. On overlaps require:
+34904	
+34905	$$g_{ij}E_j\sim E_i g_{ij}. \tag{34.2101}$$
+34906	
+34907	Meaning:
+34908	
+34909	$$\begin{gathered}
+34910	\text{evolve then translate}\\[0.3em]
+34911	\sim \\[0.3em]
+34912	\text{translate then evolve}.
+34913	\end{gathered} \tag{34.2102}$$
+34914	
+34915	The pair $ij$ identifies the overlap, with $g_{ij}$ translating from the presentation at $j$ to the one at $i$. The first label on a defect indicates which comparison is at issue. Only the evolution comparison below supplies its two operands without the additional readout or lift data.
+34916	
+34917	EvolGap compares evolving in one chart before transition with evolving in the other chart after transition.
+34918	
+34919	Define:
+34920	
+34921	$$D_{E,ij} = \mathrm{EvolGap}(g_{ij}E_j,E_i g_{ij}). \tag{34.2103}$$
+34922	
+34923	Use (34.2103) only on a common admitted domain where each update and transition composes into the same target. Require a comparison with zero exactly for agreement under (34.2101). A nonzero result then witnesses a failure of compatibility. Use this same zero convention for any later typed readout and lift comparisons, each in its own target.
+34925	### 34.1389 Resolution compatibility {#section-34-1389}
+34926	
+34927	The supplied Resolution framework says deeper Resolution reveals inherited organization rather than manufacturing it.
+34928	
+34929	Readout/refinement compatibility is a required condition on the declared overlap $U_{ij}$. If chart-local readouts $R_k:F(U_k)|_{U_{ij}}\to Y_k$ for $k=i,j$ and a readable transition $g^R_{ij}:Y_j\to Y_i$ are supplied, both composites below have source $F(U_j)|_{U_{ij}}$ and target $Y_i$:
+34930	
+34931	$$R_i\circ g_{ij}\sim g^R_{ij}\circ R_j. \tag{34.2104}$$
+34932	
+34933	The readable carriers $Y_k$ and the map $g^R_{ij}$ specify the required typing contract; their native realization is not supplied here. The comparison $\sim$ must also be declared on these composites, with their common domain and codomain fixed.
+34934	
+34935	The defect label
+34936	
+34937	$$D_{R,ij} \tag{34.2105}$$
+34938	
+34939	remains undefined until those maps and a typed defect comparison are supplied. Once defined, a nonzero $D_R$ would diagnose inconsistent readout of the same inherited overlap; the corrected direction alone does not establish compatibility.
+34940	
+34941	
+34942	
+34943	<!-- ATLAS-BEGIN AERA-V34-0857 -->
+34944	<figure class="atlas-figure" id="figure-34-513" data-atlas-id="AERA-V34-0857">
+34945	<img src="../assets/derived/09e32459715fa67351bf201a2676d8ce8731a46ea535c76e9017c650139fc3f2.svg" style="width:100%" alt="Resolution compatibility" />
+34946	<figcaption><strong>Figure 34.513. Resolution compatibility.</strong> Compare the two readouts of a shared overlap only once the transport maps and the defect comparison have been typed. Recovery or fiber contraction requires the stated factorization contract. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1389">§34.1389</a></figcaption>
+34947	</figure>
+34948	<!-- ATLAS-END AERA-V34-0857 -->
+34949	
+34950	### 34.1390 Bandwidth compatibility {#section-34-1390}
+34951	
+34952	Bandwidth constrains available local morphisms/lifts.
+34953	
+34954	On overlaps, hold environment/history fixed. A comparison requires declared carriers $\mathcal L_j$ and $\mathcal L_i$ of categorical horizontal-lift families, with $\mathrm{LocalHoriz}_{B,k}\in\mathcal L_k$, and an admitted induced chart action $g^{\mathrm{Hor}}_{ij}:\mathcal L_j\to\mathcal L_i$. If that action and a comparison in $\mathcal L_i$ are supplied, require:
+34955	
+34956	$$g^{\mathrm{Hor}}_{ij}(\mathrm{LocalHoriz}_{B,j})\sim\mathrm{LocalHoriz}_{B,i}. \tag{34.2106}$$
+34957	
+34958	Here $g^{\mathrm{Hor}}_{ij}$ is a local label for the required action on categorical lift families, not an action inferred from the state map $g_{ij}$. No differential, transport functor, or new native transport rule is supplied by this notation.
+34959	
+34960	The defect label
+34961	
+34962	$$D_{B,ij} \tag{34.2107}$$
+34963	
+34964	remains undefined until that admitted action and a typed defect comparison are supplied. Only then can the mismatch distinguish genuine local capacity variation from inconsistent descriptions of the same capacity.
+37018	### 34.1510 Base data {#section-34-1510}
+37019	
+37020	Let:
+37021	
+37022	$$D \tag{34.2191}$$
+37023	
+37024	be the dependency category.
+37025	
+37026	For each object:
+37027	
+37028	$$U \in  D \tag{34.2192}$$
+37029	
+37030	associate a state fiber/category:
+37031	
+37032	$$F(U). \tag{34.2193}$$
+37033	
+37034	For a dependency arrow:
+37035	
+37036	$$f : U \to  V \tag{34.2194}$$
+37037	
+37038	the structure must specify how states over $U$ and $V$ may relate.
+37039	
+37040	The connection is not introduced yet.
+37041	
+37042	### 34.1511 Admissibility relation {#section-34-1511}
+37043	
+37044	Introduce candidate structural relation:
+37045	
+37046	$$\mathrm{LiftAdm}_{f}(x,y) \tag{34.2195}$$
+37047	
+37048	meaning:
+37049	
+37050	$$\begin{gathered}
+37051	\text{state }y \in  F(V)\\[0.3em]
+37052	\mathrm{is}\  \mathrm{an}\  \mathrm{admissible}\  \mathrm{realization}/\mathrm{continuation}\\[0.3em]
+37053	\mathrm{of}\  \text{state }x \in  F(U)\\[0.3em]
+37054	\mathrm{along}\  \mathrm{dependency}\  \text{arrow }f.
+37055	\end{gathered} \tag{34.2196}$$
+37056	
+37057	This is not a choice rule.
+37058	
+37059	It is a compatibility predicate.
+37060	
+37061	
+37062	
+37063	<!-- ATLAS-BEGIN AERA-V34-0905 -->
+37064	<figure class="atlas-figure" id="figure-34-539" data-atlas-id="AERA-V34-0905">
+37065	<img src="../assets/derived/28041e07263ae8b6dd02bdf9ce3e684baf8e92cf5a56a2edd0f837fa29f1ee1a.svg" style="width:100%" alt="Admissibility relation" />
+37066	<figcaption><strong>Figure 34.539. Admissibility relation.</strong> A typed graph is an incidence model, not an automatic dynamical equation or spacetime metric. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1511">§34.1511</a></figcaption>
+37067	</figure>
+37068	<!-- ATLAS-END AERA-V34-0905 -->
+37069	
+37070	### 34.1512 Lift family {#section-34-1512}
+37071	
+37072	Then define:
+37073	
+37074	$$\mathrm{LiftSet}(f,x) = \{ y \in  F(V) | \mathrm{LiftAdm}_{f}(x,y) \}. \tag{34.2197}$$
+37075	
+37076	This construction requires only:
+37077	
+37078	$$\begin{gathered}
+37079	f\\[0.3em]
+37080	x\\[0.3em]
+37081	\text{fiber }F(V)\\[0.3em]
+37082	\mathrm{admissibility}\  \mathrm{relation}\  \mathrm{LiftAdm}_{f}
+37083	\end{gathered} \tag{34.2198}$$
+37084	
+37085	and therefore does not require a connection.
+37429	### 34.1528 A0 --- Typed Admissibility {#section-34-1528}
+37430	
+37431	For $f\colon U\to V$:
+37432	
+37433	$$\mathrm{LiftAdm}_{f} \subseteq  F(U) \times F(V) \tag{34.2222}$$
+37434	
+37435	So $\mathrm{LiftAdm}_f(x,y)$ is well formed only for $x\in F(U)$ and $y\in F(V)$.
+37436	
+37437	
+37438	
+37439	<!-- ATLAS-BEGIN AERA-V34-0917 -->
+37440	<figure class="atlas-figure" id="figure-34-546" data-atlas-id="AERA-V34-0917">
+37441	<img src="../assets/derived/9cf08147c55c08b82e2a61b107b0551e51d5ea10b04716fbcb6653a9c71b3ac7.svg" style="width:100%" alt="A0 — Typed Admissibility" />
+37442	<figcaption><strong>Figure 34.546. A0 — Typed Admissibility.</strong> Transition cocycles constrain overlap consistency; existence/uniqueness of global realization is separate. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1528">§34.1528</a></figcaption>
+37443	</figure>
+37444	<!-- ATLAS-END AERA-V34-0917 -->
+37445	
+37446	### 34.1529 A1 --- Identity Admissibility {#section-34-1529}
+37447	
+37448	For every U in D and x in F(U):
+37449	
+37450	$$\mathrm{LiftAdm}_{\mathrm{id}_{U}}(x,x) \tag{34.2223}$$
+37451	
+37452	Identity admissibility does not imply identity uniqueness.
+37453	
+37454	### 34.1530 A2 --- Compositional Closure {#section-34-1530}
+37455	
+37456	For composable:
+37457	
+37458	$$\begin{gathered}U \xrightarrow{f} V \xrightarrow{g} W\end{gathered} \tag{34.2224}$$
+37459	
+37460	if:
+37461	
+37462	$$\begin{gathered}
+37463	\mathrm{LiftAdm}_{f}(x,y)\\[0.3em]
+37464	\mathrm{LiftAdm}_{g}(y,z)
+37465	\end{gathered} \tag{34.2225}$$
+37466	
+37467	then:
+37468	
+37469	$$\mathrm{LiftAdm}_{g\circ f}(x,z) \tag{34.2226}$$
+37470	
+37471	Sequential admissibility implies composite admissibility. No converse factorization law is assumed.
+37472	
+37473	
+37474	
+37475	<!-- ATLAS-BEGIN AERA-V34-0919 -->
+37476	<figure class="atlas-figure" id="figure-34-547" data-atlas-id="AERA-V34-0919">
+37477	<img src="../assets/derived/a569f70e831e4e5c9435461b106bfc0c5ea5fc2f7542f1968894154ad41fd1b0.svg" style="width:100%" alt="A2 — Compositional Closure" />
+37478	<figcaption><strong>Figure 34.547. A2 — Compositional Closure.</strong> Potential, realized, and persistent states occupy distinct roles; labels do not establish transition dynamics. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1530">§34.1530</a></figcaption>
+37479	</figure>
+37480	<!-- ATLAS-END AERA-V34-0919 -->
+37481	
+37482	### 34.1531 Explicit non-axioms {#section-34-1531}
+37483	
+37484	Do not axiomatize universal lift existence, universal lift uniqueness, composite-lift factorization, Resolution behavior, Bandwidth behavior, or fibration/opfibration universal properties at this stage.
+37514	### 34.1534 L1 --- Sequential Lift Inclusion {#section-34-1534}
+37515	
+37516	If y in $\mathrm{LiftSet}(f,x)$ and z in $\mathrm{LiftSet}(g,y)$, then:
+37517	
+37518	$$z \in  \mathrm{LiftSet}(g \circ f,x) \tag{34.2228}$$
+37519	
+37520	by D1 → A2 → D1.
+37521	
+37522	
+37523	
+37524	<!-- ATLAS-BEGIN AERA-V34-0921 -->
+37525	<figure class="atlas-figure" id="figure-34-550" data-atlas-id="AERA-V34-0921">
+37526	<img src="../assets/derived/de2a112aaaf14ad6796e0baead4cf49f2d5dc22fb9347975bd24c9038ac634ec.svg" style="width:100%" alt="L1 — Sequential Lift Inclusion" />
+37527	<figcaption><strong>Figure 34.550. L1 — Sequential Lift Inclusion.</strong> Transition cocycles constrain overlap consistency; existence/uniqueness of global realization is separate. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1534">§34.1534</a></figcaption>
+37528	</figure>
+37529	<!-- ATLAS-END AERA-V34-0921 -->
+37530	
+37531	### 34.1535 L2 --- Connection Cannot Select Outside Structural Admissibility {#section-34-1535}
+37532	
+37533	By D5 and D2:
+37534	
+37535	$$\mathrm{ContPickMap}_{B}(f,x) \in  \mathrm{LiftBand}_{B}(f,x) \subseteq  \mathrm{LiftSet}(f,x) \tag{34.2229}$$
+37536	
+37537	whenever connection selection is defined.
+37538	
+37539	
+37540	
+37541	<!-- ATLAS-BEGIN AERA-V34-0922 -->
+37542	<figure class="atlas-figure" id="figure-34-551" data-atlas-id="AERA-V34-0922">
+37543	<img src="../assets/derived/a568f891467dfbc669f910d881ee1a3a4714c5d5764b88a7d6360302fef3ae05.svg" style="width:100%" alt="L2 — Connection Cannot Select Outside Structural Admissibility" />
+37544	<figcaption><strong>Figure 34.551. L2 — Connection Cannot Select Outside Structural Admissibility.</strong> An explicit no-go, failure, or counterexample blocks this inference until missing hypotheses are supplied. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1535">§34.1535</a></figcaption>
+37545	</figure>
+37546	<!-- ATLAS-END AERA-V34-0922 -->
+37547	
+37548	### 34.1536 L3 --- Operative Multiplicity Cannot Exceed Formal Multiplicity {#section-34-1536}
+37549	
+37550	Because:
+37551	
+37552	$$\mathrm{LiftBand}_{B}(f,x) \subseteq  \mathrm{LiftSet}(f,x) \tag{34.2230}$$
+37553	
+37554	Bandwidth can remove available branches but cannot create a formally inadmissible branch.
+37700	### 34.1544 Statement {#section-34-1544}
+37701	
+37702	Let two local presentations be related by admissible transition maps:
+37703	
+37704	$$\begin{gathered}
+37705	g_{U} : F_{i}(U) \to  F_{j}(U)\\[0.3em]
+37706	g_{V} : F_{i}(V) \to  F_{j}(V)
+37707	\end{gathered} \tag{34.2239}$$
+37708	
+37709	compatible with the same dependency arrow:
+37710	
+37711	$$f : U \to  V. \tag{34.2240}$$
+37712	
+37713	Then:
+37714	
+37715	$$\mathrm{LiftAdm}_{f}(x,y) \tag{34.2241}$$
+37716	
+37717	in chart/presentation $i$ implies:
+37718	
+37719	$$\mathrm{LiftAdm}_{f}(g_{U}(x), g_{V}(y)) \tag{34.2242}$$
+37720	
+37721	in chart/presentation $j$.
+37856	### 34.1550 L6 --- Connection Selection Remains Locally Admissible After Transition {#section-34-1550}
+37857	
+37858	Suppose:
+37859	
+37860	$$\begin{gathered}
+37861	\mathrm{ContPickMap}_{B}(f,x)\\[0.3em]
+37862	\in \\[0.3em]
+37863	\mathrm{LiftBand}_{B}(f,x)\\[0.3em]
+37864	\subseteq \\[0.3em]
+37865	\mathrm{LiftSet}(f,x).
+37866	\end{gathered} \tag{34.2250}$$
+37867	
+37868	By L5, transition maps carry the selected lift into the transitioned formal lift family.
+37869	
+37870	Therefore the transitioned selected state remains structurally admissible.
+37871	
+37872	This does not yet prove that:
+37873	
+37874	$$\begin{gathered}\text{Transitioned connection selection}\\=\text{connection selection in the new chart.}\end{gathered} \tag{34.2251}$$
+37875	
+37876	That stronger statement would be a connection-equivariance law.
+37877	
+37878	Status:
+37879	
+37880	PROVED STRUCTURAL ADMISSIBILITY ONLY.
+37881	
+37882	------------------------------------------------------------------------
+37883	
+37884	
+37885	
+37886	<!-- ATLAS-BEGIN AERA-V34-0928 -->
+37887	<figure class="atlas-figure" id="figure-34-557" data-atlas-id="AERA-V34-0928">
+37888	<img src="../assets/repaired/AERA-V34-0928-r11.svg" style="width:100%" alt="L6 — Connection Selection Remains Locally Admissible After Transition" />
+37889	<figcaption><strong>Figure 34.557. L6 — Connection Selection Remains Locally Admissible After Transition.</strong> Loop noncommutativity is a diagnostic; differential curvature and physical stress are separate constructions. <span class="figure-conditions">Conditions: Illustrative coordinates and colors encode only the declared mathematical model; source-specific domains and hypotheses govern any theorem or physical interpretation.</span> <span class="figure-status">Mathematical illustration / source-scoped claim.</span> <a class="figure-section" href="#section-34-1550">§34.1550</a></figcaption>
+37890	</figure>
+37891	<!-- ATLAS-END AERA-V34-0928 -->
+37892	
+37893	### 34.1551 Connection equivariance requires more than A3 {#section-34-1551}
+37894	
+37895	The equality
+37896	
+37897	$$g_{V}(\mathrm{LocalConn}_{i}(f,x)) = \mathrm{LocalConn}_{j}(f,g_{U}(x)). \tag{34.2252}$$
+37898	
+37899	does not follow from A3.
+37900	
+37901	Adding this law to A3 would also constrain the selector. With identical two-element target families and label-preserving transitions, the two charts can select different labels while satisfying A3. Conversely, equality of the selected labels alone need not control an unselected alternative.
+37902	
+37903	It may belong to:
+37904	
+37905	connection regularity/coherence
+37906	
+37907	rather than the base admissibility layer.
+37908	
+37909	Hence the comparison has a separate role.
+37910	
+37911	When used, selector compatibility must be an input or a proved property of the selection rule.
+41450	### 34.1738 L24 --- Bandwidth Can Hide the Path Responsible for Identity Change {#section-34-1738}
+41451	
+41452	Suppose the History loop traverses formal admissible paths that are not all contained in the current operative Bandwidth-restricted lift family at observation time.
+41453	
+41454	A later restriction can prevent exact replay of the recorded word using the excluded lift. It need not erase the historical record. Determine the information available to an observer as follows.
+41455	
+41456	Fix the admitted histories, the permitted endpoint observations and the question. The observation includes all information actually accessible at that endpoint, with readings compared in the declared classes. Examples of questions are whether a specified lift occurred and whether the starting Identity Witness returned to its class. For the latter, require the comparison in D46. Keep an undefined answer distinct from a negative answer as in (17.6a). A question can be answered exactly from the observations if and only if it has the same answer on all histories with the same observation. Necessity follows by applying the answer rule to equal inputs. Conversely, assign to each attained observation the answer on any history giving it. Constancy makes this a well-defined and unique rule on the image. This is the factorization in §17.5. To recover the whole ordered word, apply the test to the word itself. Where (30.44) applies, one may include the value of HistRead on the assigned History class. Such a class assignment and access to its reading are extra data.
+41457	
+41458	For an explicit example, vary the Bandwidth schedule of §34.1741. Keep the same formal arrows and selected lifts. At both endpoints allow only the selected identity lifts. During one intermediate step allow both selected arrows. Record the schedule and the ordered word. Start with mark zero. In one history take the generator at that step and in the other take the identity. Elsewhere use only identity steps. Allow these two histories and compare endpoint presentations by their common constant reading and the common set of available arrow labels. The generator is unavailable at observation time. Both histories close under this presentation, but only the generator moves the chosen self-certificate to the other mark. The endpoint presentation therefore answers neither question. Providing the recorded word as well distinguishes the two histories and answers both with the same final Bandwidth. This extra record can be read separately from the presentation used to test loop closure. Thus the present filter alone determines neither loss nor recovery of these answers. A particular application must supply its observation rule.
+41485	#### 34.1741 Proof {#section-34-1741}
+41486	
+41487	The first hypothesis gives operative/readable closure. The second compares the actual witnesses under D45–D48. Their distinct classes certify distinct Formal Identities for this same loop. Nontrivial action elsewhere would be insufficient.
+41488	
+41489	A finite-state example realizes both conditions under the following abstract rules. Use the marked singleton carriers and bit-zero quotients of §34.1664, retaining only those two global records as in §34.1634. Keep one chart, identity transitions, global equality and the same recovery rule. Give the sole dependency object a group of two arrows, the identity and a generator whose square is the identity. Admit every pair of marks for either arrow, with full Bandwidth. A0–A3 hold by typing, diagonal inclusion, closure of the full relations and unchanged presentations. A4 is immediate. The two singleton families still pass descent. The quotient and witness checks of §34.1664 apply with this updated table and version. Each family has one recovered record.
+41490	
+41491	Select the lift that preserves the mark over the identity and exchanges zero and one over the generator, with fixed external controls. Concretely a lift records its arrow, source mark and target mark. Compose by multiplying the arrows and retaining the outer marks when the intermediate marks match. Selection respects composition since the exchange squares to the identity. Admit all finite words of these selected steps and record each word in order. Give both marks the same reading. Compare operative presentations by that reading and the common availability of all targets, keeping the word separately.
+41492	
+41493	Let Identity be equality of marks. A certificate records its two endpoints and their common mark, checked from the global records. For witness transport take the two self-certificates and compare their classes by mark. Each selected step sends the self-certificate at its source to the one at its target. These actions compose on matched inputs as in (30.8), and the classes classify Identity exactly. Starting at zero, the single generator is a closed readable traversal under D43. It returns the certificate for one, outside the initial class. There is no certificate joining the two different marks. This verifies both (34.2409) and (34.2410) on one path and leaves T4 intact. A second traversal restores the initial class. This example establishes formal possibility only. A claim about the native system in §30.53 would additionally require an admitted loop in that system and its witness action.
+
+SOURCE  framework/aera/r19/edition/chapters/N-Nature.md
+251	The site state $\mathrm{SiteState}_i$ lists chirality, orientation, layer or depth, and activation in that order. The superscript $+$ marks the result of one update. The neighborhood input $\mathrm{SiteAdjSet}(\mathrm{SiteState}_i)$ to $U_i$ must be supplied by the realization.
+252	
+253	At either endpoint, SiteSign supplies the chirality sign used in the affinity product. SiteOrient records orientation, SiteLayer gives the layer or depth and SiteActive records activation. The incidence test takes PairOrient together with the two updated site states.
+254	
+255	There is a genuine distinction between changing compatibility geometry and re-expressing an unchanged frame. The primitive state description separates chirality, orientation, layer/depth and activation data. Writing its Boolean compatibility predicate as $\mathrm{PairGate}$ to distinguish it from a transition probability, a supplied local event determines successor incidence by
+256	
+257	$$\begin{aligned}
+258	\mathrm{SiteState}_i&=(\mathrm{SiteSign}_i,\mathrm{SiteOrient}_i,\mathrm{SiteLayer}_i,\mathrm{SiteActive}_i),\qquad
+259	\mathrm{SiteState}_i^+=U_i(\mathrm{SiteState}_i,\mathrm{SiteAdjSet}(\mathrm{SiteState}_i)),\\
+260	E^+&=\{(i,j):\mathrm{PairGate}(\mathrm{SiteState}_i^+,\mathrm{SiteState}_j^+,\mathrm{PairOrient}_{ij}^+)=1\}.
+261	\end{aligned}\tag{N.7a}$$
+262	
+263	Thus actual updated states and relative-orientation data are needed to evaluate the successor graph. Naming the components of $U_i$ does not supply their values or an update schedule. If a supplied event changes metric-defining adjacency or strength, the corresponding edge lengths and path infima must also be evaluated. Unchanged total length alone is insufficient.
