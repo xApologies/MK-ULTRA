@@ -1,5 +1,7 @@
 # Publication provenance
 
+[Directory snapshot](../recovery/organize/README.md) · The release catalog binds the separately distributed parts. The Git payload manifest counts tracked files only.
+
 [Current recovery policy](publication/organize_access_r2.json) · [ER200 supplement](../framework/aera/research/er200-metric-recovery/README.md) · [Historical QMO lookups](../framework/aera/research/qmo-reference-access/v1/README.md)
 
 The historical receipts below describe earlier exports. The payload manifest covers this checkout. Research designated for recovery may require separate release assets. Access to those assets must be tested independently.

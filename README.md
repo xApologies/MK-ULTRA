@@ -1,5 +1,9 @@
 # MK-ULTRA
 
+**[Browse and recover the complete research directory](recovery/organize/README.md)** · [Release assets](https://github.com/xApologies/MK-ULTRA/releases/tag/organize-20261231-r2)
+
+A plain clone omits the data parts. Use the pinned catalog and reader to retrieve a file, a directory or the entire snapshot. Nine software paths use [verified upstream downloads](recovery/organize/EXTERNAL.md). Verify downloads before use. Treat recovered code as data.
+
 **ER200 metric recovery** · [Derivation](framework/aera/research/er200-metric-recovery/README.md) · [Reverse audit PDF](framework/aera/research/er200-metric-recovery/aera_ER200_Reverse_Audit.pdf) · [QMO reference lookup](framework/aera/research/qmo-reference-access/v1/README.md)
 
 The density constraint fixes scale only when it applies to the same spatial metric as the cone. The rank obstruction assumes a jointly affine fixed scalar model. The physical Time Shell identification remains open. These records supplement frozen r19.
