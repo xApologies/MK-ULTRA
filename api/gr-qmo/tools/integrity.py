@@ -4,6 +4,10 @@ from pathlib import Path
 import hashlib
 import json
 import sqlite3
+if __package__:
+    from . import uv_horizon as uv
+else:
+    import uv_horizon as uv
 import re
 from collections import Counter
 
@@ -73,7 +77,7 @@ def verify(root: Path, *, manifest: bool = True) -> dict:
         (row["source"], row["relation"], row["target"])
         for row in index.get("edge_records", [])
     }
-    if len(index.get("handles", [])) != 2384:
+    if len(index.get("handles", [])) != 2384 + len(uv.RESTORED):
         failures.append({"active_handle_count": len(index.get("handles", []))})
     if len(index.get("edge_records", [])) != expected_parent_edges:
         failures.append({"active_parent_edge_count": len(index.get("edge_records", []))})
@@ -225,7 +229,8 @@ def verify(root: Path, *, manifest: bool = True) -> dict:
                 failures.append({"revision_definition_discrepancies": sorted(h for h in actual_revisions.keys() | expected_revisions.keys() if actual_revisions.get(h) != expected_revisions.get(h))})
             canonical_path = canonical.relative_to(root).as_posix()
             base_handles = set(index.get("handles", []))
-            expected_occurrences = Counter((h, canonical_path, n) for n,line in enumerate(canonical.read_text(encoding="utf8").splitlines(),1) for h in sorted(set(re.findall(r"@[A-Za-z0-9_]+",line)) & base_handles))
+            prefix_end = uv.read(root, uv.MODULE)["before"]["last_line"]
+            expected_occurrences = Counter((h, canonical_path, n) for n,line in enumerate(canonical.read_text(encoding="utf8").splitlines(),1) for h in sorted(set(re.findall(r"@[A-Za-z0-9_]+",line)) & (base_handles if n <= prefix_end else set(actual_objects))))
             actual_occurrences = Counter(connection.execute("SELECT handle,source,line FROM occurrences"))
             missing_occurrences = expected_occurrences - actual_occurrences
             extra_occurrences = actual_occurrences - expected_occurrences
@@ -241,8 +246,12 @@ def verify(root: Path, *, manifest: bool = True) -> dict:
             if actual_integration != expected_integration:
                 failures.append("Integration edge conditions or typed directions are not synchronized")
             maintenance = {"revision": spec.get("revision"), "definition_rows_checked": len(actual_objects), "revision_definitions_checked": len(actual_revisions), "object_row_index_equal": not object_discrepancies, "current_occurrences_exact": not missing_occurrences and not extra_occurrences, "foreign_key_check": fk_errors, "dependency_index_sql_equal": not parent_discrepancies and len(parent_records)==len(index.get("edge_records",[])), "integration_conditions_equal": actual_integration==expected_integration}
+        try:
+            maintenance["restoration"] = uv.validate(root, connection, index, read_json(definition_path))
+        except (OSError, ValueError, KeyError, IndexError, TypeError, sqlite3.Error) as exc:
+            failures.append({"restoration": str(exc)})
         connection.close()
-        if counts["objects"] != 2397 or counts["edges"] != expected_total_edges:
+        if counts["objects"] != 2397 + len(uv.RESTORED) or counts["edges"] != expected_total_edges:
             failures.append({"database_counts": counts})
         if dangling:
             failures.append({"dangling_dependencies": dangling})

@@ -29,7 +29,7 @@ Organized MK-ULTRA mathematical physics research, foundational papers, source co
 
 The Companion is retained as an already published historical research paper. Its source-era API guidance does not designate the current API. **GR/QMO supersedes API 4.3 and is the sole current GR/QMO installation.** Historical QMO graphs and research snapshots in the source collections remain separate evidence and are not loaded into the current registry.
 
-The maintained GR/QMO revision `aera-native-corridor-geometry-r01` has 2,397 objects, 74,191 active typed connections, 12,355 source occurrences and 14 checkpoints. The native registry retains the conditions on its 28 integration edges. The original COMPLETE package and its digest remain recorded in the [provenance index](provenance/publication_index.json).
+The maintained GR/QMO revision `aera-native-uv-horizon-restoration-r01` has 2,403 objects, 74,229 active typed connections, 12,439 source occurrences and 14 checkpoints. The native registry retains the conditions on its 28 integration edges. See the [November UV and horizon restoration](framework/aera/native/README.md#november-restoration) and [source digests](provenance/publication/qmo_restoration.json). The original COMPLETE package and its digest remain recorded in the [provenance index](provenance/publication_index.json).
 
 Fifteen research snapshots cover 204 reports and 2,108 pages alongside frozen r19. ER200 shows when the possible next ordered A values for each candidate determine signed transfer. The preselection read at u and the transport of both original B witnesses through closure remain open at P1.
 

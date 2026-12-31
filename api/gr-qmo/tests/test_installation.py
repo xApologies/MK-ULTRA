@@ -53,7 +53,10 @@ def main():
     reject('nonpositive_native_unit_rejected',lambda:history_energy([1,2],0))
     health=verify(ROOT,manifest=False)
     check('base_source_and_index_integrity',health['ok'],'source preservation')
-    check('original_handle_count_preserved',health['native_handles']==2384,'index')
+    from tools.uv_horizon import RESTORED
+    current=json.loads((ROOT/'registry/CURRENT_DEFINITION_INDEX.json').read_bytes())
+    objects={row['handle'] for row in current['objects']}
+    check('original_handle_count_preserved',health['native_handles']==2384+len(RESTORED) and RESTORED<=objects,'index')
     reviewed=json.loads((ROOT/'registry/REVIEWED_EDGE_CHANGES.json').read_text(encoding='utf-8-sig'))
     check('current_parent_edges_after_source_review',health['active_parent_edges']==reviewed['expected_active_edges']-28,'index')
     check('complete_active_qmo_edge_count',health['database']['edges']==reviewed['expected_active_edges'],'index')
@@ -63,7 +66,7 @@ def main():
     check('legacy_api_graph_not_loaded',health['legacy_api_4_3_graph_loaded'] is False,'index')
     check('no_dangling_dependencies',health['dangling_dependencies']==0,'index')
     c=sqlite3.connect(ROOT/'registry/GR_QMO.sqlite')
-    check('all_qmo_objects_preserved',c.execute('SELECT COUNT(*) FROM objects').fetchone()[0]==2397,'index')
+    check('all_qmo_objects_preserved',len(objects-RESTORED)==2397 and {r[0] for r in c.execute('SELECT handle FROM objects')}==objects,'index')
     check('correct_time_shell_realization',c.execute("SELECT COUNT(*) FROM edges WHERE source='@time_shell_projection' AND relation='REALIZES' AND target='@metric_perturbation'").fetchone()[0]==1,'index')
     check('correct_reverse_lookup',c.execute("SELECT COUNT(*) FROM edges WHERE source='@metric_perturbation' AND relation='REALIZED_BY' AND target='@time_shell_projection'").fetchone()[0]==1,'index')
     check('old_time_shell_direction_absent',c.execute("SELECT COUNT(*) FROM edges WHERE source='@metric_perturbation' AND relation='REALIZES' AND target='@time_shell_projection'").fetchone()[0]==0,'index')

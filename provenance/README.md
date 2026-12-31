@@ -8,6 +8,10 @@
 
 Embedded source manifests describe their historical research packages and can refer to original archives or held containers outside this release. They are source-provenance records, not a claim that all historical package inputs are published. This catalog enumerates the actual publication; the active GR/QMO also has its own verified publication manifest. Unavailable historical references are recorded explicitly rather than replaced with invented files.
 
+## November UV and horizon restoration
+
+The [restoration record](publication/qmo_restoration.json) binds the current [GR/QMO](../api/gr-qmo/00_START_HERE.md), its [read-only projection](../framework/aera/native/README.md#november-restoration), and the distinct maintained and public digests. It retains the November adoption separately from the restoration date. The [prior GR/QMO publication](publication/current_delta.json), frozen r19 and ER research through ER200 remain historical anchors. The two historical audit rulings and the later assessment have distinct scopes.
+
 ## Research through ER200
 
 The [ER200 update](publication/er200.json) adds 13 reports on 156 pages. [ER188–200](../framework/gravity-and-er-foam/AERA_r19_ER200_20261230/ER188-200.md) · [204 reports](../framework/gravity-and-er-foam/AERA_r19_ER200_20261230/INDEX.tsv) · [2,108 pages](../framework/gravity-and-er-foam/AERA_r19_ER200_20261230/sources/pages.tsv) · [Roadmap](../framework/gravity-and-er-foam/AERA_r19_ER120_20261229/ROADMAP.pdf). ER200 shows when the possible next ordered A values for each candidate determine signed transfer. The preselection read at u and the transport of both original B witnesses through closure remain open at P1. ER201 is proposed.

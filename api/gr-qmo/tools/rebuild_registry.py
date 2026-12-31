@@ -11,6 +11,10 @@ import hashlib
 import json
 import re
 import sqlite3
+if __package__:
+    from . import uv_horizon as uv
+else:
+    import uv_horizon as uv
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +74,14 @@ def verify_reviewed_edge_update(previous_path: Path, previous_rows: list, curren
         edge_id = change["edge_id"]
         if edge_id in declared: raise RuntimeError("Duplicate declared change")
         declared.add(edge_id)
+        if change["before"] is None:
+            after = change["after"]
+            if (not after or after["id"] != edge_id or edge_id in expected
+                    or edge_id in review["retired_ids_cumulative"]
+                    or after["source"] not in uv.RESTORED and after["target"] not in uv.RESTORED):
+                raise RuntimeError("Conflicting or unauthorized restoration ID")
+            expected[edge_id] = after
+            continue
         before = dict(change["before"])
         if isinstance(before["metadata"],str): before["metadata"] = json.loads(before["metadata"])
         if old.get(edge_id) != before: raise RuntimeError("Reviewed before record mismatch")
@@ -239,8 +251,9 @@ def build(output: Path, *, update_from: Path | None = None) -> dict:
 
     if used_edge_ids != set(edge_ids.values()):
         raise ValueError("Stable edge-identity map and actual source rows differ")
+    prefix_end = uv.read(ROOT, uv.MODULE)["before"]["last_line"]
     for line_number, line in enumerate(CANONICAL.read_text(encoding="utf8").splitlines(), 1):
-        for handle in sorted(set(re.findall(r"@[A-Za-z0-9_]+", line)) & base):
+        for handle in sorted(set(re.findall(r"@[A-Za-z0-9_]+", line)) & (base if line_number <= prefix_end else universe)):
             connection.execute(
                 "INSERT INTO occurrences VALUES(?,?,?)",
                 (handle, canonical_path, line_number),
@@ -279,6 +292,12 @@ def build(output: Path, *, update_from: Path | None = None) -> dict:
         "reviewed_edge_change_manifest_sha256": hashlib.sha256(REVIEWED_EDGE_CHANGES.read_bytes()).hexdigest(),
         "edge_identity_index_sha256": hashlib.sha256(identity_path.read_bytes()).hexdigest(),
     }
+    uv.add_tables(ROOT, connection)
+    metadata["uv_horizon"] = uv.validate(ROOT, connection, index, maintained)
+    metadata["uv_horizon"]["installation_utc"] = uv.read(ROOT, uv.MODULE)["installation_utc"]
+    metadata["uv_horizon"]["adoption_date"] = "2026-11-01"
+    metadata["uv_horizon"]["source"] = uv.MODULE
+    metadata["audit_records"] = list(uv.RECORDS)
     for key, value in metadata.items():
         connection.execute("INSERT INTO meta VALUES(?,?)", (key, json.dumps(value)))
     connection.commit()
@@ -304,8 +323,17 @@ def build(output: Path, *, update_from: Path | None = None) -> dict:
     if update_from is not None:
         previous = sqlite3.connect(update_from.resolve().as_uri() + "?mode=ro", uri=True)
         try:
-            if set(previous.execute("SELECT handle FROM objects")) != set(connection.execute("SELECT handle FROM objects")):
+            # Allow precisely the six restored definitions, never deletion or replacement.
+            prior = set(previous.execute("SELECT handle FROM objects"))
+            fresh = set(connection.execute("SELECT handle FROM objects"))
+            added = {(h,) for h in uv.RESTORED}
+            if prior != fresh and (fresh - prior != added or prior - fresh):
                 raise RuntimeError("Update changed persistent object identities")
+            for table in ("objects", "revision_definitions", "occurrences"):
+                before = set(previous.execute("SELECT * FROM " + table))
+                after = set(connection.execute("SELECT * FROM " + table))
+                if not before <= after:
+                    raise RuntimeError("Changed predecessor rows in " + table)
             # Unaffected IDs stay fixed; every exact reviewed before/after record is enforced.
             verify_reviewed_edge_update(update_from,
                 previous.execute("SELECT * FROM edges ORDER BY id").fetchall(),

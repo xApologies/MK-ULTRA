@@ -1,0 +1,55 @@
+{
+  "handle": "@native_uv_completion",
+  "title": "MK43 Native Finite-Bandwidth UV Completion",
+  "version": "1.0.0",
+  "date": "2026-11-01",
+  "status": "CANONICAL_ADOPTED",
+  "type": "NativeUVCompletion",
+  "depends_on": [
+    "@er_foam",
+    "@native_graviton_dispersion",
+    "@gravitational_helicon_mode",
+    "@native_constraint_closure",
+    "@graviton_radiative_stability",
+    "@time_shell",
+    "@genesis_gr_equivalence",
+    "@mass",
+    "@canonical_quantum_field_handoff"
+  ],
+  "new_axioms": [
+    "U0_PHYSICAL_PLANCK_HORIZON_ER_BOUND",
+    "U1_FINITE_NATIVE_BANDWIDTH",
+    "U2_UV_ADMISSIBLE_INTERACTION_ALGEBRA",
+    "U3_SPECTRAL_READOUT_COMPATIBILITY"
+  ],
+  "core_equations": {
+    "weighted_degree": "sup_i sum_j W_ij <= D_* < infinity",
+    "minimum_throat": "ell_ij >= ell_* > 0",
+    "laplacian_bound": "0 <= L_ER <= 2 D_* I",
+    "spectral_admissibility": "2 c_A^2 D_* <= 4-delta_uv",
+    "dispersion": "4 sin^2(omega/2)=c_A^2 lambda",
+    "unitarity": "U^dagger U=I",
+    "constraint_invariance": "U ker(C) subset ker(C)",
+    "mass_protection": "P_lock U P_g=0",
+    "forbidden_protection": "P_forbidden U P_g=0"
+  },
+  "audit": {
+    "21_high_energy_domain": "PASS_BY_NATIVE_PLANCK_HORIZON_DOMAIN",
+    "22_uv_control": "PASS_BY_FINITE_BANDWIDTH_SUBSTRATE_COMPLETION",
+    "23_radiative_stability": "PASS_BY_CLOSED_CONSTRAINT_PRESERVING_OPERATOR_ALGEBRA"
+  },
+  "preservation": {
+    "graviton_massless": true,
+    "spin2_TT": true,
+    "time_shell_handoff": "unchanged",
+    "genesis_gr": "unchanged_on_declared_readout_domain",
+    "ligo_compatibility": "inherits only through unchanged readable GR branch; no new detector fit performed"
+  },
+  "empirical_status": "CANONICAL_MODEL_POSTULATE_NATIVE_SCALE_NOT_DIRECTLY_TESTED",
+  "canonical_ruling": "MK43-UV-CANON-2026-11-01",
+  "adopted_date": "2026-11-01",
+  "supersedes": [
+    "CHAPTER_87_HISTORICAL_UV_COMPLETION_PROOF",
+    "APPENDIX_K_HISTORICAL_UNCONDITIONAL_UV_PROOF"
+  ]
+}

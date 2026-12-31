@@ -1,0 +1,59 @@
+{
+  "registry_version": "1.0",
+  "date_frozen": "2026-11-01",
+  "policy": "NO_TARGET_DATA_RETROFITTING",
+  "current_GR_readable_branch": {
+    "additional_MK43_fit_parameters": 0,
+    "rule": "Use exactly the same source, boundary, calibration, and detector parameters as the corresponding GR calculation."
+  },
+  "native_UV_parameters": [
+    {
+      "symbol": "ell_*",
+      "role": "minimum physical ER throat/edge scale",
+      "status": "STRUCTURAL_INVARIANT_NOT_TARGET_FIT"
+    },
+    {
+      "symbol": "D_*",
+      "role": "uniform weighted-degree ceiling",
+      "status": "STRUCTURAL_INVARIANT_NOT_TARGET_FIT"
+    },
+    {
+      "symbol": "d_*",
+      "role": "local Hilbert-dimension ceiling",
+      "status": "STRUCTURAL_INVARIANT_NOT_TARGET_FIT"
+    },
+    {
+      "symbol": "c_A",
+      "role": "inherited native propagation coefficient",
+      "status": "INHERITED_NOT_TARGET_FIT"
+    },
+    {
+      "symbol": "R_*",
+      "role": "finite/quasi-local interaction-range scale",
+      "status": "INTERACTION_GRAMMAR_NOT_TARGET_FIT"
+    },
+    {
+      "symbol": "g_1..g_m",
+      "role": "finite native coupling registry",
+      "status": "MUST_BE_FROZEN_BEFORE_ANY_TARGET_DATA"
+    }
+  ],
+  "derived_not_independent": [
+    {
+      "symbol": "delta_UV",
+      "definition": "4 - 2 c_A^2 D_*",
+      "constraint": "delta_UV > 0"
+    },
+    {
+      "symbol": "a_H",
+      "definition": "4 l_P^2 ln 2",
+      "status": "DERIVED_IN_MINIMAL_Q2_HORIZON_BRANCH"
+    }
+  ],
+  "prohibited": {
+    "fit_UV_parameters_to_LIGO_or_black_hole_target_after_opening_data": true,
+    "promote_synthetic_regression_fixture_numbers_to_physical_constants": true,
+    "add_hidden_correction_terms_after_target_inspection": true
+  },
+  "future_rule": "If a future quantitative UV test depends on a native parameter not independently derived, that test is prediction-ineligible until the parameter is frozen before opening the target dataset."
+}

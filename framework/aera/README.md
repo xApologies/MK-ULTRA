@@ -20,7 +20,7 @@ This is a shared research reference. A new thread still needs the question and a
 | Diagram | [2,250 captions and figure locations](index/figures.tsv). Resolve asset paths under [the edition](r19/edition/). [Offline companions](reader/README.md) include the figure and variable indexes. |
 | Gravity and graviton | [Graviton](r19/edition/chapters/0001-Graviton.md), [gravity](r19/edition/chapters/0002-Gravity.md), [quantum gravity](r19/edition/chapters/0003-Quantum.md) and [six scoped checks](proofs/r18/work/grav18/README.md) |
 | Hypotheses and counterexamples | [Proof records](proofs/README.md), [r19 continuity](proofs/r19/retained/retained.md) and [prerequisite links](proofs/r19/retained/edges.csv) |
-| Current native object | [Handle lookup](native/handles.tsv) points to text records for all 2,397 objects. [Edge lookup](native/README.md) covers all 74,191 active connections, including their conditions. Use [the API](../../api/gr-qmo/00_START_HERE.md) to run queries. |
+| Current native object | [Handle lookup](native/handles.tsv) points to text records for all 2,403 objects. [Edge lookup](native/README.md) covers all 74,229 active connections, including their conditions. Use [the API](../../api/gr-qmo/00_START_HERE.md) to run queries. |
 | Underlying mathematics | [Source map](sources/README.md), [symbol contracts](sources/contracts/index.csv), [numerical arrays](sources/numerical/inventory.json), [Atlas v2.5.0](sources/foundations/ATLAS_OF_BECOMING_LIVE_MODEL_v2.5.0.md), [later Atlas notebook](sources/foundations/ATLAS_OF_BECOMING_LIVE_MODEL_v2.5.1.md) |
 | Nature and Time-Space | [Corridors](r19/edition/chapters/N-Nature.md), [pipeline sources](research/nature/README.md), [structured time](research/time-space/STRUCTURED_TIME_CHIRALITY_NOTE.md) |
 | Follow-up research | [Science 01](research/science01/run/final/paper.md), [research sources and calculation replay](research/README.md), [ER33 derivation](../gravity-and-er-foam/AERA_r19_ER33_20261227/ER33.md) and [ER34–52 register](../gravity-and-er-foam/AERA_r19_ER52_20261227/ER34-52.md) |
@@ -41,7 +41,7 @@ This is a shared research reference. A new thread still needs the question and a
 
 ## What the files establish
 
-The manuscript's integrated QMO is the sealed r04 reconstruction. Its files retain their historical locations and identities. The live revision is `aera-native-corridor-geometry-r01`. The text view can be read directly when a repository connector returns only a Git LFS pointer for the native dependency index. A recorded dependency or successful numerical replay does not certify a physical claim.
+The manuscript's integrated QMO is the sealed r04 reconstruction. Its files retain their historical locations and identities. The live revision is `aera-native-uv-horizon-restoration-r01`. The [November restoration](native/README.md#november-restoration) distinguishes the archived rulings from the later assessment and the remaining physical questions. The text view can be read directly when a repository connector returns only a Git LFS pointer for the native dependency index. A recorded dependency or successful numerical replay does not certify a physical claim.
 
 For a concrete lookup, equation 1.1 has a [page and source locator](index/equations.tsv) and its complete TeX appears in [Graviton.jsonl](index/math/Graviton.jsonl). For the native dispersion relation, find `@native_graviton_dispersion` in [objects/078.jsonl](native/objects/078.jsonl) and the conditions on its directed relationships in [the edge files](native/edges/).
 

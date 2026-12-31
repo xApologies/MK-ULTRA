@@ -56,7 +56,11 @@ def run(previous_database, output):
     for table in installed:
         check('clean_build_'+table,clean_data[table]==installed[table])
         check('update_from_previous_'+table,updated_data[table]==installed[table])
-    check('all_2397_persistent_object_identities_preserved',[r['handle'] for r in installed['objects']]==[r['handle'] for r in previous['objects']])
+    from tools.uv_horizon import RESTORED
+    old_objects={r['handle']:r for r in previous['objects']}
+    new_objects={r['handle']:r for r in installed['objects']}
+    check('all_2397_persistent_object_identities_preserved',len(old_objects)==2397 and
+          set(new_objects)-set(old_objects)==RESTORED and all(new_objects.get(k)==val for k,val in old_objects.items()))
     def edge_tuple(row):
         return (row['id'], row['source'], row['relation'], row['target'], row['origin'], json.dumps(row['metadata'],ensure_ascii=False))
     approved_edge_ids=verify_reviewed_edge_update(previous_database,
@@ -66,14 +70,14 @@ def run(previous_database, output):
     retired_now={r['edge_id'] for r in review['record_changes'] if r['after'] is None}
     check('exact_source_reviewed_record_delta_unaffected_ids_preserved',
         len(installed['edges'])==review['expected_active_edges']
-        and len(previous['edges'])-len(retired_now)==len(installed['edges'])
+        and len(previous['edges'])-len(retired_now)+sum(r['before'] is None for r in review['record_changes'])==len(installed['edges'])
         and set(approved_edge_ids)==expected_ids,
         {'reviewed_edge_ids':approved_edge_ids,'retired_this_revision':sorted(retired_now)})
     check('previously_retired6918_stays_retired',
         6918 not in {r['id'] for r in installed['edges']}
         and 6918 in review['retired_ids_cumulative'])
     previous_review=json.loads(previous_database.with_name('REVIEWED_EDGE_CHANGES.json').read_text(encoding='utf-8-sig'))
-    check('exact_previous_review_source_digest',digest(previous_database.with_name('REVIEWED_EDGE_CHANGES.json'))=='1a4bfcd3b6c410f0432bf6665c00c4729f36d2cb381aa37be093d07b8c993e86')
+    check('exact_previous_review_source_digest',digest(previous_database.with_name('REVIEWED_EDGE_CHANGES.json'))=='c81fdaf79b369c7c77858c05e90bee148fa159eb8555d85c22ff8e29a18321c7')
     check('previous_complete_review_preserved_after_path_relocation',review.get('previous_review')==portable_evidence(previous_review))
     previous_edges={r['id']:r for r in previous['edges']}
     installed_edges={r['id']:r for r in installed['edges']}
@@ -115,7 +119,7 @@ def run(previous_database, output):
     except FileExistsError:check('existing_output_not_silently_overwritten',True)
     else:check('existing_output_not_silently_overwritten',False)
     check('input_registry_canonical_index_and_previous_snapshot_unchanged',all(digest(Path(p))==h for p,h in initial.items()))
-    changed=[r['handle'] for r in installed['objects'] if r != {x['handle']:x for x in previous['objects']}[r['handle']]]
+    changed=[r['handle'] for r in installed['objects'] if r != old_objects.get(r['handle'])]
     receipt={'all_passed':all(c['passed'] for c in checks),'named_checks':len(checks),'scope':'Fresh native record persistence, clean rebuild, update from preserved checkpoint and normal query execution. No new mathematical theorem or physical-instance demonstration.','checks':checks,'changed_object_handles':changed,'source_hashes':initial,'scratch_databases':{'clean':str(clean),'updated':str(updated)},'actual_query_receipts':query_receipts}
     output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(json.dumps({'all_passed':receipt['all_passed'],'named_checks':len(checks),'changed_objects':len(changed),'output':str(output)}))

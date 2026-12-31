@@ -1,15 +1,32 @@
 # GR/QMO API — complete mathematical object
 
-**Release:** COMPLETE v1.0.0; local maintenance aera-native-corridor-geometry-r01  
+**Release:** COMPLETE v1.0.0; local maintenance aera-native-uv-horizon-restoration-r01  
 **Active API:** General Relativity / Genesis equivalence QMO  
-**Object population:** 2,397 linked mathematical objects  
-**Active graph:** 74,191 typed connections
+**Object population:** 2,403 linked mathematical objects  
+**Active graph:** 74,229 typed connections
 
 This is the complete Queryable Mathematical Object supplied in the GR package,
 repaired in place. It is not a summary registry. The canonical mathematics,
 full dependency index, SQLite query object, source occurrences, integration
 objects, checkpoints, source papers, executable translators, and regression
 suites remain together.
+
+## November 1 adoption and horizon amendment
+
+See the [six definitions](sources/uv_horizon/definitions/) and [typed source bindings](registry/constructions/UV_HORIZON_RESTORATION.json).
+The protection statement concerns the protected kernel. A readable massless pole requires its own conditions. The constrained rank and minimal two-state branch are distinct. Example values carry no fitted or observed status.
+
+```text
+python -B mk43.py object @native_uv_completion
+python -B mk43.py object @black_hole_information_closure_v2
+python -B mk43.py unresolved
+python -B mk43.py audit first --item 32
+python -B mk43.py audit amended --item 32
+python -B mk43.py audit assessment --item 12
+python -B mk43.py audit prediction
+```
+
+The first 31/35 and amended 35/35 rulings are historical. The separate assessment records compatibility on item 12 under identical matched-domain predictions. The two unresolved references describe limited constructions without global aliases. Original closure, lift and corridor counts below refer to those operations.
 
 ## Active entry points
 
@@ -91,7 +108,7 @@ was changed by this QMO-only revision. A_U, sphere modeling and full publication
 embedding remain outside this operation. Historical API4.3 remains provenance.
 
 
-## Accepted configuration-lift maintenance
+## Accepted configuration-lift maintenance (historical)
 
 aera-native-configuration-lift-r01.
 

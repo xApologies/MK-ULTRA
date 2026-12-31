@@ -66278,3 +66278,388 @@ The native state rule determines successor adjacency by reevaluating compatibili
 
 Exact source paths, original/member hashes, line blocks and verification status are in `CHANGING_GEOMETRY_EVIDENCE.json`.
 
+
+## Native UV completion and horizon information • November 1, 2026
+
+Adopted constitutive hypotheses and their conditional consequences. Installation does not certify a microscopic realization or observational selection.
+
+### @planck_horizon_er_bound
+
+**U0 · Physical Planck-Horizon ER Bound**
+
+At fixed native Resolution take an admissible locally finite ER graph with symmetric strengths \(W_{ij}=W_{ji}\geq0\). An absent edge contributes zero. On the positive support alone the native length convention and the uniform site bound are
+\[
+ \ell_{ij}=W_{ij}^{-1}\geq\ell_*>0,\qquad
+ D_i=\sum_j W_{ij},\qquad \sup_i D_i\leq D_*<\infty .
+\]
+The ceiling must apply throughout the family for which a common spectral bound is claimed. The minimum throat is a fixed physical postulate of the model. The convention fixes no numerical conversion to laboratory length. An edge bound alone gives no uniform bound on a family with unbounded valence.
+
+For a fixed graph use counting measure and initially finitely supported \(f\). The unnormalized weighted Laplacian acts by
+\[
+ (L_{\rm ER} f)_i=\sum_j W_{ij}(f_i-f_j),\qquad
+ \langle f,L_{\rm ER} f\rangle =
+ \tfrac12\sum_{ij} W_{ij}|f_i-f_j|^2
+ \leq 2\sum_i D_i|f_i|^2\leq 2D_*\|f\|_2^2 .
+\]
+The identity uses symmetry and the estimate uses \(|a-b|^2\leq 2(|a|^2+|b|^2)\). The positive form extends by continuity and defines \(0\le L_{\rm ER}\le 2D_*I\) on \(\ell^2\). In particular its spectrum lies in \([0,2D_*]\). The constant zero mode exists on a finite connected graph with no boundary killing. On an infinite graph it need not be square summable. This estimate is instantaneous for a changing graph.
+
+**Source passages**
+
+- QMO `sources/uv_horizon/UV/CANONICAL_RULING.md` L3–36
+- QMO `sources/uv_horizon/UV/REPORT.md` L36–38
+- QMO `sources/uv_horizon/UV/REPORT.md` L69–85
+- QMO `sources/uv_horizon/UV/REPORT.md` L167–201
+- QMO `sources/uv_horizon/UV/MODEL_CHANGES.md` L8–16
+- QMO `sources/uv_horizon/amendment/closure_30_32_33_35/UV_PARAMETER_REGISTRY.json` L9–19
+
+### @finite_native_bandwidth
+
+**U1 · Finite Native Bandwidth**
+
+At each native site \(i\) the distinguishable state space at fixed Resolution is a complex Hilbert space \(\mathcal H_i\simeq\mathbb C^{d_i}\) with integer \(1\le d_i\le d_*<\infty\). For a finite region \(\Lambda\) before projection,
+\[
+ \mathcal H_\Lambda=\bigotimes_{i\in\Lambda}\mathcal H_i,\qquad
+ N_\Lambda=\dim\mathcal H_\Lambda=\prod_i d_i\le d_*^{|\Lambda|},\qquad
+ \dim_{\mathbb C}{\rm End}(\mathcal H_\Lambda)=N_\Lambda^2 .
+\]
+A product of orthonormal bases gives the count. Constraint projection can only reduce it. The count is a dimension bound on mutually distinguishable states. Even a finite-dimensional unit sphere can contain infinitely many vectors. Increasing readable Resolution can expose additional addresses while retaining the same local bound.
+
+With U2 and normalized states, \(|\langle f,U_\Lambda(u)i\rangle|\le 1\) by unitarity. For a nonempty block with least eigenvalue \(E_{\min}\) of the self-adjoint generator and real \(\beta>0\),
+\[
+ 0< Z_\Lambda(\beta)=\sum_a e^{-\beta E_a}\le N_\Lambda e^{-\beta E_{\min}}<\infty .
+\]
+Finite sums and the operator norm bound give finite expectations of bounded observables. These statements concern each finite region at physical bandwidth. Control uniform in volume, a vacuum representation and asymptotic particle states require separate hypotheses.
+
+**Source passages**
+
+- QMO `sources/uv_horizon/UV/CANONICAL_RULING.md` L25–37
+- QMO `sources/uv_horizon/UV/REPORT.md` L87–105
+- QMO `sources/uv_horizon/UV/REPORT.md` L223–253
+- QMO `sources/uv_horizon/UV/REPORT.md` L372–390
+- QMO `sources/uv_horizon/amendment/closure_30_32_33_35/UV_PARAMETER_REGISTRY.json` L20–24
+
+### @uv_admissible_interaction_algebra
+
+**U2 · UV-Admissible Interaction Algebra**
+
+In the finite U1 region fix orthogonal projectors \(P_{\rm phys}\) onto the native constraint kernel, \(P_g\) onto the physical gravitational sector, and \(P_{\rm lock},P_{\rm forb}\) onto the localized lock and forbidden sectors. Require \(P_{\rm lock}P_g=P_{\rm forb}P_g=0\). For every imposed exact unitary symmetry \(G(a)\) use the simultaneous commutant
+\[
+ \mathfrak A_{\rm UV}
+ =\{A\in{\rm End}(\mathcal H_\Lambda):[A,P_g]=[A,P_{\rm phys}]=[A,G(a)]=0\ \forall a\}.
+\]
+Other declared symmetry requirements remain in force. Each term \(\Phi(X)\) is self-adjoint in this algebra, supported by the finite rule alphabet, fixed finite couplings and finite-range or exponentially summable interactions. Take
+\[
+ K_\Lambda=\sum_{X\subseteq\Lambda}\Phi(X)=K_\Lambda^\dagger,\qquad
+ U_\Lambda(u)=\exp(-iuK_\Lambda/\eta)
+\]
+with lower-bounded spectrum, real native evolution parameter \(u\) and nonzero real scale \(\eta\) giving a dimensionless phase. Each real eigenvalue contributes a phase of unit modulus, hence \(U_\Lambda^\dagger U_\Lambda=I\). A common vacuum requires compatible boundaries and an actual common ground vector with \(K_\Lambda|0\rangle=0\) after normalization.
+
+The product commutator rule gives closure under sums and products. Taking adjoints preserves commutation with the projectors and the unitary symmetry family. Thus the finite matrix algebra includes commutators, exponentials and spectral functions of its normal elements. Products of self-adjoint terms can fail to be self-adjoint. Only self-adjoint generators qualify for the unitary formula. Cyclicity of the finite trace preserves an exact represented symmetry. A continuum anomaly test lies outside that argument.
+
+In particular \(U_\Lambda\ker C\subseteq\ker C\) for \(P_{\rm phys}\) onto \(\ker C\). For every \(A\) in the commutant, \(AP_g=P_gAP_g\), so
+\[
+ P_{\rm lock}AP_g=P_{\rm forb}AP_g=0,\qquad
+ \widehat M_{\rm native}P_g=0\ \Longrightarrow\ \widehat M_{\rm native}AP_g=0
+\]
+on matched domains. If a comparison map \(J\) between carriers is needed, require \(J\,{\rm ran}\,P_g\subseteq\ker\widehat M_{\rm native}\) and insert \(J\) before the mass operator throughout.
+
+The v3 scalar law is \(M_4(X)={\rm PersScalar}([P_{4,\rm lock}X])-{\rm PersScalar}([0_E])\). For an admissible history \(\Delta M_4=\epsilon_P E_{\rm lock}\), whereas the full history increment to a T5 shell with retained T4 core obeys \(\epsilon_P E_{\rm hist}=M_5-M_4\). Zero change alone leaves the initial mass undetermined. The scalar law supplies no linear projector. For (5.9)–(5.13), check constant identity and mass on each indexed sector, the separate zero action on \(\mathcal H_0\), compatible selectors, matched domains and preservation and reflection of zero. Orthogonality then makes the kernel test componentwise. Identification with readable Higgs mass squared also requires (5.12).
+
+This proves sector preservation within U2. For a concrete correction check its membership and the topology, chirality orbit, massless spectral branch, TT admissibility and shared coupling of (1.164)–(1.165) independently. A scalar energy shift commutes with every projector. Commutation alone cannot fix the dispersion intercept. Likewise \(P_g U_\Lambda(I-P_g)=0\) would preclude transfer from outside the sector. Identifying \(P_g\) with a fixed one-particle occupation across emission would require a separate justification.
+
+**Source passages**
+
+- QMO `sources/uv_horizon/UV/CANONICAL_RULING.md` L25–52
+- QMO `sources/uv_horizon/UV/REPORT.md` L107–140
+- QMO `sources/uv_horizon/UV/REPORT.md` L249–253
+- QMO `sources/uv_horizon/UV/REPORT.md` L285–370
+- QMO `sources/uv_horizon/amendment/closure_30_32_33_35/UV_PARAMETER_REGISTRY.json` L30–40
+- QMO `api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md` L54255–54305
+- QMO `api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md` L63274–63295
+- Repository `framework/aera/r19/edition/chapters/0001-Graviton.md` L1643–1657
+- Repository `framework/aera/r19/edition/chapters/0005-Higgs.md` L147–197
+
+### @uv_spectral_readout_compatibility
+
+**U3 · Spectral and Readout Compatibility**
+
+For the native propagation coefficient \(c_A\) (GraphSpeed) require \(2c_A^2D_*\le 4-\delta_{\rm UV}\) with positive margin. The registry takes the full slack \(\delta_{\rm UV}=4-2c_A^2D_*\). By U0 the dimensionless step variable \(x=c_A^2\lambda_\alpha\) is in \([0,4-\delta_{\rm UV}]\). Keep exactly
+\[
+ 4\sin^2(\omega_\alpha/2)=x,\qquad
+ \omega_\alpha=2\arcsin(\sqrt{x}/2)\in[0,\pi),\qquad
+ \omega_\alpha^2=x+O(x^2)\quad(x\downarrow0).
+\]
+There is no additive native mass term. An admitted \(\lambda_\alpha=0\) has principal frequency zero. The expansion follows by Taylor expansion of arcsine at zero at fixed \(c_A\).
+
+For fixed real symmetric \(G=c_A^2 L_{\rm ER}\) and unforced data \(h_{n+1}-2h_n+h_{n-1}=-Gh_n\), the roots of \(r^2-(2-x)r+1=0\) are distinct unit phases in the open band. The upper double root is excluded. At zero an affine solution \(a+bn\) is possible. With \(d=h_{n+1}-h_n\) and \(m=(h_{n+1}+h_n)/2\), the invariant is
+\[
+ \tfrac12\langle d,(I-G/4)d\rangle+\tfrac12\langle m,Gm\rangle
+ \ \ge\ \tfrac{\delta_{\rm UV}}8\|d\|^2+\tfrac12\langle m,Gm\rangle .
+\]
+The adjacent difference pairs the recurrence residual with \((h_{n+1}-h_{n-1})/2\). This controls differences even at zero. A changing graph requires its own estimate. For example, the scalar step matrix \(T(x)=\left(\begin{smallmatrix}2-x&-1\\1&0\end{smallmatrix}\right)\) gives trace \(-3\) and determinant 1 for \(T(3)T(1)\). Both steps lie in the open band but the product has an expanding eigenvalue. This is a scope check only.
+
+Keep the radiative TT projection within its own sector. For admitted native input \(N\) with Time-Shell output \(P_{\rm MK}(N)\) in the matched smooth domain, set \(I(N)=L_D(P_{\rm MK}(N))\). Evaluation gives \(\rho_D I(N)=P_{\rm MK}(N)\). In this representation \(\rho L=L\rho={\rm id}\) on the respective carriers and \(\rho_{\rm out} C_G=C_{\rm GR}\rho_{\rm in}\) for the admitted operations. The same fields, independent stress source, boundaries and conventions, smooth invertible frame, metric compatibility and torsion restrictions are required. Composition and reflection of zero then transport the typed residual systems of (2.83) in both directions. This recovers neither the entire microscopic state nor missing matter data. Explicit native ER variation terms in (2.233) still apply.
+
+For an infrared-transparent readable correction require \(f(0)=0\) for the equation-changing factor. A scalar kinetic multiplier \(e^{H(z)}\) entire, zero-free and equal to one at zero leaves \(1/(ze^{H(z)})\) with the same simple pole and residue. A compatible action example adds
+\[
+ \tfrac12\langle\mathcal E,F(\mathcal D/\Lambda_*^2)\mathcal E\rangle+O(\mathcal E^3)
+\]
+for the complete residual \(\mathcal E\), including sources. With regular variations, a differentiably higher-order remainder and controlled boundary terms every first-variation term vanishes on \(\mathcal E=0\). This preserves the original branch. It proves neither uniqueness of the branch nor ultraviolet finiteness by itself.
+
+**Source passages**
+
+- QMO `sources/uv_horizon/UV/CANONICAL_RULING.md` L31–52
+- QMO `sources/uv_horizon/UV/REPORT.md` L142–163
+- QMO `sources/uv_horizon/UV/REPORT.md` L203–219
+- QMO `sources/uv_horizon/UV/REPORT.md` L394–429
+- QMO `sources/uv_horizon/amendment/closure_30_32_33_35/UV_PARAMETER_REGISTRY.json` L41–47
+- Repository `framework/aera/r19/edition/chapters/0002-Gravity.md` L79–103
+- Repository `framework/aera/r19/edition/chapters/0002-Gravity.md` L1099–1105
+- Repository `framework/aera/r19/edition/chapters/0002-Gravity.md` L2913–2915
+- QMO `api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md` L63330–63343
+- QMO `api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md` L63388–63415
+
+### @native_uv_completion
+
+**MK43 Native Finite-Bandwidth UV Completion**
+
+Version 1.0.0. The ruling MK43-UV-CANON-2026-11-01 adopted U0–U3 on 2026-11-01 as constitutive axioms. The high-energy domain is the native ER substrate at fixed Resolution. This supersedes the unconditional ultraviolet proofs of Chapter 87 and Appendix K only. The historical flow argument conflated a moving nullcline with a fixed point and had a stability-sign inconsistency. Its conditional branches remain historical evidence.
+
+**Finite-bandwidth theorem.** For each admitted region, use U0 on the native weights, U1 on the local state spaces, U2 on all interaction terms and U3 on the spectrum and matched readout. U0's positive quadratic form and U3's strict margin give
+\[
+ 0\le c_A^2 L_{\rm ER}\le 2c_A^2D_* I\le(4-\delta_{\rm UV})I,\qquad
+ 4\sin^2(\omega_\alpha/2)=c_A^2\lambda_\alpha .
+\]
+The principal phase is below \(\pi\). The zero-frequency branch can retain affine drift. The tensor product has dimension at most \(d_*^{|\Lambda|}\). Thus the restricted generator \(K_\Lambda\) is a finite self-adjoint matrix. Its real spectrum and the U2 commutators give
+\[
+ U_\Lambda=e^{-iuK_\Lambda/\eta},\qquad U_\Lambda^\dagger U_\Lambda=I,\qquad
+ U_\Lambda\ker C\subseteq\ker C,\qquad
+ P_{\rm lock}U_\Lambda P_g=P_{\rm forb}U_\Lambda P_g=0 .
+\]
+For every admitted correction \(A\), \(AP_g=P_g A\) transports the protected zero-mass kernel whenever \(\widehat M_{\rm native}P_g=0\) on the matched carrier. The U2 representative and domain checks apply. U3 separately requires the unshifted kinetic pole, original tensor admissibility, shared coupling and unchanged matched branch. The radiative stability contract specifies what to check. Its presence cannot establish an unexamined correction's membership.
+
+**Volume and parameters.** Keep \(\Theta_{\rm UV}=(\ell_*,D_*,d_*,c_A,R_*,g_1,\ldots,g_m,\text{symmetry and constraint data})\) fixed independently of targets. The scale and dimension bounds are physical hypotheses. The rule alphabet, coupling registry and actual prescription for assigning terms must all be specified before computing effective coefficients. Derived terms depend on that prescription and the coarse graining. This supplies no new fit parameter on the matched GR branch.
+
+The large-volume statement concerns \(U_\Lambda^\dagger O U_\Lambda\) for bounded local \(O\). Use an exhaustion of a common metric graph with compatible local embeddings, a consistent interaction and uniform local summability sufficient for a Lieb–Robinson estimate. For example, on a graph of uniformly bounded valence with uniformly bounded finite-range terms and uniformly bounded incidence, propagation to an exterior interaction requires a chain of overlapping supports reaching the boundary. The time-ordered commutator estimate bounds the tail on bounded time intervals by the tail of an exponential series in chain length, which tends to zero with boundary distance. More generally the locality estimate must give a summable boundary tail. Duhamel comparison of two volumes then bounds the difference by the integral of that tail, giving a norm Cauchy family. Verify the uniform estimate, boundary compatibility and embeddings anew for changing graphs. A weighted degree ceiling by itself bounds neither the number of weak neighbors nor their interaction norms. These limits remove computational volume restrictions while retaining \(\ell_*,d_*,D_*\).
+
+**Field and probability handoff.** With the admitted structured-time pipeline, Primitive, Definition, Axiom and Lemma layers and T1–T3, the output in (12.299a) is
+\[
+ (M,F,\pi_F,h,\nabla,R_\nabla,\sigma_F,\mathcal A,\mathcal P,\mathcal S).
+\]
+Use the smooth base and finite-rank complex vector bundle, Hermitian metric, compatible connection \(\nabla h=0\), curvature \(R_\nabla=\nabla^2\), smooth section \(\pi_F\sigma_F={\rm id}_M\), observable algebra, spectral family and action with their stipulated compatibility. T1 supplies the structures, T2 matches the roles, and T3 verifies Definition 4, giving membership in the downstream input class.
+
+For a self-adjoint observable on the Hermitian fiber with complete spectral resolution, \(\wp_\lambda\wp_\mu=\delta_{\lambda\mu}\wp_\lambda\) and \(\sum\wp_\lambda=I\). With the A12 rule and a unit vector, \(p_\lambda=\|\wp_\lambda\psi\|^2\) sums to one by orthogonality. Use the spectral measure for a continuous spectrum and the correct domains for unbounded operators. More generally a positive normalized outcome measure gives \(p(X|\rho)={\rm Tr}(\rho E(X))\) for \(\rho\ge0\), \({\rm Tr}\rho=1\), \(E(\Omega)=I\).
+
+On the optional matched gravitational sector require \(\mathcal T_g=\Pi_T P_{\rm TT}\) with \(\mathcal T_g^\dagger\mathcal T_g=P_g\). Thus \(\|\mathcal T_g\psi_g\|^2=\|\psi_g\|^2\). For operators on that sector inserting this identity transports products and matrix elements to its image by \(A_{\rm read}=\mathcal T_g A\mathcal T_g^\dagger\). Tracing out inaccessible factors requires a specified physical reduction channel. Trace preservation alone cannot ensure positivity. The represented GR round trip further requires all matched-source and smooth-domain conditions of U3.
+
+An optional positive-frequency bosonic representation uses \(\bigoplus_{n\ge0}{\rm Sym}^n\mathfrak h_g\) and canonically normalized modes with \([a_r,a_s^\dagger]=\delta_{rs}\). Exact canonical commutators cannot hold on a finite matrix space since the trace of a commutator vanishes. A representation or limiting map is therefore indispensable. In finite volume, inserting the complete physical basis gives
+\[
+ \langle f|U_2 U_1|i\rangle=\sum_a\langle f|U_2|a\rangle\langle a|U_1|i\rangle .
+\]
+Only for an independently established unitary scattering map \(S=I+iT\) on complete channels does expansion give \(-i(T-T^\dagger)=T^\dagger T\). Neither identity constructs the required multiparticle channels or proves a universal soft amplitude. The matched radiative two-helicity result and the scoped soft limit retain their assumptions.
+
+**Boundary of application.** Internal adoption does not demonstrate nature's realization. Identifying the unitary updates with History-dependent ER propagation and the measured Time-Shell field requires a common admitted state, candidate-specific ordered witnesses through closure, the actual generator and its observable map, clock, directions, conserved source and compatible dynamics. At ER200 a pooled response can mask opposite actions. Preselection readability and persistence of both original B witnesses remain essential. No microscopic rotation action, unique vacuum, independent quantum coupling, White-Core Hamiltonian or fitted native coefficient follows from this theorem.
+
+**Source passages**
+
+- QMO `sources/uv_horizon/UV/qmo/NATIVE_UV_COMPLETION_QMO.json` L1–55
+- QMO `sources/uv_horizon/UV/qmo/CANONICAL_API_PATCH.json` L1–63
+- QMO `sources/uv_horizon/UV/CANONICAL_RULING.md` L3–82
+- QMO `sources/uv_horizon/UV/SUPERSESSION.md` L5–25
+- QMO `sources/uv_horizon/UV/REPORT.md` L10–28
+- QMO `sources/uv_horizon/UV/REPORT.md` L55–61
+- QMO `sources/uv_horizon/UV/REPORT.md` L249–283
+- QMO `sources/uv_horizon/UV/REPORT.md` L433–457
+- QMO `sources/uv_horizon/UV/REPORT.md` L486–512
+- QMO `sources/uv_horizon/amendment/closure_30_32_33_35/UV_PARAMETER_REGISTRY.json` L1–59
+- QMO `api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md` L20968–21080
+- QMO `api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md` L22870–22885
+- QMO `api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md` L25238–25322
+- QMO `api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md` L53913–53998
+- QMO `api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md` L64103–64109
+- Repository `framework/aera/r19/edition/chapters/0012-FormalFoundations.md` L4319–4329
+- Repository `framework/aera/r19/edition/chapters/0001-Graviton.md` L1454–1480
+- Repository `framework/aera/r19/edition/chapters/0001-Graviton.md` L1491–1565
+- Repository `framework/aera/r19/edition/chapters/0001-Graviton.md` L1721–1724
+- Repository `framework/aera/r19/edition/chapters/0003-Quantum.md` L3103–3112
+- Repository `framework/gravity-and-er-foam/AERA_r19_ER200_20261230/CHECKPOINT.md` L5–14
+
+### @black_hole_information_closure_v2
+
+**Black-Hole Microstate and Information Closure v2**
+
+The 2026-11-01 amendment supplies a specific finite-bandwidth realization. Retain the earlier structural state \(\mathcal B_H=(K_H,\Omega_H,C_H,W_H,R_{\rm out})\) and intrinsic invariant \(\mathcal I_{\rm BH}=(\Omega_H,C_H,W_H,\chi_H,K_H)\). The entry \(\Omega_H\) is HorDatum in (2.157), with no angular-velocity identification implied.
+
+**B0 · State counting.** At Planck-horizon Resolution suppose there are \(n_H\) independent two-state cells with distinguishable orthogonal chirality states. Use
+\[
+ \mathcal H_{\rm cell}={\rm span}\{|+\rangle,|-\rangle\},\qquad
+ \mathcal H_H=\bigotimes_{a=1}^{n_H}\mathcal H_{\rm cell},\qquad
+ N_H={\rm rank}\,P_{\rm BH}(\mathcal I_{\rm BH})\le 2^{n_H}.
+\]
+Here the projector selects precisely the configurations compatible with the invariant and horizon constraints. The tensor product supplies an ambient dimension and a rank ceiling. An actual rank needs that projector. Rank zero gives an empty sector, outside the entropy domain. For positive rank set \(S_{\rm micro}=k_B\ln N_H\). This counts the admitted subspace. It agrees with the von Neumann entropy of the uniform mixture on that subspace.
+
+**B1 · Minimal realization.** Assign \(A_H=n_H a_0\) and use \(N_H=2^{n_H}\) on the unconstrained branch. Matching \(k_B n_H\ln2=k_B A_H/(4\ell_P^2)\) for positive \(n_H\) fixes
+\[
+ a_0=4\ell_P^2\ln2,\qquad S_{\rm micro}=k_B A_H/(4\ell_P^2).
+\]
+For constraint-only reduction at this same area, \(\Delta S_H=\ln N_H-n_H\ln2\le0\) is dimensionless and
+\[
+ S_{\rm micro}= k_B A_H/(4\ell_P^2)+k_B\Delta S_H .
+\]
+Leading semiclassical agreement in this limit requires \(\Delta S_H=o(n_H)\). A rank-one projector at each size satisfies the ceiling but gives zero entropy. Additional boundary correlations require their own correspondence check. No maximal-rank conclusion follows from finite Bandwidth alone.
+
+Retain the matched strong-field geometry, first law, greybody propagation and Hawking branch. A derivative requires thermodynamic interpolation \(1/T_H=(\partial S_{\rm BH}^{\rm th}/\partial E_H)_{J,Q,\ldots}\) at fixed remaining controls. A locally continuous integer count is locally constant. On the readable Schwarzschild branch \(A_H=16\pi G^2M^2/c^4\), \(E_H=Mc^2\) and \(\ell_P^2=\hbar G/c^3\) give \(T_H=\hbar c^3/(8\pi G M k_B)\) from the smooth area term. The discrete rank does not derive this slope.
+
+**B2 · Emission.** The expression
+\[
+ \mathcal I_{\rm initial}=\mathcal I_{\rm remaining}\oplus\mathcal I_{\rm radiated}
+ \oplus\mathcal I_{\rm ER\text{-}correlation}
+\]
+keeps all three information records. It implies neither entropy additivity nor factorization. The amended realization separately assumes \(\mathcal H_{\rm total}=\mathcal H_{\rm BH}\otimes\mathcal H_{\rm rad}\otimes\mathcal H_{\rm ER}\) with U2 evolution or compatible isometric transfers \(V^\dagger V=I\) between stages. The latter require output capacity at least the admitted input dimension. Since \(V\rho V^\dagger\) has the same nonzero eigenvalues as \(\rho\), total purity is preserved. A partial trace can give approximately thermal radiation. Actual thermality requires a state and dynamics. For complete evaporation the final black-hole factor is a specified vacuum, leaving radiation plus ER correlations. In the residual White-State-Core branch count the core in the remaining or ER record exactly once. Neither alternative supplies the core Hamiltonian.
+
+**B3 · Entropy bound and control.** For global purity, Schmidt decomposition across radiation versus the joint remainder gives
+\[
+ S({\rm rad})=S({\rm BH+ER})\le
+ k_B\ln\min\{\dim\mathcal H_{\rm rad},\dim(\mathcal H_{\rm BH}\otimes\mathcal H_{\rm ER})\}
+\]
+on finite effective supports. A shrinking joint capacity permits turnover. Shrinkage of the black-hole factor alone need not shrink the joint capacity. For a two-cell Bell state \((|++\rangle+|--\rangle)/\sqrt2\) emitted one cell at a time with trivial ER, the middle radiation density is \(I_2/2\), giving the illustrative sequence \(S_{\rm rad}/k_B=(0,\ln2,0)\). The same transfer on \(|++\rangle\) gives \((0,0,0)\). These examples separate the entropy bound from a particular recovery curve. Residual ER entanglement can keep final radiation mixed.
+
+**Prediction scope.** MK43-P32-BH-AREA-001 freezes \(\Delta A=4\ell_P^2\ln2\) for a resolved one-cell transition on the minimal branch. The test requires that regime and unitary information transfer. Incompatible fundamental spacing there or demonstrable irreversible loss on complete evaporation would defeat the respective claims. No experimental-resolution uncertainty is assigned. This is a branch prediction, with no unique microscopic inference from spacing alone.
+
+**Source passages**
+
+- QMO `sources/uv_horizon/amendment/closure_30_32_33_35/qmo/BLACK_HOLE_INFORMATION_CLOSURE_V2.json` L1–27
+- QMO `sources/uv_horizon/amendment/closure_30_32_33_35/BLACK_HOLE_INFORMATION_CLOSURE.md` L1–25
+- QMO `sources/uv_horizon/amendment/closure_30_32_33_35/BLACK_HOLE_INFORMATION_CLOSURE.md` L27–55
+- QMO `sources/uv_horizon/amendment/closure_30_32_33_35/BLACK_HOLE_INFORMATION_CLOSURE.md` L57–81
+- QMO `sources/uv_horizon/amendment/closure_30_32_33_35/BLACK_HOLE_INFORMATION_CLOSURE.md` L83–95
+- QMO `sources/uv_horizon/amendment/closure_30_32_33_35/UV_PARAMETER_REGISTRY.json` L42–51
+- QMO `sources/uv_horizon/amendment/closure_30_32_33_35/PREDICTION_FREEZE_2026-11-01.json` L1–18
+- QMO `api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md` L54509–54613
+- QMO `api/GR_QMO_API_FULL_CURRENT/GR_QMO_API_CURRENT_CANONICAL.md` L63536–63542
+- Repository `framework/aera/r19/edition/chapters/0002-Gravity.md` L1949–1974
+
+### Restricted references and historical boundaries
+
+@genesis_gr_equivalence — Time-Shell output in the matched representation with the same matter data. The represented operations and residuals commute with evaluation. A general inverse of the microscopic state, coverage of unmatched data and recovery of the required independent source are not supplied.
+
+@canonical_quantum_field_handoff — Input-class membership under T1–T3, fiberwise spectral measurement under A12, and sector isometry or a specified physical reduction channel where implemented. A common interacting state and observable map, compatible physical dynamics, vacuum, asymptotic channels and universal scattering are not supplied by a free representation or norm equality.
+@native_uv_completion SUPERSEDES_AS_UV_PROOF historical:chapter_87_geometric_uv_completion
+@native_uv_completion SUPERSEDES_AS_UV_PROOF historical:appendix_k_unconditional_uv_completion
+
+### Conditioned relations
+
+@native_uv_completion FORMALLY_DEPENDS_ON @planck_horizon_er_bound
+U0 supplies the positive physical edge scale and uniform weighted degree bound.
+
+@native_uv_completion FORMALLY_DEPENDS_ON @finite_native_bandwidth
+U1 supplies finite local Hilbert dimension at fixed native Resolution.
+
+@native_uv_completion FORMALLY_DEPENDS_ON @uv_admissible_interaction_algebra
+U2 supplies the admissible algebra and self-adjoint interaction terms, subject to locality and constraint invariance.
+
+@native_uv_completion FORMALLY_DEPENDS_ON @uv_spectral_readout_compatibility
+U3 supplies the strict spectral margin and independent preservation of the matched readable branch.
+
+@native_uv_completion DEPENDS_ON @er_foam
+Use the native ER adjacency substrate with the added U0 uniform bounds on each admitted state.
+
+@native_uv_completion DEPENDS_ON @native_graviton_dispersion
+Keep 4 sin²(ω/2)=c_A² λ with no additive native mass term. U3 restricts the principal branch away from the upper edge.
+
+@native_uv_completion DEPENDS_ON @native_constraint_closure
+Use the supplied constraint kernel and the admitted readout intertwiner. U2 requires invariance of that kernel.
+
+@native_uv_completion DEPENDS_ON @graviton_radiative_stability
+This is an input specification of the invariants to preserve. It cannot prove the admissibility of its own correction operator.
+
+@native_uv_completion PRESERVES @graviton
+Preserve the already identified physical sector and shared coupling. A one-particle occupation projector cannot be assumed invariant across emission.
+
+@native_uv_completion PRESERVES @gravitational_helicon_mode
+On the admitted mode family retain the topology, chirality orbit, massless branch, TT admissibility and coupling conditions.
+
+@native_uv_completion PRESERVES @time_shell
+Preserve the existing Time-Shell handoff on its domain. Restrict the TT projector to the radiative sector.
+
+@native_uv_completion PRESERVES @integration_genesis_gr_roundtrip
+On the evaluated representation with invertible smooth frame, compatible metric and torsion restrictions, the mutually inverse maps transport the admitted operations.
+
+@native_uv_completion PRESERVES @integration_genesis_gr_time_shell
+Only where the Time-Shell map exists and its output lies in the matched smooth domain, keeping the original fields, boundary data and conventions.
+
+@native_uv_completion PRESERVES @integration_matched_source
+Keep the same matter and independently supplied source, units and boundary data. Do not define the source by the metric residual.
+
+@native_uv_completion COMPATIBLE_WITH @field_level_handoff_theorem
+The structured-time pipeline yields the ten-entry input class on its admitted domain under the primitive, definition, axiom and lemma layers and T1–T3.
+
+@native_uv_completion COMPATIBLE_WITH @spectral_measurement_projection
+On a Hermitian fiber the selected self-adjoint observable has a complete orthogonal spectral resolution. For a unit vector use Pr(λ|ψ)=||P_λψ||² under A12.
+
+@native_uv_completion COMPATIBLE_WITH @native_probability_preservation
+In the optional physical representation require an isometry on the gravitational sector. If reducing a density operator, require a specified physical channel.
+
+@native_uv_completion PRESERVES_LOCK_FREE_SECTOR @mass
+Preserve the v3 lock-free sector where representatives, domains and the zero-mass kernel match. This does not by itself fix the kinetic intercept.
+
+@black_hole_information_closure_v2 FORMALLY_DEPENDS_ON @graviton
+The readable strong-field branch inherits its gravitational carrier through the existing handoff.
+
+@black_hole_information_closure_v2 FORMALLY_DEPENDS_ON @black_hole
+Use the admitted black-hole configurations and information invariant.
+
+@black_hole_information_closure_v2 FORMALLY_DEPENDS_ON @event_horizon
+Select the applicable horizon and the horizon cells at fixed Resolution.
+
+@black_hole_information_closure_v2 FORMALLY_DEPENDS_ON @white_state_core
+Only the residual-core alternative retains a core in the remaining or ER register. No core dynamics follows from this use.
+
+@black_hole_information_closure_v2 FORMALLY_DEPENDS_ON @er_network
+Keep the ER correlation register in complete information accounting.
+
+@black_hole_information_closure_v2 FORMALLY_DEPENDS_ON @native_uv_completion
+B0 uses finite local dimension. B2 requires a supplied isometry or a U2-admissible unitary on the complete system.
+
+@black_hole_information_closure_v2 USED_BY @black_hole_thermodynamics
+Thermodynamic entropy needs its correspondence hypothesis. A differentiable interpolation is needed for a continuous temperature.
+
+@black_hole_information_closure_v2 USED_BY @evaporation
+Apply B2 to the specified complete process. B3 bounds subsystem entropy without selecting the evaporation channel.
+
+@black_hole_information_closure_v2 USED_BY @strong_field_gravity
+The matched classical strong-field domain is inherited without claiming a microscopic interior solution.
+
+@black_hole_information_closure_v2 USED_BY @prediction_registry
+MK43-P32-BH-AREA-001 concerns the frozen q=2 one-cell branch in the specified resolved regime.
+
+@planck_horizon_er_bound FORMALLY_SUPPORTS @native_uv_completion
+U0 supplies the positive physical edge scale and uniform weighted degree bound.
+
+@finite_native_bandwidth FORMALLY_SUPPORTS @native_uv_completion
+U1 supplies finite local Hilbert dimension at fixed native Resolution.
+
+@uv_admissible_interaction_algebra FORMALLY_SUPPORTS @native_uv_completion
+U2 supplies the admissible algebra and self-adjoint interaction terms, subject to locality and constraint invariance.
+
+@uv_spectral_readout_compatibility FORMALLY_SUPPORTS @native_uv_completion
+U3 supplies the strict spectral margin and independent preservation of the matched readable branch.
+
+@graviton FORMALLY_SUPPORTS @black_hole_information_closure_v2
+The readable strong-field branch inherits its gravitational carrier through the existing handoff.
+
+@black_hole FORMALLY_SUPPORTS @black_hole_information_closure_v2
+Use the admitted black-hole configurations and information invariant.
+
+@event_horizon FORMALLY_SUPPORTS @black_hole_information_closure_v2
+Select the applicable horizon and the horizon cells at fixed Resolution.
+
+@white_state_core FORMALLY_SUPPORTS @black_hole_information_closure_v2
+Only the residual-core alternative retains a core in the remaining or ER register. No core dynamics follows from this use.
+
+@er_network FORMALLY_SUPPORTS @black_hole_information_closure_v2
+Keep the ER correlation register in complete information accounting.
+
+@native_uv_completion FORMALLY_SUPPORTS @black_hole_information_closure_v2
+B0 uses finite local dimension. B2 requires a supplied isometry or a U2-admissible unitary on the complete system.
+
