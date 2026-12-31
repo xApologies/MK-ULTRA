@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+import json, sqlite3, re, shutil
+from pathlib import Path
+SRC=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.12.0')
+ROOT=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.13.0')
+if ROOT.exists(): shutil.rmtree(ROOT)
+shutil.copytree(SRC,ROOT)
+API=ROOT/'api'; LIVE=ROOT/'live_model'; LIB=ROOT/'library'; REPORT=ROOT/'reports'; DB=ROOT/'db'/'astraeus_math.sqlite'; PROV=ROOT/'provenance'
+RELEASE='0.13.0'; LIVE_REV='v0.26.0'; PASS='SELF_BUILD_PASS_008_VALUATION_ROLE_PROBE'
+def load(p): return json.load(open(p,encoding='utf-8'))
+def dump(p,o): Path(p).write_text(json.dumps(o,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+def appendj(p,o):
+    with open(p,'a',encoding='utf-8') as f:f.write(json.dumps(o,ensure_ascii=False)+'\n')
+def add_unique(a,x,k):
+    for i,y in enumerate(a):
+        if y.get(k)==x[k]: a[i]=x; return False
+    a.append(x); return True
+def next_e(es):
+    ns=[]
+    for e in es:
+        m=re.fullmatch(r'E-(\d+)',e.get('edge_id',''))
+        if m:ns.append(int(m.group(1)))
+    return f'E-{max(ns+[0])+1:05d}'
+def next_cc(cs):
+    ns=[]
+    for c in cs:
+        m=re.fullmatch(r'CC-(\d+)',c.get('certificate_id',''))
+        if m:ns.append(int(m.group(1)))
+    return f'CC-{max(ns+[0])+1:03d}'
+O=load(API/'OBJECT_REGISTRY.json'); E=load(API/'EDGE_REGISTRY.json'); A=load(API/'ALIAS_REGISTRY.json'); T=load(API/'THEOREM_REGISTRY.json'); C=load(API/'CLOSURE_CERTIFICATE_REGISTRY.json'); F=load(API/'FRONTIER_REGISTRY.json'); D=load(API/'DERIVATION_RULES.json'); EQ=load(API/'EQUATION_REGISTRY.json'); RT=load(API/'LIVE_RUNTIME_STATE.json'); DOM=load(API/'DOMAIN_REGISTRY.json'); M=load(LIB/'QMO_METADATA_LIBRARY.json'); AL=load(LIVE/'API_LIVE_MODEL.json'); CR=load(API/'CANDIDATE_REGISTRY.json')
+shutil.copy2('original-inputs/SELF_BUILD_PASS_008_VALUATION_ROLE_PROBE.py',PROV/'SELF_BUILD_PASS_008_VALUATION_ROLE_PROBE.py')
+prov_src=['BANDWIDTH_ALGEBRA::FORMAL/00_EXECUTIVE_SUMMARY.md','BANDWIDTH_ALGEBRA::FORMAL/03_BANDWIDTH_ORDER_AND_VALUATION.md','TRANSDUCTION_GEOMETRY::@classifier_scope','QMO:@dl_number_object_readout','QMO:@it_number_object_readout_3']
+new_objects=[
+ {'handle':'@bandwidth_scalar_valuation','canonical_name':'Bandwidth Scalar Valuation','type':'source-backed scalar valuation/readout','status':'SOURCE_BACKED','branch':'bandwidth_algebra','definition':'Optional downstream valuation beta of a Bandwidth Algebra object/subobject. Source BA-D11 maps BandwidthSubobjects to a conventional nonnegative-real scalar summary, requiring structural-renaming invariance, monotonicity under pure inclusion, a neutral/zero condition, and explicit declaration of what the valuation measures. It is a candidate readout, not the definition of Bandwidth.','provenance':prov_src[:2],'metadata':{'source_definition':'BA-D11','foundational_guard':'CONVENTIONAL_NUMERIC_CODOMAIN_IS_DOWNSTREAM'}} ,
+ {'handle':'@valuation_readout_role','canonical_name':'Valuation Readout Role','type':'semantic readout role','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','definition':'Role in which an already-defined recoverable mathematical object is mapped to a summary object by a declared valuation contract. The valuation output is downstream of the formal object and must not replace or erase the richer upstream structure.','provenance':prov_src,'metadata':{'generated_by':'R-026'}},
+ {'handle':'@classifier_readout_role','canonical_name':'Classifier Readout Role','type':'semantic readout role','status':'DERIVED_SOURCE_ALIGNED','branch':'number_foundations','definition':'Role in which a readout assigns or compares an object under a declared classifier scope: object class, equivalence, base, structure group/groupoid, Resolution, regularity, and operative conditions. Classification alone does not imply valuation or numericality.','provenance':['TRANSDUCTION_GEOMETRY::@classifier_scope','QMO:@resolution_readout'],'metadata':{'generated_by':'R-026'}},
+ {'handle':'@valuation_classifier_role_separation','canonical_name':'Valuation / Classifier Role Separation','type':'semantic typing result','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','definition':'A generic classifier and a valuation readout are distinct roles. A classifier organizes objects under declared equivalence/scope. A valuation additionally declares what structural relation is summarized and maps that relation into a summary codomain subject to its valuation contract. Neither role alone defines what a number is.','provenance':prov_src,'metadata':{'generated_by':'R-026'}},
+ {'handle':'@foundational_valuation_lift','canonical_name':'Foundational Valuation Lift','type':'object-first valuation abstraction','status':'DERIVED_CANDIDATE','branch':'number_foundations','definition':'Object-first abstraction v:X->V of a downstream valuation, where X is an already-defined recoverable structural object/domain and V is left as an uninterpreted summary codomain rather than assumed numerical. Source scalar valuations become realizations only after extra structure is assigned to V.','provenance':prov_src,'metadata':{'generated_by':'R-027','guard':'V_NOT_PREDECLARED_NUMERIC'}},
+ {'handle':'@numerical_codomain_circularity_defect','canonical_name':'Numerical Codomain Circularity Defect','type':'foundational typing defect','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','definition':'A valuation definition whose codomain is already declared to be a conventional number system can demonstrate numerical use but cannot by itself answer the foundational question “what makes the output numerical?” because numericality has been assumed in the codomain type.','provenance':prov_src,'metadata':{'generated_by':'R-027'}},
+ {'handle':'@theorem_object_before_scalarization','canonical_name':'Object-Before-Scalarization Theorem','type':'object/readout separation theorem','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','definition':'The native Bandwidth Algebra A_B is mathematically defined before and independently of its optional scalar valuation beta. Therefore a scalar/numerical summary may be introduced downstream without being constitutive of the formal object. This proves an object-first ordering for at least one native branch; it does not define number.','provenance':prov_src,'metadata':{'generated_by':'R-026','theorem_handle':'@theorem_object_before_scalarization'}},
+ {'handle':'@numerical_role_as_valuation_output','canonical_name':'Numerical Role as Valuation Output Candidate','type':'number-role candidate','status':'CANDIDATE','branch':'number_foundations','definition':'Candidate: numericality may be a downstream role played by the output object of a declared structural valuation, rather than an intrinsic ontology of the upstream object. This remains open because the source scalar codomain already presupposes conventional numbers.','provenance':prov_src,'metadata':{'generated_by':'R-027','candidate_id':'NF-V-001'}},
+ {'handle':'@number_valuation_codomain_frontier','canonical_name':'Number / Valuation Codomain Frontier','type':'number-foundations research frontier','status':'ACTIVE_FRONTIER','branch':'number_foundations','definition':'Determine what internal structure on an uninterpreted valuation-output domain V makes its elements function numerically rather than as ordinal, nominal, or otherwise qualitative summary labels, without presupposing a conventional numerical codomain.','provenance':['QMO:@number_question','QMO:@number_object_readout_frontier','QMO:@bandwidth_scalar_valuation','QMO:@foundational_valuation_lift','QMO:@numerical_codomain_circularity_defect'],'metadata':{'priority':'P0','generated_by':'R-027'}}
+]
+for o in new_objects:add_unique(O['objects'],o,'handle')
+O['object_count']=len(O['objects'])
+for o in new_objects:
+    if not any(x.get('alias')==o['handle'] for x in A['aliases']): A['aliases'].append({'alias':o['handle'],'handle':o['handle']})
+# rules
+for r in [
+ {'rule_id':'R-026','name':'formal_object_before_optional_valuation','kind':'source_seeded_type_separation','when':['native formal object exists independently of optional scalar valuation','source explicitly calls scalar an optional readout/summary'],'propose':['separate formal-object role from valuation-output role','certify object-before-scalarization ordering','separate valuation role from generic classifier role'],'status':'AUTO_CLOSURE_ELIGIBLE'},
+ {'rule_id':'R-027','name':'remove_numeric_codomain_circularity','kind':'foundational_abstraction','when':['valuation source uses a predeclared conventional numerical codomain','root question asks what makes an output numerical without presupposing number ontology'],'propose':['replace numerical codomain with uninterpreted summary domain V for foundational test','register codomain circularity defect','advance to structural characterization of V'],'status':'ENABLED_CANDIDATE_AND_AUDIT'}
+]: add_unique(D['rules'],r,'rule_id')
+# equations
+for q in [
+ {'equation_handle':'@eq_bandwidth_scalar_valuation','kind':'source-backed optional scalar valuation','expression_text':'beta : BandwidthSubobjects -> R_nonnegative','meaning':'Source BA-D11 optional scalar/numerical summary; downstream readout, not Bandwidth itself.','status':'SOURCE_BACKED','symbols':{'beta':'declared valuation','R_nonnegative':'conventional downstream numeric codomain'},'provenance':prov_src[:2],'branch':'bandwidth_algebra'},
+ {'equation_handle':'@eq_foundational_valuation_lift','kind':'foundational object-first valuation abstraction','expression_text':'v : X -> V','meaning':'X is an already-defined recoverable structural object/domain; V is an uninterpreted summary codomain. Numericality of V is not assumed.','status':'DERIVED_CANDIDATE','symbols':{'X':'recoverable structural object/domain','V':'uninterpreted valuation-output domain','v':'declared valuation/readout'},'provenance':prov_src,'branch':'number_foundations'}
+]: add_unique(EQ['equations'],q,'equation_handle')
+EQ['equation_count']=len(EQ['equations'])
+# theorem
+thm={'handle':'@theorem_object_before_scalarization','title':'Object-Before-Scalarization Theorem','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','statement':'Within the mounted Bandwidth Algebra, the formal object A_B and its Resolution readout are defined independently of any scalar valuation. BA-D11 introduces beta only when a scalar summary is needed and explicitly states that the result is a readout rather than the definition of Bandwidth. Hence scalar/numerical description is downstream of at least one fully defined native mathematical object.','assumptions':['Mounted Bandwidth Algebra v1.0 definitions are admitted','Scalar valuation is interpreted according to BA-D11/BA-D12','No claim is made that every numerical object arises this way'],'conclusion':'A formal mathematical object need not be numerical in order to exist or be manipulated; numerical/scalar summary can be a later readout role.','provenance':prov_src}
+add_unique(T['theorems'],thm,'handle');T['theorem_count']=len(T['theorems'])
+# candidates
+cand={'candidate_id':'NF-V-001','handle':'@numerical_role_as_valuation_output','status':'ACTIVE_CANDIDATE','generated_by':'R-027','audit_status':'OPEN_CODOMAIN_CHARACTERIZATION','definition':'Numericality may be a downstream role of valuation outputs rather than intrinsic ontology of source objects.','components':['@valuation_readout_role','@foundational_valuation_lift','@resolution_readout'],'test':'Characterize V structurally without assuming an existing number system, then distinguish numerical valuation outputs from ordinal/nominal qualitative summaries.','provenance':prov_src,'result':'Object-before-valuation ordering passes; foundational numerical codomain remains open.'}
+add_unique(CR['candidates'],cand,'candidate_id')
+# edges
+def ae(s,r,t,rule,status='DERIVED_INTERNAL',audit='closure_certified'):
+    if any((e['source'],e['relation'],e['target'])==(s,r,t) for e in E['edges']): return
+    E['edges'].append({'edge_id':next_e(E['edges']),'source':s,'relation':r,'target':t,'graph_family':'number_valuation_probe','status':status,'confidence':'high','audit_status':audit,'provenance':[PASS,rule]+prov_src})
+for spec in [
+ ('@bandwidth_algebra','HAS_OPTIONAL_READOUT','@bandwidth_scalar_valuation','R-026','SOURCE_BACKED','source'),
+ ('@bandwidth_scalar_valuation','READS','@bandwidth_algebra','R-026','SOURCE_BACKED','source'),
+ ('@bandwidth_scalar_valuation','HAS_ROLE','@valuation_readout_role','R-026'),
+ ('@classifier_scope','HAS_ROLE','@classifier_readout_role','R-026'),
+ ('@valuation_classifier_role_separation','DISTINGUISHES','@valuation_readout_role','R-026'),
+ ('@valuation_classifier_role_separation','DISTINGUISHES','@classifier_readout_role','R-026'),
+ ('@theorem_object_before_scalarization','CERTIFIES','@valuation_readout_role','R-026'),
+ ('@theorem_object_before_scalarization','USES','@bandwidth_algebra','R-026'),
+ ('@theorem_object_before_scalarization','USES','@bandwidth_scalar_valuation','R-026'),
+ ('@foundational_valuation_lift','ABSTRACTS','@bandwidth_scalar_valuation','R-027','DERIVED_CANDIDATE','candidate'),
+ ('@foundational_valuation_lift','READS','@formal_object','R-027','DERIVED_CANDIDATE','candidate'),
+ ('@foundational_valuation_lift','PRESERVES_UPSTREAM','@provenance','R-027','DERIVED_CANDIDATE','candidate'),
+ ('@numerical_codomain_circularity_defect','AUDITS','@bandwidth_scalar_valuation','R-027'),
+ ('@numerical_codomain_circularity_defect','CONSTRAINS','@numerical_role_as_valuation_output','R-027'),
+ ('@numerical_role_as_valuation_output','HAS_ROLE','@valuation_readout_role','R-027','CANDIDATE','candidate'),
+ ('@number_object_readout_frontier','ADVANCES_TO','@number_valuation_codomain_frontier','R-027'),
+ ('@number_valuation_codomain_frontier','USES','@foundational_valuation_lift','R-027'),
+ ('@number_valuation_codomain_frontier','USES','@valuation_classifier_role_separation','R-027'),
+ ('@number_valuation_codomain_frontier','USES','@resolution_readout','R-027'),
+ ('@number_valuation_codomain_frontier','USES','@transduction','R-027'),
+ ('@number_valuation_codomain_frontier','USES','@closed_domain_unity','R-027'),
+ ('@number_valuation_codomain_frontier','CONSTRAINS','@number_ontology','R-027')
+]: ae(*spec)
+E['edge_count']=len(E['edges'])
+# certificates for closed derived objects
+cert_specs=[
+ ('@valuation_readout_role','R-026',['@bandwidth_algebra','@bandwidth_scalar_valuation']),
+ ('@valuation_classifier_role_separation','R-026',['@valuation_readout_role','@classifier_scope']),
+ ('@numerical_codomain_circularity_defect','R-027',['@bandwidth_scalar_valuation','@number_question']),
+ ('@theorem_object_before_scalarization','R-026',['@bandwidth_algebra','@bandwidth_scalar_valuation'])
+]
+for h,rule,prem in cert_specs:
+    if not any(x.get('handle')==h for x in C['certificates']):
+        C['certificates'].append({'certificate_id':next_cc(C['certificates']),'handle':h,'status':'VALID','domain':'@black_rainbow_closed_landscape','rule':rule,'premises':prem,'obligations':{'registered_premises':True,'no_new_primitive':True,'provenance_complete':True,'recovery_preserved':True,'domain_membership':True},'provenance':[PASS]+prov_src,'audit':'INTERNAL_CLOSURE_ELIGIBLE'})
+C['certificate_count']=len(C['certificates'])
+# frontier evolution
+for f in F['frontiers']:
+    if f.get('handle')=='@number_object_readout_frontier':
+        f['status']='CLOSED_PASS_008'; f['result']='Native corpus supplies a concrete numerical-use exemplar: formal Bandwidth object -> Resolution/readout -> optional scalar valuation. This proves object-before-scalarization ordering but exposes numerical-codomain circularity.'
+new_front={'handle':'@number_valuation_codomain_frontier','status':'ACTIVE','priority':'P0','question':'What internal structure on an uninterpreted valuation-output domain V makes its elements function numerically rather than as ordinal, nominal, or otherwise qualitative summary labels, without assuming a conventional number system in the codomain?','native_branches':['bandwidth_algebra','resolution_readout','transduction_geometry','identity_through_history','holonomy_chirality'],'probe_branches':['rainbow_runtime','prime_dependency'],'candidate_outputs':['@foundational_valuation_lift','@numerical_role_as_valuation_output','@valuation_readout_role','@classifier_readout_role'],'next_tests':['Build a Dependency Landscape around valuation/readout/classifier roles','Construct qualitative ordered/classifier counterexamples to avoid equating order with number','Test whether structural reparameterization/scale freedom is the missing numerical condition','Preserve object-first provenance and do not predeclare V numerical']}
+add_unique(F['frontiers'],new_front,'handle'); F['current_handle']='@number_valuation_codomain_frontier'
+# metadata rebuild/additions
+meta=M['qmo']; cert_by={x['handle']:x for x in C['certificates']}; front_by={x['handle']:x for x in F['frontiers']}; thset={x['handle'] for x in T['theorems']}; cand_by={x['handle']:x for x in CR['candidates']}
+for o in new_objects:
+    h=o['handle']; c=cert_by.get(h); meta[h]={'qmo_address':h,'canonical_name':o['canonical_name'],'aliases':[h],'type':o['type'],'status':o['status'],'branch':o['branch'],'meaning':{'definition':o['definition'],'semantic_role':'QUERYABLE_MATHEMATICAL_OBJECT','source_status':'SOURCE_BACKED' if o['status']=='SOURCE_BACKED' else None,'interpretive_note':None},'relations':{},'mathematical_links':{'equation_handle':'@eq_bandwidth_scalar_valuation' if h=='@bandwidth_scalar_valuation' else ('@eq_foundational_valuation_lift' if h=='@foundational_valuation_lift' else None),'theorem_handle':h if h in thset else None,'candidate_id':cand_by.get(h,{}).get('candidate_id'),'frontier_status':front_by.get(h,{}).get('status')},'closure':{'closure_status':'CERTIFIED_INTERNAL' if c else 'UNCERTIFIED_OR_NOT_REQUIRED','certificate_id':c.get('certificate_id') if c else None,'certificate_status':c.get('status') if c else None,'audit_status':c.get('audit') if c else None},'provenance':o['provenance'],'recovery':{'canonical_structure_recoverable_required':True,'provenance_refs':o['provenance'],'closure_certificate':c.get('certificate_id') if c else None,'history_policy':'APPEND_ONLY_WHEN_HISTORY_BEARING','identity_witness':'@identity_witness' if c else None,'source_live_model_revision':LIVE_REV},'native_metadata':o.get('metadata',{}),'revision':{'api_release':RELEASE,'live_model_revision':LIVE_REV,'source_live_model_revision':LIVE_REV,'metadata_revision':1}}
+# update active frontier status links across records and relations for all
+inc={}; out={}
+for e in E['edges']: out.setdefault(e['source'],[]).append(e); inc.setdefault(e['target'],[]).append(e)
+for h,r in meta.items():
+    ii=inc.get(h,[]); oo=out.get(h,[])
+    r['relations']={'incoming_count':len(ii),'outgoing_count':len(oo),'incoming_edge_ids':[e['edge_id'] for e in ii],'outgoing_edge_ids':[e['edge_id'] for e in oo],'incoming_relations':sorted({e['relation'] for e in ii}),'outgoing_relations':sorted({e['relation'] for e in oo}),'neighbors_in':sorted({e['source'] for e in ii}),'neighbors_out':sorted({e['target'] for e in oo})}
+    if h in front_by: r['mathematical_links']['frontier_status']=front_by[h].get('status')
+M['api_release']=RELEASE;M['live_model_revision']=LIVE_REV;M['address_count']=len(meta);M['qmo']=meta
+MR={'schema':'ASTRAEUS_QMO_METADATA_REGISTRY_V2','record_count':len(meta),'records':[meta[h] for h in sorted(meta)]}
+# runtime/domain/live model
+RT.update({'api_release':RELEASE,'live_model_revision':LIVE_REV,'current_frontier':'@number_valuation_codomain_frontier','self_build_pass':'008_VALUATION_ROLE_PROBE','object_count':len(O['objects']),'edge_count':len(E['edges']),'equation_count':len(EQ['equations']),'theorem_count':len(T['theorems']),'candidate_count':len(CR['candidates']),'qmo_address_count':len(meta)})
+# preserve generated landscape/iteration counts already in copied runtime
+DOM['version']=RELEASE;DOM['active_domain']['number_valuation_policy']='A source-declared scalar valuation is a downstream readout of an already-defined object. For foundational number inquiry, replace predeclared numerical codomain with uninterpreted V and ask what structure on V licenses numerical role.';DOM['active_domain']['numeric_codomain_guard']='Do not answer what-number-is by mapping into a codomain already typed as a conventional number system.'
+AL['api_identity']['release']=RELEASE;AL['api_identity']['live_model_revision']=LIVE_REV;AL['inventory'].update({'qmo_addresses':len(meta),'typed_edges':len(E['edges']),'equations':len(EQ['equations']),'theorems':len(T['theorems'])});AL['runtime_state']=RT;AL['domain_registry']=DOM;AL['current_frontier']='@number_valuation_codomain_frontier';AL['semantic_contract']['valuation_role_rule']='Keep formal object, Resolution readout, classifier role, valuation role, and valuation output separately typed.';AL['semantic_contract']['numeric_codomain_circularity_guard']='A conventional numeric codomain may instantiate a valuation but may not foundationally define numericality.'
+# reports
+report={'pass':PASS,'status':'CLOSED_OBJECT_BEFORE_SCALARIZATION_VALUATION_FRONTIER_OPEN','input_frontier':'@number_object_readout_frontier','landscape_inputs':['@dl_number_object_readout','@it_number_object_readout_3'],'source_result':'Bandwidth Algebra explicitly separates A_B, A_B^R, and optional scalar valuation beta(A_B).','closed_results':['@theorem_object_before_scalarization','@valuation_readout_role','@valuation_classifier_role_separation','@numerical_codomain_circularity_defect'],'candidate':'@numerical_role_as_valuation_output','new_frontier':'@number_valuation_codomain_frontier','core_question':'What structure on an uninterpreted valuation-output domain V makes outputs numerical rather than merely qualitative?','guards':['NO_NUMBER_ONTOLOGY_UPSTREAM','NO_NUMERIC_CODOMAIN_CIRCULARITY','NO_VALUATION_EQUALS_NUMBER_BY_DEFAULT','PRESERVE_UPSTREAM_STRUCTURE']}
+dump(REPORT/'SELF_BUILD_PASS_008.json',report)
+(REPORT/'NUMBER_VALUATION_ROLE_PROBE.md').write_text('''# Number Valuation Role Probe — Self-Build Pass 008\n\nThe fresh Number Object/Readout Dependency Landscape exposed a native source-backed exemplar in Bandwidth Algebra:\n\n`A_B -> A_B^R -> beta(A_B)`\n\nwhere `A_B` is the formal Bandwidth Algebra, `A_B^R` is a Resolution readout, and `beta(A_B)` is an optional scalar/numerical summary. BA-D11 explicitly says the valuation is a candidate readout, not the definition of Bandwidth.\n\n## Closed result\nA formal mathematical object can be defined and manipulated before any scalar/numerical readout is introduced. Numerical/scalar description is therefore downstream in at least one native mathematical branch.\n\n## Foundational defect\nThe source valuation is typed into `R_nonnegative`; this already presupposes conventional numbers. It demonstrates numerical use but cannot answer Astraeus's foundational question.\n\n## Foundational lift\nReplace the predeclared codomain with an uninterpreted summary domain:\n\n`v : X -> V`\n\nand ask what structure on `V` licenses numerical rather than qualitative role.\n\n## New frontier\n`@number_valuation_codomain_frontier`.\n''',encoding='utf-8')
+note='''\n\n---\n\n## Self-Build Pass 008 — Number Valuation Role Probe\n\nThe Number Object/Readout Landscape recovered a native example in Bandwidth Algebra where a rich formal object exists before its optional scalar valuation. This closes an object-before-scalarization result without defining number.\n\nThe source scalar map `beta : BandwidthSubobjects -> R_nonnegative` is useful as a numerical-use exemplar but is foundationally circular for Astraeus's root question because its codomain is already numerical. The object-first abstraction is therefore `v:X->V` with `V` left uninterpreted.\n\n**New frontier:** `@number_valuation_codomain_frontier` — what internal structure on `V` makes its outputs numerical rather than merely qualitative?\n'''
+for p in [LIVE/'ASTRAEUS_API_LIVE_MODEL.md',ROOT/'canonical'/'VERA_RAINBOW_ROAD_LIVE_MODEL.md']:
+    with open(p,'a',encoding='utf-8') as f:f.write(note)
+with open(ROOT/'README.md','a',encoding='utf-8') as f:f.write('\n\n## Self-build pass 008 — valuation role probe\n\nThe notebook closed object-before-scalarization using native Bandwidth Algebra and advanced the root number question to `@number_valuation_codomain_frontier`. The conventional numeric codomain of BA-D11 is retained as downstream realization, not foundational definition.\n')
+# persist JSON
+for p,d in [(API/'OBJECT_REGISTRY.json',O),(API/'EDGE_REGISTRY.json',E),(API/'ALIAS_REGISTRY.json',A),(API/'THEOREM_REGISTRY.json',T),(API/'CLOSURE_CERTIFICATE_REGISTRY.json',C),(API/'FRONTIER_REGISTRY.json',F),(API/'DERIVATION_RULES.json',D),(API/'EQUATION_REGISTRY.json',EQ),(API/'CANDIDATE_REGISTRY.json',CR),(API/'LIVE_RUNTIME_STATE.json',RT),(API/'DOMAIN_REGISTRY.json',DOM),(LIB/'QMO_METADATA_LIBRARY.json',M),(API/'QMO_METADATA_REGISTRY.json',MR),(LIVE/'API_LIVE_MODEL.json',AL),(LIVE/'QMO_ADDRESS_INDEX.json',{'schema':'ASTRAEUS_QMO_ADDRESS_INDEX_V2','count':len(meta),'addresses':sorted(meta)})]: dump(p,d)
+# history
+for o in new_objects: appendj(LIVE/'QMO_METADATA_HISTORY.jsonl',{'event_type':'SELF_BUILD_PASS_008_REGISTER','qmo_address':o['handle'],'api_release':RELEASE,'live_model_revision':LIVE_REV,'status':o['status'],'pass':PASS})
+appendj(LIVE/'ROAD_HISTORY.jsonl',{'event_type':'SELF_BUILD_PASS_008_CLOSURE','api_release':RELEASE,'live_model_revision':LIVE_REV,'from_frontier':'@number_object_readout_frontier','to_frontier':'@number_valuation_codomain_frontier','theorem':'@theorem_object_before_scalarization','pass':PASS})
+# sqlite full sync preserving source/index support tables
+con=sqlite3.connect(DB);cur=con.cursor()
+for table in ['objects','aliases','edges','equations','theorems','frontier','qmo_metadata']:cur.execute(f'DELETE FROM {table}')
+for o in O['objects']:cur.execute('INSERT INTO objects VALUES(?,?,?,?,?,?,?,?)',(o['handle'],o['canonical_name'],o['type'],o['status'],o['branch'],o['definition'],json.dumps(o.get('provenance',[]),ensure_ascii=False),json.dumps(o.get('metadata',{}),ensure_ascii=False)))
+for a in A['aliases']:cur.execute('INSERT INTO aliases VALUES(?,?)',(a['alias'],a['handle']))
+for e in E['edges']:cur.execute('INSERT INTO edges VALUES(?,?,?,?,?,?,?,?,?)',(e['edge_id'],e['source'],e['relation'],e['target'],e['graph_family'],e['status'],e['confidence'],e['audit_status'],json.dumps(e.get('provenance',[]),ensure_ascii=False)))
+for q in EQ['equations']:cur.execute('INSERT INTO equations VALUES(?,?,?,?,?,?,?)',(q['equation_handle'],q.get('expression_text',q.get('expression','')),q.get('meaning',''),q['branch'],q['status'],json.dumps(q.get('provenance',[]),ensure_ascii=False),json.dumps(q,ensure_ascii=False)))
+for t in T['theorems']:cur.execute('INSERT INTO theorems VALUES(?,?,?,?,?,?,?,?)',(t['handle'],t['title'],t['status'],t['branch'],t['statement'],json.dumps(t.get('assumptions',[]),ensure_ascii=False),t.get('conclusion',''),json.dumps(t.get('provenance',[]),ensure_ascii=False)))
+for f in F['frontiers']:cur.execute('INSERT INTO frontier VALUES(?,?,?,?,?)',(f['handle'],f['status'],f['priority'],f['question'],json.dumps(f,ensure_ascii=False)))
+for h,r in meta.items():cur.execute('INSERT INTO qmo_metadata VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',(h,r['canonical_name'],r['type'],r['status'],r['branch'],r['meaning']['definition'],json.dumps(r['aliases'],ensure_ascii=False),json.dumps(r['relations'],ensure_ascii=False),json.dumps(r['closure'],ensure_ascii=False),json.dumps(r['provenance'],ensure_ascii=False),json.dumps(r['recovery'],ensure_ascii=False),json.dumps(r['revision'],ensure_ascii=False),json.dumps(r,ensure_ascii=False)))
+newhandles={o['handle'] for o in new_objects}|{'@eq_bandwidth_scalar_valuation','@eq_foundational_valuation_lift'}
+for h in newhandles:cur.execute('DELETE FROM search_fts WHERE handle=?',(h,))
+for o in new_objects:cur.execute('INSERT INTO search_fts(handle,text) VALUES(?,?)',(o['handle'],' '.join([o['handle'],o['canonical_name'],o['type'],o['definition'],o['status']])))
+for q in [x for x in EQ['equations'] if x['equation_handle'] in newhandles]:cur.execute('INSERT INTO search_fts(handle,text) VALUES(?,?)',(q['equation_handle'],q['equation_handle']+' '+q['kind']+' '+q['expression_text']+' '+q.get('meaning','')))
+con.commit();con.close()
+print(json.dumps({'pass':PASS,'api_release':RELEASE,'live_model_revision':LIVE_REV,'objects':len(O['objects']),'edges':len(E['edges']),'equations':len(EQ['equations']),'theorems':len(T['theorems']),'certificates':len(C['certificates']),'candidates':len(CR['candidates']),'frontier':F['current_handle'],'metadata_addresses':len(meta)},indent=2))

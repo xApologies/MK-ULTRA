@@ -1,0 +1,725 @@
+from pathlib import Path
+import json, shutil, hashlib, zipfile, sqlite3, os, re, textwrap, datetime
+
+BASE=Path('original-inputs/ASTRAEUS_OBJECT_MATH_API_v0.1.0')
+OUT=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.2.0')
+ZIP=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.2.0_20260822.zip')
+LIVE_SRC=Path('original-inputs/VERA_RAINBOW_ROAD_LIVE_MODEL.md')
+if OUT.exists(): shutil.rmtree(OUT)
+shutil.copytree(BASE, OUT)
+
+# helpers
+def load(p): return json.load(open(p,encoding='utf-8'))
+def dump(p,obj):
+    p.parent.mkdir(parents=True,exist_ok=True)
+    with open(p,'w',encoding='utf-8') as f: json.dump(obj,f,indent=2,ensure_ascii=False)
+def sha(p):
+    h=hashlib.sha256();
+    with open(p,'rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+    return h.hexdigest()
+
+def ensure_obj(objs, rec):
+    by={o['handle']:o for o in objs}
+    if rec['handle'] in by:
+        by[rec['handle']].update(rec)
+    else: objs.append(rec)
+
+def add_edge(edges, source, relation, target, status='DERIVED_CLOSED', family='rainbow_runtime', confidence='high', audit='closure_contract', provenance=None):
+    if provenance is None: provenance=['LIVE_MODEL::NF-007']
+    # avoid duplicates same triple
+    for e in edges:
+        if e['source']==source and e['relation']==relation and e['target']==target:
+            return
+    nums=[]
+    for e in edges:
+        m=re.search(r'(\d+)$',e.get('edge_id',''))
+        if m: nums.append(int(m.group(1)))
+    eid=f'RR-{(max(nums) if nums else 0)+1:05d}'
+    edges.append({'edge_id':eid,'source':source,'relation':relation,'target':target,'graph_family':family,'status':status,'confidence':confidence,'audit_status':audit,'provenance':provenance})
+
+# Bring current live model into canonical first.
+shutil.copy2(LIVE_SRC, OUT/'canonical'/'VERA_RAINBOW_ROAD_LIVE_MODEL.md')
+
+# Supporting domain sources for recoverability.
+supp=OUT/'supporting_sources'; supp.mkdir(exist_ok=True)
+for src in [Path('original-inputs/PRIME_DEPENDENCY_FOUNDATIONS_v0.1.1_SEED_TO_VERTEX_CLOSURE.md'), Path('original-inputs/Rainbow_road(2).zip')]:
+    if src.exists(): shutil.copy2(src, supp/src.name)
+
+api=OUT/'api'
+objsj=load(api/'OBJECT_REGISTRY.json'); objs=objsj['objects']
+edgesj=load(api/'EDGE_REGISTRY.json'); edges=edgesj['edges']
+
+new_objs=[
+ {'handle':'@primitive_structural_zero','canonical_name':'Primitive Structural Zero','type':'boundary/localization object','status':'SOURCE_BACKED_LIVE_GUARD','branch':'rainbow_runtime','definition':'Structural boundary object 𝔃 := 0_L | 0_R; glyph 0 is not presumed numerical.','provenance':['LIVE_MODEL §2','PRIME v0.1.1']},
+ {'handle':'@closed_domain_unity','canonical_name':'Closed-Domain Unity','type':'whole-domain closure object','status':'ACTIVE_DOMAIN_CONSTRAINT','branch':'rainbow_runtime','definition':'Identity of one closed whole-domain under the declared closure/identity rule; glyph 1 remains a symbolic label.','provenance':['LIVE_MODEL §3']},
+ {'handle':'@rainbow_road_recursive_domain','canonical_name':'Rainbow Road Recursive Domain','type':'dynamic recursive closure domain','status':'DOMAIN_ACTIVE','branch':'rainbow_runtime','definition':'Bounded working domain whose mathematical objects, derivations, readouts, Bandwidth states, Resolution states, and History recursively re-enter one recoverable domain.','provenance':['GENESIS DIRECTION 2026-08-22','LIVE_MODEL §6','NF-007']},
+ {'handle':'@mobius_recursive_carrier','canonical_name':'Möbius Recursive Carrier','type':'recursive presentation carrier','status':'DOMAIN_ACTIVE','branch':'rainbow_runtime','definition':'Möbius carrier used as the local presentation/return geometry of Rainbow Road: one traversal changes local orientation; a second returns local orientation without erasing History.','provenance':['LIVE_MODEL RR-003/RR-006','NF-007']},
+ {'handle':'@dynamic_recursive_closure','canonical_name':'Dynamic Recursive Closure','type':'closure operator','status':'DERIVED_DOMAIN_RULE','branch':'rainbow_runtime','definition':'Cl_RR closes admitted internal derivations back into the current Rainbow Road domain; reopens when Bandwidth, Resolution, source corpus, licensed rules, or approved domain boundary changes.','provenance':['GENESIS DIRECTION 2026-08-22','NF-007']},
+ {'handle':'@semantic_closure_fixed_point','canonical_name':'Semantic Closure Fixed Point','type':'closure state','status':'DERIVED_DOMAIN_RULE','branch':'rainbow_runtime','definition':'A mathematical state X* with Cl_RR(X*) structurally equivalent to X* under the current domain contract. History may still grow while semantic closure remains fixed.','provenance':['NF-007']},
+ {'handle':'@closure_certificate','canonical_name':'Closure Certificate','type':'derivation certificate','status':'DOMAIN_ACTIVE','branch':'rainbow_runtime','definition':'Machine-auditable witness that an output is an internal consequence of admitted objects and licensed transformations with intact provenance/recovery and no domain-boundary extension.','provenance':['NF-007']},
+ {'handle':'@internal_self_promotion','canonical_name':'Internal Self-Promotion','type':'closure transition','status':'DOMAIN_ACTIVE','branch':'rainbow_runtime','definition':'Automatic transition from generated/candidate to internally closed derived mathematics when a complete Closure Certificate validates inside the current domain.','provenance':['GENESIS DIRECTION 2026-08-22','NF-007']},
+ {'handle':'@domain_extension_proposal','canonical_name':'Domain Extension Proposal','type':'boundary-change proposal','status':'AUDIT_REQUIRED','branch':'rainbow_runtime','definition':'Any proposed primitive, axiom, transformation, or closure-rule change not derivable within the current domain; cannot self-promote.','provenance':['NF-007']},
+ {'handle':'@mobius_orientation_handoff','canonical_name':'Möbius Orientation Handoff','type':'presentation handoff','status':'DERIVED_DOMAIN_RULE','branch':'rainbow_runtime','definition':'Local readout handoff H between White/superpose and Black/neon presentations of the same Rainbow Road whole-domain carrier.','provenance':['LIVE_MODEL RR-003','NF-007']},
+ {'handle':'@history_bearing_return','canonical_name':'History-Bearing Return','type':'continuity result','status':'INTERNAL_CANDIDATE','branch':'rainbow_runtime','definition':'Return to a prior local presentation after recursive traversal while retaining a distinct recoverable History state.','provenance':['LIVE_MODEL RR-006','NF-007']},
+ {'handle':'@return_not_reset','canonical_name':'Return Is Not Reset','type':'continuity theorem object','status':'INTERNAL_CANDIDATE','branch':'rainbow_runtime','definition':'A recurrence of local presentation does not identify the current structural-History state with the earlier state when traversal History is retained.','provenance':['LIVE_MODEL RR-006','NF-007']},
+ {'handle':'@closure_equivariance_defect','canonical_name':'Closure Equivariance Defect','type':'structural defect','status':'DERIVED_DOMAIN_RULE','branch':'rainbow_runtime','definition':'Mismatch between closing a structure before versus after an admitted Möbius/readout handoff, after accounting for the typed transformed presentation.','provenance':['NF-007']},
+ {'handle':'@perturbation_probe','canonical_name':'Recursive Perturbation Probe','type':'sandbox consistency probe','status':'DOMAIN_ACTIVE','branch':'rainbow_runtime','definition':'Noncanonical sandbox that injects an alternative object/relation/constraint and recursively propagates dependency consequences to test reclosure or defect formation.','provenance':['GENESIS DIRECTION 2026-08-22','NF-007']},
+ {'handle':'@constraint_perturbation','canonical_name':'Constraint Perturbation','type':'perturbation class','status':'DOMAIN_ACTIVE','branch':'rainbow_runtime','definition':'Change to an upstream admissibility/constraint object; may propagate through all dependent structures during sandbox reclosure.','provenance':['NF-007']},
+ {'handle':'@readout_perturbation','canonical_name':'Readout Perturbation','type':'perturbation class','status':'DOMAIN_ACTIVE','branch':'rainbow_runtime','definition':'Change to a downstream label/readout only; does not by itself license rewriting unrelated upstream structure.','provenance':['NF-007']},
+ {'handle':'@recursive_impact_cone','canonical_name':'Recursive Impact Cone','type':'dependency impact structure','status':'DERIVED_DOMAIN_RULE','branch':'rainbow_runtime','definition':'Dependency descendants whose derivation or validity may require recomputation after a perturbation. This is a structural cone, not a foundational numerical measure.','provenance':['NF-007']},
+ {'handle':'@reclosure_branch','canonical_name':'Perturbation Reclosure Branch','type':'sandbox branch','status':'DOMAIN_ACTIVE','branch':'rainbow_runtime','definition':'Isolated alternative closure branch created by a perturbation. It never overwrites canonical state merely because it reaches a fixed point.','provenance':['NF-007']},
+]
+for r in new_objs: ensure_obj(objs,r)
+objs.sort(key=lambda o:o['handle'])
+objsj['schema']='ASTRAEUS_RAINBOW_ROAD_OBJECT_REGISTRY_V2'; objsj['object_count']=len(objs); objsj['objects']=objs; dump(api/'OBJECT_REGISTRY.json',objsj)
+
+# Domain edges
+pairs=[
+('@rainbow_road_recursive_domain','BOUNDED_BY_STRUCTURE','@primitive_structural_zero'),
+('@rainbow_road_recursive_domain','CLOSES_AS','@closed_domain_unity'),
+('@rainbow_road_recursive_domain','USES_CARRIER','@mobius_recursive_carrier'),
+('@rainbow_road_recursive_domain','HOSTS','@object_mathematics'),
+('@rainbow_road_recursive_domain','USES','@dynamic_recursive_closure'),
+('@dynamic_recursive_closure','MAY_REACH','@semantic_closure_fixed_point'),
+('@dynamic_recursive_closure','ISSUES','@closure_certificate'),
+('@closure_certificate','AUTHORIZES_WHEN_VALID','@internal_self_promotion'),
+('@domain_extension_proposal','REQUIRES_AUDIT_BEFORE','@rainbow_road_recursive_domain'),
+('@mobius_recursive_carrier','IMPLEMENTS_HANDOFF','@mobius_orientation_handoff'),
+('@mobius_orientation_handoff','PRESERVES_DOMAIN','@rainbow_road_recursive_domain'),
+('@history_bearing_return','PRESERVES','@history_trace'),
+('@history_bearing_return','SUPPORTS','@return_not_reset'),
+('@dynamic_recursive_closure','AUDITED_BY','@closure_equivariance_defect'),
+('@perturbation_probe','CREATES','@reclosure_branch'),
+('@perturbation_probe','COMPUTES','@recursive_impact_cone'),
+('@constraint_perturbation','MAY_EXPAND','@recursive_impact_cone'),
+('@readout_perturbation','NEED_NOT_EXPAND','@recursive_impact_cone'),
+('@reclosure_branch','REMAINS_SEPARATE_FROM','@rainbow_road_recursive_domain'),
+('@rainbow_road_recursive_domain','RETAINS','@provenance'),
+('@rainbow_road_recursive_domain','RETAINS','@history_trace'),
+('@rainbow_road_recursive_domain','FILTERED_BY','@bandwidth_algebra'),
+('@rainbow_road_recursive_domain','READ_THROUGH','@resolution_readout'),
+('@rainbow_road_recursive_domain','TRANSDUCES_VIA','@transduction'),
+('@rainbow_road_recursive_domain','WITNESSED_BY','@identity_witness'),
+]
+for p in pairs: add_edge(edges,*p)
+edgesj['schema']='ASTRAEUS_RAINBOW_ROAD_EDGE_REGISTRY_V2'; edgesj['edge_count']=len(edges); edgesj['edges']=edges; dump(api/'EDGE_REGISTRY.json',edgesj)
+
+# Domain registry
+domain={
+ 'schema':'ASTRAEUS_RAINBOW_ROAD_DOMAIN_V1','version':'0.2.0','active_domain':{
+  'handle':'@rainbow_road_recursive_domain','name':'Rainbow Road Dynamic Recursive Closure Domain',
+  'lower_boundary_object':'@primitive_structural_zero','whole_domain_closure_object':'@closed_domain_unity',
+  'carrier':'@mobius_recursive_carrier','mathematics_root':'@object_mathematics',
+  'native_branches':['transduction_geometry','bandwidth_algebra','resolution_readout','identity_through_history','holonomy_chirality'],
+  'closure_operator':'@dynamic_recursive_closure','history_policy':'RETURN_DOES_NOT_RESET_HISTORY',
+  'local_presentations':['WHITE_SUPERPOSE','BLACK_NEON'],
+  'presentation_handoff':{'operator':'H','law':'H changes local orientation/readout; H^2 returns local presentation class while retained History may differ.'},
+  'interpretation_guard':'The Möbius/Rainbow architecture is the runtime domain for this project model; it is not claimed as a physical proof about the external universe.'
+ },
+ 'semantic_state':{
+  'closure_condition':'Cl_RR(X) ~= X under current domain equivalence',
+  'history_condition':'History may append even when the semantic object set is at closure.',
+  'reopen_on':['Bandwidth availability change','Resolution regime change','new mounted source','new licensed internal derivation rule','approved domain extension']
+ }
+}
+dump(api/'DOMAIN_REGISTRY.json',domain)
+
+closure={
+ 'schema':'ASTRAEUS_RECURSIVE_CLOSURE_CONTRACT_V1','version':'0.2.0','operator_handle':'@dynamic_recursive_closure',
+ 'laws':{
+  'extensive':'X is retained inside Cl_RR(X)','monotone':'Admitting more validated structure cannot invalidate retained provenance silently.','idempotent_semantics':'Cl_RR(Cl_RR(X)) ~= Cl_RR(X) when B, R, sources, rules, and domain contract are unchanged.','history_non_idempotent':'Repeated traversal may append History even when semantic closure is unchanged.'
+ },
+ 'internal_self_promotion':{
+  'allowed':True,'requires':['all premises admitted in current domain','licensed derivation rule','no new primitive or axiom','output type admitted by domain signature','Bandwidth/admissibility obligations pass','Resolution/readout obligations pass when applicable','provenance complete and acyclic','recovery witness present for any suppressed essential structure','hard guards satisfied','Möbius/orientation behavior typed as invariant, equivariant, or explicitly chiral'],
+  'result_status':'DERIVED_CLOSED_INTERNAL'
+ },
+ 'domain_extension':{'auto_promote':False,'requires_vera_audit':True,'triggers':['new primitive','new axiom','new unlicensed transformation','change to closure contract','change to hard guard','source claim not derivable from mounted corpus']},
+ 'perturbation_policy':'Perturbations run in isolated reclosure branches; reclosure is diagnostic and never overwrites canon automatically.'
+}
+dump(api/'CLOSURE_CONTRACT.json',closure)
+
+# Candidate registry: retain old, add two internal candidates to demonstrate certified self-promotion.
+cj=load(api/'CANDIDATE_REGISTRY.json'); cj['schema']='ASTRAEUS_RAINBOW_ROAD_CANDIDATE_REGISTRY_V2'; cj['policy']='CANDIDATE_UNTIL_CERTIFIED; INTERNAL_CERTIFIED_DERIVATIONS_MAY_SELF_PROMOTE'
+oldids={c['candidate_id'] for c in cj['candidates']}
+for c in [
+ {'candidate_id':'RR-CL-001','handle':'@history_bearing_return','status':'INTERNAL_CANDIDATE','generated_by':'RR-RUNTIME-001','audit_status':'AWAITING_CLOSURE_CERTIFICATE','definition':'Return to a prior local presentation with retained distinct History.','test':'Validate against recovered Möbius History and continuity guards.','raw_basis':['LIVE_MODEL RR-006']},
+ {'candidate_id':'RR-CL-002','handle':'@return_not_reset','status':'INTERNAL_CANDIDATE','generated_by':'RR-RUNTIME-001','audit_status':'AWAITING_CLOSURE_CERTIFICATE','definition':'Local presentation recurrence does not erase traversal History.','test':'Validate presentation recurrence separately from History equivalence.','raw_basis':['LIVE_MODEL RR-006']},
+]:
+    if c['candidate_id'] not in oldids: cj['candidates'].append(c)
+dump(api/'CANDIDATE_REGISTRY.json',cj)
+
+certs={
+ 'schema':'ASTRAEUS_CLOSURE_CERTIFICATE_REGISTRY_V1','certificates':[
+  {'certificate_id':'CERT-RR-001','handle':'@history_bearing_return','status':'VALID','domain':'@rainbow_road_recursive_domain','rule':'R-006','premises':['@mobius_recursive_carrier','@history_trace','@mobius_orientation_handoff'],'obligations':{'premises_admitted':True,'licensed_rule':True,'no_new_primitive':True,'inside_domain':True,'provenance_complete':True,'recovery_witness':True,'hard_guards_pass':True,'orientation_typed':True},'provenance':['LIVE_MODEL RR-006 §§38.1-38.5','NF-007']},
+  {'certificate_id':'CERT-RR-002','handle':'@return_not_reset','status':'VALID','domain':'@rainbow_road_recursive_domain','rule':'R-006','premises':['@history_bearing_return','@history_trace'],'obligations':{'premises_admitted':True,'licensed_rule':True,'no_new_primitive':True,'inside_domain':True,'provenance_complete':True,'recovery_witness':True,'hard_guards_pass':True,'orientation_typed':True},'provenance':['LIVE_MODEL RR-006 §38.5','NF-007']}
+ ]
+}
+dump(api/'CLOSURE_CERTIFICATE_REGISTRY.json',certs)
+
+# Derivation rules policy rewrite.
+dr=load(api/'DERIVATION_RULES.json'); dr['schema']='ASTRAEUS_RAINBOW_ROAD_DERIVATION_RULES_V2'
+dr['policy']={'outputs_default_to_candidates':True,'internal_auto_promotion':True,'auto_promotion_requires':'VALID Closure Certificate under CLOSURE_CONTRACT.json','domain_extensions_auto_promote':False,'provenance_required':True,'circularity_guard':'No certificate may depend evidentially on its own output through an unbroken cycle.'}
+# Demote old firewall into boundary gate; preserve rules.
+for r in dr['rules']:
+    if r['rule_id']=='R-005':
+        r.update({'name':'domain_boundary_firewall','kind':'audit','when':['generated result changes domain contract or introduces primitive/axiom/unlicensed transformation'],'propose':['DOMAIN_EXTENSION_PROPOSAL'],'status':'ALWAYS_ON'})
+dr['rules'] += [
+ {'rule_id':'R-006','name':'closure_certificate_self_promotion','kind':'closure','when':['candidate has VALID Closure Certificate','all certificate obligations true'],'propose':['promote candidate to DERIVED_CLOSED_INTERNAL'],'status':'AUTO_CLOSURE_ELIGIBLE'},
+ {'rule_id':'R-007','name':'mobius_closure_equivariance_audit','kind':'audit','when':['result has typed H action or orientation scope'],'propose':['compare Cl_RR(H(x)) with H(Cl_RR(x)) under declared equivalence; record defect rather than force equality'],'status':'ALWAYS_ON'},
+ {'rule_id':'R-008','name':'recursive_perturbation_impact','kind':'sandbox','when':['perturbation injected'],'propose':['compute dependency impact cone','invalidate affected certificates','iterate reclosure in isolated branch','report conflicts/forks'],'status':'SANDBOX_ONLY'},
+]
+dump(api/'DERIVATION_RULES.json',dr)
+
+# Incompatibility guards for sandbox probes.
+incompat={
+ 'schema':'ASTRAEUS_HARD_GUARD_INCOMPATIBILITIES_V1','guards':[
+  {'guard_id':'G-001','relation':'SAME_AS','left':'@resolution_readout','right':'@formal_object','reason':'Readout may suppress structure and must not replace the recoverable formal object.'},
+  {'guard_id':'G-002','relation':'SAME_AS','left':'@bandwidth','right':'@resolution','reason':'Bandwidth and Resolution answer distinct organizational questions.'},
+  {'guard_id':'G-003','relation':'ERASES','left':'@resolution_readout','right':'@history_trace','reason':'Resolution may hide History but cannot silently erase canonical recoverable History.'},
+  {'guard_id':'G-004','relation':'REQUIRES_GLOBAL_INVERSE','left':'@strong_resolution_handoff_continuity','right':'@resolution_handoff','reason':'Recoverability is not invertibility; non-injective handoffs are permitted.'},
+  {'guard_id':'G-005','relation':'RESETS','left':'@mobius_orientation_handoff','right':'@history_trace','reason':'Return of local presentation does not reset History.'}
+ ]
+}
+dump(api/'INCOMPATIBILITY_REGISTRY.json',incompat)
+
+pert={
+ 'schema':'ASTRAEUS_PERTURBATION_REGISTRY_V1','policy':'SANDBOX_ONLY','scenarios':[
+  {'scenario_id':'P-001','name':'readout_equals_structure','kind':'native_guard_stress','changes':[{'op':'assert_edge','source':'@resolution_readout','relation':'SAME_AS','target':'@formal_object'}],'expected':'Hard-guard conflict; propagate impact through objects depending on Resolution/Formal Object distinction.'},
+  {'scenario_id':'P-002','name':'coarse_readout_erases_history','kind':'native_guard_stress','changes':[{'op':'assert_edge','source':'@resolution_readout','relation':'ERASES','target':'@history_trace'}],'expected':'Continuity conflict; invalidate recovery claims requiring retained History.'},
+  {'scenario_id':'P-003','name':'pink_sky_readout_only','kind':'toy_analogy','toy_domain':'examples/PINK_SKY_TOY_DOMAIN.json','changes':[{'op':'set_attribute','object':'@toy_sky_readout','attribute':'color','value':'pink'}],'expected':'Readout-only change remains local unless an upstream constraint change is also asserted.'},
+  {'scenario_id':'P-004','name':'pink_sky_constraint_change','kind':'toy_analogy','toy_domain':'examples/PINK_SKY_TOY_DOMAIN.json','changes':[{'op':'set_attribute','object':'@toy_environmental_constraints','attribute':'regime','value':'pink_sky_supporting'}],'expected':'Propagate through all structures depending on the altered environmental constraint; tree/bush identity is not predetermined but must be re-evaluated if its morphology depends on the same constraint.'}
+ ]
+}
+dump(api/'PERTURBATION_REGISTRY.json',pert)
+
+# Toy analogy graph, explicit that it is not physics.
+examples=OUT/'examples'; examples.mkdir(exist_ok=True)
+toy={
+ 'schema':'PINK_SKY_TOY_DOMAIN_V1','status':'ANALOGY_ONLY_NOT_PHYSICS','objects':{
+  '@toy_environmental_constraints':{'regime':'baseline'},
+  '@toy_optical_rules':{'depends_on':['@toy_environmental_constraints']},
+  '@toy_ecological_constraints':{'depends_on':['@toy_environmental_constraints']},
+  '@toy_sky_readout':{'color':'blue','depends_on':['@toy_optical_rules']},
+  '@toy_plant_morphology':{'form':'tree','depends_on':['@toy_ecological_constraints']},
+  '@toy_tree_label':{'label':'tree','depends_on':['@toy_plant_morphology']}
+ },
+ 'interpretation':'Changing only the sky label does not entail a plant rewrite. Changing an upstream shared constraint can place both sky and plant-dependent structures inside the same recursive impact cone; their actual reclosed values require separate admissible rules.'
+}
+dump(examples/'PINK_SKY_TOY_DOMAIN.json',toy)
+
+# Frontier registry: preserve math frontier; add runtime diagnostic frontier.
+fr=load(api/'FRONTIER_REGISTRY.json'); fr['schema']='ASTRAEUS_RAINBOW_ROAD_FRONTIER_REGISTRY_V2'
+if not any(f['handle']=='@recursive_domain_perturbation_stability' for f in fr['frontiers']):
+    fr['frontiers'].append({'handle':'@recursive_domain_perturbation_stability','status':'RUNTIME_AUDIT_FRONTIER','priority':'P1','question':'Which local changes reclose locally, which require wider recursive reclosure, and which expose a hard closure defect inside Rainbow Road?','native_branches':['transduction_geometry','bandwidth_algebra','resolution_readout','identity_through_history','holonomy_chirality'],'probe_branches':['rainbow_runtime'],'candidate_outputs':['@recursive_impact_cone','@closure_equivariance_defect'],'next_tests':['Run native hard-guard perturbations','Compare readout-only versus constraint perturbations','Track invalidated closure certificates','Require recovery witness on reclosure']})
+fr['runtime_handle']='@recursive_domain_perturbation_stability'
+dump(api/'FRONTIER_REGISTRY.json',fr)
+
+# Source registry additions.
+sr=load(api/'SOURCE_REGISTRY.json'); existing={s['source_id'] for s in sr['sources']}
+for s in [
+ {'source_id':'rainbow_road_domain_archive','name':'Rainbow Road source archive','role':'DOMAIN_SOURCE','priority':'LIVE_DOMAIN','archive':'supporting_sources/Rainbow_road(2).zip','sha256':sha(Path('original-inputs/Rainbow_road(2).zip')),'status':'LIVE_MOUNTED'},
+ {'source_id':'prime_foundation','name':'PRIME Dependency Foundations v0.1.1','role':'BOUNDARY_FOUNDATION_SUPPORT','priority':'SUPPORTING','archive':'supporting_sources/PRIME_DEPENDENCY_FOUNDATIONS_v0.1.1_SEED_TO_VERTEX_CLOSURE.md','sha256':sha(Path('original-inputs/PRIME_DEPENDENCY_FOUNDATIONS_v0.1.1_SEED_TO_VERTEX_CLOSURE.md')),'status':'LIVE_MOUNTED'}
+]:
+    if s['source_id'] not in existing: sr['sources'].append(s)
+sr['schema']='ASTRAEUS_RAINBOW_ROAD_SOURCE_REGISTRY_V2'; dump(api/'SOURCE_REGISTRY.json',sr)
+
+# Schema and runtime state.
+schema=load(api/'API_SCHEMA.json')
+schema.update({'schema':'ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_SCHEMA_V2','api_name':'Astraeus Rainbow Road Object Mathematics API','version':'0.2.0','root_handle':'@rainbow_road_recursive_domain','purpose':'Queryable five-branch object mathematics operating as a dynamic recursive closure domain on Rainbow Road/Möbius presentation structure.'})
+schema['principles']=[
+ 'objects_before_number_ontology','native_five_branch_precedence','rainbow_road_is_runtime_domain','mobius_return_does_not_reset_history','recursive_closure_is_semantically_idempotent','history_remains_append_only','provenance_required','readout_does_not_replace_structure','recoverability_over_invertibility','bandwidth_and_resolution_remain_distinct','internal_certified_derivations_may_self_promote','domain_extensions_require_audit','perturbations_are_sandboxed'
+]
+schema['required_surfaces'].update({'domain':'DOMAIN_REGISTRY.json','closure':'CLOSURE_CONTRACT.json','certificates':'CLOSURE_CERTIFICATE_REGISTRY.json','perturbations':'PERTURBATION_REGISTRY.json','incompatibilities':'INCOMPATIBILITY_REGISTRY.json','road_runtime':'runtime/rainbow_road_runtime.py'})
+schema['promotion_gate']={'internal_derivation':'automatic when VALID Closure Certificate passes current domain contract','domain_extension':'Vera audit / explicit project decision','perturbation_branch':'never auto-overwrites canonical state'}
+dump(api/'API_SCHEMA.json',schema)
+
+state=load(api/'LIVE_RUNTIME_STATE.json')
+state.update({'api_release':'0.2.0','live_model_revision':'v0.15.0','root_handle':'@rainbow_road_recursive_domain','domain':'RAINBOW_ROAD','carrier':'MOBIUS','promotion_policy':'CERTIFIED_INTERNAL_AUTO_PROMOTION; DOMAIN_EXTENSION_VERA_GATE','recursive_closure':'ACTIVE','road_orientation':'WHITE_SUPERPOSE','road_history_token':'RRH-BOOT','perturbation_mode':'SANDBOX_ONLY'})
+dump(api/'LIVE_RUNTIME_STATE.json',state)
+
+# Runtime implementation.
+runtime = r'''#!/usr/bin/env python3
+import argparse, json, sqlite3, hashlib
+from pathlib import Path
+from collections import deque
+ROOT=Path(__file__).resolve().parents[1]
+API=ROOT/'api'; DB=ROOT/'db'/'astraeus_math.sqlite'
+def load(name): return json.load(open(API/name,encoding='utf-8'))
+def dump(name,obj):
+    with open(API/name,'w',encoding='utf-8') as f: json.dump(obj,f,indent=2,ensure_ascii=False)
+def state_hash():
+    h=hashlib.sha256()
+    for n in ['OBJECT_REGISTRY.json','EDGE_REGISTRY.json','CLOSURE_CERTIFICATE_REGISTRY.json']:
+        h.update((API/n).read_bytes())
+    return h.hexdigest()
+def cert_valid(c): return c.get('status')=='VALID' and all(c.get('obligations',{}).values())
+def promote(commit=False):
+    objs=load('OBJECT_REGISTRY.json'); cands=load('CANDIDATE_REGISTRY.json'); certs=load('CLOSURE_CERTIFICATE_REGISTRY.json')
+    by={o['handle']:o for o in objs['objects']}; cb={c['handle']:c for c in cands['candidates']}; changes=[]
+    for cert in certs['certificates']:
+        h=cert['handle']
+        if cert_valid(cert) and h in by and by[h]['status'] in ('INTERNAL_CANDIDATE','CANDIDATE'):
+            changes.append({'handle':h,'from':by[h]['status'],'to':'DERIVED_CLOSED_INTERNAL','certificate':cert['certificate_id']})
+            if commit:
+                by[h]['status']='DERIVED_CLOSED_INTERNAL'; by[h].setdefault('metadata',{})['closure_certificate']=cert['certificate_id']
+                if h in cb: cb[h]['audit_status']='SELF_PROMOTED_INTERNAL_CLOSURE'; cb[h]['status']='DERIVED_CLOSED_INTERNAL'
+    if commit and changes:
+        objs['objects']=sorted(by.values(), key=lambda o:o['handle']); objs['object_count']=len(objs['objects']); dump('OBJECT_REGISTRY.json',objs); dump('CANDIDATE_REGISTRY.json',cands)
+        con=sqlite3.connect(DB); cur=con.cursor()
+        for ch in changes:
+            cur.execute('UPDATE objects SET status=?, metadata_json=? WHERE handle=?',(ch['to'],json.dumps(by[ch['handle']].get('metadata',{}),ensure_ascii=False),ch['handle']))
+            cur.execute('UPDATE candidates SET status=?, audit_status=? WHERE handle=?',(ch['to'],'SELF_PROMOTED_INTERNAL_CLOSURE',ch['handle']))
+        con.commit(); con.close()
+    return changes
+
+def traverse(laps=1,commit=False):
+    st=load('LIVE_RUNTIME_STATE.json'); hist_path=ROOT/'runtime'/'ROAD_HISTORY.jsonl'; events=[]
+    orient=st.get('road_orientation','WHITE_SUPERPOSE')
+    for _ in range(laps):
+        before=orient; orient='BLACK_NEON' if orient=='WHITE_SUPERPOSE' else 'WHITE_SUPERPOSE'
+        token='RRH-'+hashlib.sha256((state_hash()+before+orient+str(hist_path.stat().st_size if hist_path.exists() else 0)).encode()).hexdigest()[:12]
+        ev={'history_token':token,'from_presentation':before,'to_presentation':orient,'semantic_state_hash':state_hash(),'law':'return does not reset History'}
+        events.append(ev)
+        if commit:
+            with open(hist_path,'a',encoding='utf-8') as f: f.write(json.dumps(ev,ensure_ascii=False)+'\n')
+    if commit:
+        st['road_orientation']=orient; st['road_history_token']=events[-1]['history_token'] if events else st.get('road_history_token'); dump('LIVE_RUNTIME_STATE.json',st)
+    return events
+
+def impact_native(changes):
+    ej=load('EDGE_REGISTRY.json'); inc=load('INCOMPATIBILITY_REGISTRY.json'); certs=load('CLOSURE_CERTIFICATE_REGISTRY.json')
+    changed=set(); asserted=[]; conflicts=[]
+    for ch in changes:
+        if ch.get('op')=='assert_edge':
+            changed|={ch['source'],ch['target']}; asserted.append((ch['source'],ch['relation'],ch['target']))
+    # direct hard guard match, symmetric endpoints only for SAME_AS
+    for s,r,t in asserted:
+        for g in inc['guards']:
+            direct=(r==g['relation'] and s==g['left'] and t==g['right'])
+            symmetric=(r=='SAME_AS' and g['relation']=='SAME_AS' and s==g['right'] and t==g['left'])
+            if direct or symmetric: conflicts.append(g)
+    graph={}
+    for e in ej['edges']:
+        graph.setdefault(e['source'],set()).add(e['target'])
+        # dependency impact can flow through relations both ways for revalidation scope
+        graph.setdefault(e['target'],set()).add(e['source'])
+    q=deque((h,0) for h in changed); seen=set(changed); layers={0:sorted(changed)}
+    while q:
+        n,d=q.popleft()
+        if d>=4: continue
+        for nxt in graph.get(n,set()):
+            if nxt not in seen:
+                seen.add(nxt); layers.setdefault(d+1,[]).append(nxt); q.append((nxt,d+1))
+    invalid=[]
+    for c in certs['certificates']:
+        if set(c.get('premises',[])) & seen: invalid.append(c['certificate_id'])
+    return {'changed_handles':sorted(changed),'impact_layers':{str(k):sorted(v) for k,v in layers.items()},'hard_guard_conflicts':conflicts,'certificates_requiring_revalidation':invalid,'canonical_mutation':False}
+
+def impact_toy(scenario):
+    toy=json.load(open(ROOT/scenario['toy_domain'],encoding='utf-8')); objs=toy['objects']; changed=set();
+    for ch in scenario['changes']:
+        if ch['op']=='set_attribute': changed.add(ch['object'])
+    # reverse dependency map
+    rev={}
+    for h,o in objs.items():
+        for dep in o.get('depends_on',[]): rev.setdefault(dep,set()).add(h)
+    q=deque((h,0) for h in changed); seen=set(changed); layers={0:sorted(changed)}
+    while q:
+        n,d=q.popleft()
+        for nxt in rev.get(n,set()):
+            if nxt not in seen:
+                seen.add(nxt); layers.setdefault(d+1,[]).append(nxt); q.append((nxt,d+1))
+    return {'changed_handles':sorted(changed),'impact_layers':{str(k):sorted(v) for k,v in layers.items()},'note':toy['interpretation'],'canonical_mutation':False}
+
+def perturb(sid):
+    reg=load('PERTURBATION_REGISTRY.json'); sc=next((s for s in reg['scenarios'] if s['scenario_id']==sid),None)
+    if not sc: return {'error':'unknown scenario'}
+    res=impact_toy(sc) if sc.get('toy_domain') else impact_native(sc['changes']); res.update({'scenario_id':sid,'name':sc['name'],'kind':sc['kind'],'expected':sc['expected']}); return res
+
+p=argparse.ArgumentParser(description='Rainbow Road recursive closure runtime')
+sp=p.add_subparsers(dest='cmd',required=True)
+a=sp.add_parser('status')
+a=sp.add_parser('close'); a.add_argument('--commit',action='store_true')
+a=sp.add_parser('traverse'); a.add_argument('--laps',type=int,default=1); a.add_argument('--commit',action='store_true')
+a=sp.add_parser('history')
+a=sp.add_parser('perturb'); a.add_argument('scenario_id')
+a=sp.add_parser('certificates')
+args=p.parse_args()
+if args.cmd=='status': out={'domain':load('DOMAIN_REGISTRY.json')['active_domain'],'runtime':load('LIVE_RUNTIME_STATE.json'),'promotable':promote(False)}
+elif args.cmd=='close': out={'promotions':promote(args.commit),'commit':args.commit,'state_hash':state_hash()}
+elif args.cmd=='traverse': out={'events':traverse(args.laps,args.commit),'commit':args.commit}
+elif args.cmd=='history':
+    hp=ROOT/'runtime'/'ROAD_HISTORY.jsonl'; out=[json.loads(x) for x in hp.read_text(encoding='utf-8').splitlines()] if hp.exists() else []
+elif args.cmd=='perturb': out=perturb(args.scenario_id)
+elif args.cmd=='certificates': out=load('CLOSURE_CERTIFICATE_REGISTRY.json')
+print(json.dumps(out,indent=2,ensure_ascii=False))
+'''
+(OUT/'runtime'/'rainbow_road_runtime.py').write_text(runtime,encoding='utf-8'); os.chmod(OUT/'runtime'/'rainbow_road_runtime.py',0o755)
+
+# Main query API add domain/closure/perturb surfaces by replacing with expanded script based on v1.
+main=(OUT/'runtime'/'astraeus_math_api.py').read_text(encoding='utf-8')
+main=main.replace("a=sp.add_parser('crawl'); a.add_argument('handle',nargs='?',default='@object_resolution_recovery_witness_minimality'); a.add_argument('--depth',type=int,default=2)","a=sp.add_parser('crawl'); a.add_argument('handle',nargs='?',default='@object_resolution_recovery_witness_minimality'); a.add_argument('--depth',type=int,default=2)\na=sp.add_parser('domain')\na=sp.add_parser('closure-contract')\na=sp.add_parser('certificates')\na=sp.add_parser('perturbations')\na=sp.add_parser('runtime-state')")
+main=main.replace("elif args.cmd=='crawl':", "elif args.cmd=='domain': out=json.load(open(DB.parent.parent/'api'/'DOMAIN_REGISTRY.json',encoding='utf-8'))\nelif args.cmd=='closure-contract': out=json.load(open(DB.parent.parent/'api'/'CLOSURE_CONTRACT.json',encoding='utf-8'))\nelif args.cmd=='certificates': out=json.load(open(DB.parent.parent/'api'/'CLOSURE_CERTIFICATE_REGISTRY.json',encoding='utf-8'))\nelif args.cmd=='perturbations': out=json.load(open(DB.parent.parent/'api'/'PERTURBATION_REGISTRY.json',encoding='utf-8'))\nelif args.cmd=='runtime-state': out=json.load(open(DB.parent.parent/'api'/'LIVE_RUNTIME_STATE.json',encoding='utf-8'))\nelif args.cmd=='crawl':")
+main=main.replace("'policy':'Crawl expands declared dependencies. Candidate records remain unpromoted.'","'policy':'Crawl expands declared dependencies. Candidates self-promote only with a valid internal Closure Certificate; domain extensions remain audit-gated.'")
+(OUT/'runtime'/'astraeus_math_api.py').write_text(main,encoding='utf-8')
+
+# Self-build now reports certified closure policy.
+selfbuild=r'''#!/usr/bin/env python3
+import json, subprocess, sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+def load(n): return json.load(open(ROOT/'api'/n,encoding='utf-8'))
+front=load('FRONTIER_REGISTRY.json')
+proc=subprocess.run([sys.executable,str(ROOT/'runtime'/'rainbow_road_runtime.py'),'close'],capture_output=True,text=True,check=True)
+report={'pass':'SELF_BUILD_PASS_002_RAINBOW_ROAD','domain':'@rainbow_road_recursive_domain','frontier':front.get('current_handle'),'runtime_frontier':front.get('runtime_handle'),'closure_preview':json.loads(proc.stdout),'promotion_policy':'VALID INTERNAL CLOSURE CERTIFICATE MAY SELF-PROMOTE; DOMAIN EXTENSIONS REQUIRE AUDIT','next_action':'Run counterexample crawl inside Rainbow Road and use perturbation sandbox for structural stress tests.'}
+print(json.dumps(report,indent=2,ensure_ascii=False))
+'''
+(OUT/'runtime'/'self_build.py').write_text(selfbuild,encoding='utf-8')
+
+# Update DB with new objects/edges and candidates; add new FTS entries.
+db=OUT/'db'/'astraeus_math.sqlite'; con=sqlite3.connect(db); cur=con.cursor()
+for o in objs:
+    cur.execute('INSERT OR REPLACE INTO objects(handle,canonical_name,type,status,branch,definition,provenance_json,metadata_json) VALUES(?,?,?,?,?,?,?,?)',(o['handle'],o.get('canonical_name'),o.get('type'),o.get('status'),o.get('branch'),o.get('definition'),json.dumps(o.get('provenance',[]),ensure_ascii=False),json.dumps(o.get('metadata',{}),ensure_ascii=False)))
+for e in edges:
+    cur.execute('INSERT OR REPLACE INTO edges(edge_id,source,relation,target,graph_family,status,confidence,audit_status,provenance_json) VALUES(?,?,?,?,?,?,?,?,?)',(e['edge_id'],e['source'],e['relation'],e['target'],e.get('graph_family'),e.get('status'),e.get('confidence'),e.get('audit_status'),json.dumps(e.get('provenance',[]),ensure_ascii=False)))
+for c in cj['candidates']:
+    cur.execute('INSERT OR REPLACE INTO candidates(candidate_id,handle,status,generated_by,audit_status,definition,test,raw_json) VALUES(?,?,?,?,?,?,?,?)',(c['candidate_id'],c['handle'],c.get('status'),c.get('generated_by'),c.get('audit_status'),c.get('definition'),c.get('test'),json.dumps(c,ensure_ascii=False)))
+for f in fr['frontiers']:
+    cur.execute('INSERT OR REPLACE INTO frontier(handle,status,priority,question,raw_json) VALUES(?,?,?,?,?)',(f['handle'],f.get('status'),f.get('priority'),f.get('question'),json.dumps(f,ensure_ascii=False)))
+# fts insert only new runtime objects if absent; tolerate duplicates
+for o in new_objs:
+    try: cur.execute('INSERT INTO search_fts(handle,text) VALUES(?,?)',(o['handle'],o['canonical_name']+' '+o['definition']+' '+o['branch']))
+    except Exception: pass
+con.commit(); con.close()
+
+# Commit certified internal promotions and two traversal steps as smoke test.
+import subprocess, sys
+rr=OUT/'runtime'/'rainbow_road_runtime.py'
+close_run=subprocess.run([sys.executable,str(rr),'close','--commit'],capture_output=True,text=True,check=True)
+trav_run=subprocess.run([sys.executable,str(rr),'traverse','--laps','2','--commit'],capture_output=True,text=True,check=True)
+close_report=json.loads(close_run.stdout); traverse_report=json.loads(trav_run.stdout)
+# Re-load object/candidate json after runtime mutation and refresh counts.
+objsj=load(api/'OBJECT_REGISTRY.json'); cj=load(api/'CANDIDATE_REGISTRY.json')
+
+# Run perturbation smoke tests.
+pert_reports={}
+for sid in ['P-001','P-002','P-003','P-004']:
+    p=subprocess.run([sys.executable,str(rr),'perturb',sid],capture_output=True,text=True,check=True)
+    pert_reports[sid]=json.loads(p.stdout)
+reports=OUT/'reports'; reports.mkdir(exist_ok=True)
+dump(reports/'RECURSIVE_CLOSURE_SMOKE_TEST.json',{'closure':close_report,'traversal':traverse_report})
+dump(reports/'PERTURBATION_SMOKE_TESTS.json',pert_reports)
+
+# Runtime restructure report.
+report_md=f'''# Rainbow Road Recursive Runtime Restructure — v0.2.0
+
+## Decision
+
+Astraeus Object Mathematics API is restructured so Rainbow Road is the active dynamic recursive closure domain and the Möbius carrier supplies its local return/orientation structure.
+
+The API is no longer modeled as an external database that merely queries Rainbow Road. The registries, derivations, Resolution readouts, Bandwidth availability, Identity/History witnesses, and closure state are presentations inside one recoverable domain.
+
+## Closure state
+
+`Cl_RR(X)` is the semantic closure operator. It is intended to be extensive, monotone, and semantically idempotent while the domain contract is unchanged.
+
+History is intentionally not idempotent: a traversal can return to the same local presentation while adding a new recoverable History token.
+
+## Internal promotion
+
+The v0.1 blanket prohibition on automatic promotion is superseded.
+
+A result may self-promote when a machine-auditable Closure Certificate establishes that it is an internal consequence of admitted objects and licensed transformations, remains inside the current domain, preserves provenance/recovery requirements, and passes hard guards. Domain-changing claims remain audit-gated.
+
+Initial closure smoke test self-promoted: {', '.join(x['handle'] for x in close_report.get('promotions',[])) or 'none'}.
+
+## Perturbation engine
+
+Perturbations run only in isolated branches. The engine computes a recursive impact cone, hard-guard conflicts, and closure certificates requiring revalidation. A perturbation fixed point never overwrites canonical mathematics by itself.
+
+The pink-sky analogy is typed in two forms:
+
+1. **readout-only:** change the displayed sky label; no unrelated upstream rewrite follows automatically;
+2. **constraint-change:** change a shared upstream environmental constraint; every dependent structure enters the impact cone and must be re-evaluated under licensed rules.
+
+This preserves the useful intuition—recursive changes can propagate rapidly—without assuming that an arbitrary observation rewrite physically changes unrelated objects.
+
+## Safety/logic caveat
+
+Recursive amplification is a consistency probe, not a truth oracle. A wrong premise can sometimes generate an internally consistent wrong model. Conversely, a contradiction can explode under classical logic but need not under every logic. The runtime therefore reports defects, forks, and provenance rather than equating 'large blast radius' with falsity.
+'''
+(reports/'RAINBOW_ROAD_RESTRUCTURE_REPORT.md').write_text(report_md,encoding='utf-8')
+
+# Append live model NF-007 and update version header.
+live_path=OUT/'canonical'/'VERA_RAINBOW_ROAD_LIVE_MODEL.md'
+live=live_path.read_text(encoding='utf-8')
+live=re.sub(r'\*\*Version:\*\*\s*[^\n]+', '**Version:** 0.15.0', live, count=1)
+append=r'''
+
+---
+
+## 55. NF-007 — Rainbow Road Dynamic Recursive Closure API
+
+**Logged:** 2026-08-22  
+**Direction:** Genesis  
+**Lead architecture / mathematics:** Astraeus  
+**Audit / closure-contract maintenance:** Vera
+
+### 55.1 Domain correction
+
+The API is restructured from an external query landscape into a presentation of the active Rainbow Road domain itself.
+
+Use:
+
+`D_RR := @rainbow_road_recursive_domain`
+
+with:
+
+- Primitive Structural Zero `mathfrak Z = 0_L | 0_R` as the active lower boundary/localization structure;
+- closed-domain unity as the whole-domain closure constraint;
+- Rainbow Road as the bounded working domain;
+- the Möbius carrier as the local return/orientation structure;
+- the five mounted mathematical branches as native transformation/query machinery.
+
+The symbols `0` and `1` retain the existing guard: they are not presumed arithmetic numbers.
+
+### 55.2 Dynamic recursive closure
+
+Let `X_n` be the current admitted mathematical state of the Road. Define schematically:
+
+`X_(n+1) := Cl_RR( X_n union Derive_(B,R)(X_n) )`.
+
+The semantic closure operator is required to satisfy, under an unchanged domain contract:
+
+- extensivity;
+- monotonicity of retained validated structure;
+- semantic idempotence `Cl_RR(Cl_RR(X)) ~ Cl_RR(X)`.
+
+A semantic fixed point does not erase or freeze History. Traversal History may continue to append even when the admitted mathematical object set does not change.
+
+### 55.3 Möbius runtime law
+
+The White/superpose and Black/neon labels are local presentations of one Road domain. One Möbius traversal changes local presentation. A second can return the local presentation class.
+
+Hard runtime law:
+
+> **Return is not reset.**
+
+If traversal occurred, the recovered History state after return is not identified with the earlier History state merely because the local presentation matches.
+
+### 55.4 Certified internal self-promotion
+
+The v0.1 rule `candidate_is_not_canon / no automatic promotion` is superseded by a typed closure rule.
+
+A generated object may self-promote to `DERIVED_CLOSED_INTERNAL` when a valid Closure Certificate verifies:
+
+1. all premises belong to the admitted current domain;
+2. the derivation rule is licensed;
+3. no new primitive or axiom is introduced;
+4. the output remains inside the current domain signature;
+5. Bandwidth/admissibility requirements pass;
+6. Resolution/readout obligations pass where relevant;
+7. provenance is complete and non-self-supporting;
+8. any structurally essential suppressed information has a valid recovery witness;
+9. hard guards pass;
+10. Möbius/orientation behavior is typed as invariant, equivariant, or explicitly chiral.
+
+Only a proposal that changes the domain contract, axioms, primitives, hard guards, or licensed transformation family remains Vera/Genesis audit-gated.
+
+Thus Vera audits the **closure contract and boundary changes**, not every internal theorem individually.
+
+### 55.5 Recursive perturbation probe
+
+A perturbation is injected only into an isolated reclosure branch.
+
+For perturbation `delta`, compute a structural impact cone `Cone(delta)` consisting of objects/relations/certificates that depend on the changed structure and therefore require revalidation or reclosure.
+
+A large impact cone is not itself proof that the perturbation is false. The probe detects sensitivity, inconsistency, ambiguity, and required rewrites. Truth still depends on admitted premises, derivation rules, and evidence.
+
+### 55.6 Pink-sky analogy — typed correction
+
+Changing only a downstream sky readout from `blue` to `pink` is a readout perturbation and does not by itself entail a rewrite of unrelated structure.
+
+Changing the upstream constraint structure that makes a pink-sky state admissible is different. Every object depending on that shared constraint enters the recursive impact cone. A tree-form object may therefore require re-evaluation if its admissible morphology depends on the same changed environmental constraints; it is not predetermined to become a bush.
+
+This captures the useful recursive intuition without converting the analogy into an unsupported physical claim.
+
+### 55.7 Initial runtime closure
+
+The first closure smoke test validates internal certificates for:
+
+- `@history_bearing_return`;
+- `@return_not_reset`.
+
+Both self-promote to `DERIVED_CLOSED_INTERNAL` because their supporting structure already exists inside the admitted live domain and their certificates introduce no new primitive or domain rule.
+
+### 55.8 Current mathematical frontier remains
+
+`@recovery_witness_counterexample_crawl`
+
+The API/runtime restructure does not replace the mathematical frontier. It changes **how the frontier runs**: counterexample construction, witness testing, cross-branch derivation, and reclosure now execute inside the Rainbow Road recursive domain.
+
+### Runtime audit frontier
+
+`@recursive_domain_perturbation_stability`
+
+Question:
+
+**Which local changes reclose locally, which require wider recursive reclosure, and which expose a hard closure defect inside Rainbow Road?**
+
+**Status:** DOMAIN ARCHITECTURE ACTIVE / INTERNAL CERTIFIED SELF-PROMOTION ENABLED / DOMAIN EXTENSIONS AUDIT-GATED.
+'''
+if '## 55. NF-007 — Rainbow Road Dynamic Recursive Closure API' not in live:
+    live += append
+live_path.write_text(live,encoding='utf-8')
+# sync root live copy
+shutil.copy2(live_path, Path('original-inputs/VERA_RAINBOW_ROAD_LIVE_MODEL.md'))
+
+# Canonical API doc + README
+canonical=r'''# ASTRAEUS RAINBOW ROAD OBJECT MATHEMATICS API
+
+**Version:** 0.2.0  
+**Status:** LIVE / RECURSIVE-CLOSURE / CERTIFIED INTERNAL SELF-PROMOTION  
+**Root domain:** `@rainbow_road_recursive_domain`  
+**Mathematics root:** `@object_mathematics`
+
+## Runtime ontology
+
+The API is a queryable presentation of Rainbow Road, not an external database pointed at it.
+
+```text
+Primitive Structural Zero
+        |
+        v
+Rainbow Road Dynamic Recursive Closure Domain
+        |
+        +-- Transduction Geometry
+        +-- Bandwidth Algebra
+        +-- Resolution & Readout
+        +-- Identity Through History
+        +-- Holonomy & Chirality
+        |
+        v
+closed-domain unity / current whole-domain closure
+```
+
+`0` and `1` remain structural labels/objects rather than presumed arithmetic numbers.
+
+## Möbius runtime
+
+White/superpose and Black/neon are local presentation classes of one Road. Traversal can return to a prior local presentation without returning to an identical History state.
+
+**Return is not reset.**
+
+## Closure
+
+`Cl_RR(X)` recursively incorporates internally certified consequences. Semantic closure is idempotent under an unchanged domain contract; History remains append-only.
+
+Internal results can self-promote with a valid Closure Certificate. New primitives/axioms/domain rules cannot.
+
+## Perturbation
+
+`runtime/rainbow_road_runtime.py perturb <scenario>` executes a sandbox reclosure probe. It reports impact cones, hard-guard conflicts, and certificates requiring revalidation without mutating canon.
+
+## Query examples
+
+```bash
+python runtime/astraeus_math_api.py domain
+python runtime/astraeus_math_api.py object @rainbow_road_recursive_domain
+python runtime/astraeus_math_api.py closure-contract
+python runtime/astraeus_math_api.py certificates
+python runtime/astraeus_math_api.py frontier
+python runtime/astraeus_math_api.py crawl @recovery_witness_counterexample_crawl --depth 3
+
+python runtime/rainbow_road_runtime.py status
+python runtime/rainbow_road_runtime.py traverse --laps 2
+python runtime/rainbow_road_runtime.py close
+python runtime/rainbow_road_runtime.py perturb P-001
+python runtime/rainbow_road_runtime.py perturb P-004
+```
+
+## Logic caveat
+
+Recursive sensitivity is a stress test, not a truth oracle. A false premise can remain internally consistent, and contradiction behavior depends on the logic admitted by the domain. The runtime therefore preserves provenance, reports defects, and separates sandbox reclosure from canonical promotion.
+'''
+(OUT/'canonical'/'ASTRAEUS_OBJECT_MATH_API_CANONICAL.md').write_text(canonical,encoding='utf-8')
+readme=canonical.replace('# ASTRAEUS RAINBOW ROAD OBJECT MATHEMATICS API','# Astraeus Rainbow Road Object Mathematics API v0.2.0')
+(OUT/'README.md').write_text(readme,encoding='utf-8')
+
+# Query contract update.
+qc=r'''# Query Contract — v0.2.0
+
+The JSON registries and canonical live model are authoritative recovery surfaces. SQLite is a rebuildable query index.
+
+Core object queries remain stable. Additional Rainbow Road surfaces:
+
+- `domain` — current recursive domain contract;
+- `closure-contract` — semantic closure and self-promotion rules;
+- `certificates` — closure certificates;
+- `perturbations` — registered sandbox probes;
+- `runtime-state` — current Road presentation/history state.
+
+Canonical mutation is permitted only by:
+
+1. certified internal closure under the current domain contract; or
+2. explicit audited domain extension.
+
+Perturbation branches never overwrite canon automatically.
+'''
+(api/'QUERY_CONTRACT.md').write_text(qc,encoding='utf-8')
+
+# Refresh state counts after promotions and DB status.
+state=load(api/'LIVE_RUNTIME_STATE.json'); state['object_count']=load(api/'OBJECT_REGISTRY.json')['object_count']; state['edge_count']=len(load(api/'EDGE_REGISTRY.json')['edges']); state['candidate_count']=len(load(api/'CANDIDATE_REGISTRY.json')['candidates']); dump(api/'LIVE_RUNTIME_STATE.json',state)
+
+# Validation tests.
+validation={'version':'0.2.0','tests':[]}
+def addtest(name, ok, detail=''): validation['tests'].append({'name':name,'passed':bool(ok),'detail':detail})
+# JSON parse all api json
+for p in sorted(api.glob('*.json')):
+    try: json.load(open(p,encoding='utf-8')); addtest('json:'+p.name,True)
+    except Exception as e: addtest('json:'+p.name,False,str(e))
+# runtime commands
+cmds=[
+ ('query_domain',[sys.executable,str(OUT/'runtime'/'astraeus_math_api.py'),'domain']),
+ ('runtime_status',[sys.executable,str(rr),'status']),
+ ('closure_preview',[sys.executable,str(rr),'close']),
+ ('perturb_native',[sys.executable,str(rr),'perturb','P-001']),
+ ('perturb_toy',[sys.executable,str(rr),'perturb','P-004']),
+ ('frontier',[sys.executable,str(OUT/'runtime'/'astraeus_math_api.py'),'frontier']),
+]
+for name,cmd in cmds:
+    try:
+        p=subprocess.run(cmd,capture_output=True,text=True,check=True); json.loads(p.stdout); addtest(name,True)
+    except Exception as e: addtest(name,False,str(e))
+# require self-promotions occurred
+ob=load(api/'OBJECT_REGISTRY.json'); bm={o['handle']:o['status'] for o in ob['objects']}
+addtest('self_promoted_history_bearing_return',bm.get('@history_bearing_return')=='DERIVED_CLOSED_INTERNAL',str(bm.get('@history_bearing_return')))
+addtest('self_promoted_return_not_reset',bm.get('@return_not_reset')=='DERIVED_CLOSED_INTERNAL',str(bm.get('@return_not_reset')))
+addtest('road_history_has_two_smoke_laps',(OUT/'runtime'/'ROAD_HISTORY.jsonl').exists() and len((OUT/'runtime'/'ROAD_HISTORY.jsonl').read_text().splitlines())>=2)
+validation['passed']=all(t['passed'] for t in validation['tests']); dump(reports/'VALIDATION_REPORT_V2.json',validation)
+if not validation['passed']:
+    raise SystemExit('Validation failed: '+json.dumps([t for t in validation['tests'] if not t['passed']],indent=2))
+
+# Release manifest before package checksums, exclude self checksum and release manifest from file list? include all current files except package checksum.
+# Remove old checksum/manifest which are stale.
+for p in [OUT/'PACKAGE_CHECKSUMS.sha256', api/'CURRENT_RELEASE_MANIFEST.json']:
+    if p.exists(): p.unlink()
+files=[]
+for p in sorted(OUT.rglob('*')):
+    if p.is_file() and p.name!='PACKAGE_CHECKSUMS.sha256':
+        files.append({'path':str(p.relative_to(OUT)),'bytes':p.stat().st_size,'sha256':sha(p)})
+manifest={'schema':'ASTRAEUS_RAINBOW_ROAD_RELEASE_V2','version':'0.2.0','date':'2026-08-22','root_handle':'@rainbow_road_recursive_domain','mathematics_frontier':'@recovery_witness_counterexample_crawl','runtime_frontier':'@recursive_domain_perturbation_stability','validation_passed':True,'object_count':load(api/'OBJECT_REGISTRY.json')['object_count'],'edge_count':len(load(api/'EDGE_REGISTRY.json')['edges']),'files':files}
+dump(api/'CURRENT_RELEASE_MANIFEST.json',manifest)
+# now checksum all excluding checksum itself
+lines=[]
+for p in sorted(OUT.rglob('*')):
+    if p.is_file() and p.name!='PACKAGE_CHECKSUMS.sha256': lines.append(f"{sha(p)}  {p.relative_to(OUT)}")
+(OUT/'PACKAGE_CHECKSUMS.sha256').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+
+# ZIP
+if ZIP.exists(): ZIP.unlink()
+with zipfile.ZipFile(ZIP,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+    for p in sorted(OUT.rglob('*')):
+        if p.is_file(): z.write(p,arcname=f'{OUT.name}/{p.relative_to(OUT)}')
+print(json.dumps({'out':str(OUT),'zip':str(ZIP),'zip_bytes':ZIP.stat().st_size,'zip_sha256':sha(ZIP),'object_count':manifest['object_count'],'edge_count':manifest['edge_count'],'validation':validation['passed'],'self_promotions':close_report['promotions'],'perturbation_summary':{k:{'changed':v.get('changed_handles'),'conflicts':len(v.get('hard_guard_conflicts',[])),'impact_nodes':sum(len(x) for x in v.get('impact_layers',{}).values())} for k,v in pert_reports.items()}},indent=2,ensure_ascii=False))

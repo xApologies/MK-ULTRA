@@ -116,3 +116,9 @@ The [ER52 update](publication/er52.json) records the 54 added files and binds bo
 ## aera reader and research
 
 The [current record](../framework/aera/CURRENT.json) identifies the manuscript, graph, reader indexes and follow-up research. [The editable crosswalk](../framework/aera/r19/SOURCES.csv) distinguishes original and portable bytes. [The research map](../framework/aera/sources/README.md) explains historical placements and the remaining source limits. The previous incremental record describes its own commit. The live payload manifest includes the later update.
+
+## Verify the recovery
+
+In a clean checkout with LFS content available, run `python -I -B provenance/verify_recovery.py` with Python 3.11 or newer. It reads every public payload, checks occurrence rows, recounts domains, verifies source and research checksums and reverses the historical runtime prefix edits in memory. [catalog.sha256](catalog.sha256) covers this directory except its own checksum file. Git binds that file.
+
+[Recovery scope](publication/recovery.json) lists additions relative to the previous tree. The publication index counts exported placements. The historical runtime map also preserves repeated source placements that share bytes. An intact public catalog alone cannot establish complete offline coverage or scientific correctness.

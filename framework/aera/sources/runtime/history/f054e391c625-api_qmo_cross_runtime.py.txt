@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Read-only cross-API QMO query helper for Time-Space 4.3 + Dark Matter 2.2.
+
+This tool does not create parent edges or promote objects. It combines:
+- high-confidence non-derived/direct-source Time-Space dependency records; and
+- the canonical Dark Matter direct-edge registry.
+Exact-handle overlap is used only as a QMO/dependency-landscape interface.
+"""
+import argparse, collections, json, pathlib
+
+TS_DEFAULT = pathlib.Path('original-inputs/ASTRAEUS_LIVE/MOUNTS/TIME_SPACE_API_4.3/MK43_Ultra_API_FULL_CURRENT/RP42_DEPENDENCY_INDEX.json')
+DM_DEFAULT = pathlib.Path('original-inputs/ASTRAEUS_LIVE/MOUNTS/DARK_MATTER_API_2.2/registry/DM_DIRECT_EDGE_REGISTRY.json')
+TS_DIRECT_AUDIT = {'recovered','direct_api_recovery','direct_source'}
+
+def load_json(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+def load_edges(ts_path, dm_path):
+    ts = load_json(ts_path)['edge_records']
+    dm = load_json(dm_path)
+    out=[]; seen=set()
+    for e in ts:
+        if e.get('confidence') != 'high':
+            continue
+        if e.get('audit_status') not in TS_DIRECT_AUDIT:
+            continue
+        if str(e.get('provenance','')).startswith('DERIVED:'):
+            continue
+        x={**e,'origin_api':'TIMESPACE_4.3'}
+        key=(x['source'],x['relation'],x['target'],'TIMESPACE_4.3')
+        if key not in seen:
+            seen.add(key); out.append(x)
+    for e in dm:
+        if e.get('confidence') != 'high':
+            continue
+        x={**e,'origin_api':e.get('origin','DARKMATTER_2.2')}
+        key=(x['source'],x['relation'],x['target'],'DARKMATTER')
+        if key not in seen:
+            seen.add(key); out.append(x)
+    return out
+
+def graphs(edges):
+    out=collections.defaultdict(list); und=collections.defaultdict(list)
+    for e in edges:
+        out[e['source']].append((e['target'],e))
+        und[e['source']].append((e['target'],e,1))
+        und[e['target']].append((e['source'],e,-1))
+    return out,und
+
+def radius(und,seed,depth):
+    dist={seed:0}; prev={seed:None}; pe={}; q=collections.deque([seed])
+    while q:
+        u=q.popleft()
+        if dist[u]>=depth: continue
+        for v,e,sgn in und.get(u,[]):
+            if v not in dist:
+                dist[v]=dist[u]+1; prev[v]=u; pe[v]=(e,sgn); q.append(v)
+    return dist,prev,pe
+
+def directed_path(out,src,dst,max_depth=20):
+    prev={src:None}; pe={}; dep={src:0}; q=collections.deque([src])
+    while q:
+        u=q.popleft()
+        if u==dst: break
+        if dep[u]>=max_depth: continue
+        for v,e in out.get(u,[]):
+            if v not in prev:
+                prev[v]=u; pe[v]=e; dep[v]=dep[u]+1; q.append(v)
+    if dst not in prev: return None
+    path=[]; v=dst
+    while prev[v] is not None:
+        path.append(pe[v]); v=prev[v]
+    return path[::-1]
+
+def pair(edges,a,b,depth):
+    out,und=graphs(edges)
+    A,_,_=radius(und,a,depth); B,_,_=radius(und,b,depth)
+    inter=sorted(set(A)&set(B),key=lambda h:(A[h]+B[h],max(A[h],B[h]),h))
+    return {
+        'schema':'ASTRAEUS_CROSS_API_PAIR_QUERY_V1',
+        'a':a,'b':b,'radius':depth,
+        'a_node_count':len(A),'b_node_count':len(B),
+        'interface':[{'handle':h,'distance_a':A[h],'distance_b':B[h]} for h in inter],
+        'path_a_to_b':directed_path(out,a,b),
+        'path_b_to_a':directed_path(out,b,a),
+        'edge_policy':{
+            'timespace':'high-confidence direct/non-derived RP42 records',
+            'darkmatter':'high-confidence DM_DIRECT_EDGE_REGISTRY records',
+            'gluing':'exact handle equality only; no cross-edge is invented'
+        }
+    }
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--ts',default=str(TS_DEFAULT)); ap.add_argument('--dm',default=str(DM_DEFAULT))
+    sp=ap.add_subparsers(dest='cmd',required=True)
+    p=sp.add_parser('pair'); p.add_argument('a'); p.add_argument('b'); p.add_argument('--radius',type=int,default=2)
+    p=sp.add_parser('path'); p.add_argument('a'); p.add_argument('b'); p.add_argument('--max-depth',type=int,default=20)
+    p=sp.add_parser('neighbors'); p.add_argument('handle')
+    args=ap.parse_args(); edges=load_edges(args.ts,args.dm); out,und=graphs(edges)
+    if args.cmd=='pair': result=pair(edges,args.a,args.b,args.radius)
+    elif args.cmd=='path': result={'schema':'ASTRAEUS_CROSS_API_PATH_QUERY_V1','source':args.a,'target':args.b,'path':directed_path(out,args.a,args.b,args.max_depth)}
+    else:
+        result={'schema':'ASTRAEUS_CROSS_API_NEIGHBORS_V1','handle':args.handle,
+                'incoming':[], 'outgoing':out.get(args.handle,[])}
+        for e in edges:
+            if e['target']==args.handle: result['incoming'].append((e['source'],e))
+    print(json.dumps(result,indent=2,ensure_ascii=False))
+if __name__=='__main__': main()

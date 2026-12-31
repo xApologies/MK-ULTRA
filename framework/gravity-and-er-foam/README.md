@@ -50,7 +50,7 @@ This directory preserves selected source collections and their package-internal 
 
 The sole current GR/QMO API is [the authoritative GR/QMO public edition](../../api/gr-qmo/00_START_HERE.md). Other QMO snapshots, crawls, historical API statements, and source-era validation records in research collections are historical evidence. They do not select the active GR/QMO or feed its registry.
 
-4,209 selected files, 134,304,362 bytes. The [publication file manifest](../../provenance/file_manifest.jsonl) records the current bytes; [source occurrences](../../provenance/source_occurrences.jsonl) retains original source hashes and ancestry.
+4,239 selected files, 134,758,649 bytes. The [publication file manifest](../../provenance/file_manifest.jsonl) records the current bytes; [source occurrences](../../provenance/source_occurrences.jsonl) retains original source hashes and ancestry.
 
 | Source collection | Published files | Source lineage |
 | --- | ---: | --- |
@@ -71,3 +71,7 @@ The sole current GR/QMO API is [the authoritative GR/QMO public edition](../../a
 | [ER132–170](AERA_r19_ER170_20261230/CHECKPOINT.md) | 1484 | P1, mixed Resolution records and occupant identity |
 | [ER171–187](AERA_r19_ER187_20261230/CHECKPOINT.md) | 801 | Portal permission, retained History and the marked departure from u |
 | [ER188–200](AERA_r19_ER200_20261230/CHECKPOINT.md) | 802 | Ordered A continuations, signed transfer and B witnesses through closure |
+
+## Reproduce the research
+
+[Restore the source pins and run ER200](ER200_REPLAY.md) · [Recover the ER16, ER142 and ER155 checkpoints](history/README.md). The [UV reconciliation](review-er134/README.md) records the ER134 review and limits of the example tests. The archived citations and the active registry stay separate. The ER97 digest in the ER98 citation differs from the archived ER97 report. The original citation is retained. The archived report can be checked directly. The other cited byte sequence has yet to be authenticated.

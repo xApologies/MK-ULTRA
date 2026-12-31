@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+import json, sqlite3, hashlib, re, shutil
+from pathlib import Path
+SRC=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.10.0')
+ROOT=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.11.0')
+if ROOT.exists(): shutil.rmtree(ROOT)
+shutil.copytree(SRC, ROOT)
+API=ROOT/'api'; LIVE=ROOT/'live_model'; LIB=ROOT/'library'; REPORT=ROOT/'reports'; DB=ROOT/'db'/'astraeus_math.sqlite'; PROV=ROOT/'provenance'
+RELEASE='0.11.0'; LIVE_REV='v0.24.0'; PASS='SELF_BUILD_PASS_006_SIGNATURE_ROLE_NORMALIZATION'
+def load(p): return json.load(open(p,encoding='utf-8'))
+def dump(p,o): Path(p).write_text(json.dumps(o,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+def appendj(p,o):
+    with open(p,'a',encoding='utf-8') as f:f.write(json.dumps(o,ensure_ascii=False)+'\n')
+def add_unique(arr,item,key):
+    for i,x in enumerate(arr):
+        if x.get(key)==item[key]: arr[i]=item; return False
+    arr.append(item); return True
+def next_e(es):
+    ns=[]
+    for e in es:
+        m=re.fullmatch(r'E-(\d+)',e.get('edge_id',''))
+        if m:ns.append(int(m.group(1)))
+    return f'E-{max(ns+[0])+1:05d}'
+def next_cc(cs):
+    ns=[]
+    for c in cs:
+        m=re.fullmatch(r'CC-(\d+)',c.get('certificate_id',''))
+        if m:ns.append(int(m.group(1)))
+    return f'CC-{max(ns+[0])+1:03d}'
+O=load(API/'OBJECT_REGISTRY.json'); E=load(API/'EDGE_REGISTRY.json'); A=load(API/'ALIAS_REGISTRY.json'); T=load(API/'THEOREM_REGISTRY.json'); C=load(API/'CLOSURE_CERTIFICATE_REGISTRY.json'); F=load(API/'FRONTIER_REGISTRY.json'); D=load(API/'DERIVATION_RULES.json'); EQ=load(API/'EQUATION_REGISTRY.json'); RT=load(API/'LIVE_RUNTIME_STATE.json'); DOM=load(API/'DOMAIN_REGISTRY.json'); M=load(LIB/'QMO_METADATA_LIBRARY.json'); AL=load(LIVE/'API_LIVE_MODEL.json')
+# Copy this pass into provenance.
+shutil.copy2('original-inputs/SELF_BUILD_PASS_006_SIGNATURE_ROLE_NORMALIZATION.py', PROV/'SELF_BUILD_PASS_006_SIGNATURE_ROLE_NORMALIZATION.py')
+source_basis=[
+ 'HOLONOMY_CHIRALITY::FORMAL/06_HOLONOMY.md',
+ 'IDENTITY_THROUGH_HISTORY::FORMAL/01_HISTORY_PATH_ALGEBRA.md',
+ 'IDENTITY_THROUGH_HISTORY::FORMAL/07_TIME_SHELL_HISTORY_READOUT.md',
+ 'TRANSDUCTION_GEOMETRY::@classifier_scope',
+ 'ASTRAEUS_API::QMO_METADATA_ADDRESS_CONTRACT',
+ 'SELF_BUILD_PASS_005_SIGNATURE_REALIZATION'
+]
+# Correct old family semantic status without invalidating conditional theorem.
+for o in O['objects']:
+    if o.get('handle')=='@recovery_test_family':
+        o['status']='DERIVED_CLOSED_SCHEMA'
+        o['definition']='Abstract schema for the declared recovery-relevant test/discriminator family. It defines the role required by Recovery Context Equivalence but does not itself enumerate or certify a complete concrete test basis.'
+        o.setdefault('metadata',{})['completeness']='NOT_INSTANTIATED'
+        o['metadata']['closure_certificate']='CC-007'
+# New objects.
+new_objects=[
+ {'handle':'@holonomy_signature_type_envelope','canonical_name':'Holonomy Signature Type Envelope','type':'typed signature envelope','status':'DERIVED_CLOSED_INTERNAL','branch':'self_build','definition':'API-relative typed envelope carrying source/target History type indices, declared comparison/classifier scope, and recoverable provenance for a Holonomy History Signature instance. Moving these fields from flat tuple payload into a recoverable typed envelope is information relocation, not deletion.','provenance':source_basis,'metadata':{'generated_by':'R-021'}},
+ {'handle':'@holonomy_signature_structural_payload','canonical_name':'Holonomy Signature Structural Payload','type':'signature payload scaffold','status':'DERIVED_CLOSED_INTERNAL','branch':'self_build','definition':'Normalized structural payload of the source Holonomy History Signature after envelope factoring: ([h], Hol_Conn, Hol_chi, Hol_Id). No claim of minimality or field redundancy is made; [h] remains semantically unresolved in D57.','provenance':source_basis,'metadata':{'generated_by':'R-021'}},
+ {'handle':'@signature_information_relocation','canonical_name':'Signature Information Relocation','type':'information-preserving representation transform','status':'DERIVED_CLOSED_INTERNAL','branch':'self_build','definition':'Representation transform that moves recoverable signature information between payload, type indices, and QMO metadata envelope while preserving the complete joined record. It may reduce payload width without reducing the mathematical/recovery information content.','provenance':source_basis,'metadata':{'generated_by':'R-021'}},
+ {'handle':'@theorem_signature_envelope_normalization','canonical_name':'Signature Envelope Normalization Theorem','type':'representation theorem object','status':'DERIVED_CLOSED_INTERNAL','branch':'self_build','definition':'For a typed History path with recoverably address-bound scope/provenance, the flat source signature is recoverably equivalent to a typed-envelope plus structural-payload representation. This is a representation normalization, not a kernel quotient or proof of field redundancy.','provenance':source_basis,'metadata':{'generated_by':'R-021','theorem_handle':'@theorem_signature_envelope_normalization'}},
+ {'handle':'@holonomy_history_class_ambiguity','canonical_name':'D57 History-Class Ambiguity','type':'source typing defect/audit result','status':'CLOSED_SOURCE_AUDIT','branch':'self_build','definition':'The mounted D57 source writes [h] inside Sig_Hol but does not declare the equivalence relation represented by the brackets. Identity Through History separately defines [h]_Id, while [h]_Rec is a later derived recovery quotient; no mounted source identifies D57 [h] with either class.','provenance':['HOLONOMY_CHIRALITY::FORMAL/06_HOLONOMY.md','IDENTITY_THROUGH_HISTORY::FORMAL/07_TIME_SHELL_HISTORY_READOUT.md','SELF_BUILD_PASS_004_RECOVERY_CONTEXT_QUOTIENT'],'metadata':{'disposition':'DO_NOT_IDENTIFY_WITH_[h]_Id_OR_[h]_Rec_WITHOUT_NEW_DERIVATION'}},
+ {'handle':'@recovery_test_family_completeness_gap','canonical_name':'Recovery Test Family Completeness Gap','type':'realization blocking defect','status':'DERIVED_CLOSED_INTERNAL','branch':'self_build','definition':'The current Recovery Test Family is an abstract schema and does not enumerate a concrete complete test basis. Exact kernel equality for a concrete source signature cannot be operationally certified until the recovery-test family is instantiated or an equivalent complete recovery oracle is supplied.','provenance':['SELF_BUILD_PASS_004_RECOVERY_CONTEXT_QUOTIENT','SELF_BUILD_PASS_005_SIGNATURE_REALIZATION','QMO:@recovery_test_family'],'metadata':{'generated_by':'R-022'}},
+ {'handle':'@recovery_test_family_instantiation','canonical_name':'Recovery Test Family Instantiation','type':'self-build research frontier','status':'ACTIVE_FRONTIER','branch':'self_build','definition':'Instantiate a source- and continuity-contract-aligned recovery test basis sufficient to attack concrete History-signature projections for underresolution, while preserving the theorem-level distinction between an explicit test basis and an unproved claim of completeness.','provenance':[PASS,'QMO:@recovery_test_family','QMO:@recovery_test_family_completeness_gap'],'metadata':{'priority':'P0'}}
+]
+for o in new_objects: add_unique(O['objects'],o,'handle')
+O['object_count']=len(O['objects'])
+for o in new_objects:
+    if not any(x.get('alias')==o['handle'] for x in A['aliases']): A['aliases'].append({'alias':o['handle'],'handle':o['handle']})
+# Rules.
+new_rules=[
+ {'rule_id':'R-021','name':'signature_role_normalization','kind':'representation_normalization','when':['typed History source/target available','classifier/equivalence scope declared','QMO provenance is address-recoverable'],'propose':['factor flat signature into typed envelope plus structural payload','preserve joined-record equivalence','do not infer kernel reduction from payload reduction'],'status':'AUTO_CLOSURE_ELIGIBLE'},
+ {'rule_id':'R-022','name':'recovery_test_family_instantiation_gate','kind':'realization_gate','when':['concrete signature kernel is to be compared with Recovery Context Equivalence'],'propose':['require instantiated recovery test basis or equivalent oracle','block exact field-minimality certification while test-family completeness is only schematic'],'status':'AUTO_CLOSURE_ELIGIBLE'},
+ {'rule_id':'R-023','name':'d57_history_class_source_audit','kind':'source_typing_audit','when':['D57 [h] is used as a signature field'],'propose':['search mounted sources for defining equivalence','refuse unlicensed identification with [h]_Id or [h]_Rec'],'status':'AUTO_CLOSURE_ELIGIBLE'}
+]
+for r in new_rules:add_unique(D['rules'],r,'rule_id')
+# Equations / normal form.
+new_eq=[
+ {'equation_handle':'@eq_holonomy_signature_envelope_normal_form','kind':'typed signature normal form','expression_text':'Sig_Hol(h) ≅ <src(h),tgt(h); scope, provenance | [h], Hol_Conn(h), Hol_chi(h), Hol_Id(h)>','status':'DERIVED_CLOSED_INTERNAL','symbols':{'<...|...>':'typed envelope | structural payload','≅':'recoverable representation equivalence, not kernel quotient'},'provenance':source_basis,'branch':'self_build'},
+ {'equation_handle':'@eq_recovery_test_instantiation_gate','kind':'realization gate','expression_text':'ExactFieldRealization(sigma) requires Instantiated(T_rec) or an equivalent complete recovery-equivalence oracle','status':'DERIVED_CLOSED_INTERNAL','symbols':{'T_rec':'Recovery Test Family','sigma':'concrete signature/projection'},'provenance':['SELF_BUILD_PASS_004_RECOVERY_CONTEXT_QUOTIENT','SELF_BUILD_PASS_005_SIGNATURE_REALIZATION'],'branch':'self_build'}
+]
+for q in new_eq:add_unique(EQ['equations'],q,'equation_handle')
+EQ['equation_count']=len(EQ['equations'])
+# Theorem.
+thm={'handle':'@theorem_signature_envelope_normalization','title':'Signature Envelope Normalization Theorem','status':'DERIVED_CLOSED_INTERNAL','branch':'self_build','statement':'Let h be a typed History path h:x->y. Let scope be the declared comparison/classifier scope for the signature and let provenance be recoverably bound to the signature QMO address. Then the flat record Sig_Hol(h)=(src,tgt,[h],Hol_Conn,Hol_chi,Hol_Id,scope,provenance) is recoverably equivalent, as a complete API record, to the typed normal form <x,y;scope,provenance | [h],Hol_Conn,Hol_chi,Hol_Id>. This factoring relocates information between type/envelope and payload but does not alter the signature kernel when equality compares the complete joined record.','assumptions':['History source and target are typed functions on h','scope remains explicitly declared and recoverable','QMO metadata/provenance lookup is one-to-one and append-only for the signature address','comparison uses the complete joined record rather than payload alone'],'conclusion':'src,tgt,scope,provenance need not be treated as homogeneous payload fields in field-redundancy search. No structural payload field is thereby proven redundant.','provenance':source_basis}
+add_unique(T['theorems'],thm,'handle');T['theorem_count']=len(T['theorems'])
+# Edges.
+def ae(s,r,t,rule='PASS_006',status='DERIVED_INTERNAL',audit='closure_certified'):
+    triple=(s,r,t)
+    if any((x['source'],x['relation'],x['target'])==triple for x in E['edges']): return
+    eid=next_e(E['edges']);E['edges'].append({'edge_id':eid,'source':s,'relation':r,'target':t,'graph_family':'signature_role_normalization','status':status,'confidence':'high','audit_status':audit,'provenance':[PASS,rule]+source_basis})
+for spec in [
+ ('@holonomy_history_signature','NORMALIZES_TO','@holonomy_signature_type_envelope','R-021'),
+ ('@holonomy_history_signature','NORMALIZES_TO','@holonomy_signature_structural_payload','R-021'),
+ ('@signature_information_relocation','PRODUCES','@holonomy_signature_type_envelope','R-021'),
+ ('@signature_information_relocation','PRODUCES','@holonomy_signature_structural_payload','R-021'),
+ ('@theorem_signature_envelope_normalization','CERTIFIES','@signature_information_relocation','R-021'),
+ ('@holonomy_signature_type_envelope','SCOPED_BY','@classifier_scope','R-021'),
+ ('@holonomy_signature_structural_payload','RETAINS','@history_path','R-021'),
+ ('@holonomy_signature_field_redundancy_crawl','EXPOSES','@holonomy_history_class_ambiguity','R-023'),
+ ('@holonomy_signature_field_redundancy_crawl','EXPOSES','@recovery_test_family_completeness_gap','R-022'),
+ ('@recovery_test_family_completeness_gap','BLOCKS','@signature_realization_criterion','R-022'),
+ ('@recovery_test_family','REQUIRES_INSTANTIATION_AS','@recovery_test_family_instantiation','R-022'),
+ ('@holonomy_signature_field_redundancy_crawl','ADVANCES_TO','@recovery_test_family_instantiation','R-022'),
+ ('@holonomy_history_class_ambiguity','CONSTRAINS','@holonomy_signature_structural_payload','R-023')
+]: ae(*spec)
+E['edge_count']=len(E['edges'])
+# Certificates for internal closed results.
+for h,rule,prem in [
+ ('@holonomy_signature_type_envelope','R-021',['@holonomy_history_signature','@classifier_scope']),
+ ('@holonomy_signature_structural_payload','R-021',['@holonomy_history_signature','@history_path']),
+ ('@signature_information_relocation','R-021',['@holonomy_signature_type_envelope','@holonomy_signature_structural_payload']),
+ ('@theorem_signature_envelope_normalization','R-021',['@signature_information_relocation']),
+ ('@recovery_test_family_completeness_gap','R-022',['@recovery_test_family','@signature_realization_criterion'])
+]:
+    if not any(c.get('handle')==h for c in C['certificates']):
+        cid=next_cc(C['certificates']);C['certificates'].append({'certificate_id':cid,'handle':h,'status':'VALID','domain':'@black_rainbow_closed_landscape','rule':rule,'premises':prem,'obligations':{'registered_premises':True,'no_new_primitive':True,'provenance_complete':True,'recovery_preserved':True,'domain_membership':True},'provenance':[PASS]+source_basis,'audit':'INTERNAL_CLOSURE_ELIGIBLE'})
+C['certificate_count']=len(C['certificates'])
+# Update frontiers.
+for f in F['frontiers']:
+    if f.get('handle')=='@holonomy_signature_field_redundancy_crawl':
+        f['status']='BLOCKED_PASS_006';f['result']='Field minimization split into representation normalization plus two blockers: D57 [h] is semantically unresolved and the Recovery Test Family is not concretely instantiated.'
+        f['next_tests']=['Do not perform arbitrary field deletion','Use typed envelope normalization','Instantiate recovery test basis','Return to payload kernel testing only after test basis exists']
+new_frontier={'handle':'@recovery_test_family_instantiation','status':'ACTIVE','priority':'P0','question':'Which explicit source- and continuity-contract-aligned recovery tests must be instantiated so concrete History-signature projections can be attacked for underresolution without pretending the chosen basis is already complete?','native_branches':['identity_through_history','holonomy_chirality','resolution_readout','transduction_geometry','bandwidth_algebra'],'probe_branches':['rainbow_runtime'],'candidate_outputs':['@recovery_test_family','@recovery_discriminator','@history_trace','@identity_witness'],'next_tests':['Recover mandatory recovery obligations from source and hard continuity guards','Register a typed core test basis','Construct counterexamples against the basis','Search for a completeness defect rather than assert completeness','Resume D57 field projection only after the test basis is operational']}
+add_unique(F['frontiers'],new_frontier,'handle');F['current_handle']='@recovery_test_family_instantiation'
+# Metadata rebuild / revisions.
+meta=M['qmo']; cert_by={x['handle']:x for x in C['certificates']}; front_by={x['handle']:x for x in F['frontiers']}; thset={x['handle'] for x in T['theorems']}
+# update existing recovery family metadata if present
+if '@recovery_test_family' in meta:
+    r=meta['@recovery_test_family'];r['status']='DERIVED_CLOSED_SCHEMA';r['meaning']['definition']='Abstract schema for the declared recovery-relevant test/discriminator family. It defines the role required by Recovery Context Equivalence but does not itself enumerate or certify a complete concrete test basis.';r.setdefault('native_metadata',{})['completeness']='NOT_INSTANTIATED';r['revision']['api_release']=RELEASE;r['revision']['live_model_revision']=LIVE_REV;r['revision']['metadata_revision']=r['revision'].get('metadata_revision',1)+1
+for o in new_objects:
+    h=o['handle'];c=cert_by.get(h);meta[h]={'qmo_address':h,'canonical_name':o['canonical_name'],'aliases':[h],'type':o['type'],'status':o['status'],'branch':o['branch'],'meaning':{'definition':o['definition'],'semantic_role':'QUERYABLE_MATHEMATICAL_OBJECT','source_status':None,'interpretive_note':None},'relations':{},'mathematical_links':{'equation_handle':None,'theorem_handle':h if h in thset else None,'candidate_id':None,'frontier_status':front_by.get(h,{}).get('status')},'closure':{'closure_status':'CERTIFIED_INTERNAL' if c else ('CLOSED_SOURCE_AUDIT' if o['status']=='CLOSED_SOURCE_AUDIT' else 'UNCERTIFIED_OR_NOT_REQUIRED'),'certificate_id':c.get('certificate_id') if c else None,'certificate_status':c.get('status') if c else None,'audit_status':c.get('audit') if c else ('SOURCE_AUDIT' if o['status']=='CLOSED_SOURCE_AUDIT' else None)},'provenance':o['provenance'],'recovery':{'canonical_structure_recoverable_required':True,'provenance_refs':o['provenance'],'closure_certificate':c.get('certificate_id') if c else None,'history_policy':'APPEND_ONLY_WHEN_HISTORY_BEARING','identity_witness':'@identity_witness' if c else None,'source_live_model_revision':LIVE_REV},'native_metadata':o.get('metadata',{}),'revision':{'api_release':RELEASE,'live_model_revision':LIVE_REV,'source_live_model_revision':LIVE_REV,'metadata_revision':1}}
+inc={};out={}
+for e in E['edges']:out.setdefault(e['source'],[]).append(e);inc.setdefault(e['target'],[]).append(e)
+for h,r in meta.items():
+    ii=inc.get(h,[]);oo=out.get(h,[]);r['relations']={'incoming_count':len(ii),'outgoing_count':len(oo),'incoming_edge_ids':[e['edge_id'] for e in ii],'outgoing_edge_ids':[e['edge_id'] for e in oo],'incoming_relations':sorted({e['relation'] for e in ii}),'outgoing_relations':sorted({e['relation'] for e in oo}),'neighbors_in':sorted({e['source'] for e in ii}),'neighbors_out':sorted({e['target'] for e in oo})}
+    if h in front_by:r['mathematical_links']['frontier_status']=front_by[h].get('status')
+M['address_count']=len(meta);M['qmo']=meta;MR={'schema':'ASTRAEUS_QMO_METADATA_REGISTRY_V2','record_count':len(meta),'records':[meta[h] for h in sorted(meta)]}
+# Runtime/domain/live model.
+RT.update({'api_release':RELEASE,'live_model_revision':LIVE_REV,'current_frontier':'@recovery_test_family_instantiation','self_build_pass':'006_SIGNATURE_ROLE_NORMALIZATION','object_count':len(O['objects']),'edge_count':len(E['edges']),'equation_count':len(EQ['equations']),'theorem_count':len(T['theorems']),'qmo_address_count':len(meta)})
+DOM['version']=RELEASE;DOM['active_domain']['signature_normalization_policy']='Signature fields may be relocated between type/envelope/payload only when the complete joined record remains recoverable; relocation is not kernel reduction.';DOM['active_domain']['recovery_test_policy']='Recovery Context Equivalence remains theorem-level relative to a declared test family; concrete source-field realization requires an instantiated test basis or equivalent oracle.'
+AL['api_identity']['release']=RELEASE;AL['api_identity']['live_model_revision']=LIVE_REV;AL['inventory'].update({'qmo_addresses':len(meta),'typed_edges':len(E['edges']),'equations':len(EQ['equations']),'theorems':len(T['theorems'])});AL['runtime_state']=RT;AL['domain_registry']=DOM;AL['current_frontier']='@recovery_test_family_instantiation';AL['semantic_contract']['signature_normalization_rule']='Flat signature records may normalize into typed envelope plus payload without information loss only when complete QMO metadata/type lookup is recoverable. Payload shrinkage alone is not mathematical compression.';AL['semantic_contract']['recovery_test_instantiation_rule']='Do not certify exact concrete signature minimality against an uninstantiated recovery-test family.'
+# Reports.
+report={'pass':PASS,'status':'CLOSED_NORMALIZATION_BLOCKED_MINIMIZATION','input_frontier':'@holonomy_signature_field_redundancy_crawl','source_signature':'Sig_Hol(h)=(src,tgt,[h],Hol_Conn,Hol_chi,Hol_Id,scope,provenance)','normal_form':'<src(h),tgt(h);scope,provenance | [h],Hol_Conn,Hol_chi,Hol_Id>','closed_results':['@theorem_signature_envelope_normalization','@signature_information_relocation','@recovery_test_family_completeness_gap'],'source_audit':'D57 [h] equivalence is not specified; [h]_Id exists elsewhere but is not identified with D57 [h]; [h]_Rec is later-derived and is not source-equivalent by default.','blocked_reason':'Exact field redundancy/kernel equality cannot be operationally certified against an abstract, uninstantiated Recovery Test Family.','next_frontier':'@recovery_test_family_instantiation','guards':['NO_INFORMATION_DELETION_BY_ENVELOPE_FACTORIZATION','NO_D57_[h]_IDENTIFICATION_WITHOUT_DERIVATION','NO_EXACT_FIELD_MINIMALITY_WITHOUT_TEST_BASIS']}
+dump(REPORT/'SELF_BUILD_PASS_006.json',report)
+(REPORT/'SIGNATURE_ROLE_NORMALIZATION.md').write_text('''# Signature Role Normalization — Self-Build Pass 006\n\n## Source tuple\n`Sig_Hol(h)=(src,tgt,[h],Hol_Conn,Hol_chi,Hol_Id,scope,provenance)`.\n\n## Result\nThe eight entries are not semantically homogeneous. In the Astraeus API a lossless normal form is\n\n`<src(h),tgt(h); scope, provenance | [h], Hol_Conn, Hol_chi, Hol_Id>`\n\nwhere the left side is the recoverable type/context envelope and the right side is the structural payload. This does **not** prove any field redundant; it only prevents payload-width reduction from being confused with mathematical information loss.\n\n## Source typing defect\nD57 does not declare which equivalence relation is denoted by `[h]`. Identity Through History separately uses `[h]_Id`; the recovery program later derives `[h]_Rec`. Neither identification with D57 `[h]` is licensed by the mounted source.\n\n## Realization blocker\nThe Recovery Test Family currently exists as an abstract schema, not an enumerated complete test basis. Therefore exact kernel equality for a concrete source projection is not operationally certifiable yet.\n\n## Next frontier\n`@recovery_test_family_instantiation`.\n''',encoding='utf-8')
+# Human model notes.
+note='''\n\n---\n\n## Self-Build Pass 006 — Signature Role Normalization\n\nThe D57 Holonomy History Signature is now typed as a complete record with a **type/context envelope** and a **structural payload** rather than eight homogeneous payload fields:\n\n`<src(h),tgt(h); scope, provenance | [h], Hol_Conn, Hol_chi, Hol_Id>`.\n\nThis is information relocation, not a kernel quotient. No structural field has been declared redundant.\n\nTwo blockers were recovered: D57 never specifies the equivalence represented by `[h]`, and the current `@recovery_test_family` is an abstract schema rather than a concrete complete test basis. The field-redundancy crawl is therefore blocked rather than force-closed.\n\n**New frontier:** `@recovery_test_family_instantiation`.\n'''
+for p in [LIVE/'ASTRAEUS_API_LIVE_MODEL.md',ROOT/'canonical'/'VERA_RAINBOW_ROAD_LIVE_MODEL.md']:
+    with open(p,'a',encoding='utf-8') as f:f.write(note)
+with open(ROOT/'README.md','a',encoding='utf-8') as f:f.write('\n\n## Self-build pass 006 — signature role normalization\n\nFlat D57 signature is losslessly normalized into type/context envelope plus structural payload. D57 `[h]` semantics remain source-ambiguous. Concrete field minimization is blocked until `@recovery_test_family` is instantiated. New frontier: `@recovery_test_family_instantiation`.\n')
+# Persist.
+for p,d in [(API/'OBJECT_REGISTRY.json',O),(API/'EDGE_REGISTRY.json',E),(API/'ALIAS_REGISTRY.json',A),(API/'THEOREM_REGISTRY.json',T),(API/'CLOSURE_CERTIFICATE_REGISTRY.json',C),(API/'FRONTIER_REGISTRY.json',F),(API/'DERIVATION_RULES.json',D),(API/'EQUATION_REGISTRY.json',EQ),(API/'LIVE_RUNTIME_STATE.json',RT),(API/'DOMAIN_REGISTRY.json',DOM),(LIB/'QMO_METADATA_LIBRARY.json',M),(API/'QMO_METADATA_REGISTRY.json',MR),(LIVE/'API_LIVE_MODEL.json',AL),(LIVE/'QMO_ADDRESS_INDEX.json',{'schema':'ASTRAEUS_QMO_ADDRESS_INDEX_V2','count':len(meta),'addresses':sorted(meta)})]: dump(p,d)
+# History.
+appendj(LIVE/'QMO_METADATA_HISTORY.jsonl',{'event_type':'RECOVERY_TEST_FAMILY_SCHEMA_CLARIFICATION','qmo_address':'@recovery_test_family','api_release':RELEASE,'live_model_revision':LIVE_REV,'status':'DERIVED_CLOSED_SCHEMA','pass':PASS})
+for o in new_objects: appendj(LIVE/'QMO_METADATA_HISTORY.jsonl',{'event_type':'SELF_BUILD_PASS_006_REGISTER','qmo_address':o['handle'],'api_release':RELEASE,'live_model_revision':LIVE_REV,'status':o['status'],'pass':PASS})
+appendj(LIVE/'ROAD_HISTORY.jsonl',{'event_type':'SELF_BUILD_PASS_006_CLOSURE','api_release':RELEASE,'live_model_revision':LIVE_REV,'from_frontier':'@holonomy_signature_field_redundancy_crawl','to_frontier':'@recovery_test_family_instantiation','theorem':'@theorem_signature_envelope_normalization','pass':PASS})
+# SQLite sync preserving source tables.
+con=sqlite3.connect(DB);cur=con.cursor()
+for table in ['objects','aliases','edges','equations','theorems','frontier','qmo_metadata']:cur.execute(f'DELETE FROM {table}')
+for o in O['objects']:cur.execute('INSERT INTO objects VALUES(?,?,?,?,?,?,?,?)',(o['handle'],o['canonical_name'],o['type'],o['status'],o['branch'],o['definition'],json.dumps(o.get('provenance',[]),ensure_ascii=False),json.dumps(o.get('metadata',{}),ensure_ascii=False)))
+for a in A['aliases']:cur.execute('INSERT INTO aliases VALUES(?,?)',(a['alias'],a['handle']))
+for e in E['edges']:cur.execute('INSERT INTO edges VALUES(?,?,?,?,?,?,?,?,?)',(e['edge_id'],e['source'],e['relation'],e['target'],e['graph_family'],e['status'],e['confidence'],e['audit_status'],json.dumps(e.get('provenance',[]),ensure_ascii=False)))
+for q in EQ['equations']:cur.execute('INSERT INTO equations VALUES(?,?,?,?,?,?,?)',(q['equation_handle'],q.get('expression_text',q.get('expression','')),q.get('meaning',''),q['branch'],q['status'],json.dumps(q.get('provenance',[]),ensure_ascii=False),json.dumps(q,ensure_ascii=False)))
+for t in T['theorems']:cur.execute('INSERT INTO theorems VALUES(?,?,?,?,?,?,?,?)',(t['handle'],t['title'],t['status'],t['branch'],t['statement'],json.dumps(t.get('assumptions',[]),ensure_ascii=False),t.get('conclusion',''),json.dumps(t.get('provenance',[]),ensure_ascii=False)))
+for f in F['frontiers']:cur.execute('INSERT INTO frontier VALUES(?,?,?,?,?)',(f['handle'],f['status'],f['priority'],f['question'],json.dumps(f,ensure_ascii=False)))
+for h,r in meta.items():cur.execute('INSERT INTO qmo_metadata VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',(h,r['canonical_name'],r['type'],r['status'],r['branch'],r['meaning']['definition'],json.dumps(r['aliases'],ensure_ascii=False),json.dumps(r['relations'],ensure_ascii=False),json.dumps(r['closure'],ensure_ascii=False),json.dumps(r['provenance'],ensure_ascii=False),json.dumps(r['recovery'],ensure_ascii=False),json.dumps(r['revision'],ensure_ascii=False),json.dumps(r,ensure_ascii=False)))
+newhandles={o['handle'] for o in new_objects}|{q['equation_handle'] for q in new_eq}
+for h in newhandles:cur.execute('DELETE FROM search_fts WHERE handle=?',(h,))
+for o in new_objects:cur.execute('INSERT INTO search_fts(handle,text) VALUES(?,?)',(o['handle'],' '.join([o['handle'],o['canonical_name'],o['type'],o['definition'],o['status']])))
+for q in new_eq:cur.execute('INSERT INTO search_fts(handle,text) VALUES(?,?)',(q['equation_handle'],q['equation_handle']+' '+q['kind']+' '+q['expression_text']))
+con.commit();con.close()
+print(json.dumps({'pass':PASS,'api_release':RELEASE,'live_model_revision':LIVE_REV,'objects':len(O['objects']),'edges':len(E['edges']),'equations':len(EQ['equations']),'theorems':len(T['theorems']),'certificates':len(C['certificates']),'frontier':F['current_handle'],'metadata_addresses':len(meta)},indent=2))

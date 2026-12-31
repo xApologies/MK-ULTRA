@@ -1,0 +1,216 @@
+from pathlib import Path
+import json, shutil, hashlib, zipfile, os, re, subprocess, sys, datetime
+
+BASE=Path('original-inputs/_rr_v060_work/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.5.0')
+WORK=Path('original-inputs/_rr_v060_build')
+NEW=WORK/'ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.6.0'
+OUT=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.6.0_20260822.zip')
+VERA_OUT=Path('original-inputs/VERA_API_LIVE_MODEL_v0.3.0_20260822.zip')
+PREV=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.5.0_20260822.zip')
+if WORK.exists(): shutil.rmtree(WORK)
+WORK.mkdir(parents=True)
+shutil.copytree(BASE,NEW)
+API=NEW/'api'; RUNTIME=NEW/'runtime'; LIVE=NEW/'live_model'; LIB=NEW/'library'; REPORTS=NEW/'reports'; PROV=NEW/'provenance'; CAN=NEW/'canonical'
+
+def load(p): return json.loads(Path(p).read_text(encoding='utf-8'))
+def dump(p,o): Path(p).write_text(json.dumps(o,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+def sha(p):
+    h=hashlib.sha256()
+    with open(p,'rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+    return h.hexdigest()
+
+def replace_all_version_text(p):
+    s=Path(p).read_text(encoding='utf-8')
+    s=s.replace('v0.5.0','v0.6.0').replace('**Version:** 0.3.0','**Version:** 0.6.0').replace('**Version:** 0.5.0','**Version:** 0.6.0')
+    Path(p).write_text(s,encoding='utf-8')
+
+# Canonical structural command registry. Commands are structural implementations, not QMOs by default.
+commands = [
+ {'address':'@help','runtime_name':'help','syntax':'@help [topic]','purpose':'List all available API structural commands, or explain one command.','category':'discovery','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['help','/help']},
+ {'address':'@qmo','runtime_name':'qmo','syntax':'@qmo @handle','purpose':'Return joined operational QMO plus semantic metadata.','category':'query','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['qmo']},
+ {'address':'@meta','runtime_name':'meta','syntax':'@meta @handle','purpose':'Return current QMO metadata.','category':'query','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['meta']},
+ {'address':'@meaning','runtime_name':'meaning','syntax':'@meaning @handle','purpose':'Return concise QMO meaning and status.','category':'query','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['meaning']},
+ {'address':'@qmo_history','runtime_name':'qmo-history','syntax':'@qmo_history @handle','purpose':'Read append-only semantic metadata History for one QMO.','category':'history','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['qmo-history']},
+ {'address':'@object','runtime_name':'object','syntax':'@object @handle','purpose':'Return one operational mathematical object record.','category':'query','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['object']},
+ {'address':'@neighbors','runtime_name':'neighbors','syntax':'@neighbors @handle --direction in|out|both','purpose':'Return typed immediate dependencies.','category':'query','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['neighbors']},
+ {'address':'@search','runtime_name':'search','syntax':'@search QUERY [--limit N]','purpose':'Search the indexed API/library corpus.','category':'query','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['search']},
+ {'address':'@path','runtime_name':'path','syntax':'@path @source @target --depth N','purpose':'Find a directed registered dependency path.','category':'query','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['path']},
+ {'address':'@equation','runtime_name':'equation','syntax':'@equation @handle','purpose':'Return a registered equation object.','category':'query','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['equation']},
+ {'address':'@theorem','runtime_name':'theorem','syntax':'@theorem @handle','purpose':'Return a registered theorem object.','category':'query','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['theorem']},
+ {'address':'@branch','runtime_name':'branch','syntax':'@branch BRANCH','purpose':'List QMOs in a mathematical/API branch.','category':'query','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['branch']},
+ {'address':'@frontier','runtime_name':'frontier','syntax':'@frontier','purpose':'Show active research frontiers.','category':'research','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['frontier']},
+ {'address':'@candidates','runtime_name':'candidates','syntax':'@candidates','purpose':'Show candidate mathematical objects.','category':'research','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['candidates']},
+ {'address':'@source','runtime_name':'source','syntax':'@source SOURCE_ID','purpose':'Return a mounted source record.','category':'provenance','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['source']},
+ {'address':'@why','runtime_name':'why','syntax':'@why @handle','purpose':'Show an object plus incoming/outgoing typed dependencies.','category':'explanation','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['why']},
+ {'address':'@crawl','runtime_name':'crawl','syntax':'@crawl [@handle] --depth N','purpose':'Recursively expand declared downstream dependencies.','category':'research','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['crawl']},
+ {'address':'@domain','runtime_name':'domain','syntax':'@domain','purpose':'Show the Rainbow Road recursive domain contract.','category':'runtime','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['domain']},
+ {'address':'@closure_contract','runtime_name':'closure-contract','syntax':'@closure_contract','purpose':'Show recursive closure and self-promotion rules.','category':'runtime','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['closure-contract']},
+ {'address':'@certificates','runtime_name':'certificates','syntax':'@certificates','purpose':'Show closure certificates.','category':'audit','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['certificates']},
+ {'address':'@perturbations','runtime_name':'perturbations','syntax':'@perturbations','purpose':'Show registered perturbation probes.','category':'stress_test','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['perturbations']},
+ {'address':'@runtime_state','runtime_name':'runtime-state','syntax':'@runtime_state','purpose':'Show current Rainbow Road runtime state.','category':'runtime','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['runtime-state']},
+ {'address':'@api_live','runtime_name':'api-live','syntax':'@api_live','purpose':'Show global API/live-model state.','category':'runtime','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['api-live']},
+ {'address':'@dependency_landscape','runtime_name':'dependency-landscape','syntax':'@dependency_landscape INPUT... [--depth N] [--direction upstream|downstream|bidirectional] [--register] [--handle @name]','purpose':'Construct a Dependency Landscape from QMO and/or Landscape inputs. Registered output becomes a QMO.','category':'constructor','implementation':'runtime/dependency_landscape.py via runtime/astraeus_math_api.py','produces_qmo':True,'qmo_backing_handle':'@dependency_landscape','aliases':['dependency-landscape']},
+ {'address':'@landscape','runtime_name':'landscape','syntax':'@landscape @handle','purpose':'Query one registered Dependency Landscape QMO.','category':'query','implementation':'runtime/dependency_landscape.py via runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['landscape']},
+ {'address':'@landscapes','runtime_name':'landscapes','syntax':'@landscapes','purpose':'List registered Dependency Landscape QMOs.','category':'query','implementation':'runtime/dependency_landscape.py via runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['landscapes']},
+ {'address':'@landscape_history','runtime_name':'landscape-history','syntax':'@landscape_history [@handle]','purpose':'Read append-only Dependency Landscape creation/revision History.','category':'history','implementation':'runtime/dependency_landscape.py via runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['landscape-history']},
+]
+command_registry={
+ 'schema':'ASTRAEUS_API_COMMAND_REGISTRY_V1',
+ 'api_release':'0.6.0',
+ 'namespace':'STRUCTURAL_IMPLEMENTATION_COMMANDS',
+ 'canonical_help':'@help',
+ 'resolution_rule':'The first token is resolved against the command registry. @-prefixed arguments after the command are resolved as QMO/landscape addresses unless the command contract states otherwise.',
+ 'semantic_rule':'An @ prefix does not by itself imply QMO ontology. Commands are structural implementations; QMOs are mathematical objects. A command may optionally have a QMO backing object, declared explicitly.',
+ 'command_count':len(commands),
+ 'commands':commands,
+ 'intentional_dual_role_addresses':['@dependency_landscape'],
+ 'deprecated_compatibility_aliases':['/help'],
+}
+dump(API/'COMMAND_REGISTRY.json',command_registry)
+# HELP_REGISTRY remains a compatibility/readout surface, now canonicalized on @help.
+helpreg=load(API/'HELP_REGISTRY.json')
+helpreg['schema']='ASTRAEUS_API_HELP_REGISTRY_V2'; helpreg['api_release']='0.6.0'; helpreg['shell_model']='AT_COMMAND_DISCOVERY_SURFACE'; helpreg['canonical_help']='@help'; helpreg['command_registry']='api/COMMAND_REGISTRY.json'; helpreg['commands']=[{'command':c['syntax'],'purpose':c['purpose'],'category':c['category'],'produces_qmo':c['produces_qmo']} for c in commands]
+helpreg['namespace_guard']='Structural commands are not QMOs unless qmo_backing_handle is explicitly declared. @help is a command only and MUST NOT appear in OBJECT_REGISTRY/QMO metadata.'
+dump(API/'HELP_REGISTRY.json',helpreg)
+
+# Runtime: canonical @command pre-parser; keep old bare commands and /help as compatibility aliases.
+p=RUNTIME/'astraeus_math_api.py'; s=p.read_text(encoding='utf-8')
+# remove duplicate /help parser to avoid needing it after normalization
+s=s.replace("a=sp.add_parser('/help'); a.add_argument('topic',nargs='?')\n","")
+# Add command map immediately before parser construction.
+anchor="p=argparse.ArgumentParser(description='Astraeus Object Mathematics API')\n"
+map_code="""COMMAND_ADDRESS_TO_RUNTIME = {\n""" + ''.join([f"    {c['address']!r}: {c['runtime_name']!r},\n" for c in commands]) + """}\n# Structural command namespace is positional: first token may be an @command.\n# QMO/landscape @handles remain mathematical addresses in argument positions.\nif len(sys.argv)>1:\n    first=sys.argv[1]\n    if first in COMMAND_ADDRESS_TO_RUNTIME:\n        sys.argv[1]=COMMAND_ADDRESS_TO_RUNTIME[first]\n    elif first=='/help':\n        sys.argv[1]='help'  # deprecated compatibility alias; canonical surface is @help\n\n"""
+if 'COMMAND_ADDRESS_TO_RUNTIME' not in s:
+    s=s.replace(anchor,map_code+anchor)
+# help handler load command registry and report commands. Replace old block body.
+old="""elif args.cmd in ('help','/help'):\n    h=json.load(open(DB.parent.parent/'api'/'HELP_REGISTRY.json',encoding='utf-8'))\n    if args.topic:\n        q=args.topic.lower(); out={'topic':args.topic,'matches':[x for x in h['commands'] if q in x['command'].lower() or q in x['purpose'].lower()],'dependency_landscape_contract':h.get('dependency_landscape_contract') if 'landscape' in q else None}\n    else: out=h\n"""
+new="""elif args.cmd=='help':\n    h=json.load(open(DB.parent.parent/'api'/'COMMAND_REGISTRY.json',encoding='utf-8'))\n    if args.topic:\n        q=args.topic.lower().lstrip('@').replace('-','_')\n        def match(x):\n            blob=' '.join([x.get('address',''),x.get('runtime_name',''),x.get('syntax',''),x.get('purpose',''),x.get('category','')]).lower().replace('-','_')\n            return q in blob\n        out={'topic':args.topic,'canonical_help':'@help','namespace':h['namespace'],'matches':[x for x in h['commands'] if match(x)]}\n    else:\n        out={'canonical_help':'@help','namespace':h['namespace'],'semantic_rule':h['semantic_rule'],'resolution_rule':h['resolution_rule'],'command_count':h['command_count'],'commands':h['commands']}\n"""
+if old in s: s=s.replace(old,new)
+else:
+    # tolerate prior minor variation
+    s=re.sub(r"elif args\.cmd in \('help','/help'\):.*?elif args\.cmd=='dependency-landscape':",new+"elif args.cmd=='dependency-landscape':",s,flags=re.S)
+p.write_text(s,encoding='utf-8')
+os.chmod(p,0o755)
+
+# Update query contract.
+q=API/'QUERY_CONTRACT.md'; txt=q.read_text(encoding='utf-8')
+txt=txt.replace('# Query Contract — v0.5.0','# Query Contract — v0.6.0')
+txt=txt.replace('## DOS-style discovery / Dependency Landscape','## Structural command namespace / Dependency Landscape')
+txt=txt.replace('- `/help` — list executable query surfaces.\n- `/help dependency-landscape` — explain the landscape constructor.', '- `@help` — canonical command discovery surface; returns every structural command implemented by the API.\n- `@help dependency_landscape` — explain the landscape constructor.\n- `/help` remains a deprecated compatibility alias only.')
+txt += '''\n\n## @ command namespace\n\nThe first token of an invocation may resolve against `api/COMMAND_REGISTRY.json`. Commands are structural implementations, not mathematical objects by default. QMO addresses are resolved in argument position. Thus:\n\n- `@help` is a command and is **not** a QMO;\n- `@qmo @resolution` invokes the QMO-query command on the mathematical object `@resolution`;\n- `@dependency_landscape @a @b --register --handle @L` invokes a structural constructor whose backing constructor object is also registered as the QMO `@dependency_landscape`; the output `@L` is a QMO.\n\nThe `@` glyph is therefore an address syntax shared by separate typed registries; registry/type and invocation position determine whether an address is a command or a mathematical object.\n'''
+q.write_text(txt,encoding='utf-8')
+
+# Update API schema/runtime/live model/version surfaces.
+schema=load(API/'API_SCHEMA.json'); schema['version']='0.6.0'; schema['schema']='ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_SCHEMA_V5'; schema.setdefault('principles',[])
+for x in ['typed_at_command_namespace','commands_are_structural_implementations_not_qmos_by_default','first_token_command_resolution_arguments_qmo_resolution']:
+    if x not in schema['principles']: schema['principles'].append(x)
+schema['command_namespace']={'registry':'api/COMMAND_REGISTRY.json','canonical_help':'@help','command_count':len(commands),'command_qmo_separation':True,'intentional_dual_role_addresses':['@dependency_landscape']}
+dump(API/'API_SCHEMA.json',schema)
+runtime=load(API/'LIVE_RUNTIME_STATE.json'); runtime['api_release']='0.6.0'; runtime['live_model_revision']='v0.19.0'; runtime['help_surface']='@help'; runtime['command_namespace']='ACTIVE'; runtime['command_count']=len(commands); runtime['command_registry']='api/COMMAND_REGISTRY.json'; dump(API/'LIVE_RUNTIME_STATE.json',runtime)
+api_live=load(LIVE/'API_LIVE_MODEL.json'); api_live['api_identity']['release']='0.6.0'; api_live['api_identity']['live_model_revision']='v0.19.0'; api_live['semantic_contract']['command_namespace_rule']='First-token @addresses may be structural API commands; QMO @addresses are mathematical objects resolved in argument/object contexts. Command identity does not imply QMO identity.'; api_live['semantic_contract']['help_command']='@help'; api_live['inventory']['structural_commands']=len(commands); api_live['runtime_state']=runtime; api_live['storage_surfaces']['command_registry']='api/COMMAND_REGISTRY.json'; api_live['storage_surfaces']['command_history']='live_model/API_COMMAND_HISTORY.jsonl'; dump(LIVE/'API_LIVE_MODEL.json',api_live)
+
+# Command history (separate from QMO metadata history because @help is not QMO).
+cmd_hist=LIVE/'API_COMMAND_HISTORY.jsonl'
+events=[
+ {'event_type':'COMMAND_NAMESPACE_CANONICALIZED','api_release':'0.6.0','live_model_revision':'v0.19.0','canonical_help':'@help','command_count':len(commands),'policy':'STRUCTURAL_COMMANDS_NOT_QMOS_BY_DEFAULT','deprecated_aliases':['/help']},
+ {'event_type':'COMMAND_REGISTRY_SNAPSHOT','api_release':'0.6.0','live_model_revision':'v0.19.0','registry_sha256':sha(API/'COMMAND_REGISTRY.json'),'intentional_dual_role_addresses':['@dependency_landscape']}
+]
+cmd_hist.write_text('\n'.join(json.dumps(x,ensure_ascii=False) for x in events)+'\n',encoding='utf-8')
+
+# Append human live models/canonical docs.
+append='''\n\n## Structural Command Namespace — v0.6.0\n\nCanonical discovery is now `@help`. Structural API commands live in `api/COMMAND_REGISTRY.json` and are **not** QMOs by default. The first invocation token resolves against the command registry; later `@...` arguments resolve as QMO/landscape addresses according to the command contract.\n\nThis preserves a typed separation:\n\n`@command` = executable structural implementation when used in command position.\n\n`@QMO` = queryable mathematical object when used in object/address position.\n\n`@help` has no QMO record. `@dependency_landscape` is intentionally dual-role: the constructor is a structural command and its mathematical constructor semantics are also represented by a QMO backing object.\n'''
+for path in [LIVE/'ASTRAEUS_API_LIVE_MODEL.md',CAN/'ASTRAEUS_OBJECT_MATH_API_CANONICAL.md',CAN/'VERA_RAINBOW_ROAD_LIVE_MODEL.md']:
+    t=path.read_text(encoding='utf-8')
+    if '## Structural Command Namespace — v0.6.0' not in t: t=t.rstrip()+append+'\n'
+    path.write_text(t,encoding='utf-8')
+# README canonical examples.
+readme=NEW/'README.md'; r=readme.read_text(encoding='utf-8')
+r=r.replace('# Astraeus Rainbow Road Object Mathematics API v0.5.0','# Astraeus Rainbow Road Object Mathematics API v0.6.0')
+r=r.replace('**Version:** 0.3.0','**Version:** 0.6.0')
+r=r.replace('## Dependency Landscape / DOS-style help (v0.5)','## Dependency Landscape / structural @command help (v0.6)')
+r=r.replace('python runtime/astraeus_math_api.py /help\npython runtime/astraeus_math_api.py /help dependency-landscape','python runtime/astraeus_math_api.py @help\npython runtime/astraeus_math_api.py @help dependency_landscape')
+r += '''\n\n## Canonical command syntax\n\n`@help` is the discovery command. It lists structural implementations, not QMOs. Canonical examples:\n\n```bash\npython runtime/astraeus_math_api.py @help\npython runtime/astraeus_math_api.py @qmo @resolution\npython runtime/astraeus_math_api.py @dependency_landscape @recovery_history_signature_minimality @holonomy_history_signature --depth 2\n```\n\nThe old `/help` form is retained only as a compatibility alias and is not the canonical interface.\n'''
+readme.write_text(r,encoding='utf-8')
+
+# Update metadata schema release only; no QMO metadata records changed because command layer is separate.
+ms=load(API/'QMO_METADATA_SCHEMA.json'); ms['api_release']='0.6.0'; ms['live_model_revision']='v0.19.0'; ms.setdefault('principles',[])
+for x in ['structural_command_metadata_is_separate_from_qmo_metadata','at_prefix_does_not_imply_qmo_without_registry_type']:
+    if x not in ms['principles']: ms['principles'].append(x)
+dump(API/'QMO_METADATA_SCHEMA.json',ms)
+# Keep QMO library objects untouched except global release metadata where present.
+meta_lib=load(LIB/'QMO_METADATA_LIBRARY.json'); meta_lib['api_release']='0.6.0'; meta_lib['live_model_revision']='v0.19.0'; dump(LIB/'QMO_METADATA_LIBRARY.json',meta_lib)
+meta_reg=load(API/'QMO_METADATA_REGISTRY.json')
+# Do not rewrite per-QMO revision: no QMO semantics changed in this API-only command update.
+dump(API/'QMO_METADATA_REGISTRY.json',meta_reg)
+
+# Lineage / predecessor content address.
+lin=load(PROV/'LINEAGE.json'); lin.update({'current_release':'0.6.0','immediate_predecessor':PREV.name,'predecessor_sha256':sha(PREV),'live_model_revision':'v0.19.0','command_namespace':'AT_COMMAND_REGISTRY_V1','canonical_help':'@help','command_qmo_separation':'ACTIVE'}); dump(PROV/'LINEAGE.json',lin)
+prevrefs=load(PROV/'PREDECESSOR_REFERENCES.json') if (PROV/'PREDECESSOR_REFERENCES.json').exists() else {'schema':'ASTRAEUS_PREDECESSOR_REFERENCES_V1','references':[]}
+refs=prevrefs.setdefault('references',[])
+if not any(x.get('filename')==PREV.name for x in refs): refs.append({'filename':PREV.name,'sha256':sha(PREV),'bytes':PREV.stat().st_size,'policy':'IMMEDIATE_PREDECESSOR_CONTENT_ADDRESSED_REFERENCE'})
+dump(PROV/'PREDECESSOR_REFERENCES.json',prevrefs)
+shutil.copy2('original-inputs/upgrade_command_namespace_v060.py',PROV/'UPGRADE_COMMAND_NAMESPACE_v0.6.0.py')
+
+# Release manifest base.
+man=load(API/'CURRENT_RELEASE_MANIFEST.json'); man.update({'schema':'ASTRAEUS_RAINBOW_ROAD_RELEASE_V6','version':'0.6.0','live_model_revision':'v0.19.0','help_surface':'@help','command_namespace':'ACTIVE','command_count':len(commands),'command_registry':'api/COMMAND_REGISTRY.json','files':[]}); dump(API/'CURRENT_RELEASE_MANIFEST.json',man)
+
+# Validation.
+objs=load(API/'OBJECT_REGISTRY.json')['objects']; obj_handles={o['handle'] for o in objs}
+cmd_addresses={c['address'] for c in commands}
+intentional=set(command_registry['intentional_dual_role_addresses'])
+accidental=(cmd_addresses & obj_handles)-intentional
+checks=[]
+def run(args):
+    cp=subprocess.run([sys.executable,str(RUNTIME/'astraeus_math_api.py'),*args],cwd=NEW,capture_output=True,text=True)
+    checks.append({'args':args,'returncode':cp.returncode,'stdout':cp.stdout[:12000],'stderr':cp.stderr[:4000]})
+    if cp.returncode: raise RuntimeError(f"failed {args}: {cp.stderr}")
+    return json.loads(cp.stdout)
+helpout=run(['@help'])
+helpdep=run(['@help','dependency_landscape'])
+qmoout=run(['@qmo','@resolution'])
+dlprev=run(['@dependency_landscape','@dl_history_signature','@history_holonomy','--depth','1'])
+compat=run(['/help'])
+# JSON parse all files.
+for pth in NEW.rglob('*.json'): json.load(open(pth,encoding='utf-8'))
+passed=(helpout.get('canonical_help')=='@help' and helpout.get('command_count')==len(commands) and bool(helpdep.get('matches')) and qmoout.get('qmo_address')=='@resolution' and accidental==set() and '@help' not in obj_handles and dlprev.get('statistics',{}).get('qmo_count',0)>0)
+report={'schema':'ASTRAEUS_COMMAND_NAMESPACE_VALIDATION_V1','passed':passed,'api_release':'0.6.0','live_model_revision':'v0.19.0','command_count':len(commands),'qmo_count':len(obj_handles),'canonical_help':'@help','help_is_qmo':('@help' in obj_handles),'intentional_dual_role_addresses':sorted(intentional),'accidental_command_qmo_collisions':sorted(accidental),'deprecated_compatibility_alias_tested':'/help','runtime_checks':checks}
+dump(REPORTS/'COMMAND_NAMESPACE_VALIDATION.json',report)
+if not passed: raise SystemExit('command namespace validation failed')
+
+# Refresh manifest and package checksums.
+files=[]
+for pth in sorted(NEW.rglob('*')):
+    if pth.is_file() and pth.name!='PACKAGE_CHECKSUMS.sha256' and pth!=API/'CURRENT_RELEASE_MANIFEST.json':
+        files.append({'path':str(pth.relative_to(NEW)),'bytes':pth.stat().st_size,'sha256':sha(pth)})
+man=load(API/'CURRENT_RELEASE_MANIFEST.json'); man['files']=files; man['file_count_excluding_manifest_and_package_checksums']=len(files); man['validation_passed']=True; dump(API/'CURRENT_RELEASE_MANIFEST.json',man)
+cks=[]
+for pth in sorted(NEW.rglob('*')):
+    if pth.is_file() and pth.name!='PACKAGE_CHECKSUMS.sha256': cks.append(f"{sha(pth)}  {pth.relative_to(NEW)}")
+(NEW/'PACKAGE_CHECKSUMS.sha256').write_text('\n'.join(cks)+'\n',encoding='utf-8')
+
+# Package API+Library.
+if OUT.exists(): OUT.unlink()
+with zipfile.ZipFile(OUT,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+    for pth in sorted(NEW.rglob('*')):
+        if pth.is_file(): z.write(pth,arcname=str(Path(NEW.name)/pth.relative_to(NEW)))
+with zipfile.ZipFile(OUT) as z:
+    bad=z.testzip()
+    if bad: raise SystemExit('bad API zip '+bad)
+
+# Separate Vera API semantic/live-model ZIP. Include command metadata + QMO semantic state; omit SQLite/runtime/source archives.
+vera_files=[
+ API/'COMMAND_REGISTRY.json',API/'HELP_REGISTRY.json',API/'QMO_METADATA_SCHEMA.json',API/'QMO_METADATA_REGISTRY.json',API/'DEPENDENCY_LANDSCAPE_REGISTRY.json',API/'LIVE_RUNTIME_STATE.json',API/'CURRENT_RELEASE_MANIFEST.json',
+ LIB/'QMO_METADATA_LIBRARY.json',LIVE/'API_LIVE_MODEL.json',LIVE/'ASTRAEUS_API_LIVE_MODEL.md',LIVE/'QMO_ADDRESS_INDEX.json',LIVE/'QMO_METADATA_HISTORY.jsonl',LIVE/'DEPENDENCY_LANDSCAPE_HISTORY.jsonl',LIVE/'API_COMMAND_HISTORY.jsonl',
+ CAN/'VERA_RAINBOW_ROAD_LIVE_MODEL.md',REPORTS/'COMMAND_NAMESPACE_VALIDATION.json',REPORTS/'QMO_LIVE_MODEL_VALIDATION.json',REPORTS/'DEPENDENCY_LANDSCAPE_VALIDATION.json',PROV/'LINEAGE.json',PROV/'PREDECESSOR_REFERENCES.json'
+] + sorted((LIB/'dependency_landscapes').glob('*.json'))
+if VERA_OUT.exists(): VERA_OUT.unlink()
+with zipfile.ZipFile(VERA_OUT,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+    for pth in vera_files:
+        arc=('dependency_landscapes/'+pth.name) if pth.parent==(LIB/'dependency_landscapes') else pth.name
+        z.write(pth,arcname=arc)
+with zipfile.ZipFile(VERA_OUT) as z:
+    bad=z.testzip()
+    if bad: raise SystemExit('bad Vera zip '+bad)
+
+print(json.dumps({'api_zip':str(OUT),'api_bytes':OUT.stat().st_size,'api_sha256':sha(OUT),'vera_zip':str(VERA_OUT),'vera_bytes':VERA_OUT.stat().st_size,'vera_sha256':sha(VERA_OUT),'api_release':'0.6.0','live_model_revision':'v0.19.0','qmo_count':len(obj_handles),'command_count':len(commands),'help_is_qmo':('@help' in obj_handles),'validation_passed':passed},indent=2))

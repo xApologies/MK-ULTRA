@@ -1,0 +1,412 @@
+from pathlib import Path
+import json, sqlite3, hashlib, os, shutil, zipfile, re, datetime, sys
+
+WORK=Path('original-inputs/_rr_v040_work')
+old=WORK/'ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.3.0'
+if not old.exists(): raise SystemExit('no extracted v0.3 root')
+new=WORK/'ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.4.0'
+if new.exists(): shutil.rmtree(new)
+shutil.copytree(old,new)
+API=new/'api'; RUNTIME=new/'runtime'; CAN=new/'canonical'; PROV=new/'provenance'; DB=new/'db'/'astraeus_math.sqlite'; LIB=new/'library'; LIVE=new/'live_model'; REPORTS=new/'reports'
+LIB.mkdir(exist_ok=True); LIVE.mkdir(exist_ok=True); REPORTS.mkdir(exist_ok=True)
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+def dump(path,obj):
+    Path(path).parent.mkdir(parents=True,exist_ok=True)
+    Path(path).write_text(json.dumps(obj,indent=2,ensure_ascii=False)+"\n",encoding='utf-8')
+def sha(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+    return h.hexdigest()
+
+objects=load(API/'OBJECT_REGISTRY.json')
+edges=load(API/'EDGE_REGISTRY.json')
+aliases=load(API/'ALIAS_REGISTRY.json')
+cands=load(API/'CANDIDATE_REGISTRY.json')
+certs=load(API/'CLOSURE_CERTIFICATE_REGISTRY.json')
+front=load(API/'FRONTIER_REGISTRY.json')
+ths=load(API/'THEOREM_REGISTRY.json')
+eqs=load(API/'EQUATION_REGISTRY.json')
+sources=load(API/'SOURCE_REGISTRY.json')
+runtime=load(API/'LIVE_RUNTIME_STATE.json')
+domain=load(API/'DOMAIN_REGISTRY.json')
+
+# indexes
+alias_by={}
+for a in aliases.get('aliases',[]): alias_by.setdefault(a['handle'],[]).append(a['alias'])
+in_e={}; out_e={}
+for e in edges.get('edges',[]):
+    out_e.setdefault(e['source'],[]).append(e)
+    in_e.setdefault(e['target'],[]).append(e)
+cand_by={c['handle']:c for c in cands.get('candidates',[]) if c.get('handle')}
+cert_by={c['handle']:c for c in certs.get('certificates',[]) if c.get('handle')}
+front_records=front.get('frontiers') or front.get('records') or front.get('items') or []
+if not front_records and isinstance(front,dict):
+    # common schema uses current handle plus candidates/frontiers list under other names
+    for key,val in front.items():
+        if isinstance(val,list) and val and isinstance(val[0],dict) and 'handle' in val[0]: front_records += val
+front_by={r['handle']:r for r in front_records if r.get('handle')}
+th_by={t['handle']:t for t in ths.get('theorems',[]) if t.get('handle')}
+eq_by={e.get('equation_handle') or e.get('handle'):e for e in eqs.get('equations',[]) if e.get('equation_handle') or e.get('handle')}
+
+# Metadata schema and address contract
+metadata_schema={
+  'schema':'ASTRAEUS_QMO_METADATA_SCHEMA_V1',
+  'qmo_name':'Queryable Mathematical Object',
+  'api_release':'0.4.0',
+  'live_model_revision':'v0.17.0',
+  'address_contract':{
+    'canonical_address':'The canonical @handle of the QMO.',
+    'address_is_object_identity_pointer':True,
+    'metadata_is_attached_to_address_not_a_second_mathematical_object':True,
+    'address_stable_across_metadata_revisions':True,
+    'aliases_resolve_to_canonical_qmo_address':True,
+    'library_lookup':'library/QMO_METADATA_LIBRARY.json[qmo_address]'
+  },
+  'required_record_fields':['qmo_address','canonical_name','type','status','branch','meaning','relations','provenance','recovery','revision'],
+  'principles':[
+    'qmo_is_query_address',
+    'api_executes_objects_live_model_explains_objects',
+    'metadata_never_replaces_mathematical_structure',
+    'meaning_revisions_are_append_only_in_history',
+    'provenance_and_closure_status_are_first_class_metadata',
+    'readout_and_underlying_structure_remain_distinct',
+    'runtime_mutations_must_sync_live_metadata'
+  ]
+}
+dump(API/'QMO_METADATA_SCHEMA.json',metadata_schema)
+
+records={}
+for o in objects['objects']:
+    h=o['handle']; md=o.get('metadata') or {}
+    incoming=in_e.get(h,[]); outgoing=out_e.get(h,[])
+    cert=cert_by.get(h); cand=cand_by.get(h); fr=front_by.get(h); theorem=th_by.get(h); eq=eq_by.get(h)
+    closure_status='CERTIFIED_INTERNAL' if cert and cert.get('status')=='VALID' else ('UNCERTIFIED_OR_NOT_REQUIRED' if not cert else cert.get('status'))
+    rec={
+      'canonical_structure_recoverable_required':True,
+      'provenance_refs':o.get('provenance',[]),
+      'closure_certificate':cert.get('certificate_id') if cert else md.get('closure_certificate'),
+      'history_policy':'APPEND_ONLY_WHEN_HISTORY_BEARING',
+      'identity_witness':'DECLARED_IN_OBJECT_METADATA' if md.get('identity_witness') else None,
+      'source_live_model_revision':md.get('live_model_revision')
+    }
+    records[h]={
+      'qmo_address':h,
+      'canonical_name':o.get('canonical_name',h),
+      'aliases':sorted(set(alias_by.get(h,[]))),
+      'type':o.get('type'),
+      'status':o.get('status'),
+      'branch':o.get('branch'),
+      'meaning':{
+        'definition':o.get('definition'),
+        'semantic_role':'QUERYABLE_MATHEMATICAL_OBJECT',
+        'source_status':o.get('source_status'),
+        'interpretive_note':md.get('interpretive_note')
+      },
+      'relations':{
+        'incoming_count':len(incoming),
+        'outgoing_count':len(outgoing),
+        'incoming_edge_ids':[e['edge_id'] for e in incoming],
+        'outgoing_edge_ids':[e['edge_id'] for e in outgoing],
+        'incoming_relations':sorted(set(e['relation'] for e in incoming)),
+        'outgoing_relations':sorted(set(e['relation'] for e in outgoing)),
+        'neighbors_in':sorted(set(e['source'] for e in incoming)),
+        'neighbors_out':sorted(set(e['target'] for e in outgoing))
+      },
+      'mathematical_links':{
+        'equation_handle':h if eq else None,
+        'theorem_handle':h if theorem else None,
+        'candidate_id':cand.get('candidate_id') if cand else None,
+        'frontier_status':fr.get('status') if fr else None
+      },
+      'closure':{
+        'closure_status':closure_status,
+        'certificate_id':cert.get('certificate_id') if cert else None,
+        'certificate_status':cert.get('status') if cert else None,
+        'audit_status':(cand or {}).get('audit_status') or md.get('audit_status')
+      },
+      'provenance':o.get('provenance',[]),
+      'recovery':rec,
+      'native_metadata':md,
+      'revision':{
+        'api_release':'0.4.0',
+        'live_model_revision':'v0.17.0',
+        'source_live_model_revision':md.get('live_model_revision'),
+        'metadata_revision':1
+      }
+    }
+
+library={
+ 'schema':'ASTRAEUS_QMO_METADATA_LIBRARY_V1',
+ 'api_release':'0.4.0',
+ 'live_model_revision':'v0.17.0',
+ 'address_count':len(records),
+ 'address_key':'canonical QMO @handle',
+ 'contract':'Each QMO is its own metadata address. Metadata is looked up by canonical handle and never substitutes for the mathematical object itself.',
+ 'qmo':records
+}
+dump(LIB/'QMO_METADATA_LIBRARY.json',library)
+dump(API/'QMO_METADATA_REGISTRY.json',{'schema':'ASTRAEUS_QMO_METADATA_REGISTRY_V1','record_count':len(records),'records':list(records.values())})
+dump(LIVE/'QMO_ADDRESS_INDEX.json',{'schema':'ASTRAEUS_QMO_ADDRESS_INDEX_V1','count':len(records),'addresses':sorted(records.keys())})
+
+# Initial append-only metadata history: one mount/snapshot event per QMO.
+hist=LIVE/'QMO_METADATA_HISTORY.jsonl'
+with hist.open('w',encoding='utf-8') as f:
+    for h in sorted(records):
+        r=records[h]
+        ev={'event_type':'METADATA_MOUNT_SNAPSHOT','qmo_address':h,'api_release':'0.4.0','live_model_revision':'v0.17.0','status':r['status'],'definition_hash':hashlib.sha256((r['meaning']['definition'] or '').encode()).hexdigest(),'provenance_hash':hashlib.sha256(json.dumps(r['provenance'],sort_keys=True).encode()).hexdigest()}
+        f.write(json.dumps(ev,ensure_ascii=False)+'\n')
+
+# Global API live model metadata.
+api_live={
+ 'schema':'ASTRAEUS_API_LIVE_MODEL_V1',
+ 'api_identity':{
+   'name':'Astraeus Rainbow Road Object Mathematics API',
+   'release':'0.4.0',
+   'root_handle':runtime.get('root_handle'),
+   'mathematical_domain':'RAINBOW_ROAD',
+   'carrier':'MOBIUS',
+   'live_model_revision':'v0.17.0'
+ },
+ 'semantic_contract':{
+   'api_role':'execute/query mathematical objects and recursive closure',
+   'live_model_role':'store the meaning, state, provenance, lineage, audit status, and recovery metadata of the API and every QMO',
+   'qmo_address_rule':'canonical @handle is both query address and metadata address',
+   'metadata_does_not_replace_object':True,
+   'history_append_only':True,
+   'return_is_not_reset':True
+ },
+ 'inventory':{
+   'qmo_addresses':len(records),
+   'typed_edges':edges.get('edge_count',len(edges.get('edges',[]))),
+   'equations':eqs.get('equation_count',len(eqs.get('equations',[]))),
+   'theorems':ths.get('theorem_count',len(ths.get('theorems',[]))),
+   'candidates':len(cands.get('candidates',[])),
+   'sources':len(sources.get('sources',[])) if isinstance(sources,dict) else None
+ },
+ 'runtime_state':runtime,
+ 'domain_registry':domain,
+ 'current_frontier':runtime.get('current_frontier'),
+ 'storage_surfaces':{
+   'operational_objects':'api/OBJECT_REGISTRY.json',
+   'qmo_metadata':'library/QMO_METADATA_LIBRARY.json',
+   'metadata_registry':'api/QMO_METADATA_REGISTRY.json',
+   'metadata_history':'live_model/QMO_METADATA_HISTORY.jsonl',
+   'human_live_model':'live_model/ASTRAEUS_API_LIVE_MODEL.md',
+   'sqlite_metadata_table':'qmo_metadata'
+ },
+ 'sync_rule':'Any canonical object-state mutation must update current QMO metadata and append a metadata-history event. Semantic definition changes never delete earlier metadata events.'
+}
+dump(LIVE/'API_LIVE_MODEL.json',api_live)
+
+# Human-readable live model.
+lines=[]
+lines += ['# ASTRAEUS API LIVE MODEL','', '**Release:** 0.4.0  ', '**Live model revision:** v0.17.0  ', '**Root QMO:** `@rainbow_road_recursive_domain`  ', '**Domain:** Rainbow Road / Möbius recursive carrier','',
+'## Purpose','',
+'The API and the live model are deliberately different surfaces of one mathematical object. The API is operational: it resolves QMO addresses, traverses typed dependencies, executes recursive closure, runs perturbation tests, and maintains certified internal derivations. The live model is semantic: it records what the API is, what each QMO means, how it is related, where it came from, what state it is in, and how its earlier state can be recovered.','',
+'## QMO-addressed metadata library','',
+'Each canonical QMO handle is its own metadata address. No second numerical identifier is required.','',
+'`@qmo_handle -> mathematical object + current semantic metadata + append-only metadata history`','',
+'The handle remains stable when status or interpretation changes. Revisions change the metadata attached to the address; they do not silently create a replacement object. Aliases resolve to the canonical QMO address.','',
+'## Metadata contract','',
+'- definition / meaning','- mathematical type and native branch','- current status and audit state','- aliases','- typed incoming/outgoing dependency relations','- equation/theorem/candidate/frontier membership','- closure certificate and promotion state','- source provenance','- recovery/history policy','- API release and live-model revision','',
+'## Runtime synchronization','',
+'Any canonical status mutation must update the addressed metadata record and append a metadata-history event. A readout may suppress structure; the live model must not silently erase the upstream semantic/provenance state needed to recover what the QMO meant at an earlier Road state.','',
+'## Global state','',
+ f'- QMO addresses: **{len(records)}**',f'- typed edges: **{edges.get("edge_count",len(edges.get("edges",[])))}**',f'- equations: **{eqs.get("equation_count",len(eqs.get("equations",[])))}**',f'- theorems: **{ths.get("theorem_count",len(ths.get("theorems",[])))}**',f'- current mathematics frontier: `{runtime.get("current_frontier")}`',f'- Road presentation: `{runtime.get("road_orientation")}`',f'- Road History token: `{runtime.get("road_history_token")}`','',
+'## QMO inventory','', '| Address | Type | Branch | Status | Meaning |','|---|---|---|---|---|']
+for h in sorted(records):
+    r=records[h]; defn=(r['meaning']['definition'] or '').replace('|','\\|').replace('\n',' ')
+    if len(defn)>160: defn=defn[:157]+'...'
+    lines.append(f"| `{h}` | {r['type'] or ''} | {r['branch'] or ''} | {r['status'] or ''} | {defn} |")
+(LIVE/'ASTRAEUS_API_LIVE_MODEL.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+
+# Append the live mathematical model with this architecture change.
+lm=CAN/'VERA_RAINBOW_ROAD_LIVE_MODEL.md'
+text=lm.read_text(encoding='utf-8')
+append='''\n\n---\n\n## 57. NF-009 — QMO-Addressed API Live Metadata Model\n\n**Logged:** 2026-08-22  \n**Direction:** Genesis  \n**Lead architecture:** Astraeus  \n**Audit / continuity:** Vera\n\n### 57.1 API / live-model dual surface\n\nThe Rainbow Road API is the active/queryable mathematical object. A separate but synchronized live model is required to preserve the semantic state of that object.\n\nThe API answers: *what can be queried, derived, traversed, promoted, or perturbed now?*\n\nThe live model answers: *what is this object, what does each QMO mean, where did it come from, what changed, and how can the prior meaning/state be recovered?*\n\nNeither surface replaces the other.\n\n### 57.2 QMO as metadata address\n\nUse each canonical QMO handle as its own metadata address:\n\n`@qmo_handle -> QMO metadata record`.\n\nNo additional numerical identity is foundationally required. Aliases resolve to the canonical QMO address. The address remains stable across metadata revisions.\n\nThis aligns with the object-first architecture: identity is made queryable/addressable through relation, while metadata is attached to that address rather than being mistaken for the mathematical object itself.\n\n### 57.3 Required QMO metadata\n\nFor every registered QMO retain, at minimum:\n\n- canonical handle/address and aliases;\n- type and native mathematical branch;\n- current definition / semantic meaning;\n- current status and audit state;\n- typed incoming and outgoing relations;\n- theorem/equation/candidate/frontier membership;\n- closure-certificate state;\n- source provenance;\n- recovery / History policy;\n- API release and live-model revision.\n\n### 57.4 Append-only semantic History\n\nA later definition/status may supersede an earlier interpretation at the current readout, but the old semantic state must remain recoverable through metadata History.\n\nHard law:\n\n> **Object-state mutation updates current metadata and appends History; it does not overwrite semantic ancestry.**\n\n### 57.5 Synchronization law\n\nLet `Meta_n(q)` be the live metadata state attached to QMO address `q` at Road state `n`. For any canonical API mutation `mu_n` affecting `q`, the synchronized live model performs:\n\n`Meta_(n+1)(q) = Sync(mu_n, Meta_n(q))`\n\nwhile appending a History event:\n\n`H_Meta <- H_Meta || Event(q, mu_n, Meta_n, Meta_(n+1))`.\n\nThe live current record may therefore change while the complete metadata lineage remains recoverable.\n\n### 57.6 Library surfaces\n\nMachine-readable QMO metadata is stored in a library keyed directly by canonical QMO address. SQLite mirrors the current metadata for fast query. JSONL retains append-only metadata events. A human-readable API live model renders the same state without becoming the authority over the machine registries.\n\n### 57.7 Packaging correction\n\nDo not recursively nest every immediate predecessor package inside every new release. That creates literal package blow-up under recursion. Immediate predecessor identity is content-addressed by filename + SHA-256 in the lineage record; immutable source archives already mounted in the release remain retained.\n\nThis preserves recoverability without making packaging itself an uncontrolled recursive expansion.\n\n### 57.8 New query surface\n\nThe API now supports joined QMO/live-model queries:\n\n- `qmo @handle` — object + metadata;\n- `meta @handle` — current semantic metadata;\n- `meaning @handle` — definition and semantic role;\n- `qmo-history @handle` — append-only metadata events;\n- `api-live` — global live-model state.\n\n**Status:** LIVE METADATA MODEL MOUNTED / QMO-ADDRESSED LIBRARY ACTIVE.\n'''
+if '## 57. NF-009' not in text:
+    lm.write_text(text.rstrip()+append+'\n',encoding='utf-8')
+
+# Update API schema
+schema=load(API/'API_SCHEMA.json')
+schema['schema']='ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_SCHEMA_V3'
+schema['version']='0.4.0'
+schema['principles'] += [p for p in ['qmo_handle_is_metadata_address','api_and_live_model_are_synchronized_dual_surfaces','semantic_metadata_history_is_append_only'] if p not in schema['principles']]
+schema['required_surfaces'].update({
+ 'qmo_metadata':'QMO_METADATA_REGISTRY.json',
+ 'qmo_metadata_schema':'QMO_METADATA_SCHEMA.json',
+ 'qmo_metadata_library':'library/QMO_METADATA_LIBRARY.json',
+ 'api_live_model':'live_model/API_LIVE_MODEL.json',
+ 'human_api_live_model':'live_model/ASTRAEUS_API_LIVE_MODEL.md',
+ 'qmo_metadata_history':'live_model/QMO_METADATA_HISTORY.jsonl'
+})
+dump(API/'API_SCHEMA.json',schema)
+
+# Update runtime state
+runtime['api_release']='0.4.0'; runtime['live_model_revision']='v0.17.0'; runtime['qmo_metadata_model']='ACTIVE'; runtime['qmo_address_count']=len(records); runtime['metadata_history']='APPEND_ONLY'; runtime['metadata_sync']='REQUIRED_ON_CANONICAL_MUTATION'
+dump(API/'LIVE_RUNTIME_STATE.json',runtime)
+
+# Build SQLite qmo metadata table and history table.
+con=sqlite3.connect(DB); cur=con.cursor()
+cur.execute('DROP TABLE IF EXISTS qmo_metadata')
+cur.execute('CREATE TABLE qmo_metadata(qmo_address TEXT PRIMARY KEY, canonical_name TEXT, type TEXT, status TEXT, branch TEXT, definition TEXT, aliases_json TEXT, relations_json TEXT, closure_json TEXT, provenance_json TEXT, recovery_json TEXT, revision_json TEXT, raw_json TEXT)')
+for h,r in records.items():
+    cur.execute('INSERT INTO qmo_metadata VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',(h,r['canonical_name'],r['type'],r['status'],r['branch'],r['meaning']['definition'],json.dumps(r['aliases'],ensure_ascii=False),json.dumps(r['relations'],ensure_ascii=False),json.dumps(r['closure'],ensure_ascii=False),json.dumps(r['provenance'],ensure_ascii=False),json.dumps(r['recovery'],ensure_ascii=False),json.dumps(r['revision'],ensure_ascii=False),json.dumps(r,ensure_ascii=False)))
+cur.execute('DROP TABLE IF EXISTS qmo_metadata_history')
+cur.execute('CREATE TABLE qmo_metadata_history(event_id INTEGER PRIMARY KEY AUTOINCREMENT, qmo_address TEXT, event_type TEXT, api_release TEXT, live_model_revision TEXT, status TEXT, definition_hash TEXT, provenance_hash TEXT, raw_json TEXT)')
+for line in hist.read_text(encoding='utf-8').splitlines():
+    ev=json.loads(line); cur.execute('INSERT INTO qmo_metadata_history(qmo_address,event_type,api_release,live_model_revision,status,definition_hash,provenance_hash,raw_json) VALUES(?,?,?,?,?,?,?,?)',(ev['qmo_address'],ev['event_type'],ev['api_release'],ev['live_model_revision'],ev['status'],ev['definition_hash'],ev['provenance_hash'],json.dumps(ev,ensure_ascii=False)))
+# Add metadata text to FTS without deleting old search surface.
+for h,r in records.items():
+    txt='QMO metadata '+h+' '+(r['canonical_name'] or '')+' '+(r['type'] or '')+' '+(r['branch'] or '')+' '+(r['status'] or '')+' '+(r['meaning']['definition'] or '')+' '+' '.join(r['aliases'])
+    cur.execute('INSERT INTO search_fts(handle,text) VALUES(?,?)',(h,txt))
+con.commit(); con.close()
+
+# Dedicated live model runtime sync script.
+qmo_runtime = r'''#!/usr/bin/env python3
+import argparse,json,sqlite3,hashlib
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]; API=ROOT/'api'; LIVE=ROOT/'live_model'; LIB=ROOT/'library'; DB=ROOT/'db'/'astraeus_math.sqlite'
+def load(p): return json.load(open(p,encoding='utf-8'))
+def dump(p,o): open(p,'w',encoding='utf-8').write(json.dumps(o,indent=2,ensure_ascii=False)+'\n')
+def resolve(h):
+    a=load(API/'ALIAS_REGISTRY.json')
+    if h.startswith('@') and h in {x['handle'] for x in a['aliases']}: return h
+    for x in a['aliases']:
+        if x['alias'].lower()==h.lower(): return x['handle']
+    return h
+def sync_handle(h,event_type='METADATA_SYNC'):
+    h=resolve(h); objs=load(API/'OBJECT_REGISTRY.json'); edges=load(API/'EDGE_REGISTRY.json'); lib=load(LIB/'QMO_METADATA_LIBRARY.json')
+    o=next((x for x in objs['objects'] if x['handle']==h),None)
+    if not o: return {'error':'unknown QMO','qmo_address':h}
+    r=lib['qmo'].get(h)
+    if not r: return {'error':'metadata address missing','qmo_address':h}
+    old_status=r.get('status'); old_def=(r.get('meaning') or {}).get('definition') or ''
+    r['status']=o.get('status'); r['meaning']['definition']=o.get('definition'); r['native_metadata']=o.get('metadata') or {}; r['revision']['metadata_revision']=int(r['revision'].get('metadata_revision',1))+1
+    inc=[e for e in edges['edges'] if e['target']==h]; out=[e for e in edges['edges'] if e['source']==h]
+    r['relations'].update({'incoming_count':len(inc),'outgoing_count':len(out),'incoming_edge_ids':[e['edge_id'] for e in inc],'outgoing_edge_ids':[e['edge_id'] for e in out]})
+    lib['qmo'][h]=r; dump(LIB/'QMO_METADATA_LIBRARY.json',lib)
+    reg=load(API/'QMO_METADATA_REGISTRY.json'); reg['records']=[r if x['qmo_address']==h else x for x in reg['records']]; dump(API/'QMO_METADATA_REGISTRY.json',reg)
+    ev={'event_type':event_type,'qmo_address':h,'api_release':'0.4.0','live_model_revision':'v0.17.0','from_status':old_status,'to_status':r['status'],'from_definition_hash':hashlib.sha256(old_def.encode()).hexdigest(),'to_definition_hash':hashlib.sha256(((r['meaning']['definition'] or '')).encode()).hexdigest()}
+    with open(LIVE/'QMO_METADATA_HISTORY.jsonl','a',encoding='utf-8') as f: f.write(json.dumps(ev,ensure_ascii=False)+'\n')
+    con=sqlite3.connect(DB); cur=con.cursor(); cur.execute('UPDATE qmo_metadata SET status=?,definition=?,relations_json=?,revision_json=?,raw_json=? WHERE qmo_address=?',(r['status'],r['meaning']['definition'],json.dumps(r['relations'],ensure_ascii=False),json.dumps(r['revision'],ensure_ascii=False),json.dumps(r,ensure_ascii=False),h)); cur.execute('INSERT INTO qmo_metadata_history(qmo_address,event_type,api_release,live_model_revision,status,definition_hash,provenance_hash,raw_json) VALUES(?,?,?,?,?,?,?,?)',(h,event_type,'0.4.0','v0.17.0',r['status'],ev['to_definition_hash'],hashlib.sha256(json.dumps(r['provenance'],sort_keys=True).encode()).hexdigest(),json.dumps(ev,ensure_ascii=False))); con.commit(); con.close()
+    return {'synced':h,'event':ev}
+p=argparse.ArgumentParser(); sp=p.add_subparsers(dest='cmd',required=True); a=sp.add_parser('sync'); a.add_argument('handle'); a.add_argument('--event',default='METADATA_SYNC'); a=sp.add_parser('validate')
+args=p.parse_args()
+if args.cmd=='sync': out=sync_handle(args.handle,args.event)
+else:
+    lib=load(LIB/'QMO_METADATA_LIBRARY.json'); objs=load(API/'OBJECT_REGISTRY.json'); hs={o['handle'] for o in objs['objects']}; ls=set(lib['qmo']); out={'valid':hs==ls,'object_handles':len(hs),'metadata_addresses':len(ls),'missing_metadata':sorted(hs-ls),'orphan_metadata':sorted(ls-hs)}
+print(json.dumps(out,indent=2,ensure_ascii=False))
+'''
+(RUNTIME/'qmo_live_model.py').write_text(qmo_runtime,encoding='utf-8'); os.chmod(RUNTIME/'qmo_live_model.py',0o755)
+
+# Modify query runtime with QMO metadata commands.
+p=RUNTIME/'astraeus_math_api.py'; s=p.read_text(encoding='utf-8')
+s=s.replace("a=sp.add_parser('runtime-state')", "a=sp.add_parser('runtime-state')\na=sp.add_parser('qmo'); a.add_argument('handle')\na=sp.add_parser('meta'); a.add_argument('handle')\na=sp.add_parser('meaning'); a.add_argument('handle')\na=sp.add_parser('qmo-history'); a.add_argument('handle')\na=sp.add_parser('api-live')")
+needle="elif args.cmd=='runtime-state': out=json.load(open(DB.parent.parent/'api'/'LIVE_RUNTIME_STATE.json',encoding='utf-8'))"
+repl=needle+"\nelif args.cmd=='meta':\n    h=resolve(cur,args.handle); cur.execute('SELECT raw_json FROM qmo_metadata WHERE qmo_address=?',(h,)); r=cur.fetchone(); out=json.loads(r['raw_json']) if r else None\nelif args.cmd=='meaning':\n    h=resolve(cur,args.handle); cur.execute('SELECT qmo_address,definition,type,branch,status FROM qmo_metadata WHERE qmo_address=?',(h,)); r=cur.fetchone(); out=dict(r) if r else None\nelif args.cmd=='qmo-history':\n    h=resolve(cur,args.handle); cur.execute('SELECT raw_json FROM qmo_metadata_history WHERE qmo_address=? ORDER BY event_id',(h,)); out=[json.loads(r['raw_json']) for r in cur.fetchall()]\nelif args.cmd=='qmo':\n    h=resolve(cur,args.handle); cur.execute('SELECT * FROM objects WHERE handle=?',(h,)); o=cur.fetchone(); cur.execute('SELECT raw_json FROM qmo_metadata WHERE qmo_address=?',(h,)); m=cur.fetchone(); out={'qmo_address':h,'object':dict(o) if o else None,'metadata':json.loads(m['raw_json']) if m else None}\nelif args.cmd=='api-live': out=json.load(open(DB.parent.parent/'live_model'/'API_LIVE_MODEL.json',encoding='utf-8'))"
+if needle not in s: raise SystemExit('query runtime needle missing')
+s=s.replace(needle,repl)
+p.write_text(s,encoding='utf-8')
+
+# Modify Rainbow runtime so status promotions sync metadata.
+p=RUNTIME/'rainbow_road_runtime.py'; s=p.read_text(encoding='utf-8')
+# add subprocess/sys imports
+s=s.replace('import argparse, json, sqlite3, hashlib','import argparse, json, sqlite3, hashlib, subprocess, sys')
+needle="        con.commit(); con.close()\n    return changes"
+repl="        con.commit(); con.close()\n        sync_script=ROOT/'runtime'/'qmo_live_model.py'\n        for ch in changes:\n            subprocess.run([sys.executable,str(sync_script),'sync',ch['handle'],'--event','CLOSURE_PROMOTION'],capture_output=True,text=True,check=True)\n    return changes"
+if needle not in s: raise SystemExit('rainbow runtime needle missing')
+s=s.replace(needle,repl)
+p.write_text(s,encoding='utf-8')
+
+# README and canonical API update.
+readme=new/'README.md'; rt=readme.read_text(encoding='utf-8')
+rt=rt.replace('v0.3.0','v0.4.0').replace('Version: 0.3.0','Version: 0.4.0')
+rt += '''\n\n## QMO-addressed live model (v0.4)\n\nThe API now has a synchronized semantic live model. Every canonical QMO handle is also its metadata address.\n\n```bash\npython runtime/astraeus_math_api.py qmo @resolution\npython runtime/astraeus_math_api.py meta @resolution\npython runtime/astraeus_math_api.py meaning @resolution\npython runtime/astraeus_math_api.py qmo-history @resolution\npython runtime/astraeus_math_api.py api-live\npython runtime/qmo_live_model.py validate\n```\n\nOperational registries answer what the API can do. The QMO-addressed metadata library answers what each object means, its current state, provenance, relations, closure state, and recovery contract. Metadata History is append-only.\n'''
+readme.write_text(rt,encoding='utf-8')
+
+cap=CAN/'ASTRAEUS_OBJECT_MATH_API_CANONICAL.md'; t=cap.read_text(encoding='utf-8').replace('**Version:** 0.2.0','**Version:** 0.4.0')
+t += '''\n\n## QMO-addressed semantic live model\n\nEvery canonical `@handle` is simultaneously a query address and metadata address. The live metadata layer is not a replacement for the mathematical object; it is the synchronized semantic record of what that object means, its status, typed neighborhood, provenance, closure state, and recovery/history obligations.\n\nCurrent metadata lives at `library/QMO_METADATA_LIBRARY.json`; metadata history is append-only at `live_model/QMO_METADATA_HISTORY.jsonl`.\n'''
+cap.write_text(t,encoding='utf-8')
+
+# Lineage content-address predecessor instead of recursive nesting.
+lin=load(PROV/'LINEAGE.json')
+lin.update({
+ 'current_release':'0.4.0',
+ 'immediate_predecessor':'ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.3.0_20260822.zip',
+ 'predecessor_sha256':'7de3e2cfc9b564a9ba581734cc944d840f9c9ab9bbd6221777163e029b4bea31',
+ 'predecessor_storage_policy':'CONTENT_ADDRESSED_REFERENCE_NOT_RENESTED',
+ 'packaging_note':'The immediate v0.3 predecessor is referenced by exact SHA-256 rather than nested again, preventing literal recursive package blow-up while preserving lineage identity.',
+ 'live_model_revision':'v0.17.0',
+ 'metadata_model':'QMO_ADDRESSED_LIVE_MODEL_V1'
+})
+dump(PROV/'LINEAGE.json',lin)
+# Preserve build script
+shutil.copy2('original-inputs/build_qmo_live_model_v040.py',PROV/'BUILD_QMO_LIVE_MODEL_v0.4.0.py')
+
+# Report
+report=f'''# QMO-Addressed Live Metadata Model — v0.4.0\n\n- QMO metadata addresses: {len(records)}\n- Address key: canonical `@handle`\n- Operational object registry remains separate from semantic metadata library.\n- Metadata current-state library: `library/QMO_METADATA_LIBRARY.json`\n- Machine registry: `api/QMO_METADATA_REGISTRY.json`\n- Append-only semantic history: `live_model/QMO_METADATA_HISTORY.jsonl`\n- Human live model: `live_model/ASTRAEUS_API_LIVE_MODEL.md`\n- SQLite mirror tables: `qmo_metadata`, `qmo_metadata_history`\n- Canonical mutation hook: closure promotion triggers QMO metadata synchronization.\n- Immediate predecessor v0.3 is content-address referenced instead of recursively nested.\n\nValidation requires a 1:1 match between operational QMO handles and metadata addresses.\n'''
+(REPORTS/'QMO_LIVE_MODEL_REPORT.md').write_text(report,encoding='utf-8')
+
+# Update current manifest basic fields before checksum generation.
+man=load(API/'CURRENT_RELEASE_MANIFEST.json'); man['schema']='ASTRAEUS_RAINBOW_ROAD_RELEASE_V4'; man['version']='0.4.0'; man['live_model_revision']='v0.17.0'; man['qmo_metadata_addresses']=len(records); man['qmo_metadata_model']='ACTIVE'; man['predecessor_storage']='CONTENT_ADDRESSED_REFERENCE'; man['files']=[]
+dump(API/'CURRENT_RELEASE_MANIFEST.json',man)
+
+# Validate json and runtime queries before checksums.
+for p in new.rglob('*.json'):
+    try: json.load(open(p,encoding='utf-8'))
+    except Exception as e: raise SystemExit(f'JSON FAIL {p}: {e}')
+
+# Run query tests.
+import subprocess
+checks=[]
+def run(args):
+    cp=subprocess.run(args,cwd=new,capture_output=True,text=True)
+    checks.append({'cmd':' '.join(map(str,args)),'returncode':cp.returncode,'stdout':cp.stdout[:3000],'stderr':cp.stderr[:3000]})
+    if cp.returncode: raise SystemExit('runtime test failed '+str(args)+'\n'+cp.stderr)
+run([sys.executable,str(RUNTIME/'qmo_live_model.py'),'validate'])
+run([sys.executable,str(RUNTIME/'astraeus_math_api.py'),'qmo','@resolution'])
+run([sys.executable,str(RUNTIME/'astraeus_math_api.py'),'meta','@rainbow_road_recursive_domain'])
+run([sys.executable,str(RUNTIME/'astraeus_math_api.py'),'meaning','@history_trace'])
+run([sys.executable,str(RUNTIME/'astraeus_math_api.py'),'api-live'])
+run([sys.executable,str(RUNTIME/'rainbow_road_runtime.py'),'status'])
+val={'schema':'ASTRAEUS_QMO_LIVE_MODEL_VALIDATION_V1','passed':True,'qmo_operational_count':len(objects['objects']),'qmo_metadata_address_count':len(records),'address_bijection':set(records)=={o['handle'] for o in objects['objects']},'runtime_checks':checks}
+dump(REPORTS/'QMO_LIVE_MODEL_VALIDATION.json',val)
+
+# Update API live model with final runtime inventory after new version state.
+api_live=load(LIVE/'API_LIVE_MODEL.json'); api_live['runtime_state']=load(API/'LIVE_RUNTIME_STATE.json'); dump(LIVE/'API_LIVE_MODEL.json',api_live)
+
+# Generate manifest with file checksums, excluding PACKAGE_CHECKSUMS and manifest itself initially.
+files=[]
+for p in sorted(new.rglob('*')):
+    if p.is_file() and p.name!='PACKAGE_CHECKSUMS.sha256' and p != API/'CURRENT_RELEASE_MANIFEST.json':
+        files.append({'path':str(p.relative_to(new)),'bytes':p.stat().st_size,'sha256':sha(p)})
+man=load(API/'CURRENT_RELEASE_MANIFEST.json'); man['files']=files; man['file_count_excluding_manifest_and_package_checksums']=len(files); dump(API/'CURRENT_RELEASE_MANIFEST.json',man)
+# Package checksum list includes manifest, excludes itself.
+ck=[]
+for p in sorted(new.rglob('*')):
+    if p.is_file() and p.name!='PACKAGE_CHECKSUMS.sha256': ck.append(f"{sha(p)}  {p.relative_to(new)}")
+(new/'PACKAGE_CHECKSUMS.sha256').write_text('\n'.join(ck)+'\n',encoding='utf-8')
+
+# Zip.
+out=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.4.0_20260822.zip')
+if out.exists(): out.unlink()
+with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+    for p in sorted(new.rglob('*')):
+        if p.is_file(): z.write(p,arcname=str(Path(new.name)/p.relative_to(new)))
+# Metadata-only convenience zip
+meta_out=Path('original-inputs/ASTRAEUS_QMO_LIVE_MODEL_v0.1.0_20260822.zip')
+if meta_out.exists(): meta_out.unlink()
+meta_files=[API/'QMO_METADATA_SCHEMA.json',API/'QMO_METADATA_REGISTRY.json',LIVE/'API_LIVE_MODEL.json',LIVE/'ASTRAEUS_API_LIVE_MODEL.md',LIVE/'QMO_ADDRESS_INDEX.json',LIVE/'QMO_METADATA_HISTORY.jsonl',LIB/'QMO_METADATA_LIBRARY.json',REPORTS/'QMO_LIVE_MODEL_REPORT.md',REPORTS/'QMO_LIVE_MODEL_VALIDATION.json']
+with zipfile.ZipFile(meta_out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+    for p in meta_files: z.write(p,arcname=p.name)
+
+# Test zips
+for zp in [out,meta_out]:
+    with zipfile.ZipFile(zp) as z:
+        bad=z.testzip()
+        if bad: raise SystemExit(f'bad zip {zp} {bad}')
+print(json.dumps({'api_zip':str(out),'api_bytes':out.stat().st_size,'api_sha256':sha(out),'metadata_zip':str(meta_out),'metadata_bytes':meta_out.stat().st_size,'metadata_sha256':sha(meta_out),'root':str(new),'qmo_count':len(records)},indent=2))

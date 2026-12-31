@@ -1,0 +1,590 @@
+import json, shutil, hashlib, sqlite3, re, os, textwrap, subprocess, sys
+from pathlib import Path
+
+SRC=Path('original-inputs/_api_v060_work/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.6.0')
+DST=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.7.0')
+if DST.exists(): shutil.rmtree(DST)
+shutil.copytree(SRC,DST)
+API=DST/'api'; LIVE=DST/'live_model'; LIB=DST/'library'; RUNTIME=DST/'runtime'; PROV=DST/'provenance'; REPORT=DST/'reports'; DB=DST/'db'/'astraeus_math.sqlite'
+for p in [LIB/'dependency_graphs', LIB/'dependency_chains']: p.mkdir(parents=True,exist_ok=True)
+
+RELEASE='0.7.0'; LIVE_REV='v0.20.0'; DATE='2026-08-22'
+
+def load(p): return json.load(open(p,encoding='utf-8'))
+def dump(p,o): Path(p).write_text(json.dumps(o,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+def sha(p):
+    h=hashlib.sha256()
+    with open(p,'rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+    return h.hexdigest()
+
+def next_edge_id(edges):
+    ns=[]
+    for e in edges:
+        m=re.fullmatch(r'E-(\d+)',e.get('edge_id',''))
+        if m: ns.append(int(m.group(1)))
+    return f'E-{max(ns+[0])+1:05d}'
+
+# ---------------- registries / version bump ----------------
+objreg=load(API/'OBJECT_REGISTRY.json'); edgereg=load(API/'EDGE_REGISTRY.json'); aliasreg=load(API/'ALIAS_REGISTRY.json')
+certreg=load(API/'CLOSURE_CERTIFICATE_REGISTRY.json'); domreg=load(API/'DOMAIN_REGISTRY.json')
+cmdreg=load(API/'COMMAND_REGISTRY.json'); schema=load(API/'API_SCHEMA.json'); qschema=load(API/'QMO_METADATA_SCHEMA.json')
+rt=load(API/'LIVE_RUNTIME_STATE.json'); lm=load(LIVE/'API_LIVE_MODEL.json')
+meta_lib=load(LIB/'QMO_METADATA_LIBRARY.json')
+
+# Ensure registries exist
+DGREG={'schema':'ASTRAEUS_DEPENDENCY_GRAPH_REGISTRY_V1','api_release':RELEASE,'graph_count':0,'graphs':[]}
+DCREG={'schema':'ASTRAEUS_DEPENDENCY_CHAIN_REGISTRY_V1','api_release':RELEASE,'chain_count':0,'chains':[]}
+dump(API/'DEPENDENCY_GRAPH_REGISTRY.json',DGREG); dump(API/'DEPENDENCY_CHAIN_REGISTRY.json',DCREG)
+for hist in [LIVE/'DEPENDENCY_GRAPH_HISTORY.jsonl', LIVE/'DEPENDENCY_CHAIN_HISTORY.jsonl']:
+    hist.write_text('',encoding='utf-8')
+
+qmo_types={
+ 'schema':'ASTRAEUS_QMO_TYPE_REGISTRY_V1','api_release':RELEASE,
+ 'principle':'QMO type describes mathematical/API role. The @ prefix is an address syntax, not a type declaration.',
+ 'types':[
+  {'type':'source_backed_qmo','role':'Recovered or mounted mathematical object with source provenance.'},
+  {'type':'derived_qmo','role':'Object derived internally from admitted objects/rules.'},
+  {'type':'operator_qmo','role':'Mathematical semantics of an operator/constructor; may have a structural command backing.'},
+  {'type':'equation_qmo','role':'Registered equation/expression object.'},
+  {'type':'theorem_qmo','role':'Registered theorem object with assumptions/conclusion.'},
+  {'type':'witness_qmo','role':'Identity/recovery/provenance witness object.'},
+  {'type':'defect_qmo','role':'Counterexample, obstruction, mismatch, or failure-set object.'},
+  {'type':'handoff_qmo','role':'Cross-Resolution/transduction handoff or compatibility object.'},
+  {'type':'history_signature_qmo','role':'Recoverable History/holonomy signature or compressed lineage object.'},
+  {'type':'dependency_graph_qmo','role':'Focused typed graph over registered QMO dependencies.'},
+  {'type':'dependency_landscape_qmo','role':'Recursive/merged dependency network QMO.'},
+  {'type':'dependency_chain_qmo','role':'Ordered history-bearing sequence of graph/landscape/crawl resolutions.'},
+  {'type':'closed_subdomain_qmo','role':'A dependency chain/object proven closed under its declared subdomain contract.'},
+  {'type':'frontier_qmo','role':'Active unresolved mathematical question represented as an addressable object.'},
+  {'type':'candidate_qmo','role':'Unpromoted object awaiting counterexample/closure testing.'}
+ ]}
+dump(API/'QMO_TYPE_REGISTRY.json',qmo_types)
+graph_types={
+ 'schema':'ASTRAEUS_GRAPH_TYPE_REGISTRY_V1','api_release':RELEASE,
+ 'implemented_dependency_graph_modes':[
+  {'mode':'path','definition':'Shortest registered dependency path between two QMO/graph roots; existing edge orientation is preserved.'},
+  {'mode':'induced','definition':'All registered dependency edges whose endpoints lie in the selected/expanded member set.'},
+  {'mode':'ego','definition':'Depth-bounded dependency neighborhood around one or more roots under an explicit direction policy.'}
+ ],
+ 'higher_order_graph_objects':[
+  {'type':'dependency_landscape','definition':'Recursive/merged graph from QMO, Dependency Graph, and/or Dependency Landscape inputs.'},
+  {'type':'dependency_chain','definition':'Ordered recursion of crawl -> graph -> landscape -> resolved QMO steps, with append-only History and terminal closure/fork state.'}
+ ],
+ 'semantic_views':['provenance','resolution/handoff','bandwidth/availability','history/witness','closure/certificate'],
+ 'guard':'Specialized semantic views filter registered structure; they do not invent edges.'
+}
+dump(API/'GRAPH_TYPE_REGISTRY.json',graph_types)
+
+# Add backing operator QMOs
+handles={o['handle'] for o in objreg['objects']}
+def add_obj(o):
+    if o['handle'] not in handles:
+        objreg['objects'].append(o); handles.add(o['handle']); aliasreg['aliases'].append({'alias':o['handle'],'handle':o['handle']})
+
+def add_edge(s,r,t,fam='chain_architecture',status='DERIVED_ARCHITECTURE',audit='architectural',prov=None):
+    eid=next_edge_id(edgereg['edges']); edgereg['edges'].append({'edge_id':eid,'source':s,'relation':r,'target':t,'graph_family':fam,'status':status,'confidence':'high','audit_status':audit,'provenance':prov or ['GENESIS_DIRECTION::2026-08-22_dependency_chain']}); return eid
+
+add_obj({'handle':'@dependency_graph','canonical_name':'Dependency Graph','type':'QMO constructor / typed dependency graph operator','status':'AUDITED_ARCHITECTURAL_OPERATOR','branch':'api_runtime','definition':'Constructs a focused typed dependency-graph QMO from registered QMO and/or dependency-graph inputs using only registered edges. Supports path, induced, and ego graph modes. Graph construction preserves member status, provenance, Resolution context, Bandwidth context, and History.','provenance':['GENESIS_DIRECTION::2026-08-22_dependency_graph','API_4.3::DEPENDENCY_GRAPH_IS_MATHEMATICAL_OBJECT'],'source_status':'SOURCE_ADAPTED_USER_DIRECTED_ARCHITECTURE','metadata':{'audit':'VERA_AUDITED_DOMAIN_EXTENSION','graph_is_qmo':True,'member_status_preserved':True,'live_model_revision':LIVE_REV}})
+add_obj({'handle':'@dependency_chain','canonical_name':'Dependency Chain','type':'QMO constructor / recursive dependency chain operator','status':'AUDITED_ARCHITECTURAL_OPERATOR','branch':'api_runtime','definition':'Constructs an ordered history-bearing QMO by repeatedly crawling a current QMO/graph/landscape, resolving a unique registered progression when available, packaging each progression as a Dependency Graph, composing the accumulated structure into a Dependency Landscape, and continuing until closure, fork, defect, or depth boundary. A closed chain may qualify as a closed API subdomain.','provenance':['GENESIS_DIRECTION::2026-08-22_dependency_chain','ASTRAEUS_API::DEPENDENCY_LANDSCAPE_V1'],'source_status':'USER_DIRECTED_ARCHITECTURE','metadata':{'audit':'VERA_AUDITED_DOMAIN_EXTENSION','chain_is_qmo':True,'history_policy':'APPEND_ONLY','subdomain_eligibility':'CONDITIONAL_ON_TERMINAL_CLOSURE','live_model_revision':LIVE_REV}})
+# architecture edges
+for s,r,t in [
+ ('@dependency_chain','USES','@dependency_landscape'),('@dependency_chain','USES','@dependency_graph'),('@dependency_chain','CLOSES_BY','@dynamic_recursive_closure'),('@dependency_chain','PRESERVES','@history_trace'),('@dependency_chain','SCOPED_BY','@resolution'),('@dependency_chain','SCOPED_BY','@bandwidth_algebra'),('@dependency_graph','PRESERVES','@provenance'),('@dependency_graph','SCOPED_BY','@resolution'),('@dependency_graph','SCOPED_BY','@bandwidth_algebra')]:
+    if not any(e['source']==s and e['relation']==r and e['target']==t for e in edgereg['edges']): add_edge(s,r,t)
+
+objreg['object_count']=len(objreg['objects']); edgereg['edge_count']=len(edgereg['edges'])
+dump(API/'OBJECT_REGISTRY.json',objreg); dump(API/'EDGE_REGISTRY.json',edgereg); dump(API/'ALIAS_REGISTRY.json',aliasreg)
+
+# Domain contract
+act=domreg['active_domain']; act['dependency_graph_constructor']='@dependency_graph'; act['dependency_chain_constructor']='@dependency_chain'
+act['dependency_chain_policy']='A chain is an ordered history-bearing QMO. If its terminal state is CLOSED_FIXED_POINT and all declared subdomain closure obligations pass, the same QMO address may be registered as a closed subdomain; open/forked chains remain objects but not domains.'
+domreg.setdefault('closed_subdomains',[]); domreg['version']=RELEASE; dump(API/'DOMAIN_REGISTRY.json',domreg)
+
+# API/QMO schemas
+schema['version']=RELEASE; schema['schema']='ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_SCHEMA_V7'
+for pr in ['dependency_graph_is_qmo','dependency_chain_is_qmo','dependency_chain_history_is_append_only','closed_dependency_chain_may_define_subdomain','graph_landscape_chain_member_status_is_preserved']:
+    if pr not in schema['principles']: schema['principles'].append(pr)
+schema['required_surfaces'].update({'dependency_graphs':'DEPENDENCY_GRAPH_REGISTRY.json','dependency_chains':'DEPENDENCY_CHAIN_REGISTRY.json','qmo_types':'QMO_TYPE_REGISTRY.json','graph_types':'GRAPH_TYPE_REGISTRY.json','dependency_graph_history':'live_model/DEPENDENCY_GRAPH_HISTORY.jsonl','dependency_chain_history':'live_model/DEPENDENCY_CHAIN_HISTORY.jsonl'})
+schema['command_namespace']['intentional_dual_role_addresses']=['@dependency_graph','@dependency_landscape','@dependency_chain']
+dump(API/'API_SCHEMA.json',schema)
+qschema['api_release']=RELEASE; qschema['live_model_revision']=LIVE_REV
+for x in ['dependency_graph_qmo_has_own_metadata_address','dependency_chain_qmo_has_own_metadata_address','dependency_chain_history_is_append_only','closed_chain_subdomain_identity_uses_same_qmo_address']:
+    if x not in qschema['principles']: qschema['principles'].append(x)
+dump(API/'QMO_METADATA_SCHEMA.json',qschema)
+
+# New commands
+new_cmds=[
+ {'address':'@dependency_graph','runtime_name':'dependency-graph','syntax':'@dependency_graph INPUT... [--mode path|induced|ego] [--depth N] [--direction upstream|downstream|bidirectional] [--register] [--handle @name]','purpose':'Construct a focused typed Dependency Graph. Registered output becomes a QMO.','category':'constructor','implementation':'runtime/dependency_graph.py via runtime/astraeus_math_api.py','produces_qmo':True,'qmo_backing_handle':'@dependency_graph','aliases':['dependency-graph']},
+ {'address':'@graph','runtime_name':'graph','syntax':'@graph @handle','purpose':'Read one registered Dependency Graph QMO.','category':'query','implementation':'runtime/dependency_graph.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['graph']},
+ {'address':'@graphs','runtime_name':'graphs','syntax':'@graphs','purpose':'List registered Dependency Graph QMOs.','category':'query','implementation':'runtime/dependency_graph.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['graphs']},
+ {'address':'@graph_history','runtime_name':'graph-history','syntax':'@graph_history [@handle]','purpose':'Read append-only Dependency Graph construction History.','category':'history','implementation':'runtime/dependency_graph.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['graph-history']},
+ {'address':'@dependency_chain','runtime_name':'dependency-chain','syntax':'@dependency_chain SEED [--max-steps N] [--landscape-depth N] [--direction upstream|downstream|bidirectional] [--register] [--handle @name]','purpose':'Recursively crawl/resolve QMO dependencies into an ordered Dependency Chain QMO until closure, fork, defect, or step boundary.','category':'constructor','implementation':'runtime/dependency_chain.py via runtime/astraeus_math_api.py','produces_qmo':True,'qmo_backing_handle':'@dependency_chain','aliases':['dependency-chain']},
+ {'address':'@chain','runtime_name':'chain','syntax':'@chain @handle','purpose':'Read one registered Dependency Chain QMO.','category':'query','implementation':'runtime/dependency_chain.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['chain']},
+ {'address':'@chains','runtime_name':'chains','syntax':'@chains','purpose':'List registered Dependency Chain QMOs.','category':'query','implementation':'runtime/dependency_chain.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['chains']},
+ {'address':'@chain_history','runtime_name':'chain-history','syntax':'@chain_history [@handle]','purpose':'Read append-only Dependency Chain History.','category':'history','implementation':'runtime/dependency_chain.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['chain-history']},
+ {'address':'@qmo_types','runtime_name':'qmo-types','syntax':'@qmo_types','purpose':'List QMO roles/types the API can represent or construct.','category':'discovery','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['qmo-types']},
+ {'address':'@graph_types','runtime_name':'graph-types','syntax':'@graph_types','purpose':'List implemented Dependency Graph modes and higher-order graph objects.','category':'discovery','implementation':'runtime/astraeus_math_api.py','produces_qmo':False,'qmo_backing_handle':None,'aliases':['graph-types']}
+]
+existing_cmd={c['address'] for c in cmdreg['commands']}
+for c in new_cmds:
+    if c['address'] not in existing_cmd: cmdreg['commands'].append(c)
+cmdreg['api_release']=RELEASE; cmdreg['command_count']=len(cmdreg['commands']); cmdreg['intentional_dual_role_addresses']=['@dependency_graph','@dependency_landscape','@dependency_chain']; dump(API/'COMMAND_REGISTRY.json',cmdreg)
+schema['command_namespace']['command_count']=len(cmdreg['commands']); dump(API/'API_SCHEMA.json',schema)
+# Help registry mirrors commands
+helpreg={'schema':'ASTRAEUS_API_HELP_REGISTRY_V2','api_release':RELEASE,'canonical_help':'@help','namespace':cmdreg['namespace'],'command_count':len(cmdreg['commands']),'commands':cmdreg['commands'],'note':'Structural commands are implementations, not QMOs by default. @dependency_graph, @dependency_landscape, and @dependency_chain are intentional dual-role addresses with QMO backing semantics.'}
+dump(API/'HELP_REGISTRY.json',helpreg)
+
+# Dynamicize dependency_landscape runtime + graph input support
+land_py = r'''#!/usr/bin/env python3
+import argparse,json,sqlite3,hashlib,re
+from pathlib import Path
+from collections import deque
+ROOT=Path(__file__).resolve().parents[1]; API=ROOT/'api'; LIVE=ROOT/'live_model'; LIB=ROOT/'library'; DB=ROOT/'db'/'astraeus_math.sqlite'; LANDLIB=LIB/'dependency_landscapes'
+LANDLIB.mkdir(parents=True,exist_ok=True)
+def load(p): return json.load(open(p,encoding='utf-8'))
+def dump(p,o): Path(p).write_text(json.dumps(o,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+def state():
+ s=load(API/'LIVE_RUNTIME_STATE.json'); return s.get('api_release','0.7.0'),s.get('live_model_revision','v0.20.0')
+def resolve(h):
+ if h.startswith('@'): return h
+ for x in load(API/'ALIAS_REGISTRY.json')['aliases']:
+  if x['alias'].lower()==h.lower(): return x['handle']
+ return h
+def graph_edges(): return [x for x in load(API/'EDGE_REGISTRY.json')['edges'] if x.get('graph_family') not in ('landscape_metadata','dependency_graph_metadata','dependency_chain_metadata')]
+def landscapes(): return {x['qmo_address']:x for x in load(API/'DEPENDENCY_LANDSCAPE_REGISTRY.json')['landscapes']}
+def depgraphs():
+ p=API/'DEPENDENCY_GRAPH_REGISTRY.json'; return {x['qmo_address']:x for x in load(p)['graphs']} if p.exists() else {}
+def shortest(src,tgt,es,max_depth=12):
+ out={};inc={}
+ for e in es: out.setdefault(e['source'],[]).append(e);inc.setdefault(e['target'],[]).append(e)
+ q=deque([(src,[])]);seen={src}
+ while q:
+  n,p=q.popleft()
+  if len(p)>=max_depth: continue
+  for e,nx in [(e,e['target']) for e in out.get(n,[])]+[(e,e['source']) for e in inc.get(n,[])]:
+   np=p+[e]
+   if nx==tgt:return np
+   if nx not in seen:seen.add(nx);q.append((nx,np))
+ return []
+def preview(inputs,depth=2,direction='bidirectional'):
+ inputs=[resolve(x) for x in inputs]; ls=landscapes(); gs=depgraphs(); objs={o['handle'] for o in load(API/'OBJECT_REGISTRY.json')['objects']}; es=graph_edges();out={};inc={}
+ for e in es:out.setdefault(e['source'],[]).append(e);inc.setdefault(e['target'],[]).append(e)
+ nodes=set();ids=set();roots=[];kinds=[]
+ for h in inputs:
+  if h in ls:
+   L=ls[h];nodes.update(L['member_qmos']);ids.update(L['member_edge_ids']);roots+=L.get('roots',[]);kinds.append({'handle':h,'kind':'landscape'})
+  elif h in gs:
+   G=gs[h];nodes.update(G['member_qmos']);ids.update(G['member_edge_ids']);roots+=G.get('roots',[]);kinds.append({'handle':h,'kind':'dependency_graph'})
+  elif h in objs:nodes.add(h);roots.append(h);kinds.append({'handle':h,'kind':'qmo'})
+  else:raise SystemExit('unknown input '+h)
+ roots=list(dict.fromkeys(roots));q=deque([(n,0) for n in roots]);seen=set(roots)
+ while q:
+  n,d=q.popleft()
+  if d>=depth:continue
+  ee=[]
+  if direction in ('downstream','bidirectional'):ee += [(e,e['target']) for e in out.get(n,[])]
+  if direction in ('upstream','bidirectional'):ee += [(e,e['source']) for e in inc.get(n,[])]
+  for e,nx in ee:
+   ids.add(e['edge_id']);nodes.update([e['source'],e['target']])
+   if nx not in seen:seen.add(nx);q.append((nx,d+1))
+ for i in range(len(roots)):
+  for j in range(i+1,len(roots)):
+   for e in shortest(roots[i],roots[j],es):ids.add(e['edge_id']);nodes.update([e['source'],e['target']])
+ by={e['edge_id']:e for e in es};mem=[by[i] for i in sorted(ids) if i in by]
+ return {'inputs':kinds,'roots':roots,'member_qmos':sorted(nodes),'member_edge_ids':sorted(ids),'member_edges':mem,'statistics':{'qmo_count':len(nodes),'edge_count':len(mem)},'resolution_context':{'operator':'@resolution','policy':'PRESERVE_MEMBER_RESOLUTION_STATE; NO_EXTRA_QUOTIENT_BY_LANDSCAPE','landscape_resolution':'QUERY_RELATIVE_AND_HISTORY_BEARING'},'bandwidth_context':{'operator':'@bandwidth_algebra','policy':'REGISTERED_EDGE_AVAILABILITY_ONLY; LANDSCAPE_DOES_NOT_INVENT_AVAILABLE_TRANSFORMATIONS','landscape_bandwidth':'AVAILABLE_MEMBER_DEPENDENCY_STRUCTURE'}}
+def next_edge_id(edges):
+ ns=[]
+ for e in edges:
+  m=re.fullmatch(r'E-(\d+)',e['edge_id']);
+  if m:ns.append(int(m.group(1)))
+ return f'E-{max(ns+[0])+1:05d}'
+def default_handle(inputs): return '@dl_'+hashlib.sha256('|'.join(inputs).encode()).hexdigest()[:12]
+def refresh_meta_relations(meta,edges):
+ inc={};out={}
+ for e in edges:out.setdefault(e['source'],[]).append(e);inc.setdefault(e['target'],[]).append(e)
+ for h,r in meta.items():
+  ii=inc.get(h,[]);oo=out.get(h,[]);r['relations']={'incoming_count':len(ii),'outgoing_count':len(oo),'incoming_edge_ids':[e['edge_id'] for e in ii],'outgoing_edge_ids':[e['edge_id'] for e in oo],'incoming_relations':sorted(set(e['relation'] for e in ii)),'outgoing_relations':sorted(set(e['relation'] for e in oo)),'neighbors_in':sorted(set(e['source'] for e in ii)),'neighbors_out':sorted(set(e['target'] for e in oo))}
+def register(inputs,depth,direction,handle=None):
+ rel,lr=state(); inputs=[resolve(x) for x in inputs]; h=resolve(handle) if handle else default_handle(inputs); h=h if h.startswith('@') else '@'+h
+ lreg=load(API/'DEPENDENCY_LANDSCAPE_REGISTRY.json'); existing=next((x for x in lreg['landscapes'] if x['qmo_address']==h),None)
+ if existing:return {'registered':False,'reason':'already_registered','landscape':existing}
+ pv=preview(inputs,depth,direction); lid='DL-'+hashlib.sha256((h+'|'+','.join(inputs)).encode()).hexdigest()[:12]
+ rec={**pv,'landscape_id':lid,'qmo_address':h,'canonical_name':'Dependency Landscape: '+', '.join(inputs),'status':'DERIVED_CLOSED_INTERNAL','construction':{'operator':'@dependency_landscape','depth':depth,'direction':direction,'edge_policy':'REGISTERED_EDGES_ONLY','member_claim_promotion':False},'history':{'policy':'APPEND_ONLY','created_in_api_release':rel,'created_live_model_revision':lr,'parent_landscapes':[x['handle'] for x in pv['inputs'] if x['kind']=='landscape'],'parent_graphs':[x['handle'] for x in pv['inputs'] if x['kind']=='dependency_graph'],'parent_qmos':[x['handle'] for x in pv['inputs'] if x['kind']=='qmo']},'provenance':['API_4.3::DEPENDENCY_LANDSCAPE_ARCHITECTURE','GENESIS_DIRECTION::2026-08-22','RUNTIME_REGISTER']+[f'QMO:{x}' for x in inputs],'semantic_guard':'Landscape membership preserves member status; registration does not promote member claims.'}
+ O=load(API/'OBJECT_REGISTRY.json');E=load(API/'EDGE_REGISTRY.json');A=load(API/'ALIAS_REGISTRY.json');C=load(API/'CLOSURE_CERTIFICATE_REGISTRY.json');M=load(LIB/'QMO_METADATA_LIBRARY.json');RT=load(API/'LIVE_RUNTIME_STATE.json');AL=load(LIVE/'API_LIVE_MODEL.json')
+ o={'handle':h,'canonical_name':rec['canonical_name'],'type':'dependency landscape QMO','status':'DERIVED_CLOSED_INTERNAL','branch':'dependency_landscape','definition':f"Dependency Landscape QMO built from {', '.join(inputs)}; contains {pv['statistics']['qmo_count']} member QMOs and {pv['statistics']['edge_count']} preserved registered dependency edges.",'provenance':rec['provenance'],'source_status':'GENERATED_FROM_REGISTERED_QMO_GRAPH','metadata':{'landscape_id':lid,'resolution_context':pv['resolution_context'],'bandwidth_context':pv['bandwidth_context'],'history_policy':'APPEND_ONLY','member_status_preserved':True,'live_model_revision':lr}}
+ O['objects'].append(o);O['object_count']=len(O['objects']);A['aliases'].append({'alias':h,'handle':h})
+ def ae(s,r,t):
+  eid=next_edge_id(E['edges']);E['edges'].append({'edge_id':eid,'source':s,'relation':r,'target':t,'graph_family':'landscape_metadata','status':'DERIVED_ARCHITECTURE','confidence':'high','audit_status':'architectural','provenance':rec['provenance']})
+ ae('@dependency_landscape','CONSTRUCTS_LANDSCAPE',h)
+ for x in pv['inputs']:
+  reln='COMPOSES_LANDSCAPE' if x['kind']=='landscape' else ('COMPOSES_GRAPH' if x['kind']=='dependency_graph' else 'HAS_LANDSCAPE_ROOT');ae(h,reln,x['handle'])
+ E['edge_count']=len(E['edges'])
+ cert={'certificate_id':'CERT-DL-'+lid.split('-',1)[1],'handle':h,'status':'VALID','domain':'@rainbow_road_recursive_domain','rule':'DEPENDENCY_LANDSCAPE_CONSTRUCTION_V2','premises':inputs,'obligations':{'inputs_registered':True,'member_edges_registered':True,'no_unregistered_mathematical_edges_added':True,'member_status_preserved':True,'provenance_complete':True,'history_attached':True,'resolution_context_attached':True,'bandwidth_context_attached':True,'qmo_address_registered':True},'provenance':rec['provenance'],'semantic_guard':'Certificate validates landscape construction only; it does not promote member claims.'};C['certificates'].append(cert);C['certificate_count']=len(C['certificates']);lreg['landscapes'].append(rec);lreg['landscape_count']=len(lreg['landscapes']);lreg['api_release']=rel
+ meta=M['qmo']; meta[h]={'qmo_address':h,'canonical_name':o['canonical_name'],'aliases':[h],'type':o['type'],'status':o['status'],'branch':o['branch'],'meaning':{'definition':o['definition'],'semantic_role':'QUERYABLE_MATHEMATICAL_OBJECT','source_status':o['source_status'],'interpretive_note':None},'relations':{},'mathematical_links':{'equation_handle':None,'theorem_handle':None,'candidate_id':None,'frontier_status':None},'closure':{'closure_status':'CERTIFIED_INTERNAL','certificate_id':cert['certificate_id'],'certificate_status':'VALID','audit_status':'architectural'},'provenance':o['provenance'],'recovery':{'canonical_structure_recoverable_required':True,'provenance_refs':o['provenance'],'closure_certificate':cert['certificate_id'],'history_policy':'APPEND_ONLY_WHEN_HISTORY_BEARING','identity_witness':None,'source_live_model_revision':lr},'native_metadata':o['metadata'],'revision':{'api_release':rel,'live_model_revision':lr,'source_live_model_revision':lr,'metadata_revision':1}}
+ refresh_meta_relations(meta,E['edges']);M['address_count']=len(meta);M['qmo']=meta
+ MR={'schema':'ASTRAEUS_QMO_METADATA_REGISTRY_V2','record_count':len(meta),'records':[meta[x] for x in sorted(meta)]}
+ for pth,data in [(API/'OBJECT_REGISTRY.json',O),(API/'EDGE_REGISTRY.json',E),(API/'ALIAS_REGISTRY.json',A),(API/'CLOSURE_CERTIFICATE_REGISTRY.json',C),(API/'DEPENDENCY_LANDSCAPE_REGISTRY.json',lreg),(LIB/'QMO_METADATA_LIBRARY.json',M),(API/'QMO_METADATA_REGISTRY.json',MR)]:dump(pth,data)
+ dump(LANDLIB/(h.strip('@')+'.json'),rec)
+ with open(LIVE/'DEPENDENCY_LANDSCAPE_HISTORY.jsonl','a',encoding='utf-8') as f:f.write(json.dumps({'event_type':'LANDSCAPE_QMO_CREATED','qmo_address':h,'landscape_id':lid,'api_release':rel,'live_model_revision':lr,'inputs':pv['inputs'],'qmo_count':pv['statistics']['qmo_count'],'edge_count':pv['statistics']['edge_count']},ensure_ascii=False)+'\n')
+ with open(LIVE/'QMO_METADATA_HISTORY.jsonl','a',encoding='utf-8') as f:f.write(json.dumps({'event_type':'METADATA_RUNTIME_REGISTER','qmo_address':h,'api_release':rel,'live_model_revision':lr,'status':o['status']},ensure_ascii=False)+'\n')
+ RT.update({'object_count':len(O['objects']),'edge_count':len(E['edges']),'dependency_landscape_count':len(lreg['landscapes']),'qmo_address_count':len(meta)});dump(API/'LIVE_RUNTIME_STATE.json',RT);AL['inventory']['qmo_addresses']=len(meta);AL['inventory']['typed_edges']=len(E['edges']);AL['inventory']['dependency_landscapes']=len(lreg['landscapes']);AL['runtime_state']=RT;dump(LIVE/'API_LIVE_MODEL.json',AL);dump(LIVE/'QMO_ADDRESS_INDEX.json',{'schema':'ASTRAEUS_QMO_ADDRESS_INDEX_V2','count':len(meta),'addresses':sorted(meta)})
+ con=sqlite3.connect(DB);cur=con.cursor();cur.execute('INSERT INTO objects VALUES(?,?,?,?,?,?,?,?)',(h,o['canonical_name'],o['type'],o['status'],o['branch'],o['definition'],json.dumps(o['provenance']),json.dumps(o['metadata'])));cur.execute('INSERT INTO aliases VALUES(?,?)',(h,h))
+ for e in E['edges'][-(1+len(pv['inputs'])):]:cur.execute('INSERT INTO edges VALUES(?,?,?,?,?,?,?,?,?)',(e['edge_id'],e['source'],e['relation'],e['target'],e['graph_family'],e['status'],e['confidence'],e['audit_status'],json.dumps(e['provenance'])))
+ cur.execute('DELETE FROM qmo_metadata')
+ for mh,mr in meta.items():cur.execute('INSERT INTO qmo_metadata VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',(mh,mr['canonical_name'],mr['type'],mr['status'],mr['branch'],mr['meaning']['definition'],json.dumps(mr['aliases']),json.dumps(mr['relations']),json.dumps(mr['closure']),json.dumps(mr['provenance']),json.dumps(mr['recovery']),json.dumps(mr['revision']),json.dumps(mr)))
+ cur.execute('INSERT INTO dependency_landscapes VALUES(?,?,?,?,?,?,?,?,?,?,?)',(h,lid,rec['status'],json.dumps(rec['inputs']),json.dumps(rec['roots']),json.dumps(rec['member_qmos']),json.dumps(rec['member_edge_ids']),json.dumps(rec['resolution_context']),json.dumps(rec['bandwidth_context']),json.dumps(rec['history']),json.dumps(rec)));cur.execute('INSERT INTO search_fts(handle,text) VALUES(?,?)',(h,h+' '+o['canonical_name']+' '+o['definition']));con.commit();con.close()
+ return {'registered':True,'qmo_address':h,'landscape_id':lid,'statistics':pv['statistics']}
+p=argparse.ArgumentParser();sp=p.add_subparsers(dest='cmd',required=True)
+a=sp.add_parser('preview');a.add_argument('inputs',nargs='+');a.add_argument('--depth',type=int,default=2);a.add_argument('--direction',choices=['upstream','downstream','bidirectional'],default='bidirectional')
+a=sp.add_parser('register');a.add_argument('inputs',nargs='+');a.add_argument('--depth',type=int,default=2);a.add_argument('--direction',choices=['upstream','downstream','bidirectional'],default='bidirectional');a.add_argument('--handle')
+a=sp.add_parser('get');a.add_argument('handle');a=sp.add_parser('list');a=sp.add_parser('history');a.add_argument('handle',nargs='?')
+args=p.parse_args();ls=landscapes()
+if args.cmd=='preview':out=preview(args.inputs,args.depth,args.direction)
+elif args.cmd=='register':out=register(args.inputs,args.depth,args.direction,args.handle)
+elif args.cmd=='get':out=ls.get(resolve(args.handle))
+elif args.cmd=='list':out=[{'qmo_address':x['qmo_address'],'inputs':x['inputs'],'qmo_count':x['statistics']['qmo_count'],'edge_count':x['statistics']['edge_count']} for x in ls.values()]
+else:
+ rows=[];pth=LIVE/'DEPENDENCY_LANDSCAPE_HISTORY.jsonl'
+ if pth.exists():
+  for line in pth.read_text(encoding='utf-8').splitlines():
+   x=json.loads(line)
+   if not args.handle or x.get('qmo_address')==resolve(args.handle):rows.append(x)
+ out=rows
+print(json.dumps(out,indent=2,ensure_ascii=False))
+'''
+(RUNTIME/'dependency_landscape.py').write_text(land_py,encoding='utf-8'); os.chmod(RUNTIME/'dependency_landscape.py',0o755)
+
+# dependency_graph runtime
+graph_py = r'''#!/usr/bin/env python3
+import argparse,json,sqlite3,hashlib,re
+from pathlib import Path
+from collections import deque
+ROOT=Path(__file__).resolve().parents[1];API=ROOT/'api';LIVE=ROOT/'live_model';LIB=ROOT/'library';DB=ROOT/'db'/'astraeus_math.sqlite';GLIB=LIB/'dependency_graphs';GLIB.mkdir(parents=True,exist_ok=True)
+def load(p): return json.load(open(p,encoding='utf-8'))
+def dump(p,o): Path(p).write_text(json.dumps(o,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+def state():
+ s=load(API/'LIVE_RUNTIME_STATE.json');return s.get('api_release','0.7.0'),s.get('live_model_revision','v0.20.0')
+def resolve(h):
+ if h.startswith('@'):return h
+ for x in load(API/'ALIAS_REGISTRY.json')['aliases']:
+  if x['alias'].lower()==h.lower():return x['handle']
+ return h
+def edges(): return [e for e in load(API/'EDGE_REGISTRY.json')['edges'] if e.get('graph_family') not in ('landscape_metadata','dependency_graph_metadata','dependency_chain_metadata')]
+def graphs(): return {x['qmo_address']:x for x in load(API/'DEPENDENCY_GRAPH_REGISTRY.json')['graphs']}
+def objects(): return {o['handle'] for o in load(API/'OBJECT_REGISTRY.json')['objects']}
+def shortest(src,tgt,es,direction='bidirectional',max_depth=12):
+ out={};inc={}
+ for e in es:out.setdefault(e['source'],[]).append(e);inc.setdefault(e['target'],[]).append(e)
+ q=deque([(src,[])]);seen={src}
+ while q:
+  n,p=q.popleft()
+  if len(p)>=max_depth:continue
+  moves=[]
+  if direction in ('downstream','bidirectional'):moves += [(e,e['target']) for e in out.get(n,[])]
+  if direction in ('upstream','bidirectional'):moves += [(e,e['source']) for e in inc.get(n,[])]
+  for e,nx in moves:
+   np=p+[e]
+   if nx==tgt:return np
+   if nx not in seen:seen.add(nx);q.append((nx,np))
+ return []
+def expand_roots(roots,depth,direction,es):
+ out={};inc={}
+ for e in es:out.setdefault(e['source'],[]).append(e);inc.setdefault(e['target'],[]).append(e)
+ nodes=set(roots);ids=set();q=deque([(x,0) for x in roots]);seen=set(roots)
+ while q:
+  n,d=q.popleft()
+  if d>=depth:continue
+  mv=[]
+  if direction in ('downstream','bidirectional'):mv += [(e,e['target']) for e in out.get(n,[])]
+  if direction in ('upstream','bidirectional'):mv += [(e,e['source']) for e in inc.get(n,[])]
+  for e,nx in mv:
+   ids.add(e['edge_id']);nodes.update([e['source'],e['target']])
+   if nx not in seen:seen.add(nx);q.append((nx,d+1))
+ return nodes,ids
+def preview(inputs,mode='path',depth=1,direction='bidirectional'):
+ inputs=[resolve(x) for x in inputs];gs=graphs();oset=objects();es=edges();nodes=set();ids=set();roots=[];kinds=[]
+ for h in inputs:
+  if h in gs:
+   g=gs[h];nodes.update(g['member_qmos']);ids.update(g['member_edge_ids']);roots+=g.get('roots',[]);kinds.append({'handle':h,'kind':'dependency_graph'})
+  elif h in oset:nodes.add(h);roots.append(h);kinds.append({'handle':h,'kind':'qmo'})
+  else:raise SystemExit('unknown graph input '+h)
+ roots=list(dict.fromkeys(roots))
+ if mode=='path':
+  if len(roots)!=2:raise SystemExit('path mode requires exactly two resolved roots')
+  p=shortest(roots[0],roots[1],es,direction,max(2,depth*4+4));ids.update(e['edge_id'] for e in p);nodes.update([z for e in p for z in (e['source'],e['target'])]);path_found=bool(p) or roots[0]==roots[1]
+ elif mode=='ego':
+  n,i=expand_roots(roots,depth,direction,es);nodes.update(n);ids.update(i);path_found=None
+ elif mode=='induced':
+  n,i=expand_roots(roots,depth,direction,es);nodes.update(n)
+  for e in es:
+   if e['source'] in nodes and e['target'] in nodes:ids.add(e['edge_id'])
+  path_found=None
+ else:raise SystemExit('unknown mode')
+ by={e['edge_id']:e for e in es};mem=[by[i] for i in sorted(ids) if i in by]
+ return {'inputs':kinds,'roots':roots,'graph_type':mode,'member_qmos':sorted(nodes),'member_edge_ids':sorted(ids),'member_edges':mem,'statistics':{'qmo_count':len(nodes),'edge_count':len(mem),'path_found':path_found},'resolution_context':{'operator':'@resolution','graph_resolution':f'{mode.upper()}_REGISTERED_DEPENDENCY_VIEW','depth':depth},'bandwidth_context':{'operator':'@bandwidth_algebra','policy':'ONLY_CURRENTLY_REGISTERED_DEPENDENCY_EDGES_ARE_AVAILABLE'}}
+def next_edge_id(es):
+ ns=[]
+ for e in es:
+  m=re.fullmatch(r'E-(\d+)',e['edge_id']);
+  if m:ns.append(int(m.group(1)))
+ return f'E-{max(ns+[0])+1:05d}'
+def refresh(meta,es):
+ inc={};out={}
+ for e in es:out.setdefault(e['source'],[]).append(e);inc.setdefault(e['target'],[]).append(e)
+ for h,r in meta.items():
+  ii=inc.get(h,[]);oo=out.get(h,[]);r['relations']={'incoming_count':len(ii),'outgoing_count':len(oo),'incoming_edge_ids':[e['edge_id'] for e in ii],'outgoing_edge_ids':[e['edge_id'] for e in oo],'incoming_relations':sorted({e['relation'] for e in ii}),'outgoing_relations':sorted({e['relation'] for e in oo}),'neighbors_in':sorted({e['source'] for e in ii}),'neighbors_out':sorted({e['target'] for e in oo})}
+def default_handle(inputs,mode):return '@dg_'+hashlib.sha256((mode+'|'+'|'.join(inputs)).encode()).hexdigest()[:12]
+def register(inputs,mode,depth,direction,handle=None):
+ rel,lr=state();inputs=[resolve(x) for x in inputs];h=resolve(handle) if handle else default_handle(inputs,mode);h=h if h.startswith('@') else '@'+h
+ greg=load(API/'DEPENDENCY_GRAPH_REGISTRY.json');ex=next((x for x in greg['graphs'] if x['qmo_address']==h),None)
+ if ex:return {'registered':False,'reason':'already_registered','graph':ex}
+ pv=preview(inputs,mode,depth,direction);gid='DG-'+hashlib.sha256((h+'|'+mode+'|'+','.join(inputs)).encode()).hexdigest()[:12]
+ rec={**pv,'graph_id':gid,'qmo_address':h,'canonical_name':'Dependency Graph: '+', '.join(inputs),'status':'DERIVED_CLOSED_INTERNAL','construction':{'operator':'@dependency_graph','mode':mode,'depth':depth,'direction':direction,'edge_policy':'REGISTERED_EDGES_ONLY','member_claim_promotion':False},'history':{'policy':'APPEND_ONLY','created_in_api_release':rel,'created_live_model_revision':lr,'parent_graphs':[x['handle'] for x in pv['inputs'] if x['kind']=='dependency_graph'],'parent_qmos':[x['handle'] for x in pv['inputs'] if x['kind']=='qmo']},'provenance':['GENESIS_DIRECTION::2026-08-22_dependency_graph','API_4.3::DEPENDENCY_GRAPH_IS_MATHEMATICAL_OBJECT','RUNTIME_REGISTER']+[f'QMO:{x}' for x in inputs],'semantic_guard':'Dependency Graph construction preserves registered member status and edge provenance; it does not infer missing edges.'}
+ O=load(API/'OBJECT_REGISTRY.json');E=load(API/'EDGE_REGISTRY.json');A=load(API/'ALIAS_REGISTRY.json');C=load(API/'CLOSURE_CERTIFICATE_REGISTRY.json');M=load(LIB/'QMO_METADATA_LIBRARY.json');RT=load(API/'LIVE_RUNTIME_STATE.json');AL=load(LIVE/'API_LIVE_MODEL.json')
+ o={'handle':h,'canonical_name':rec['canonical_name'],'type':'dependency graph QMO','status':'DERIVED_CLOSED_INTERNAL','branch':'dependency_graph','definition':f"{mode.title()} Dependency Graph QMO built from {', '.join(inputs)}; contains {pv['statistics']['qmo_count']} member QMOs and {pv['statistics']['edge_count']} registered dependency edges.",'provenance':rec['provenance'],'source_status':'GENERATED_FROM_REGISTERED_QMO_GRAPH','metadata':{'graph_id':gid,'graph_type':mode,'resolution_context':pv['resolution_context'],'bandwidth_context':pv['bandwidth_context'],'history_policy':'APPEND_ONLY','member_status_preserved':True,'live_model_revision':lr}}
+ O['objects'].append(o);O['object_count']=len(O['objects']);A['aliases'].append({'alias':h,'handle':h})
+ def ae(s,r,t):
+  eid=next_edge_id(E['edges']);E['edges'].append({'edge_id':eid,'source':s,'relation':r,'target':t,'graph_family':'dependency_graph_metadata','status':'DERIVED_ARCHITECTURE','confidence':'high','audit_status':'architectural','provenance':rec['provenance']})
+ ae('@dependency_graph','CONSTRUCTS_GRAPH',h)
+ for x in pv['inputs']:ae(h,'COMPOSES_GRAPH' if x['kind']=='dependency_graph' else 'HAS_GRAPH_ROOT',x['handle'])
+ E['edge_count']=len(E['edges']);cert={'certificate_id':'CERT-DG-'+gid.split('-',1)[1],'handle':h,'status':'VALID','domain':'@rainbow_road_recursive_domain','rule':'DEPENDENCY_GRAPH_CONSTRUCTION_V1','premises':inputs,'obligations':{'inputs_registered':True,'edges_registered':True,'no_unregistered_edges_added':True,'member_status_preserved':True,'provenance_complete':True,'history_attached':True,'qmo_address_registered':True},'provenance':rec['provenance'],'semantic_guard':'Certificate validates graph construction only; it does not promote member claims.'};C['certificates'].append(cert);C['certificate_count']=len(C['certificates']);greg['graphs'].append(rec);greg['graph_count']=len(greg['graphs']);greg['api_release']=rel
+ meta=M['qmo'];meta[h]={'qmo_address':h,'canonical_name':o['canonical_name'],'aliases':[h],'type':o['type'],'status':o['status'],'branch':o['branch'],'meaning':{'definition':o['definition'],'semantic_role':'QUERYABLE_MATHEMATICAL_OBJECT','source_status':o['source_status'],'interpretive_note':None},'relations':{},'mathematical_links':{'equation_handle':None,'theorem_handle':None,'candidate_id':None,'frontier_status':None},'closure':{'closure_status':'CERTIFIED_INTERNAL','certificate_id':cert['certificate_id'],'certificate_status':'VALID','audit_status':'architectural'},'provenance':o['provenance'],'recovery':{'canonical_structure_recoverable_required':True,'provenance_refs':o['provenance'],'closure_certificate':cert['certificate_id'],'history_policy':'APPEND_ONLY_WHEN_HISTORY_BEARING','identity_witness':None,'source_live_model_revision':lr},'native_metadata':o['metadata'],'revision':{'api_release':rel,'live_model_revision':lr,'source_live_model_revision':lr,'metadata_revision':1}}
+ refresh(meta,E['edges']);M['address_count']=len(meta);M['qmo']=meta;MR={'schema':'ASTRAEUS_QMO_METADATA_REGISTRY_V2','record_count':len(meta),'records':[meta[x] for x in sorted(meta)]}
+ for pth,data in [(API/'OBJECT_REGISTRY.json',O),(API/'EDGE_REGISTRY.json',E),(API/'ALIAS_REGISTRY.json',A),(API/'CLOSURE_CERTIFICATE_REGISTRY.json',C),(API/'DEPENDENCY_GRAPH_REGISTRY.json',greg),(LIB/'QMO_METADATA_LIBRARY.json',M),(API/'QMO_METADATA_REGISTRY.json',MR)]:dump(pth,data)
+ dump(GLIB/(h.strip('@')+'.json'),rec)
+ with open(LIVE/'DEPENDENCY_GRAPH_HISTORY.jsonl','a',encoding='utf-8') as f:f.write(json.dumps({'event_type':'DEPENDENCY_GRAPH_QMO_CREATED','qmo_address':h,'graph_id':gid,'api_release':rel,'live_model_revision':lr,'inputs':pv['inputs'],'graph_type':mode,'qmo_count':pv['statistics']['qmo_count'],'edge_count':pv['statistics']['edge_count']},ensure_ascii=False)+'\n')
+ with open(LIVE/'QMO_METADATA_HISTORY.jsonl','a',encoding='utf-8') as f:f.write(json.dumps({'event_type':'METADATA_RUNTIME_REGISTER','qmo_address':h,'api_release':rel,'live_model_revision':lr,'status':o['status']},ensure_ascii=False)+'\n')
+ RT.update({'object_count':len(O['objects']),'edge_count':len(E['edges']),'dependency_graph_count':len(greg['graphs']),'qmo_address_count':len(meta)});dump(API/'LIVE_RUNTIME_STATE.json',RT);AL['inventory']['qmo_addresses']=len(meta);AL['inventory']['typed_edges']=len(E['edges']);AL['inventory']['dependency_graphs']=len(greg['graphs']);AL['runtime_state']=RT;dump(LIVE/'API_LIVE_MODEL.json',AL);dump(LIVE/'QMO_ADDRESS_INDEX.json',{'schema':'ASTRAEUS_QMO_ADDRESS_INDEX_V2','count':len(meta),'addresses':sorted(meta)})
+ con=sqlite3.connect(DB);cur=con.cursor();cur.execute('CREATE TABLE IF NOT EXISTS dependency_graphs(qmo_address TEXT PRIMARY KEY, graph_id TEXT, graph_type TEXT, status TEXT, inputs_json TEXT, roots_json TEXT, member_qmos_json TEXT, member_edge_ids_json TEXT, resolution_context_json TEXT, bandwidth_context_json TEXT, history_json TEXT, raw_json TEXT)');cur.execute('INSERT INTO objects VALUES(?,?,?,?,?,?,?,?)',(h,o['canonical_name'],o['type'],o['status'],o['branch'],o['definition'],json.dumps(o['provenance']),json.dumps(o['metadata'])));cur.execute('INSERT INTO aliases VALUES(?,?)',(h,h))
+ for e in E['edges'][-(1+len(pv['inputs'])):]:cur.execute('INSERT INTO edges VALUES(?,?,?,?,?,?,?,?,?)',(e['edge_id'],e['source'],e['relation'],e['target'],e['graph_family'],e['status'],e['confidence'],e['audit_status'],json.dumps(e['provenance'])))
+ cur.execute('DELETE FROM qmo_metadata')
+ for mh,mr in meta.items():cur.execute('INSERT INTO qmo_metadata VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',(mh,mr['canonical_name'],mr['type'],mr['status'],mr['branch'],mr['meaning']['definition'],json.dumps(mr['aliases']),json.dumps(mr['relations']),json.dumps(mr['closure']),json.dumps(mr['provenance']),json.dumps(mr['recovery']),json.dumps(mr['revision']),json.dumps(mr)))
+ cur.execute('INSERT INTO dependency_graphs VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(h,gid,mode,rec['status'],json.dumps(rec['inputs']),json.dumps(rec['roots']),json.dumps(rec['member_qmos']),json.dumps(rec['member_edge_ids']),json.dumps(rec['resolution_context']),json.dumps(rec['bandwidth_context']),json.dumps(rec['history']),json.dumps(rec)));cur.execute('INSERT INTO search_fts(handle,text) VALUES(?,?)',(h,h+' '+o['canonical_name']+' '+o['definition']));con.commit();con.close();return {'registered':True,'qmo_address':h,'graph_id':gid,'graph_type':mode,'statistics':pv['statistics']}
+p=argparse.ArgumentParser();sp=p.add_subparsers(dest='cmd',required=True)
+a=sp.add_parser('preview');a.add_argument('inputs',nargs='+');a.add_argument('--mode',choices=['path','induced','ego'],default='path');a.add_argument('--depth',type=int,default=1);a.add_argument('--direction',choices=['upstream','downstream','bidirectional'],default='bidirectional')
+a=sp.add_parser('register');a.add_argument('inputs',nargs='+');a.add_argument('--mode',choices=['path','induced','ego'],default='path');a.add_argument('--depth',type=int,default=1);a.add_argument('--direction',choices=['upstream','downstream','bidirectional'],default='bidirectional');a.add_argument('--handle')
+a=sp.add_parser('get');a.add_argument('handle');a=sp.add_parser('list');a=sp.add_parser('history');a.add_argument('handle',nargs='?')
+args=p.parse_args();gs=graphs()
+if args.cmd=='preview':out=preview(args.inputs,args.mode,args.depth,args.direction)
+elif args.cmd=='register':out=register(args.inputs,args.mode,args.depth,args.direction,args.handle)
+elif args.cmd=='get':out=gs.get(resolve(args.handle))
+elif args.cmd=='list':out=[{'qmo_address':x['qmo_address'],'graph_type':x['graph_type'],'inputs':x['inputs'],'qmo_count':x['statistics']['qmo_count'],'edge_count':x['statistics']['edge_count']} for x in gs.values()]
+else:
+ rows=[];p0=LIVE/'DEPENDENCY_GRAPH_HISTORY.jsonl'
+ if p0.exists():
+  for line in p0.read_text(encoding='utf-8').splitlines():
+   x=json.loads(line)
+   if not args.handle or x.get('qmo_address')==resolve(args.handle):rows.append(x)
+ out=rows
+print(json.dumps(out,indent=2,ensure_ascii=False))
+'''
+(RUNTIME/'dependency_graph.py').write_text(graph_py,encoding='utf-8');os.chmod(RUNTIME/'dependency_graph.py',0o755)
+
+# dependency_chain runtime
+chain_py = r'''#!/usr/bin/env python3
+import argparse,json,sqlite3,hashlib,re,subprocess,sys
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];API=ROOT/'api';LIVE=ROOT/'live_model';LIB=ROOT/'library';DB=ROOT/'db'/'astraeus_math.sqlite';CLIB=LIB/'dependency_chains';CLIB.mkdir(parents=True,exist_ok=True)
+def load(p):return json.load(open(p,encoding='utf-8'))
+def dump(p,o):Path(p).write_text(json.dumps(o,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+def state():
+ s=load(API/'LIVE_RUNTIME_STATE.json');return s.get('api_release','0.7.0'),s.get('live_model_revision','v0.20.0')
+def resolve(h):
+ if h.startswith('@'):return h
+ for x in load(API/'ALIAS_REGISTRY.json')['aliases']:
+  if x['alias'].lower()==h.lower():return x['handle']
+ return h
+def objects():return {o['handle']:o for o in load(API/'OBJECT_REGISTRY.json')['objects']}
+def graphs():return {x['qmo_address']:x for x in load(API/'DEPENDENCY_GRAPH_REGISTRY.json')['graphs']}
+def landscapes():return {x['qmo_address']:x for x in load(API/'DEPENDENCY_LANDSCAPE_REGISTRY.json')['landscapes']}
+def chains():return {x['qmo_address']:x for x in load(API/'DEPENDENCY_CHAIN_REGISTRY.json')['chains']}
+def math_edges():return [e for e in load(API/'EDGE_REGISTRY.json')['edges'] if e.get('graph_family') not in ('landscape_metadata','dependency_graph_metadata','dependency_chain_metadata')]
+def focus_for(h):
+ h=resolve(h);oset=objects();gs=graphs();ls=landscapes()
+ if h in oset:return h,'qmo'
+ if h in gs:
+  g=gs[h];return (g.get('roots') or g.get('member_qmos'))[-1],'dependency_graph'
+ if h in ls:
+  L=ls[h];active=[x for x in L.get('member_qmos',[]) if (oset.get(x) or {}).get('status')=='ACTIVE_FRONTIER'];return (active[0] if len(active)==1 else (L.get('roots') or L.get('member_qmos'))[-1]),'landscape'
+ raise SystemExit('unknown chain seed '+h)
+def next_options(focus):
+ es=math_edges();by={}
+ for e in es:
+  if e['source']==focus:by.setdefault(e['relation'],[]).append(e)
+ priorities=['ADVANCES_TO','RESOLVES_TO','CLOSES_TO','DERIVES_TO','PROMOTES_TO']
+ for rel in priorities:
+  opts=by.get(rel,[])
+  if opts:return {'kind':'progression','relation':rel,'edges':opts}
+ exploratory=[]
+ for rel in ['QUERIES','TESTS','REQUIRES','PROPOSES_TEST_OF','USES','READS']:
+  exploratory+=by.get(rel,[])
+ return {'kind':'exploration','relation':None,'edges':exploratory}
+def preview(seed,max_steps=5,landscape_depth=1,direction='bidirectional'):
+ seed=resolve(seed);focus,seed_kind=focus_for(seed);steps=[];visited=[focus];terminal=None
+ for i in range(max_steps):
+  op=next_options(focus);opts=op['edges']
+  if op['kind']=='progression' and len(opts)==1:
+   e=opts[0];nxt=e['target'];steps.append({'step':i+1,'input_focus':focus,'progression_relation':e['relation'],'resolved_qmo':nxt,'edge_id':e['edge_id'],'graph_handle':None,'landscape_handle':None});focus=nxt
+   if focus in visited:terminal={'state':'CYCLE_DETECTED','focus':focus,'reason':'progression returned to an earlier focus'};break
+   visited.append(focus);continue
+  if op['kind']=='progression' and len(opts)>1:
+   terminal={'state':'FORK','focus':focus,'relation':op['relation'],'candidates':[e['target'] for e in opts]};break
+  obj=objects().get(focus,{});expl=[{'relation':e['relation'],'target':e['target'],'edge_id':e['edge_id']} for e in opts]
+  if obj.get('status')=='ACTIVE_FRONTIER' or expl:terminal={'state':'OPEN_FRONTIER' if len(expl)<=1 else 'OPEN_FORK','focus':focus,'exploration_targets':expl}
+  else:terminal={'state':'CLOSED_FIXED_POINT','focus':focus,'reason':'no registered progression/exploration edge under chain policy'}
+  break
+ else:terminal={'state':'MAX_STEPS','focus':focus,'reason':'chain step limit reached'}
+ return {'seed':seed,'seed_kind':seed_kind,'initial_focus':visited[0],'steps':steps,'terminal':terminal,'visited_focuses':visited,'landscape_depth':landscape_depth,'direction':direction,'subdomain_eligibility':terminal['state']=='CLOSED_FIXED_POINT'}
+def next_edge_id(es):
+ ns=[]
+ for e in es:
+  m=re.fullmatch(r'E-(\d+)',e['edge_id']);
+  if m:ns.append(int(m.group(1)))
+ return f'E-{max(ns+[0])+1:05d}'
+def refresh(meta,es):
+ inc={};out={}
+ for e in es:out.setdefault(e['source'],[]).append(e);inc.setdefault(e['target'],[]).append(e)
+ for h,r in meta.items():
+  ii=inc.get(h,[]);oo=out.get(h,[]);r['relations']={'incoming_count':len(ii),'outgoing_count':len(oo),'incoming_edge_ids':[e['edge_id'] for e in ii],'outgoing_edge_ids':[e['edge_id'] for e in oo],'incoming_relations':sorted({e['relation'] for e in ii}),'outgoing_relations':sorted({e['relation'] for e in oo}),'neighbors_in':sorted({e['source'] for e in ii}),'neighbors_out':sorted({e['target'] for e in oo})}
+def default_handle(seed):return '@dc_'+hashlib.sha256(seed.encode()).hexdigest()[:12]
+def run_json(cmd):
+ cp=subprocess.run(cmd,capture_output=True,text=True,check=True);return json.loads(cp.stdout)
+def register(seed,max_steps,landscape_depth,direction,handle=None):
+ rel,lr=state();seed=resolve(seed);h=resolve(handle) if handle else default_handle(seed);h=h if h.startswith('@') else '@'+h
+ creg=load(API/'DEPENDENCY_CHAIN_REGISTRY.json');ex=next((x for x in creg['chains'] if x['qmo_address']==h),None)
+ if ex:return {'registered':False,'reason':'already_registered','chain':ex}
+ pv=preview(seed,max_steps,landscape_depth,direction);prev_land=None
+ for st in pv['steps']:
+  idx=st['step'];gh=f"{h}_g{idx:02d}";lh=f"{h}_l{idx:02d}"
+  g=run_json([sys.executable,str(ROOT/'runtime'/'dependency_graph.py'),'register',st['input_focus'],st['resolved_qmo'],'--mode','path','--depth','1','--direction','downstream','--handle',gh]);st['graph_handle']=g.get('qmo_address',gh)
+  inputs=[st['graph_handle']] if prev_land is None else [prev_land,st['graph_handle']]
+  l=run_json([sys.executable,str(ROOT/'runtime'/'dependency_landscape.py'),'register',*inputs,'--depth',str(landscape_depth),'--direction',direction,'--handle',lh]);st['landscape_handle']=l.get('qmo_address',lh);prev_land=st['landscape_handle']
+ cid='DC-'+hashlib.sha256((h+'|'+seed).encode()).hexdigest()[:12];closed=pv['terminal']['state']=='CLOSED_FIXED_POINT';status='DERIVED_CLOSED_INTERNAL' if closed else 'ACTIVE_DEPENDENCY_CHAIN'
+ rec={**pv,'chain_id':cid,'qmo_address':h,'canonical_name':'Dependency Chain: '+seed,'status':status,'construction':{'operator':'@dependency_chain','progression_policy':['ADVANCES_TO','RESOLVES_TO','CLOSES_TO','DERIVES_TO','PROMOTES_TO'],'max_steps':max_steps,'landscape_depth':landscape_depth,'direction':direction,'member_claim_promotion':False},'history':{'policy':'APPEND_ONLY','created_in_api_release':rel,'created_live_model_revision':lr,'step_count':len(pv['steps'])},'resolution_context':{'operator':'@resolution','policy':'EACH_CHAIN_STEP_HAS_ITS_OWN_GRAPH/LANDSCAPE_RESOLUTION; CHAIN_ORDER_PRESERVED'},'bandwidth_context':{'operator':'@bandwidth_algebra','policy':'ONLY_REGISTERED_PROGRESSIONS_AND_EDGES_AVAILABLE_TO_CHAIN'},'domain_state':'CLOSED_SUBDOMAIN_ELIGIBLE' if closed else 'OPEN_NOT_A_DOMAIN','provenance':['GENESIS_DIRECTION::2026-08-22_dependency_chain','QMO:'+seed]+[f"QMO:{x['graph_handle']}" for x in pv['steps']]+[f"QMO:{x['landscape_handle']}" for x in pv['steps']],'semantic_guard':'A Dependency Chain records recursive resolution History. Chain construction does not promote member claims. Domain status requires an independently valid terminal closure condition.'}
+ O=load(API/'OBJECT_REGISTRY.json');E=load(API/'EDGE_REGISTRY.json');A=load(API/'ALIAS_REGISTRY.json');C=load(API/'CLOSURE_CERTIFICATE_REGISTRY.json');M=load(LIB/'QMO_METADATA_LIBRARY.json');RT=load(API/'LIVE_RUNTIME_STATE.json');AL=load(LIVE/'API_LIVE_MODEL.json');D=load(API/'DOMAIN_REGISTRY.json')
+ o={'handle':h,'canonical_name':rec['canonical_name'],'type':'dependency chain QMO','status':status,'branch':'dependency_chain','definition':f"Dependency Chain QMO seeded by {seed}; contains {len(pv['steps'])} resolved progression step(s) and terminates in state {pv['terminal']['state']} at {pv['terminal']['focus']}.",'provenance':rec['provenance'],'source_status':'GENERATED_BY_RECURSIVE_DEPENDENCY_CHAIN_RUNTIME','metadata':{'chain_id':cid,'terminal':pv['terminal'],'resolution_context':rec['resolution_context'],'bandwidth_context':rec['bandwidth_context'],'history_policy':'APPEND_ONLY','domain_state':rec['domain_state'],'live_model_revision':lr}}
+ O['objects'].append(o);O['object_count']=len(O['objects']);A['aliases'].append({'alias':h,'handle':h})
+ def ae(s,r,t):
+  eid=next_edge_id(E['edges']);E['edges'].append({'edge_id':eid,'source':s,'relation':r,'target':t,'graph_family':'dependency_chain_metadata','status':'DERIVED_ARCHITECTURE','confidence':'high','audit_status':'architectural','provenance':rec['provenance']})
+ ae('@dependency_chain','CONSTRUCTS_CHAIN',h);ae(h,'HAS_CHAIN_SEED',seed)
+ for st in pv['steps']:
+  ae(h,'HAS_CHAIN_GRAPH',st['graph_handle']);ae(h,'HAS_CHAIN_LANDSCAPE',st['landscape_handle']);ae(h,'RESOLVES_CHAIN_STEP_TO',st['resolved_qmo'])
+ ae(h,'TERMINATES_AT',pv['terminal']['focus']);E['edge_count']=len(E['edges'])
+ cert={'certificate_id':'CERT-DC-'+cid.split('-',1)[1],'handle':h,'status':'VALID','domain':'@rainbow_road_recursive_domain','rule':'DEPENDENCY_CHAIN_CONSTRUCTION_V1','premises':[seed],'obligations':{'seed_registered':True,'step_edges_registered':True,'step_graphs_registered':True,'step_landscapes_registered':True,'history_attached':True,'provenance_complete':True,'member_status_preserved':True,'qmo_address_registered':True,'terminal_closure_valid':closed},'provenance':rec['provenance'],'semantic_guard':'Certificate validates chain construction. CLOSED_SUBDOMAIN status is permitted only when terminal_closure_valid is true.'};C['certificates'].append(cert);C['certificate_count']=len(C['certificates']);creg['chains'].append(rec);creg['chain_count']=len(creg['chains']);creg['api_release']=rel
+ if closed:
+  if not any(x.get('handle')==h for x in D.setdefault('closed_subdomains',[])):D['closed_subdomains'].append({'handle':h,'kind':'dependency_chain_subdomain','certificate_id':cert['certificate_id'],'status':'CLOSED_INTERNAL_SUBDOMAIN'})
+ meta=M['qmo'];meta[h]={'qmo_address':h,'canonical_name':o['canonical_name'],'aliases':[h],'type':o['type'],'status':o['status'],'branch':o['branch'],'meaning':{'definition':o['definition'],'semantic_role':'QUERYABLE_MATHEMATICAL_OBJECT','source_status':o['source_status'],'interpretive_note':None},'relations':{},'mathematical_links':{'equation_handle':None,'theorem_handle':None,'candidate_id':None,'frontier_status':None},'closure':{'closure_status':'CERTIFIED_INTERNAL_CONSTRUCTION'+('_AND_TERMINAL_CLOSURE' if closed else ''),'certificate_id':cert['certificate_id'],'certificate_status':'VALID','audit_status':'architectural'},'provenance':o['provenance'],'recovery':{'canonical_structure_recoverable_required':True,'provenance_refs':o['provenance'],'closure_certificate':cert['certificate_id'],'history_policy':'APPEND_ONLY','identity_witness':'CHAIN_HISTORY_AND_STEP_QMO_ADDRESSES','source_live_model_revision':lr},'native_metadata':o['metadata'],'revision':{'api_release':rel,'live_model_revision':lr,'source_live_model_revision':lr,'metadata_revision':1}}
+ refresh(meta,E['edges']);M['address_count']=len(meta);M['qmo']=meta;MR={'schema':'ASTRAEUS_QMO_METADATA_REGISTRY_V2','record_count':len(meta),'records':[meta[x] for x in sorted(meta)]}
+ for pth,data in [(API/'OBJECT_REGISTRY.json',O),(API/'EDGE_REGISTRY.json',E),(API/'ALIAS_REGISTRY.json',A),(API/'CLOSURE_CERTIFICATE_REGISTRY.json',C),(API/'DEPENDENCY_CHAIN_REGISTRY.json',creg),(API/'DOMAIN_REGISTRY.json',D),(LIB/'QMO_METADATA_LIBRARY.json',M),(API/'QMO_METADATA_REGISTRY.json',MR)]:dump(pth,data)
+ dump(CLIB/(h.strip('@')+'.json'),rec)
+ with open(LIVE/'DEPENDENCY_CHAIN_HISTORY.jsonl','a',encoding='utf-8') as f:f.write(json.dumps({'event_type':'DEPENDENCY_CHAIN_QMO_CREATED','qmo_address':h,'chain_id':cid,'api_release':rel,'live_model_revision':lr,'seed':seed,'steps':pv['steps'],'terminal':pv['terminal'],'domain_state':rec['domain_state']},ensure_ascii=False)+'\n')
+ with open(LIVE/'QMO_METADATA_HISTORY.jsonl','a',encoding='utf-8') as f:f.write(json.dumps({'event_type':'METADATA_RUNTIME_REGISTER','qmo_address':h,'api_release':rel,'live_model_revision':lr,'status':o['status']},ensure_ascii=False)+'\n')
+ RT.update({'object_count':len(O['objects']),'edge_count':len(E['edges']),'dependency_chain_count':len(creg['chains']),'qmo_address_count':len(meta)});dump(API/'LIVE_RUNTIME_STATE.json',RT);AL['inventory']['qmo_addresses']=len(meta);AL['inventory']['typed_edges']=len(E['edges']);AL['inventory']['dependency_chains']=len(creg['chains']);AL['runtime_state']=RT;dump(LIVE/'API_LIVE_MODEL.json',AL);dump(LIVE/'QMO_ADDRESS_INDEX.json',{'schema':'ASTRAEUS_QMO_ADDRESS_INDEX_V2','count':len(meta),'addresses':sorted(meta)})
+ con=sqlite3.connect(DB);cur=con.cursor();cur.execute('CREATE TABLE IF NOT EXISTS dependency_chains(qmo_address TEXT PRIMARY KEY, chain_id TEXT, status TEXT, seed TEXT, steps_json TEXT, terminal_json TEXT, resolution_context_json TEXT, bandwidth_context_json TEXT, history_json TEXT, domain_state TEXT, raw_json TEXT)');cur.execute('INSERT INTO objects VALUES(?,?,?,?,?,?,?,?)',(h,o['canonical_name'],o['type'],o['status'],o['branch'],o['definition'],json.dumps(o['provenance']),json.dumps(o['metadata'])));cur.execute('INSERT INTO aliases VALUES(?,?)',(h,h))
+ nadded=3*len(pv['steps'])+3
+ for e in E['edges'][-nadded:]:cur.execute('INSERT INTO edges VALUES(?,?,?,?,?,?,?,?,?)',(e['edge_id'],e['source'],e['relation'],e['target'],e['graph_family'],e['status'],e['confidence'],e['audit_status'],json.dumps(e['provenance'])))
+ cur.execute('DELETE FROM qmo_metadata')
+ for mh,mr in meta.items():cur.execute('INSERT INTO qmo_metadata VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',(mh,mr['canonical_name'],mr['type'],mr['status'],mr['branch'],mr['meaning']['definition'],json.dumps(mr['aliases']),json.dumps(mr['relations']),json.dumps(mr['closure']),json.dumps(mr['provenance']),json.dumps(mr['recovery']),json.dumps(mr['revision']),json.dumps(mr)))
+ cur.execute('INSERT INTO dependency_chains VALUES(?,?,?,?,?,?,?,?,?,?,?)',(h,cid,status,seed,json.dumps(rec['steps']),json.dumps(rec['terminal']),json.dumps(rec['resolution_context']),json.dumps(rec['bandwidth_context']),json.dumps(rec['history']),rec['domain_state'],json.dumps(rec)));cur.execute('INSERT INTO search_fts(handle,text) VALUES(?,?)',(h,h+' '+o['canonical_name']+' '+o['definition']));con.commit();con.close();return {'registered':True,'qmo_address':h,'chain_id':cid,'step_count':len(pv['steps']),'terminal':pv['terminal'],'domain_state':rec['domain_state']}
+p=argparse.ArgumentParser();sp=p.add_subparsers(dest='cmd',required=True)
+a=sp.add_parser('preview');a.add_argument('seed');a.add_argument('--max-steps',type=int,default=5);a.add_argument('--landscape-depth',type=int,default=1);a.add_argument('--direction',choices=['upstream','downstream','bidirectional'],default='bidirectional')
+a=sp.add_parser('register');a.add_argument('seed');a.add_argument('--max-steps',type=int,default=5);a.add_argument('--landscape-depth',type=int,default=1);a.add_argument('--direction',choices=['upstream','downstream','bidirectional'],default='bidirectional');a.add_argument('--handle')
+a=sp.add_parser('get');a.add_argument('handle');a=sp.add_parser('list');a=sp.add_parser('history');a.add_argument('handle',nargs='?')
+args=p.parse_args();cs=chains()
+if args.cmd=='preview':out=preview(args.seed,args.max_steps,args.landscape_depth,args.direction)
+elif args.cmd=='register':out=register(args.seed,args.max_steps,args.landscape_depth,args.direction,args.handle)
+elif args.cmd=='get':out=cs.get(resolve(args.handle))
+elif args.cmd=='list':out=[{'qmo_address':x['qmo_address'],'seed':x['seed'],'step_count':len(x['steps']),'terminal':x['terminal'],'domain_state':x['domain_state']} for x in cs.values()]
+else:
+ rows=[];p0=LIVE/'DEPENDENCY_CHAIN_HISTORY.jsonl'
+ if p0.exists():
+  for line in p0.read_text(encoding='utf-8').splitlines():
+   x=json.loads(line)
+   if not args.handle or x.get('qmo_address')==resolve(args.handle):rows.append(x)
+ out=rows
+print(json.dumps(out,indent=2,ensure_ascii=False))
+'''
+(RUNTIME/'dependency_chain.py').write_text(chain_py,encoding='utf-8');os.chmod(RUNTIME/'dependency_chain.py',0o755)
+
+# Patch main CLI
+p=RUNTIME/'astraeus_math_api.py'; txt=p.read_text(encoding='utf-8')
+# Replace mapping block additions before closing
+needle="    '@landscape_history': 'landscape-history',\n}"
+repl="    '@landscape_history': 'landscape-history',\n    '@dependency_graph': 'dependency-graph',\n    '@graph': 'graph',\n    '@graphs': 'graphs',\n    '@graph_history': 'graph-history',\n    '@dependency_chain': 'dependency-chain',\n    '@chain': 'chain',\n    '@chains': 'chains',\n    '@chain_history': 'chain-history',\n    '@qmo_types': 'qmo-types',\n    '@graph_types': 'graph-types',\n}"
+txt=txt.replace(needle,repl)
+needle="a=sp.add_parser('landscape-history'); a.add_argument('handle',nargs='?')\nargs=p.parse_args(); con=conn(); cur=con.cursor()"
+repl="a=sp.add_parser('landscape-history'); a.add_argument('handle',nargs='?')\na=sp.add_parser('dependency-graph'); a.add_argument('inputs',nargs='+'); a.add_argument('--mode',choices=['path','induced','ego'],default='path'); a.add_argument('--depth',type=int,default=1); a.add_argument('--direction',choices=['upstream','downstream','bidirectional'],default='bidirectional'); a.add_argument('--register',action='store_true'); a.add_argument('--handle')\na=sp.add_parser('graph'); a.add_argument('handle')\na=sp.add_parser('graphs')\na=sp.add_parser('graph-history'); a.add_argument('handle',nargs='?')\na=sp.add_parser('dependency-chain'); a.add_argument('seed'); a.add_argument('--max-steps',type=int,default=5); a.add_argument('--landscape-depth',type=int,default=1); a.add_argument('--direction',choices=['upstream','downstream','bidirectional'],default='bidirectional'); a.add_argument('--register',action='store_true'); a.add_argument('--handle')\na=sp.add_parser('chain'); a.add_argument('handle')\na=sp.add_parser('chains')\na=sp.add_parser('chain-history'); a.add_argument('handle',nargs='?')\na=sp.add_parser('qmo-types')\na=sp.add_parser('graph-types')\nargs=p.parse_args(); con=conn(); cur=con.cursor()"
+txt=txt.replace(needle,repl)
+needle="elif args.cmd=='landscape-history':\n    cmd=[sys.executable,str(DB.parent.parent/'runtime'/'dependency_landscape.py'),'history'] + ([args.handle] if args.handle else []); cp=subprocess.run(cmd,capture_output=True,text=True,check=True); out=json.loads(cp.stdout)\nelif args.cmd=='crawl':"
+repl="elif args.cmd=='landscape-history':\n    cmd=[sys.executable,str(DB.parent.parent/'runtime'/'dependency_landscape.py'),'history'] + ([args.handle] if args.handle else []); cp=subprocess.run(cmd,capture_output=True,text=True,check=True); out=json.loads(cp.stdout)\nelif args.cmd=='dependency-graph':\n    sub='register' if args.register else 'preview'; cmd=[sys.executable,str(DB.parent.parent/'runtime'/'dependency_graph.py'),sub,*args.inputs,'--mode',args.mode,'--depth',str(args.depth),'--direction',args.direction];\n    if args.register and args.handle: cmd += ['--handle',args.handle]\n    cp=subprocess.run(cmd,capture_output=True,text=True,check=True); out=json.loads(cp.stdout)\nelif args.cmd=='graph':\n    cp=subprocess.run([sys.executable,str(DB.parent.parent/'runtime'/'dependency_graph.py'),'get',args.handle],capture_output=True,text=True,check=True); out=json.loads(cp.stdout)\nelif args.cmd=='graphs':\n    cp=subprocess.run([sys.executable,str(DB.parent.parent/'runtime'/'dependency_graph.py'),'list'],capture_output=True,text=True,check=True); out=json.loads(cp.stdout)\nelif args.cmd=='graph-history':\n    cmd=[sys.executable,str(DB.parent.parent/'runtime'/'dependency_graph.py'),'history'] + ([args.handle] if args.handle else []); cp=subprocess.run(cmd,capture_output=True,text=True,check=True); out=json.loads(cp.stdout)\nelif args.cmd=='dependency-chain':\n    sub='register' if args.register else 'preview'; cmd=[sys.executable,str(DB.parent.parent/'runtime'/'dependency_chain.py'),sub,args.seed,'--max-steps',str(args.max_steps),'--landscape-depth',str(args.landscape_depth),'--direction',args.direction];\n    if args.register and args.handle: cmd += ['--handle',args.handle]\n    cp=subprocess.run(cmd,capture_output=True,text=True,check=True); out=json.loads(cp.stdout)\nelif args.cmd=='chain':\n    cp=subprocess.run([sys.executable,str(DB.parent.parent/'runtime'/'dependency_chain.py'),'get',args.handle],capture_output=True,text=True,check=True); out=json.loads(cp.stdout)\nelif args.cmd=='chains':\n    cp=subprocess.run([sys.executable,str(DB.parent.parent/'runtime'/'dependency_chain.py'),'list'],capture_output=True,text=True,check=True); out=json.loads(cp.stdout)\nelif args.cmd=='chain-history':\n    cmd=[sys.executable,str(DB.parent.parent/'runtime'/'dependency_chain.py'),'history'] + ([args.handle] if args.handle else []); cp=subprocess.run(cmd,capture_output=True,text=True,check=True); out=json.loads(cp.stdout)\nelif args.cmd=='qmo-types': out=json.load(open(DB.parent.parent/'api'/'QMO_TYPE_REGISTRY.json',encoding='utf-8'))\nelif args.cmd=='graph-types': out=json.load(open(DB.parent.parent/'api'/'GRAPH_TYPE_REGISTRY.json',encoding='utf-8'))\nelif args.cmd=='crawl':"
+txt=txt.replace(needle,repl)
+p.write_text(txt,encoding='utf-8')
+
+# Update live state before runtime registrations
+rt.update({'api_release':RELEASE,'live_model_revision':LIVE_REV,'object_count':len(objreg['objects']),'edge_count':len(edgereg['edges']),'dependency_graph_model':'ACTIVE_V1','dependency_graph_count':0,'dependency_chain_model':'ACTIVE_V1','dependency_chain_count':0,'command_count':len(cmdreg['commands']),'qmo_type_registry':'api/QMO_TYPE_REGISTRY.json','graph_type_registry':'api/GRAPH_TYPE_REGISTRY.json'})
+dump(API/'LIVE_RUNTIME_STATE.json',rt)
+lm['api_identity']['release']=RELEASE;lm['api_identity']['live_model_revision']=LIVE_REV
+lm['semantic_contract']['dependency_graph_rule']='A Dependency Graph is a focused QMO view over registered dependency structure; construction preserves status and does not invent edges.'
+lm['semantic_contract']['dependency_chain_rule']='A Dependency Chain is an ordered history-bearing QMO that recursively resolves graph/landscape/QMO states until closure, fork, defect, or step boundary. A closed chain may define a closed subdomain under the same QMO address.'
+lm['inventory']['structural_commands']=len(cmdreg['commands']);lm['inventory']['dependency_graphs']=0;lm['inventory']['dependency_chains']=0
+lm['runtime_state']=rt;lm['storage_surfaces'].update({'dependency_graph_registry':'api/DEPENDENCY_GRAPH_REGISTRY.json','dependency_graph_history':'live_model/DEPENDENCY_GRAPH_HISTORY.jsonl','dependency_graph_library':'library/dependency_graphs/','dependency_chain_registry':'api/DEPENDENCY_CHAIN_REGISTRY.json','dependency_chain_history':'live_model/DEPENDENCY_CHAIN_HISTORY.jsonl','dependency_chain_library':'library/dependency_chains/','qmo_type_registry':'api/QMO_TYPE_REGISTRY.json','graph_type_registry':'api/GRAPH_TYPE_REGISTRY.json'})
+dump(LIVE/'API_LIVE_MODEL.json',lm)
+
+# Refresh base metadata for the 2 new operator QMO objects before registrations
+meta=meta_lib['qmo']
+for o in objreg['objects']:
+    h=o['handle']
+    if h not in meta:
+        meta[h]={'qmo_address':h,'canonical_name':o['canonical_name'],'aliases':[h],'type':o['type'],'status':o['status'],'branch':o['branch'],'meaning':{'definition':o['definition'],'semantic_role':'QUERYABLE_MATHEMATICAL_OBJECT','source_status':o.get('source_status'),'interpretive_note':None},'relations':{},'mathematical_links':{'equation_handle':None,'theorem_handle':None,'candidate_id':None,'frontier_status':None},'closure':{'closure_status':'UNCERTIFIED_OR_NOT_REQUIRED','certificate_id':None,'certificate_status':None,'audit_status':(o.get('metadata') or {}).get('audit')},'provenance':o.get('provenance',[]),'recovery':{'canonical_structure_recoverable_required':True,'provenance_refs':o.get('provenance',[]),'closure_certificate':None,'history_policy':'APPEND_ONLY_WHEN_HISTORY_BEARING','identity_witness':None,'source_live_model_revision':LIVE_REV},'native_metadata':o.get('metadata') or {},'revision':{'api_release':RELEASE,'live_model_revision':LIVE_REV,'source_live_model_revision':LIVE_REV,'metadata_revision':1}}
+# refresh relations
+inc={};out={}
+for e in edgereg['edges']:out.setdefault(e['source'],[]).append(e);inc.setdefault(e['target'],[]).append(e)
+for h,r in meta.items():
+    ii=inc.get(h,[]);oo=out.get(h,[]);r['relations']={'incoming_count':len(ii),'outgoing_count':len(oo),'incoming_edge_ids':[e['edge_id'] for e in ii],'outgoing_edge_ids':[e['edge_id'] for e in oo],'incoming_relations':sorted({e['relation'] for e in ii}),'outgoing_relations':sorted({e['relation'] for e in oo}),'neighbors_in':sorted({e['source'] for e in ii}),'neighbors_out':sorted({e['target'] for e in oo})}
+    r['revision']['api_release']=RELEASE;r['revision']['live_model_revision']=LIVE_REV
+meta_lib['qmo']=meta;meta_lib['address_count']=len(meta);dump(LIB/'QMO_METADATA_LIBRARY.json',meta_lib);dump(API/'QMO_METADATA_REGISTRY.json',{'schema':'ASTRAEUS_QMO_METADATA_REGISTRY_V2','record_count':len(meta),'records':[meta[h] for h in sorted(meta)]});dump(LIVE/'QMO_ADDRESS_INDEX.json',{'schema':'ASTRAEUS_QMO_ADDRESS_INDEX_V2','count':len(meta),'addresses':sorted(meta)})
+
+# Rebuild/update sqlite with operator objects/edges and create new tables
+con=sqlite3.connect(DB);cur=con.cursor()
+cur.execute('CREATE TABLE IF NOT EXISTS dependency_graphs(qmo_address TEXT PRIMARY KEY, graph_id TEXT, graph_type TEXT, status TEXT, inputs_json TEXT, roots_json TEXT, member_qmos_json TEXT, member_edge_ids_json TEXT, resolution_context_json TEXT, bandwidth_context_json TEXT, history_json TEXT, raw_json TEXT)')
+cur.execute('CREATE TABLE IF NOT EXISTS dependency_chains(qmo_address TEXT PRIMARY KEY, chain_id TEXT, status TEXT, seed TEXT, steps_json TEXT, terminal_json TEXT, resolution_context_json TEXT, bandwidth_context_json TEXT, history_json TEXT, domain_state TEXT, raw_json TEXT)')
+cur.execute('DELETE FROM objects');
+for o in objreg['objects']:cur.execute('INSERT INTO objects VALUES(?,?,?,?,?,?,?,?)',(o['handle'],o['canonical_name'],o['type'],o['status'],o['branch'],o['definition'],json.dumps(o.get('provenance',[])),json.dumps(o.get('metadata',{}))))
+cur.execute('DELETE FROM edges')
+for e in edgereg['edges']:cur.execute('INSERT INTO edges VALUES(?,?,?,?,?,?,?,?,?)',(e['edge_id'],e['source'],e['relation'],e['target'],e.get('graph_family'),e.get('status'),e.get('confidence'),e.get('audit_status'),json.dumps(e.get('provenance',[]))))
+cur.execute('DELETE FROM aliases')
+for a in aliasreg['aliases']:cur.execute('INSERT INTO aliases VALUES(?,?)',(a['alias'],a['handle']))
+cur.execute('DELETE FROM qmo_metadata')
+for mh,mr in meta.items():cur.execute('INSERT INTO qmo_metadata VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',(mh,mr['canonical_name'],mr['type'],mr['status'],mr['branch'],mr['meaning']['definition'],json.dumps(mr['aliases']),json.dumps(mr['relations']),json.dumps(mr['closure']),json.dumps(mr['provenance']),json.dumps(mr['recovery']),json.dumps(mr['revision']),json.dumps(mr)))
+for h in ['@dependency_graph','@dependency_chain']:
+    o=next(x for x in objreg['objects'] if x['handle']==h);cur.execute('INSERT INTO search_fts(handle,text) VALUES(?,?)',(h,h+' '+o['canonical_name']+' '+o['definition']))
+con.commit();con.close()
+
+# Append QMO history for new operator objects
+with open(LIVE/'QMO_METADATA_HISTORY.jsonl','a',encoding='utf-8') as f:
+    for h in ['@dependency_graph','@dependency_chain']:
+        f.write(json.dumps({'event_type':'QMO_ARCHITECTURAL_OPERATOR_REGISTERED','qmo_address':h,'api_release':RELEASE,'live_model_revision':LIVE_REV,'status':'AUDITED_ARCHITECTURAL_OPERATOR'},ensure_ascii=False)+'\n')
+
+# Dynamicize qmo live model release constants
+qp=RUNTIME/'qmo_live_model.py'; qtxt=qp.read_text(encoding='utf-8')
+qtxt=qtxt.replace("ev={'event_type':event_type,'qmo_address':h,'api_release':'0.4.0','live_model_revision':'v0.17.0'", "st=load(API/'LIVE_RUNTIME_STATE.json'); rel=st.get('api_release'); lr=st.get('live_model_revision'); ev={'event_type':event_type,'qmo_address':h,'api_release':rel,'live_model_revision':lr")
+qtxt=qtxt.replace("(h,event_type,'0.4.0','v0.17.0',r['status']", "(h,event_type,rel,lr,r['status']")
+qp.write_text(qtxt,encoding='utf-8')
+
+# Report architecture
+report=textwrap.dedent(f'''# Dependency Graph + Dependency Chain Upgrade\n\n**API release:** {RELEASE}  \n**Live-model revision:** {LIVE_REV}\n\n## Core distinction\n\n- **Dependency Graph QMO**: focused registered graph object (path / induced / ego).\n- **Dependency Landscape QMO**: recursive/merged dependency network; inputs may be QMO, Dependency Graph, or Dependency Landscape.\n- **Dependency Chain QMO**: ordered history-bearing recursion of crawl -> graph -> landscape -> resolved QMO.\n\n## Chain stop states\n\n`CLOSED_FIXED_POINT`, `OPEN_FRONTIER`, `OPEN_FORK`, `FORK`, `CYCLE_DETECTED`, `MAX_STEPS`.\n\nA chain becomes a closed subdomain only when its terminal state is `CLOSED_FIXED_POINT` and its construction/closure obligations validate. Open/forked chains remain queryable QMOs and preserve full History.\n\n## User-directed rule\n\nA dependency chain may require multiple recursive links before a closed object emerges. The chain itself may become a domain if it closes under its declared dependency/closure contract.\n''')
+(REPORT/'DEPENDENCY_CHAIN_ARCHITECTURE.md').write_text(report,encoding='utf-8')
+
+# Update README now; runtime examples appended after actual registrations below
+readme=(DST/'README.md').read_text(encoding='utf-8').replace('v0.6.0','v0.7.0').replace('**Version:** 0.6.0','**Version:** 0.7.0')
+readme += textwrap.dedent('''\n\n## Dependency Graph + Dependency Chain (v0.7)\n\n`@dependency_graph` constructs focused graph QMOs. `@dependency_landscape` now accepts QMO, graph, and landscape inputs. `@dependency_chain` recursively crawls and resolves unique registered progression edges, constructs graph/landscape steps, and preserves the ordered chain as its own QMO.\n\n```bash\npython runtime/astraeus_math_api.py @qmo_types\npython runtime/astraeus_math_api.py @graph_types\npython runtime/astraeus_math_api.py @dependency_graph @A @B --mode path --register --handle @dg_example\npython runtime/astraeus_math_api.py @dependency_landscape @dg_example @some_qmo --register --handle @dl_example\npython runtime/astraeus_math_api.py @dependency_chain @some_frontier --max-steps 5 --register --handle @dc_example\npython runtime/astraeus_math_api.py @chain @dc_example\n```\n\nA chain QMO may become a closed subdomain only after terminal fixed-point closure is certified.\n''')
+(DST/'README.md').write_text(readme,encoding='utf-8')
+
+# Upgrade provenance skeleton
+lineage=load(PROV/'LINEAGE.json');lineage.update({'current_release':RELEASE,'immediate_predecessor':'ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.6.0_20260822.zip','predecessor_sha256':'4c3158c845c9fb7025915f38df5a178365057da0e891aa98f8fea047bc869b9e','live_model_revision':LIVE_REV,'dependency_graph_model':'ACTIVE_V1','dependency_chain_model':'ACTIVE_V1','dependency_chain_note':'Ordered crawl/graph/landscape/QMO recursion may close as a subdomain when terminal closure is certified.'});dump(PROV/'LINEAGE.json',lineage)
+prefs=load(PROV/'PREDECESSOR_REFERENCES.json');
+if not any(x['filename']=='ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.6.0_20260822.zip' for x in prefs['references']):prefs['references'].append({'filename':'ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.6.0_20260822.zip','sha256':'4c3158c845c9fb7025915f38df5a178365057da0e891aa98f8fea047bc869b9e','bytes':36249753,'policy':'IMMEDIATE_PREDECESSOR_CONTENT_ADDRESSED_REFERENCE'})
+dump(PROV/'PREDECESSOR_REFERENCES.json',prefs)
+shutil.copy2('original-inputs/UPGRADE_DEPENDENCY_CHAIN_v0.7.0.py',PROV/'UPGRADE_DEPENDENCY_CHAIN_v0.7.0.py')
+
+print('base upgrade prepared',DST)

@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Read-only exploratory QMO runtime for Time-Space API 4.3 + Dark Matter API 2.2.
+
+Unlike api_qmo_cross_runtime.py (strict high-confidence direct/non-derived Time-Space edges),
+this exploratory runtime also admits source-backed MEDIUM-confidence Time-Space edges that are
+already registered as recovered/direct-source. Every returned edge retains confidence,
+audit status, recovery pass, provenance, and origin API. It never creates/promotes parent edges.
+
+Purpose: next-handle discovery when strict high-confidence neighborhoods are exhausted.
+"""
+import argparse, collections, json, pathlib, re, glob
+
+TS_DEFAULT=pathlib.Path('original-inputs/ASTRAEUS_LIVE/MOUNTS/TIME_SPACE_API_4.3/MK43_Ultra_API_FULL_CURRENT/RP42_DEPENDENCY_INDEX.json')
+DM_DEFAULT=pathlib.Path('original-inputs/ASTRAEUS_LIVE/MOUNTS/DARK_MATTER_API_2.2/registry/DM_DIRECT_EDGE_REGISTRY.json')
+QMO_DIR=pathlib.Path('original-inputs/ASTRAEUS_LIVE/LIVE/QMOS')
+TS_AUDIT={'recovered','direct_api_recovery','direct_source'}
+
+OPEN_DEFAULT=[
+ '@dm_dark_matter_qualification_nonempty','@dm_hidden_state_embedding','@dm_metric_action_selection',
+ '@dm_history_to_continuity_strength','@dm_mode0_network_selection_rule','@dm_native_density_to_readable_source',
+ '@dm_omega_to_chromatic_representation']
+
+def load(p):
+    with open(p,encoding='utf-8') as f:return json.load(f)
+
+def edges(ts_path,dm_path):
+    out=[];seen=set()
+    for e in load(ts_path)['edge_records']:
+        if e.get('confidence') not in {'high','medium'}: continue
+        if e.get('audit_status') not in TS_AUDIT: continue
+        if str(e.get('provenance','')).startswith('DERIVED:'): continue
+        x={**e,'origin_api':'TIMESPACE_4.3'}
+        k=(x['source'],x['relation'],x['target'],'TS')
+        if k not in seen:seen.add(k);out.append(x)
+    for e in load(dm_path):
+        if e.get('confidence')!='high':continue
+        x={**e,'origin_api':e.get('origin','DARKMATTER_2.2')}
+        k=(x['source'],x['relation'],x['target'],'DM')
+        if k not in seen:seen.add(k);out.append(x)
+    return out
+
+def graph(es,undirected=False):
+    g=collections.defaultdict(list)
+    for e in es:
+        g[e['source']].append((e['target'],e,1))
+        if undirected:g[e['target']].append((e['source'],e,-1))
+    return g
+
+def bfs(g,seed,depth):
+    dist={seed:0};q=collections.deque([seed]);parent={seed:None};pedge={}
+    while q:
+        u=q.popleft()
+        if dist[u]>=depth:continue
+        for v,e,sgn in g.get(u,[]):
+            if v not in dist:
+                dist[v]=dist[u]+1;parent[v]=u;pedge[v]=(e,sgn);q.append(v)
+    return dist,parent,pedge
+
+def used_handles(qmo_dir):
+    hs=set()
+    for p in glob.glob(str(qmo_dir/'*.json')):
+        try:s=json.dumps(load(p))
+        except Exception:continue
+        hs.update(re.findall(r'@[A-Za-z0-9_]+',s))
+    return hs
+
+def confidence_path_weight(parent,pedge,node):
+    high=medium=0;v=node
+    while parent.get(v) is not None:
+        e,_=pedge[v]
+        if e.get('confidence')=='high':high+=1
+        else:medium+=1
+        v=parent[v]
+    return high,medium
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--ts',default=str(TS_DEFAULT));ap.add_argument('--dm',default=str(DM_DEFAULT))
+    sp=ap.add_subparsers(dest='cmd',required=True)
+    p=sp.add_parser('rank-open');p.add_argument('--depth',type=int,default=4);p.add_argument('--include-used',action='store_true');p.add_argument('open_handles',nargs='*')
+    p=sp.add_parser('pair');p.add_argument('a');p.add_argument('b');p.add_argument('--radius',type=int,default=3)
+    p=sp.add_parser('neighbors');p.add_argument('handle')
+    args=ap.parse_args();es=edges(args.ts,args.dm);ug=graph(es,True);dg=graph(es,False)
+    if args.cmd=='neighbors':
+        inc=[]
+        for e in es:
+            if e['target']==args.handle:inc.append((e['source'],e))
+        print(json.dumps({'schema':'ASTRAEUS_SOURCE_BACKED_NEIGHBORS_V1','handle':args.handle,'incoming':inc,'outgoing':dg.get(args.handle,[]),'policy':'TS high+medium recovered non-derived; DM high direct registry'},indent=2));return
+    if args.cmd=='pair':
+        A,pa,ea=bfs(ug,args.a,args.radius);B,pb,eb=bfs(ug,args.b,args.radius)
+        inter=sorted(set(A)&set(B),key=lambda h:(A[h]+B[h],max(A[h],B[h]),h))
+        print(json.dumps({'schema':'ASTRAEUS_SOURCE_BACKED_PAIR_V1','a':args.a,'b':args.b,'radius':args.radius,
+          'interface':[{'handle':h,'distance_a':A[h],'distance_b':B[h]} for h in inter],
+          'policy':'TS high+medium recovered non-derived; DM high direct registry; exact-handle interface only'},indent=2));return
+    opens=args.open_handles or OPEN_DEFAULT; used=set() if args.include_used else used_handles(QMO_DIR)
+    per={};
+    for root in opens:
+        dist,par,ped=bfs(ug,root,args.depth)
+        per[root]=(dist,par,ped)
+    allh=set().union(*(set(x[0]) for x in per.values()))
+    rows=[]
+    for h in allh:
+        if h in opens or h in used:continue
+        hits=[]; highsum=mediumsum=0
+        for root,(dist,par,ped) in per.items():
+            if h in dist:
+                hi,me=confidence_path_weight(par,ped,h);highsum+=hi;mediumsum+=me
+                hits.append({'open':root,'distance':dist[h],'high_edges':hi,'medium_edges':me})
+        # Prefer breadth, shorter mean distance, high-edge support, fewer medium edges.
+        if not hits:continue
+        avg=sum(x['distance'] for x in hits)/len(hits)
+        rows.append({'handle':h,'open_count':len(hits),'avg_distance':avg,'min_distance':min(x['distance'] for x in hits),
+                     'high_edges_sum':highsum,'medium_edges_sum':mediumsum,'hits':sorted(hits,key=lambda x:(x['distance'],x['open']))})
+    rows.sort(key=lambda r:(-r['open_count'],r['avg_distance'],-r['high_edges_sum'],r['medium_edges_sum'],r['handle']))
+    print(json.dumps({'schema':'ASTRAEUS_SOURCE_BACKED_NEXT_HANDLE_RANK_V1','depth':args.depth,'open_handles':opens,
+      'used_qmo_handle_count':len(used),'policy':'API-registered only; TS high+medium recovered non-derived; DM high direct; no edge invention','ranking':rows},indent=2))
+
+if __name__=='__main__':main()

@@ -59,3 +59,7 @@ The [historical runtime index](runtime/index.json) resolves the four held runtim
 The map uses the public tree at commit 6309cef as its reference. The normalized text names include the first twelve characters of each full digest. Reversing the recorded line changes reproduces each earlier digest. The earlier GR normalization retains its source filename for traceability. Consult the maintained registry above for current equations and queries.
 
 The supplemental witnesses retain their source digests. Where a workstation path appeared, the reading copy drops the workstation prefix or substitutes original-inputs for the earlier temporary location. Recorded source filenames in bindings refer to original input labels, which can be offline. The checksums below cover the files in this directory except the checksum list itself.
+
+## Older runtime sources
+
+The [model builders and query clients](runtime/history/README.md) preserve 15 source texts across 57 earlier placements. The [earlier runtime map](runtime/index.json) retains the other eight placements. These records support historical comparisons. Use each retired content-sha256 digest as a key in [historical guides](foundations/historical-guides.json). The [replay instructions](runtime/history/HISTORICAL_REPLAY.md) specify inputs and test limitations. See the [Clover records](foundations/clover/recovery/README.md) for earlier notation and open review items. Run the current package for current results.

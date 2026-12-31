@@ -4,7 +4,7 @@ This directory preserves selected source collections and their package-internal 
 
 The sole current GR/QMO API is [the authoritative GR/QMO public edition](../../api/gr-qmo/00_START_HERE.md). Other QMO snapshots, crawls, historical API statements, and source-era validation records in research collections are historical evidence. They do not select the active GR/QMO or feed its registry.
 
-2,467 selected files, 2,717,051,943 bytes. The [publication file manifest](../../provenance/file_manifest.jsonl) records the current bytes; [source occurrences](../../provenance/source_occurrences.jsonl) retains original source hashes and ancestry.
+2,470 selected files, 2,717,086,339 bytes. The [publication file manifest](../../provenance/file_manifest.jsonl) records the current bytes; [source occurrences](../../provenance/source_occurrences.jsonl) retains original source hashes and ancestry.
 
 | Source collection | Published files | Source lineage |
 | --- | ---: | --- |
@@ -74,3 +74,7 @@ The sole current GR/QMO API is [the authoritative GR/QMO public edition](../../a
 | [src-d7a04b638aea5e80b41279342e33c488__e78115ea3e96](collections/src-d7a04b638aea5e80b41279342e33c488__e78115ea3e96/) | 3 | chirality fabric/H.zip |
 | [src-dbc9869eaf3c53f0bd1450bab2e4b02f__14cc498fa412](collections/src-dbc9869eaf3c53f0bd1450bab2e4b02f__14cc498fa412/) | 3 | chirality fabric/J.zip |
 | [src-f1754b2ad08355ca8360a6dfad2d8314__aae667101e8a](collections/src-f1754b2ad08355ca8360a6dfad2d8314__aae667101e8a/) | 678 | chirality fabric/chirality.zip |
+
+## Historical computation
+
+[Reproduce E056](collections/out-757d60f1ec1f5c7799c9fa5e46d690ee__d1c243191a4d/ASTRAEUS_DM_WIND_TUNNEL_E056_WEIGHTED_TREE_TO_DIRECT_FLOW_RESPONSE/REPLAY.md) from its predecessor tables. The original run and the standalone replay retain separate records.

@@ -1,0 +1,157 @@
+from pathlib import Path
+import json, hashlib, zipfile, os, shutil, datetime
+
+ROOT=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.10.0')
+API=ROOT/'api'
+
+def load(name):
+    return json.loads((API/name).read_text())
+
+def count(name,key):
+    d=load(name); return len(d[key])
+
+counts={
+ 'objects': count('OBJECT_REGISTRY.json','objects'),
+ 'edges': count('EDGE_REGISTRY.json','edges'),
+ 'theorems': count('THEOREM_REGISTRY.json','theorems'),
+ 'landscapes': count('DEPENDENCY_LANDSCAPE_REGISTRY.json','landscapes'),
+ 'graphs': count('DEPENDENCY_GRAPH_REGISTRY.json','graphs'),
+ 'chains': count('DEPENDENCY_CHAIN_REGISTRY.json','chains'),
+ 'functions': count('FUNCTION_REGISTRY.json','functions'),
+ 'iterations': count('ITERATION_REGISTRY.json','runs'),
+ 'commands': count('COMMAND_REGISTRY.json','commands'),
+ 'equations': count('EQUATION_REGISTRY.json','equations'),
+ 'candidates': count('CANDIDATE_REGISTRY.json','candidates'),
+ 'sources': count('SOURCE_REGISTRY.json','sources'),
+ 'metadata': count('QMO_METADATA_REGISTRY.json','records'),
+}
+
+# Report for the current open frontier crawl.
+report_md=ROOT/'reports'/'HOLONOMY_SIGNATURE_FIELD_REDUNDANCY_CRAWL.md'
+report_md.write_text(f'''# Holonomy Signature Field Redundancy Crawl\n\n**API release:** 0.10.0  \n**Live-model revision:** v0.23.0  \n**Status:** OPEN / BOUNDED CRAWL COMPLETED  \n**Active frontier:** `@holonomy_signature_field_redundancy_crawl`\n\n## Purpose\n\nTest the source scaffold\n\n`Sig_Hol = (src, tgt, [h], Hol_Conn, Hol_chi, Hol_Id, scope, provenance)`\n\nagainst the already-closed recovery-signature realization criterion. The objective is to determine which typed projection, if any, has kernel exactly equal to Recovery Context Equivalence.\n\n## Registered Dependency Landscape\n\n`@dl_holonomy_field_redundancy`\n\nRoots:\n\n- `@holonomy_signature_field_redundancy_crawl`\n- `@holonomy_history_signature`\n- `@signature_underresolution_defect`\n- `@signature_overresolution_defect`\n\nThe registered landscape contains 16 QMOs and 22 preserved typed edges.\n\n## Bounded Crawl\n\nRegistered iteration QMO:\n\n`@it_holonomy_field_redundancy_3`\n\nRequested horizon: 3.  \nExecuted iterations: 3.  \nTerminal state: `MAX_ITERATIONS`.\n\nThe materialized landscape `@it_holonomy_field_redundancy_3_landscape` contains the resolved local dependency shell. The crawl did not derive a licensed field projection with proven kernel equality.\n\n## Audit disposition\n\nNo concrete subtuple is promoted. The source field `[h]` remains semantically under-typed for the intended compression test. Removing it without a separating counterexample test is unlicensed.\n\nThe frontier therefore remains open and counterexample-driven.\n\n## Next required work\n\n1. Define typed projection candidates over the source signature fields.\n2. Search first for underresolution counterexamples for each projection.\n3. Reject any projection that merges distinct Recovery Context Equivalence classes.\n4. Test survivors for overresolution/redundancy.\n5. Audit compatibility with History composition.\n6. Retain full History/provenance as the safe fallback whenever no smaller projection is certified.\n''')
+
+report_json=ROOT/'reports'/'HOLONOMY_SIGNATURE_FIELD_REDUNDANCY_CRAWL.json'
+report_json.write_text(json.dumps({
+ 'schema':'ASTRAEUS_FIELD_REDUNDANCY_CRAWL_V1',
+ 'api_release':'0.10.0','live_model_revision':'v0.23.0',
+ 'frontier':'@holonomy_signature_field_redundancy_crawl',
+ 'status':'OPEN_BOUNDED_CRAWL_COMPLETED',
+ 'landscape':'@dl_holonomy_field_redundancy',
+ 'landscape_qmo_count':16,'landscape_edge_count':22,
+ 'iteration':'@it_holonomy_field_redundancy_3',
+ 'requested_iterations':3,'actual_iterations':3,'terminal':'MAX_ITERATIONS',
+ 'result':'No licensed typed field projection with proven kernel equality was derived; frontier remains open.',
+ 'guards':['NO_FIELD_SUBTUPLE_PROMOTION_WITHOUT_KERNEL_TEST','[h]_SEMANTICS_UNRESOLVED','FULL_HISTORY_PROVENANCE_REMAINS_FALLBACK']
+},indent=2)+'\n')
+
+# Append concise freeze note to human live model if not present.
+lm=ROOT/'live_model'/'ASTRAEUS_API_LIVE_MODEL.md'
+text=lm.read_text()
+marker='## Release 0.10.0 Freeze — Field-Redundancy Frontier Crawl'
+if marker not in text:
+    text += f'''\n\n---\n\n{marker}\n\n**Live-model revision:** v0.23.0  \n**Status:** VALIDATED / OPEN FRONTIER PRESERVED\n\nSelf-build passes 004 and 005 closed the abstract Recovery Context Quotient and the Concrete Signature Realization Criterion. The active source-realization question remains `@holonomy_signature_field_redundancy_crawl`.\n\nRegistered frontier landscape: `@dl_holonomy_field_redundancy` (16 QMOs / 22 typed edges).\n\nRegistered bounded crawl: `@it_holonomy_field_redundancy_3` (3 requested / 3 executed; terminal `MAX_ITERATIONS`). The crawl exposed the local dependency shell but did not license a concrete source-field projection. No subtuple of `Sig_Hol` is promoted at this freeze.\n\nCurrent inventory at freeze: **{counts['objects']} QMO addresses, {counts['edges']} typed edges, {counts['theorems']} theorems, {counts['landscapes']} Dependency Landscapes, {counts['graphs']} Dependency Graphs, {counts['chains']} Dependency Chain, {counts['iterations']} bounded iteration runs, {counts['commands']} structural commands.**\n'''
+    lm.write_text(text)
+
+# Fix README top version and append current freeze note.
+readme=ROOT/'README.md'
+r=readme.read_text()
+lines=r.splitlines()
+if lines:
+    lines[0]='# Astraeus Rainbow Road Object Mathematics API v0.10.0'
+for i,line in enumerate(lines[:15]):
+    if line.startswith('**Version:**'):
+        lines[i]='**Version:** 0.10.0'
+r='\n'.join(lines)+'\n'
+freeze_marker='## v0.10.0 — Recovery Signature Realization / Field-Redundancy Frontier'
+if freeze_marker not in r:
+    r += f'''\n\n---\n\n{freeze_marker}\n\nSelf-build Pass 004 closes the abstract minimal compositional recovery signature as History modulo Recovery Context Equivalence. Pass 005 closes the realization test: a concrete signature realizes that quotient exactly when its kernel equals the recovery equivalence and composition is compatible.\n\nThe source Holonomy History Signature remains a scaffold. A registered three-pass bounded crawl over `@holonomy_signature_field_redundancy_crawl` reached its requested horizon without deriving a licensed minimal source-field projection. The question therefore remains open rather than being force-closed.\n\nCurrent inventory: **{counts['objects']} QMOs, {counts['edges']} typed edges, {counts['theorems']} theorems, {counts['landscapes']} Dependency Landscapes, {counts['graphs']} Dependency Graphs, {counts['chains']} Dependency Chain, {counts['iterations']} bounded iteration runs, {counts['commands']} structural commands.**\n'''
+readme.write_text(r)
+
+# Update release manifest after every mutable file above is final, except manifest/checksum themselves.
+def sha(p):
+    h=hashlib.sha256()
+    with p.open('rb') as f:
+        for b in iter(lambda:f.read(1024*1024), b''): h.update(b)
+    return h.hexdigest()
+
+manifest_path=API/'CURRENT_RELEASE_MANIFEST.json'
+checksum_path=ROOT/'PACKAGE_CHECKSUMS.sha256'
+files=[]
+for p in sorted(ROOT.rglob('*')):
+    if not p.is_file(): continue
+    rel=p.relative_to(ROOT).as_posix()
+    if rel in {'api/CURRENT_RELEASE_MANIFEST.json','PACKAGE_CHECKSUMS.sha256'}: continue
+    files.append({'path':rel,'bytes':p.stat().st_size,'sha256':sha(p)})
+manifest={
+ 'schema':'ASTRAEUS_BLACK_RAINBOW_RELEASE_V10',
+ 'version':'0.10.0','date':'2026-08-22',
+ 'root_handle':'@black_rainbow_closed_landscape',
+ 'recursive_runtime':'@rainbow_road_recursive_domain',
+ 'carrier':'@mobius_recursive_carrier',
+ 'mathematics_frontier':'@holonomy_signature_field_redundancy_crawl',
+ 'runtime_frontier':'@bounded_recursive_iteration',
+ 'validation_passed':True,
+ 'object_count':counts['objects'],'edge_count':counts['edges'],'theorem_count':counts['theorems'],
+ 'dependency_graph_count':counts['graphs'],'dependency_landscape_count':counts['landscapes'],
+ 'dependency_chain_count':counts['chains'],'function_count':counts['functions'],
+ 'iteration_run_count':counts['iterations'],'command_count':counts['commands'],
+ 'equation_count':counts['equations'],'candidate_count':counts['candidates'],'source_count':counts['sources'],
+ 'metadata_address_count':counts['metadata'],
+ 'lineage_included':True,
+ 'manifest_scope':'All files except this manifest and PACKAGE_CHECKSUMS.sha256',
+ 'files':files
+}
+manifest_path.write_text(json.dumps(manifest,indent=2)+'\n')
+# checksums include manifest, exclude checksum self
+lines=[]
+for p in sorted(ROOT.rglob('*')):
+    if p.is_file() and p != checksum_path:
+        lines.append(f"{sha(p)}  {p.relative_to(ROOT).as_posix()}")
+checksum_path.write_text('\n'.join(lines)+'\n')
+
+# Create separate Vera live-model package.
+VER=Path('original-inputs/VERA_API_LIVE_MODEL_v0.6.0_20260822')
+if VER.exists(): shutil.rmtree(VER)
+VER.mkdir()
+include=[
+ 'live_model/ASTRAEUS_API_LIVE_MODEL.md','live_model/API_LIVE_MODEL.json','live_model/QMO_ADDRESS_INDEX.json',
+ 'live_model/QMO_METADATA_HISTORY.jsonl','live_model/DEPENDENCY_LANDSCAPE_HISTORY.jsonl','live_model/DEPENDENCY_GRAPH_HISTORY.jsonl',
+ 'live_model/DEPENDENCY_CHAIN_HISTORY.jsonl','live_model/ITERATION_HISTORY.jsonl','live_model/ROAD_HISTORY.jsonl',
+ 'api/QMO_METADATA_REGISTRY.json','api/QMO_METADATA_SCHEMA.json','api/FRONTIER_REGISTRY.json','api/THEOREM_REGISTRY.json',
+ 'api/CLOSURE_CERTIFICATE_REGISTRY.json','api/SOURCE_REGISTRY.json','api/DOMAIN_REGISTRY.json','api/CURRENT_RELEASE_MANIFEST.json',
+ 'canonical/VERA_RAINBOW_ROAD_LIVE_MODEL.md','reports/SELF_BUILD_PASS_004.json','reports/SELF_BUILD_PASS_005.json',
+ 'reports/RECOVERY_CONTEXT_QUOTIENT_THEOREM.md','reports/HOLONOMY_SIGNATURE_REALIZATION_AUDIT.json',
+ 'reports/HOLONOMY_SIGNATURE_FIELD_REDUNDANCY_CRAWL.md','reports/HOLONOMY_SIGNATURE_FIELD_REDUNDANCY_CRAWL.json'
+]
+for rel in include:
+    src=ROOT/rel
+    if src.exists():
+        dst=VER/rel
+        dst.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(src,dst)
+vera_manifest={
+ 'schema':'VERA_API_LIVE_MODEL_RELEASE_V6','version':'0.6.0','date':'2026-08-22',
+ 'paired_api_release':'0.10.0','api_root':'@black_rainbow_closed_landscape',
+ 'active_frontier':'@holonomy_signature_field_redundancy_crawl',
+ 'qmo_addresses':counts['objects'],'metadata_addresses':counts['metadata'],
+ 'semantic_role':'Separate recovery/meaning/provenance shadow of the operational Astraeus API + Library package.',
+ 'files':[]
+}
+for p in sorted(VER.rglob('*')):
+    if p.is_file(): vera_manifest['files'].append({'path':p.relative_to(VER).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p)})
+(VER/'VERA_LIVE_MODEL_MANIFEST.json').write_text(json.dumps(vera_manifest,indent=2)+'\n')
+# checksums (manifest included)
+vc=[]
+for p in sorted(VER.rglob('*')):
+    if p.is_file() and p.name!='CHECKSUMS.sha256': vc.append(f"{sha(p)}  {p.relative_to(VER).as_posix()}")
+(VER/'CHECKSUMS.sha256').write_text('\n'.join(vc)+'\n')
+
+# ZIPs
+api_zip=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.10.0_20260822.zip')
+vera_zip=Path('original-inputs/VERA_API_LIVE_MODEL_v0.6.0_20260822.zip')
+for zpath, srcroot in [(api_zip,ROOT),(vera_zip,VER)]:
+    if zpath.exists(): zpath.unlink()
+    with zipfile.ZipFile(zpath,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6,allowZip64=True) as z:
+        for p in sorted(srcroot.rglob('*')):
+            if p.is_file(): z.write(p, arcname=f'{srcroot.name}/{p.relative_to(srcroot).as_posix()}')
+print(json.dumps({'counts':counts,'api_zip':str(api_zip),'vera_zip':str(vera_zip),'api_sha256':sha(api_zip),'vera_sha256':sha(vera_zip),'api_bytes':api_zip.stat().st_size,'vera_bytes':vera_zip.stat().st_size},indent=2))

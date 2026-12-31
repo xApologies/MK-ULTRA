@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+import argparse, json, collections, pathlib
+
+DEFAULT_TS = pathlib.Path('original-inputs/ASTRAEUS_LIVE/MOUNTS/TIME_SPACE_API_4.3/MK43_Ultra_API_FULL_CURRENT/RP42_DEPENDENCY_INDEX.json')
+DEFAULT_DM_CROSS = pathlib.Path('original-inputs/ASTRAEUS_LIVE/MOUNTS/DARK_MATTER_API_2.2/cross_crawl/DM21_TO_TS43.json')
+
+ALLOWED_AUDIT = {'recovered','derived','direct_api_recovery','direct_source'}
+DIRECT_AUDIT = {'recovered','direct_api_recovery','direct_source'}
+
+def load_json(p):
+    with open(p, encoding='utf-8') as f: return json.load(f)
+
+def edge_ok(e, include_derived=True):
+    if e.get('confidence') != 'high': return False
+    if e.get('audit_status') not in (ALLOWED_AUDIT if include_derived else DIRECT_AUDIT): return False
+    if not include_derived and str(e.get('provenance','')).startswith('DERIVED:'): return False
+    return True
+
+def build(ts, include_derived=True, undirected=False):
+    g=collections.defaultdict(list)
+    for e in ts['edge_records']:
+        if not edge_ok(e,include_derived): continue
+        g[e['source']].append((e['target'],e,1))
+        if undirected: g[e['target']].append((e['source'],e,-1))
+    return g
+
+def radius(ts, seed, depth, direct_only=True):
+    g=build(ts, include_derived=not direct_only, undirected=True)
+    dist={seed:0}; q=collections.deque([seed])
+    while q:
+        u=q.popleft()
+        if dist[u]>=depth: continue
+        for v,e,sgn in g.get(u,[]):
+            if v not in dist:
+                dist[v]=dist[u]+1; q.append(v)
+    return dist
+
+def shortest(ts, src, dst, max_depth=12, include_derived=True):
+    g=build(ts, include_derived=include_derived, undirected=False)
+    prev={src:None}; pe={}; dep={src:0}; q=collections.deque([src])
+    while q:
+        u=q.popleft()
+        if u==dst: break
+        if dep[u]>=max_depth: continue
+        for v,e,sgn in g.get(u,[]):
+            if v not in prev:
+                prev[v]=u; pe[v]=e; dep[v]=dep[u]+1; q.append(v)
+    if dst not in prev: return None
+    out=[]; v=dst
+    while prev[v] is not None:
+        out.append(pe[v]); v=prev[v]
+    return out[::-1]
+
+def pair_qmo(ts,a,b,radius_depth=2):
+    A=radius(ts,a,radius_depth,direct_only=True); B=radius(ts,b,radius_depth,direct_only=True)
+    interface=sorted(set(A)&set(B), key=lambda h:(A[h]+B[h], max(A[h],B[h]), h))
+    return {
+        'a':a,'b':b,'radius':radius_depth,
+        'a_node_count':len(A),'b_node_count':len(B),
+        'interface':[{'handle':h,'distance_a':A[h],'distance_b':B[h]} for h in interface],
+        'path_a_to_b':shortest(ts,a,b,12,True),
+        'direct_neighborhood_policy':'high-confidence non-derived/direct-source Time-Space API edges only',
+        'path_policy':'high-confidence registered + admissibly derived Time-Space API edges; directions preserved'
+    }
+
+def open_rank(dm_cross, handles):
+    ranks=dm_cross.get('open_handle_rankings',{})
+    score={}
+    for target in handles:
+        for idx,rec in enumerate(ranks.get(target,[]),1):
+            h=rec['handle']; s=score.setdefault(h,{'handle':h,'open_targets':[],'anchor_support_sum':0,'rank_sum':0,'records':[]})
+            s['open_targets'].append(target); s['anchor_support_sum']+=rec['anchor_support']; s['rank_sum']+=idx; s['records'].append({'open_target':target,'rank':idx,**rec})
+    return sorted(score.values(), key=lambda x:(-len(x['open_targets']),-x['anchor_support_sum'],x['rank_sum'],x['handle']))
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--ts',default=str(DEFAULT_TS)); ap.add_argument('--dm-cross',default=str(DEFAULT_DM_CROSS))
+    sub=ap.add_subparsers(dest='cmd',required=True)
+    p=sub.add_parser('pair'); p.add_argument('a'); p.add_argument('b'); p.add_argument('--radius',type=int,default=2)
+    p=sub.add_parser('path'); p.add_argument('a'); p.add_argument('b')
+    p=sub.add_parser('rank'); p.add_argument('open_handles',nargs='+')
+    args=ap.parse_args(); ts=load_json(args.ts); dm=load_json(args.dm_cross)
+    if args.cmd=='pair': out=pair_qmo(ts,args.a,args.b,args.radius)
+    elif args.cmd=='path': out={'source':args.a,'target':args.b,'path':shortest(ts,args.a,args.b)}
+    else: out=open_rank(dm,args.open_handles)
+    print(json.dumps(out,indent=2))
+if __name__=='__main__': main()

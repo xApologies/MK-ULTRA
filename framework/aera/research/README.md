@@ -54,3 +54,9 @@ python -B -X utf8 run/infer.py retry/trials
 ~~~
 
 The trial analysis reads the new trial directory. The stored trial arms include the nulls, rival, low-signal and reversed cases. See the [original review table](science01/run/final/review.tsv) for qualifications. All files in this section apart from the checksum list itself are in [SHA256SUMS.txt](SHA256SUMS.txt).
+
+## Reverse audit of r19
+
+The [report and tests](reverse-audit-r19/README.md) review a pinned edition. The proposed revisions have no effect on the frozen paper.
+
+The Science 01 checks above have separate controls. A repeat run on Windows with Python 3.12 and NumPy 2.3.5 matched 57 of the 59 Science 01 files exactly. Only 14 floating-point values in the foam outputs changed, by at most 6.33 × 10⁻¹⁴ in absolute value. Both rank tests and the reconstruction bounds passed.

@@ -1,0 +1,242 @@
+from __future__ import annotations
+import json, hashlib, sqlite3, zipfile, pathlib, os, sys
+from datetime import date
+
+ROOT = pathlib.Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.15.0')
+API = ROOT/'api'
+DB = ROOT/'db'/'astraeus_math.sqlite'
+VERSION='0.15.0'
+FRONTIER='@number_scale_reparameterization_frontier'
+LIVE_REV='v0.28.0'
+
+def load(name):
+    return json.loads((API/name).read_text())
+
+def dump(path, obj):
+    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False)+'\n')
+
+def sha256(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for b in iter(lambda:f.read(1024*1024), b''):
+            h.update(b)
+    return h.hexdigest()
+
+# 1) README release header + summary.
+readme=ROOT/'README.md'
+s=readme.read_text()
+s=s.replace('# Astraeus Rainbow Road Object Mathematics API v0.14.0', '# Astraeus Rainbow Road Object Mathematics API v0.15.0', 1)
+s=s.replace('**Version:** 0.14.0', '**Version:** 0.15.0', 1)
+section='''\n\n---\n\n## v0.15.0 — Value-Fiber / Scale-Reparameterization Frontier\n\nSelf-build Pass 010–011 factors an object-first valuation through its value-fiber quotient, proves that generic fiber classification is not sufficient for numerical role, imports the native Bandwidth capacity order as a source-backed example of order prior to scalarization, and isolates residual unit/order-preserving reparameterization freedom as the next blocker.\n\nThe candidate `@relative_value_transport` remains unpromoted. No addition, division, ratio, counting law, or conventional numerical codomain is imported. A four-pass bounded dependency crawl reached its requested horizon without deriving a licensed scale law, so the frontier remains open.\n\nCurrent frontier: `@number_scale_reparameterization_frontier`.\n\nInventory: **282 QMOs, 438 typed relationships, 32 equations, 13 theorems, 9 candidates, 20 Dependency Landscapes, 4 Dependency Graphs, 2 Dependency Chains, 6 bounded iteration runs, 43 structural commands.**\n'''
+if '## v0.15.0 — Value-Fiber / Scale-Reparameterization Frontier' not in s:
+    s=s.rstrip()+section+'\n'
+readme.write_text(s)
+
+# 2) Load registries and basic declared-count validation.
+obj=load('OBJECT_REGISTRY.json'); edge=load('EDGE_REGISTRY.json'); eq=load('EQUATION_REGISTRY.json')
+th=load('THEOREM_REGISTRY.json'); cand=load('CANDIDATE_REGISTRY.json'); front=load('FRONTIER_REGISTRY.json')
+cert=load('CLOSURE_CERTIFICATE_REGISTRY.json'); meta=load('QMO_METADATA_REGISTRY.json'); dl=load('DEPENDENCY_LANDSCAPE_REGISTRY.json')
+dg=load('DEPENDENCY_GRAPH_REGISTRY.json'); dc=load('DEPENDENCY_CHAIN_REGISTRY.json'); it=load('ITERATION_REGISTRY.json')
+cmd=load('COMMAND_REGISTRY.json'); fun=load('FUNCTION_REGISTRY.json'); src=load('SOURCE_REGISTRY.json')
+
+# The live-model source is intentionally mutable across self-build passes; refresh its content address at freeze.
+for _sr in src['sources']:
+    if _sr.get('source_id') == 'live_model' and _sr.get('archive'):
+        _p=ROOT/_sr['archive']
+        if _p.exists():
+            _sr['sha256']=sha256(_p)
+dump(API/'SOURCE_REGISTRY.json', src)
+
+counts={
+    'objects':len(obj['objects']), 'edges':len(edge['edges']), 'equations':len(eq['equations']),
+    'theorems':len(th['theorems']), 'candidates':len(cand['candidates']), 'certificates':len(cert['certificates']),
+    'metadata':len(meta['records']), 'dependency_landscapes':len(dl['landscapes']),
+    'dependency_graphs':len(dg['graphs']), 'dependency_chains':len(dc['chains']), 'iterations':len(it['runs']),
+    'commands':len(cmd['commands']), 'functions':len(fun['functions']), 'sources':len(src['sources'])
+}
+expected={'objects':282,'edges':438,'equations':32,'theorems':13,'candidates':9,'certificates':75,'metadata':282,'dependency_landscapes':20,'dependency_graphs':4,'dependency_chains':2,'iterations':6,'commands':43,'functions':2,'sources':9}
+assert counts==expected, (counts, expected)
+assert obj['object_count']==counts['objects']
+assert edge['edge_count']==counts['edges']
+assert eq['equation_count']==counts['equations']
+assert th['theorem_count']==counts['theorems']
+assert cert['certificate_count']==counts['certificates']
+assert meta['record_count']==counts['metadata']
+assert dl['landscape_count']==counts['dependency_landscapes']
+assert dg['graph_count']==counts['dependency_graphs']
+assert dc['chain_count']==counts['dependency_chains']
+assert it['run_count']==counts['iterations']
+assert cmd['command_count']==counts['commands']
+
+handles=[x['handle'] for x in obj['objects']]
+handle_set=set(handles)
+assert len(handles)==len(handle_set), 'duplicate QMO handles'
+meta_handles=[x['qmo_address'] for x in meta['records']]
+assert len(meta_handles)==len(set(meta_handles))
+assert set(meta_handles)==handle_set, 'QMO/metadata address mismatch'
+assert front['current_handle']==FRONTIER
+assert FRONTIER in handle_set
+
+# Every typed dependency edge must be QMO -> QMO and edge IDs unique.
+edge_ids=[e['edge_id'] for e in edge['edges']]
+assert len(edge_ids)==len(set(edge_ids))
+edge_id_set=set(edge_ids)
+bad_endpoints=[]
+for e in edge['edges']:
+    if e['source'] not in handle_set or e['target'] not in handle_set:
+        bad_endpoints.append((e['edge_id'],e['source'],e['target']))
+assert not bad_endpoints, bad_endpoints[:20]
+
+# Landscape membership and edge references.
+for L in dl['landscapes']:
+    assert L['qmo_address'] in handle_set
+    assert set(L.get('member_qmos',[])) <= handle_set
+    assert set(L.get('member_edge_ids',[])) <= edge_id_set
+    stats=L.get('statistics',{})
+    if 'qmo_count' in stats: assert stats['qmo_count']==len(L.get('member_qmos',[]))
+    if 'edge_count' in stats: assert stats['edge_count']==len(L.get('member_edge_ids',[]))
+for G in dg['graphs']:
+    assert G['qmo_address'] in handle_set
+for C in dc['chains']:
+    assert C['qmo_address'] in handle_set
+for R in it['runs']:
+    assert R['qmo_address'] in handle_set
+    if R.get('materialized_qmo'): assert R['materialized_qmo'] in handle_set
+
+# Candidate handles are QMO addresses. Equation/theorem registries retain some legacy non-QMO symbolic handles by design.
+missing_candidates=[r['handle'] for r in cand['candidates'] if r.get('handle') not in handle_set]
+assert not missing_candidates, missing_candidates
+
+# Source archive integrity against source registry for files that are package-local.
+source_hash_errors=[]
+for srec in src['sources']:
+    rel=srec.get('archive')
+    if rel:
+        p=ROOT/rel
+        if p.exists() and srec.get('sha256') and sha256(p)!=srec['sha256']:
+            source_hash_errors.append(rel)
+assert not source_hash_errors, source_hash_errors
+
+# 3) Sync DB mirror tables that acquired records during pass 010/011.
+con=sqlite3.connect(DB)
+try:
+    con.execute('BEGIN')
+    con.execute('DELETE FROM candidates')
+    for c in cand['candidates']:
+        con.execute('INSERT INTO candidates(candidate_id,handle,status,generated_by,audit_status,definition,test,raw_json) VALUES(?,?,?,?,?,?,?,?)',(
+            c.get('candidate_id'),c.get('handle'),c.get('status'),c.get('generated_by'),c.get('audit_status'),c.get('definition'),c.get('test'),json.dumps(c,ensure_ascii=False)))
+    con.execute('DELETE FROM sources')
+    for sr in src['sources']:
+        con.execute('INSERT INTO sources(source_id,name,role,priority,archive,sha256,status) VALUES(?,?,?,?,?,?,?)',(
+            sr.get('source_id'),sr.get('name'),sr.get('role'),sr.get('priority'),sr.get('archive'),sr.get('sha256'),sr.get('status')))
+    con.commit()
+finally:
+    con.close()
+
+# 4) Validate DB core mirrors after sync.
+con=sqlite3.connect(DB)
+db_counts={}
+for t in ['objects','edges','equations','theorems','candidates','sources','qmo_metadata','dependency_landscapes','dependency_graphs','dependency_chains','iteration_runs']:
+    db_counts[t]=con.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]
+con.close()
+assert db_counts['objects']==counts['objects']
+assert db_counts['edges']==counts['edges']
+assert db_counts['equations']==counts['equations']
+assert db_counts['theorems']==counts['theorems']
+assert db_counts['candidates']==counts['candidates']
+assert db_counts['sources']==counts['sources']
+assert db_counts['qmo_metadata']==counts['metadata']
+assert db_counts['dependency_landscapes']==counts['dependency_landscapes']
+assert db_counts['dependency_graphs']==counts['dependency_graphs']
+assert db_counts['dependency_chains']==counts['dependency_chains']
+assert db_counts['iteration_runs']==counts['iterations']
+
+# 5) Parse every JSON file after all mutations.
+json_files=list(ROOT.rglob('*.json'))
+json_errors=[]
+for p in json_files:
+    try: json.loads(p.read_text())
+    except Exception as e: json_errors.append((str(p.relative_to(ROOT)),str(e)))
+assert not json_errors, json_errors[:20]
+
+# 6) Write final validation report before manifest so it is manifest-controlled.
+validation={
+    'schema':'ASTRAEUS_BLACK_RAINBOW_VALIDATION_V15',
+    'version':VERSION,
+    'date':'2026-08-22',
+    'passed':True,
+    'frontier':FRONTIER,
+    'live_model_revision':LIVE_REV,
+    'counts':counts,
+    'db_mirror_counts':db_counts,
+    'checks':{
+        'all_json_parse':True,
+        'unique_qmo_handles':True,
+        'qmo_metadata_bijection':True,
+        'all_edge_endpoints_registered_qmos':True,
+        'unique_edge_ids':True,
+        'landscape_members_registered':True,
+        'landscape_edges_registered':True,
+        'graph_chain_iteration_addresses_registered':True,
+        'candidate_addresses_registered':True,
+        'equation_theorem_legacy_symbolic_handles_allowed':True,
+        'source_archive_hashes_match_registry':True,
+        'current_frontier_registered':True,
+        'sqlite_core_mirrors_synced':True
+    },
+    'open_result':{
+        'handle':FRONTIER,
+        'bounded_crawl':'@it_number_scale_reparameterization_4',
+        'requested_passes':4,
+        'terminal':'MAX_ITERATIONS',
+        'interpretation':'No licensed scale law closed within the requested registered-dependency horizon; frontier remains open.'
+    }
+}
+dump(ROOT/'reports'/'FINAL_VALIDATION_v0.15.0.json', validation)
+
+# 7) Release manifest controls all package files except itself and checksum list.
+manifest_files=[]
+for p in sorted(ROOT.rglob('*')):
+    if not p.is_file(): continue
+    rel=p.relative_to(ROOT).as_posix()
+    if rel in {'api/CURRENT_RELEASE_MANIFEST.json','PACKAGE_CHECKSUMS.sha256'}: continue
+    manifest_files.append({'path':rel,'bytes':p.stat().st_size,'sha256':sha256(p)})
+manifest={
+    'schema':'ASTRAEUS_BLACK_RAINBOW_RELEASE_V15',
+    'version':VERSION,
+    'date':'2026-08-22',
+    'external_tracking':'GENESIS_RECOVERY_RELEASE_2.0',
+    'root_handle':'@black_rainbow_closed_landscape',
+    'recursive_runtime':'@rainbow_road_recursive_domain',
+    'carrier':'@mobius_recursive_carrier',
+    'mathematics_frontier':FRONTIER,
+    'validation_passed':True,
+    'object_count':counts['objects'], 'edge_count':counts['edges'], 'theorem_count':counts['theorems'],
+    'dependency_graph_count':counts['dependency_graphs'], 'dependency_landscape_count':counts['dependency_landscapes'],
+    'dependency_chain_count':counts['dependency_chains'], 'function_count':counts['functions'],
+    'iteration_run_count':counts['iterations'], 'command_count':counts['commands'], 'equation_count':counts['equations'],
+    'candidate_count':counts['candidates'], 'source_count':counts['sources'], 'metadata_address_count':counts['metadata'],
+    'closure_certificate_count':counts['certificates'], 'lineage_included':True,
+    'manifest_scope':'All files except this manifest and PACKAGE_CHECKSUMS.sha256',
+    'files':manifest_files
+}
+dump(API/'CURRENT_RELEASE_MANIFEST.json', manifest)
+
+# 8) Package checksum file: every file except checksum file itself, including release manifest.
+lines=[]
+for p in sorted(ROOT.rglob('*')):
+    if not p.is_file(): continue
+    rel=p.relative_to(ROOT).as_posix()
+    if rel=='PACKAGE_CHECKSUMS.sha256': continue
+    lines.append(f'{sha256(p)}  {rel}')
+(ROOT/'PACKAGE_CHECKSUMS.sha256').write_text('\n'.join(lines)+'\n')
+
+# 9) Verify checksum file immediately.
+checksum_fail=[]
+for line in (ROOT/'PACKAGE_CHECKSUMS.sha256').read_text().splitlines():
+    h,rel=line.split('  ',1)
+    p=ROOT/rel
+    if not p.exists() or sha256(p)!=h: checksum_fail.append(rel)
+assert not checksum_fail, checksum_fail
+
+print(json.dumps({'version':VERSION,'frontier':FRONTIER,'counts':counts,'db_counts':db_counts,'manifest_files':len(manifest_files),'checksum_entries':len(lines),'validation':'PASS'},indent=2))

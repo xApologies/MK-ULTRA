@@ -97,6 +97,15 @@ Local intake, superseded installations, extraction staging, unrelated working fi
 
 Identical content shared by source occurrences is stored once by Git object identity; source collection paths retain provenance. Redundant recovered source archives are excluded. The GR/QMO checkpoint archives and expanded evidence are retained where its supplied checkpoint manifests explicitly require both.
 
-65 runtime files remain local as historical material or unresolved dependencies. The post-publication closure audit restored 2 supported collection runtime files with verified path relocation; its [public provenance and reproducibility record](provenance/publication/runtime_closure_20261123.json) gives their scope. The complete current GR/QMO is included.
+The original export held back 65 runtime files. [Historical texts](framework/aera/sources/runtime/history/README.md) account for 57 placements and the [earlier runtime map](framework/aera/sources/runtime/index.json) covers eight more. They remain inactive. The post-publication closure audit restored 2 supported collection runtime files with verified path relocation; its [public provenance and reproducibility record](provenance/publication/runtime_closure_20261123.json) gives their scope. The complete current GR/QMO is included.
 
 134 conversation screenshot occurrences are excluded from this publication. Ordinary mathematical diagrams remain included. Original research is preserved locally.
+
+## Research recovery through ER200
+
+- [Reverse audit and test cases](framework/aera/research/reverse-audit-r19/README.md) · proposals to evaluate against frozen r19
+- [Reproduce historical inputs for ER200](framework/gravity-and-er-foam/ER200_REPLAY.md) · [restore three earlier checkpoints](framework/gravity-and-er-foam/history/README.md)
+- [Earlier API evidence](framework/aera/history/api43/README.md) · [r19 production sources and prerequisites](framework/aera/history/r19-production/README.md)
+- [What the public checks cover](provenance/README.md#verify-the-recovery)
+
+Some historical inputs and private evidence remain outside this checkout. The original r19 reader and the maintained GR/QMO retain their distinct authority.

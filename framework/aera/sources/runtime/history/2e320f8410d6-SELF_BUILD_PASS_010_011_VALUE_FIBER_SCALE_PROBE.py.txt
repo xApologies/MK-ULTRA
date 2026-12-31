@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+import json, sqlite3, re, shutil, hashlib, os, subprocess, sys
+from pathlib import Path
+SRC=Path('original-inputs/_num_work/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.14.0')
+ROOT=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.15.0')
+if ROOT.exists(): shutil.rmtree(ROOT)
+shutil.copytree(SRC,ROOT)
+API=ROOT/'api'; LIVE=ROOT/'live_model'; LIB=ROOT/'library'; REPORT=ROOT/'reports'; DB=ROOT/'db'/'astraeus_math.sqlite'; PROV=ROOT/'provenance'
+RELEASE='0.15.0'; LIVE_REV='v0.28.0'; PASS='SELF_BUILD_PASS_010_011_VALUE_FIBER_SCALE_PROBE'
+
+def load(p): return json.load(open(p,encoding='utf-8'))
+def dump(p,o): Path(p).write_text(json.dumps(o,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+def appendj(p,o):
+    with open(p,'a',encoding='utf-8') as f:f.write(json.dumps(o,ensure_ascii=False)+'\n')
+def add_unique(a,x,k):
+    for i,y in enumerate(a):
+        if y.get(k)==x[k]: a[i]=x; return False
+    a.append(x); return True
+def next_e(es):
+    ns=[int(m.group(1)) for e in es if (m:=re.fullmatch(r'E-(\d+)',e.get('edge_id','')))]
+    return f'E-{max(ns+[0])+1:05d}'
+def next_cc(cs):
+    ns=[int(m.group(1)) for c in cs if (m:=re.fullmatch(r'CC-(\d+)',c.get('certificate_id','')))]
+    return f'CC-{max(ns+[0])+1:03d}'
+
+def ae(E,s,r,t,rule,prov,status='DERIVED_INTERNAL',audit='closure_certified',family='number_value_scale_probe',confidence='high'):
+    if any((e.get('source'),e.get('relation'),e.get('target'))==(s,r,t) for e in E['edges']): return
+    E['edges'].append({'edge_id':next_e(E['edges']),'source':s,'relation':r,'target':t,'graph_family':family,'status':status,'confidence':confidence,'audit_status':audit,'provenance':[PASS,rule]+prov})
+
+def cert(C,handle,rule,premises,prov,domain='@black_rainbow_closed_landscape',audit='INTERNAL_CLOSURE_ELIGIBLE'):
+    if any(c.get('handle')==handle for c in C['certificates']): return
+    C['certificates'].append({'certificate_id':next_cc(C['certificates']),'handle':handle,'status':'VALID','domain':domain,'rule':rule,'premises':premises,'obligations':{'registered_premises':True,'no_new_primitive':True,'provenance_complete':True,'recovery_preserved':True,'domain_membership':True},'provenance':[PASS]+prov,'audit':audit})
+
+O=load(API/'OBJECT_REGISTRY.json'); E=load(API/'EDGE_REGISTRY.json'); A=load(API/'ALIAS_REGISTRY.json'); T=load(API/'THEOREM_REGISTRY.json'); C=load(API/'CLOSURE_CERTIFICATE_REGISTRY.json'); F=load(API/'FRONTIER_REGISTRY.json'); D=load(API/'DERIVATION_RULES.json'); EQ=load(API/'EQUATION_REGISTRY.json'); RT=load(API/'LIVE_RUNTIME_STATE.json'); DOM=load(API/'DOMAIN_REGISTRY.json'); M=load(LIB/'QMO_METADATA_LIBRARY.json'); AL=load(LIVE/'API_LIVE_MODEL.json'); CR=load(API/'CANDIDATE_REGISTRY.json')
+shutil.copy2('original-inputs/SELF_BUILD_PASS_010_011_VALUE_FIBER_SCALE_PROBE.py',PROV/'SELF_BUILD_PASS_010_011_VALUE_FIBER_SCALE_PROBE.py')
+
+prov_v=['QMO:@foundational_valuation_lift','QMO:@classifier_readout_role','QMO:@unit_normalization_invariant','QMO:@unit_string_configuration_domain','PRIME::FUNCTIONAL_REPRESENTATION_AND_QUOTIENT_STRUCTURE']
+prov_b=['BANDWIDTH_ALGEBRA::FORMAL/03_BANDWIDTH_ORDER_AND_VALUATION.md','BANDWIDTH_ALGEBRA::FORMAL/02_CORE_BANDWIDTH_ALGEBRA.md','QMO:@bandwidth_scalar_valuation']
+prov_s=prov_v+prov_b+['QMO:@number_unit_normalization_frontier']
+
+new=[
+ {'handle':'@valuation_fiber_equivalence','canonical_name':'Valuation-Fiber Equivalence','type':'derived readout equivalence','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','definition':'For a declared object-first valuation v:X->V, define x ~_v y exactly when v(x)=v(y). This identifies source objects that receive the same valuation output without identifying their upstream formal identities.','provenance':prov_v,'metadata':{'generated_by':'R-030'}},
+ {'handle':'@valuation_fiber_quotient','canonical_name':'Valuation-Fiber Quotient','type':'derived quotient readout object','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','definition':'The quotient Q_v := X / ~_v of source objects by valuation-fiber equivalence. A valuation factors through this quotient, so its output role can be studied as a label/coordinate on readout classes while the richer source structure remains recoverable upstream.','provenance':prov_v,'metadata':{'generated_by':'R-030'}},
+ {'handle':'@unit_value_fiber','canonical_name':'Unit-Value Fiber','type':'derived normalized value fiber','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','definition':'For a distinguished unit output u in V, the fiber U_u := {x in X | v(x)=u}. The Unit-String source U_1 is a concrete realization of this pattern under ell(c)=1.','provenance':prov_v,'metadata':{'generated_by':'R-030','source_realization':'@unit_string_configuration_domain'}},
+ {'handle':'@theorem_valuation_factorization','canonical_name':'Valuation-Fiber Factorization Theorem','type':'number-foundations quotient theorem','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','definition':'Every declared valuation v:X->V factors through its fiber quotient pi_v:X->Q_v by a well-defined injective map from Q_v into the image of v. Thus valuation values correspond to valuation-equivalence classes, not to complete source-object identity.','provenance':prov_v,'metadata':{'generated_by':'R-030','theorem_handle':'@theorem_valuation_factorization'}},
+ {'handle':'@theorem_fiber_structure_not_numerical','canonical_name':'Fiber Structure Is Not Numericality Theorem','type':'number-role insufficiency theorem','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','definition':'Fiber quotienting is generic to any function/readout, including qualitative classification. Therefore equivalence classes and quotient labels alone cannot distinguish a numerical valuation role from a nonnumerical classifier role.','provenance':prov_v,'metadata':{'generated_by':'R-030','theorem_handle':'@theorem_fiber_structure_not_numerical'}},
+ {'handle':'@bandwidth_capacity_order','canonical_name':'Bandwidth Capacity Order','type':'source-backed structural order','status':'SOURCE_BACKED','branch':'bandwidth_algebra','definition':'Source BA-D10 order on Bandwidth states: B1 <= B2 means every transformation available under B1 is available under B2 after typing/provenance is respected; equivalently A_B1 includes into A_B2 by a Bandwidth-preserving inclusion. This order is defined on the rich structural object before optional scalar valuation.','provenance':prov_b[:2],'metadata':{'source_symbol':'B1 <= B2','source_definition':'BA-D10'}},
+ {'handle':'@theorem_order_precedes_scalarization','canonical_name':'Order Precedes Scalarization Theorem','type':'number-role insufficiency theorem','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','definition':'The native Bandwidth capacity order is defined independently of the optional scalar valuation beta. Therefore ordered comparison can exist before numerical scalarization and cannot by itself characterize number.','provenance':prov_b,'metadata':{'generated_by':'R-031','theorem_handle':'@theorem_order_precedes_scalarization'}},
+ {'handle':'@unit_anchored_ordered_value_domain','canonical_name':'Unit-Anchored Ordered Value Domain','type':'number-foundations candidate structure','status':'CANDIDATE','branch':'number_foundations','definition':'Candidate value-domain structure (V, <=_V, u) consisting of valuation outputs with a declared comparison order and distinguished normalization/unit object u. It is intentionally weaker than arithmetic and is used as an insufficiency probe.','provenance':prov_s,'metadata':{'generated_by':'R-031'}},
+ {'handle':'@value_domain_reparameterization','canonical_name':'Value-Domain Reparameterization','type':'number-foundations transformation candidate','status':'DERIVED_CANDIDATE','branch':'number_foundations','definition':'A structure-preserving relabeling phi:V->V of a valuation-output domain. For the unit-anchored ordered probe, admissible phi preserve the declared order/equivalence and fix the unit u. Composing v with phi changes labels while preserving all structure named by that weak contract.','provenance':prov_s,'metadata':{'generated_by':'R-032'}},
+ {'handle':'@unit_order_reparameterization_stabilizer','canonical_name':'Unit/Order Reparameterization Stabilizer','type':'derived symmetry/ambiguity object','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','definition':'The class Aut(V,<=_V,u) of reparameterizations preserving the currently declared value-domain order/equivalence and fixing the distinguished unit. Nontrivial members witness that unit plus order leaves readout coordinates underdetermined.','provenance':prov_s,'metadata':{'generated_by':'R-032'}},
+ {'handle':'@theorem_unit_order_underdetermination','canonical_name':'Unit-Order Underdetermination Theorem','type':'conditional number-role insufficiency theorem','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','definition':'For a valuation contract that names only valuation fibers/equality, an order, and a distinguished unit u, every automorphism phi preserving that structure and fixing u yields an equally structure-compatible valuation phi∘v. Whenever the stabilizer is nontrivial, those data do not determine a unique quantitative coordinate or arithmetic interpretation.','provenance':prov_s,'metadata':{'generated_by':'R-032','theorem_handle':'@theorem_unit_order_underdetermination'}},
+ {'handle':'@relative_value_transport','canonical_name':'Relative Value Transport','type':'number-foundations candidate transport object','status':'CANDIDATE','branch':'number_foundations','definition':'Candidate structure assigning a presentation-independent relative transformation class between valuation classes, especially from the distinguished unit class to another value class, with provenance and composition retained. No arithmetic ratio or addition is assumed.','provenance':prov_s+['QMO:@transduction'],'metadata':{'generated_by':'R-033'}},
+ {'handle':'@number_scale_reparameterization_frontier','canonical_name':'Number / Scale-Reparameterization Frontier','type':'number-foundations research frontier','status':'ACTIVE_FRONTIER','branch':'number_foundations','definition':'What additional structure on a valuation-fiber quotient with a distinguished unit constrains admissible reparameterizations enough for outputs to acquire a genuinely numerical role, without importing conventional numbers, division, counting, or predeclared arithmetic operations?','provenance':['QMO:@number_question','QMO:@valuation_fiber_quotient','QMO:@unit_anchored_ordered_value_domain','QMO:@unit_order_reparameterization_stabilizer','QMO:@relative_value_transport'],'metadata':{'priority':'P0','generated_by':'R-033'}}
+]
+for o in new: add_unique(O['objects'],o,'handle')
+O['object_count']=len(O['objects'])
+for o in new:
+    if not any(x.get('alias')==o['handle'] for x in A['aliases']): A['aliases'].append({'alias':o['handle'],'handle':o['handle']})
+
+for r in [
+ {'rule_id':'R-030','name':'valuation_fiber_factorization','kind':'quotient_factorization','when':['v:X->V is a declared function/readout','valuation equality is available in V'],'propose':['define x ~_v y iff v(x)=v(y)','form Q_v=X/~_v','factor v through Q_v','preserve source-object provenance upstream'],'status':'AUTO_CLOSURE_ELIGIBLE'},
+ {'rule_id':'R-031','name':'order_before_number_probe','kind':'source_seeded_insufficiency_test','when':['source structural order exists before optional scalarization'],'propose':['register source order as nonnumerical structural comparison','reject order alone as sufficient characterization of number'],'status':'AUTO_CLOSURE_ELIGIBLE'},
+ {'rule_id':'R-032','name':'unit_order_reparameterization_probe','kind':'symmetry_insufficiency_test','when':['value domain has equality/order and distinguished unit','no richer scale law is declared'],'propose':['construct structure-preserving reparameterization stabilizer','test whether nontrivial relabelings preserve all declared data','if yes, register underdetermination rather than numerical closure'],'status':'AUTO_CLOSURE_ELIGIBLE'},
+ {'rule_id':'R-033','name':'relative_value_transport_frontier','kind':'frontier_generation','when':['fiber quotient, order, and unit remain insufficient','numerical role still open'],'propose':['test presentation-independent relative transport between value classes','require composition/provenance compatibility','do not name transport addition, ratio, or division without derivation'],'status':'ENABLED_CANDIDATE_ONLY'}
+]: add_unique(D['rules'],r,'rule_id')
+
+for q in [
+ {'equation_handle':'@eq_valuation_fiber_equivalence','kind':'derived valuation equivalence','expression_text':'x ~_v y  iff  v(x)=v(y)','meaning':'Objects sharing a valuation output occupy one valuation fiber while remaining recoverable as distinct upstream objects when provenance requires.','status':'DERIVED_CLOSED_INTERNAL','symbols':{'v':'object-first valuation','~_v':'valuation-fiber equivalence'},'provenance':prov_v,'branch':'number_foundations'},
+ {'equation_handle':'@eq_valuation_factorization','kind':'derived quotient factorization','expression_text':'v = v_bar o pi_v,   pi_v:X->Q_v=X/~_v,   v_bar([x])=v(x)','meaning':'The valuation factors through its fiber quotient; v_bar is injective onto im(v).','status':'DERIVED_CLOSED_INTERNAL','symbols':{},'provenance':prov_v,'branch':'number_foundations'},
+ {'equation_handle':'@eq_unit_value_fiber','kind':'derived unit fiber','expression_text':'U_u = { x in X | v(x)=u }','meaning':'The distinguished unit output defines a valuation fiber. Unit String U_1 realizes this pattern for ell(c)=1.','status':'DERIVED_CLOSED_INTERNAL','symbols':{},'provenance':prov_v,'branch':'number_foundations'},
+ {'equation_handle':'@eq_bandwidth_capacity_order','kind':'source-backed structural order','expression_text':'B1 <= B2  iff  available(B1) subseteq available(B2); equivalently A_B1 -> A_B2','meaning':'Capacity comparison is defined structurally before optional scalar valuation.','status':'SOURCE_BACKED','symbols':{},'provenance':prov_b[:2],'branch':'bandwidth_algebra'},
+ {'equation_handle':'@eq_unit_order_reparameterization','kind':'derived reparameterization probe','expression_text':'phi in Aut(V,<=_V,u): phi preserves <=_V and phi(u)=u;  v_phi = phi o v','meaning':'A structure-preserving relabeling of the weak value-domain contract leaves its declared order/unit semantics unchanged.','status':'DERIVED_CLOSED_INTERNAL','symbols':{},'provenance':prov_s,'branch':'number_foundations'}
+]: add_unique(EQ['equations'],q,'equation_handle')
+EQ['equation_count']=len(EQ['equations'])
+
+ths=[
+ {'handle':'@theorem_valuation_factorization','title':'Valuation-Fiber Factorization Theorem','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','statement':'For any declared function v:X->V, define x~_v y iff v(x)=v(y). Then ~_v is an equivalence relation, the quotient projection pi_v:X->Q_v=X/~_v is well-defined, and v factors uniquely through its image by v_bar([x])=v(x). The induced v_bar is injective onto im(v).','assumptions':['v is a function','equality on V is an equivalence relation'],'conclusion':'Valuation outputs correspond to valuation-fiber classes; this factorization uses no arithmetic structure on V.','provenance':prov_v},
+ {'handle':'@theorem_fiber_structure_not_numerical','title':'Fiber Structure Is Not Numericality Theorem','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','statement':'The fiber-equivalence and quotient-factorization construction applies to every function/readout, including qualitative classifier readouts. Therefore being a quotient label of source-object fibers is a generic readout property and is insufficient to characterize numericality.','assumptions':['@theorem_valuation_factorization','@classifier_readout_role is admitted as a non-numerical/generic classification role'],'conclusion':'Numerical role requires structure beyond functional fiber partition and quotient labeling.','provenance':prov_v},
+ {'handle':'@theorem_order_precedes_scalarization','title':'Order Precedes Scalarization Theorem','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','statement':'Bandwidth Algebra BA-D10 defines B1<=B2 by structural inclusion of available transformations, while BA-D11 introduces scalar beta only when a scalar summary is needed. Hence the native order is meaningful before scalar numerical valuation is introduced.','assumptions':['Bandwidth Algebra BA-D10','Bandwidth Algebra BA-D11'],'conclusion':'Order/comparison alone cannot be the missing condition that makes a valuation output numerical.','provenance':prov_b},
+ {'handle':'@theorem_unit_order_underdetermination','title':'Unit-Order Underdetermination Theorem','status':'DERIVED_CLOSED_INTERNAL','branch':'number_foundations','statement':'Let a valuation-output domain V carry only its valuation-fiber equality, an order <=_V, and distinguished unit u. For every automorphism phi of this declared structure with phi(u)=u, v and phi∘v satisfy the same named fiber/order/unit contract. Therefore, whenever a nonidentity such phi exists, that contract underdetermines the readout coordinate and supplies no unique quantitative or arithmetic semantics.','assumptions':['V has declared equality/order/unit only','phi preserves the declared structure and fixes u'],'conclusion':'Unit plus order can constrain a value domain without closing numerical role; extra scale/transport structure is required whenever the stabilizer is nontrivial.','provenance':prov_s}
+]
+for th in ths: add_unique(T['theorems'],th,'handle')
+T['theorem_count']=len(T['theorems'])
+
+# candidate records
+for cand in [
+ {'candidate_id':'NF-S-001','handle':'@unit_anchored_ordered_value_domain','status':'ACTIVE_CANDIDATE','generated_by':'R-031','audit_status':'INSUFFICIENCY_PROBE','definition':'A pointed ordered valuation-output domain is tested as a possible pre-numerical scale structure.','components':['@valuation_fiber_quotient','@bandwidth_capacity_order','@unit_value_role'],'test':'Attempt to derive numerical role from equality/order/unit without arithmetic; reject if reparameterization ambiguity remains.','provenance':prov_s},
+ {'candidate_id':'NF-S-002','handle':'@relative_value_transport','status':'ACTIVE_CANDIDATE','generated_by':'R-033','audit_status':'OPEN_TRANSPORT_CHARACTERIZATION','definition':'Numerical role may require relative transport among valuation classes rather than merely labels/order/unit.','components':['@valuation_fiber_quotient','@unit_value_role','@transduction'],'test':'Define a presentation-independent relative transport law, test composition and recovery, then test whether it reduces reparameterization freedom without importing addition/division.','provenance':prov_s}
+]: add_unique(CR['candidates'],cand,'candidate_id')
+
+# Edges
+for args in [
+ ('@valuation_fiber_equivalence','INDUCED_BY','@foundational_valuation_lift','R-030'),
+ ('@valuation_fiber_quotient','QUOTIENTS_BY','@valuation_fiber_equivalence','R-030'),
+ ('@theorem_valuation_factorization','CERTIFIES','@valuation_fiber_quotient','R-030'),
+ ('@unit_value_fiber','IS_FIBER_OF','@foundational_valuation_lift','R-030'),
+ ('@unit_string_configuration_domain','REALIZES','@unit_value_fiber','R-030'),
+ ('@theorem_fiber_structure_not_numerical','USES','@valuation_fiber_quotient','R-030'),
+ ('@theorem_fiber_structure_not_numerical','COMPARES_WITH','@classifier_readout_role','R-030'),
+ ('@bandwidth_capacity_order','PRECEDES','@bandwidth_scalar_valuation','R-031'),
+ ('@theorem_order_precedes_scalarization','CERTIFIES','@bandwidth_capacity_order','R-031'),
+ ('@unit_anchored_ordered_value_domain','USES','@valuation_fiber_quotient','R-031'),
+ ('@unit_anchored_ordered_value_domain','USES','@bandwidth_capacity_order','R-031'),
+ ('@unit_anchored_ordered_value_domain','USES','@unit_value_role','R-031'),
+ ('@value_domain_reparameterization','ACTS_ON','@unit_anchored_ordered_value_domain','R-032'),
+ ('@unit_order_reparameterization_stabilizer','CLASSIFIES','@value_domain_reparameterization','R-032'),
+ ('@theorem_unit_order_underdetermination','CERTIFIES','@unit_order_reparameterization_stabilizer','R-032'),
+ ('@theorem_unit_order_underdetermination','CONSTRAINS','@number_ontology','R-032'),
+ ('@relative_value_transport','USES','@transduction','R-033'),
+ ('@relative_value_transport','ACTS_ON','@valuation_fiber_quotient','R-033'),
+ ('@relative_value_transport','ANCHORED_BY','@unit_value_role','R-033'),
+ ('@number_scale_reparameterization_frontier','USES','@valuation_fiber_quotient','R-033'),
+ ('@number_scale_reparameterization_frontier','USES','@unit_anchored_ordered_value_domain','R-033'),
+ ('@number_scale_reparameterization_frontier','USES','@unit_order_reparameterization_stabilizer','R-033'),
+ ('@number_scale_reparameterization_frontier','TESTS','@relative_value_transport','R-033'),
+ ('@number_scale_reparameterization_frontier','CONSTRAINS','@number_ontology','R-033'),
+ ('@number_unit_normalization_frontier','RESOLVES_TO','@number_scale_reparameterization_frontier','R-033')
+]: ae(E,*args,prov_s)
+E['edge_count']=len(E['edges'])
+
+# Certificates for closed internal objects and theorems
+for h,rule,prem in [
+ ('@valuation_fiber_equivalence','R-030',['@foundational_valuation_lift']),
+ ('@valuation_fiber_quotient','R-030',['@valuation_fiber_equivalence']),
+ ('@unit_value_fiber','R-030',['@foundational_valuation_lift','@unit_value_role']),
+ ('@theorem_valuation_factorization','R-030',['@valuation_fiber_equivalence','@valuation_fiber_quotient']),
+ ('@theorem_fiber_structure_not_numerical','R-030',['@theorem_valuation_factorization','@classifier_readout_role']),
+ ('@theorem_order_precedes_scalarization','R-031',['@bandwidth_capacity_order','@bandwidth_scalar_valuation']),
+ ('@unit_order_reparameterization_stabilizer','R-032',['@unit_anchored_ordered_value_domain','@value_domain_reparameterization']),
+ ('@theorem_unit_order_underdetermination','R-032',['@unit_order_reparameterization_stabilizer'])
+]: cert(C,h,rule,prem,prov_s)
+C['certificate_count']=len(C['certificates'])
+
+# Frontier transition
+for fr in F['frontiers']:
+    if fr['handle']=='@number_unit_normalization_frontier':
+        fr['status']='CLOSED_PASS_010_011'
+        fr['result']='Unit normalization was retained as a valid non-counting anchor, but valuation fibers/quotients are generic to all readouts and native Bandwidth order exists before optional scalarization. Unit + quotient + order therefore do not close numerical role; reparameterization freedom becomes the next discriminator.'
+        fr['next_tests']=['Use valuation-fiber quotient to separate value role from source-object identity','Use source Bandwidth capacity order as order-without-scalar counterexample','Test unit/order-preserving reparameterizations','Advance only to relative transport/scale structure without importing arithmetic']
+new_front={'handle':'@number_scale_reparameterization_frontier','status':'ACTIVE','priority':'P0','question':'What additional structure on a valuation-fiber quotient with a distinguished unit constrains admissible reparameterizations enough for outputs to acquire a genuinely numerical role, without importing conventional numbers, division, counting, or predeclared arithmetic operations?','native_branches':['bandwidth_algebra','transduction_geometry','resolution_readout','identity_through_history'],'probe_branches':['rainbow_runtime','prime_dependency'],'candidate_outputs':['@relative_value_transport','@unit_order_reparameterization_stabilizer','@numerical_role_as_valuation_output'],'next_tests':['Construct presentation-independent relative transport between value classes','Require compatibility with valuation fibers, unit anchor, and provenance','Test composition/concatenation only as an unnamed transport law; do not call it addition','Classify which reparameterizations remain admissible','Build counterexamples where order/unit survive but quantitative statements do not']}
+add_unique(F['frontiers'],new_front,'handle'); F['current_handle']='@number_scale_reparameterization_frontier'
+
+# Update metadata library: start from existing, add records, then refresh relations globally.
+meta=M['qmo']
+front={x['handle']:x for x in F['frontiers']}; certmap={x['handle']:x for x in C['certificates']}; thset={x['handle'] for x in T['theorems']}
+for o in new:
+    h=o['handle']; c=certmap.get(h)
+    meta[h]={'qmo_address':h,'canonical_name':o['canonical_name'],'aliases':[h],'type':o['type'],'status':o['status'],'branch':o['branch'],'meaning':{'definition':o['definition'],'semantic_role':'QUERYABLE_MATHEMATICAL_OBJECT','source_status':'SOURCE_BACKED' if o['status']=='SOURCE_BACKED' else None,'interpretive_note':None},'relations':{},'mathematical_links':{'equation_handle':None,'theorem_handle':h if h in thset else None,'candidate_id':next((x['candidate_id'] for x in CR['candidates'] if x.get('handle')==h),None),'frontier_status':front.get(h,{}).get('status')},'closure':{'closure_status':'CERTIFIED_INTERNAL' if c else 'UNCERTIFIED_OR_NOT_REQUIRED','certificate_id':c.get('certificate_id') if c else None,'certificate_status':c.get('status') if c else None,'audit_status':c.get('audit') if c else None},'provenance':o['provenance'],'recovery':{'canonical_structure_recoverable_required':True,'provenance_refs':o['provenance'],'closure_certificate':c.get('certificate_id') if c else None,'history_policy':'APPEND_ONLY_WHEN_HISTORY_BEARING','identity_witness':'@identity_witness' if c else None,'source_live_model_revision':LIVE_REV},'native_metadata':o.get('metadata',{}),'revision':{'api_release':RELEASE,'live_model_revision':LIVE_REV,'source_live_model_revision':LIVE_REV,'metadata_revision':1}}
+# link equation handles to corresponding objects
+emap={
+ '@valuation_fiber_equivalence':'@eq_valuation_fiber_equivalence','@valuation_fiber_quotient':'@eq_valuation_factorization','@unit_value_fiber':'@eq_unit_value_fiber','@bandwidth_capacity_order':'@eq_bandwidth_capacity_order','@value_domain_reparameterization':'@eq_unit_order_reparameterization','@unit_order_reparameterization_stabilizer':'@eq_unit_order_reparameterization'}
+for h,e in emap.items():
+    if h in meta: meta[h]['mathematical_links']['equation_handle']=e
+# refresh relation summaries for all QMO metadata
+inc={}; out={}
+for e in E['edges']:
+    out.setdefault(e['source'],[]).append(e); inc.setdefault(e['target'],[]).append(e)
+for h,r in meta.items():
+    ii=inc.get(h,[]); oo=out.get(h,[])
+    r['relations']={'incoming_count':len(ii),'outgoing_count':len(oo),'incoming_edge_ids':[e['edge_id'] for e in ii],'outgoing_edge_ids':[e['edge_id'] for e in oo],'incoming_relations':sorted({e['relation'] for e in ii}),'outgoing_relations':sorted({e['relation'] for e in oo}),'neighbors_in':sorted({e['source'] for e in ii}),'neighbors_out':sorted({e['target'] for e in oo})}
+    if h in front: r['mathematical_links']['frontier_status']=front[h].get('status')
+M['api_release']=RELEASE; M['live_model_revision']=LIVE_REV; M['address_count']=len(meta); M['qmo']=meta
+MR={'schema':'ASTRAEUS_QMO_METADATA_REGISTRY_V2','record_count':len(meta),'records':[meta[h] for h in sorted(meta)]}
+
+# Runtime / domain / live model
+RT.update({'api_release':RELEASE,'live_model_revision':LIVE_REV,'current_frontier':'@number_scale_reparameterization_frontier','self_build_pass':'010_011_VALUE_FIBER_SCALE_PROBE','object_count':len(O['objects']),'edge_count':len(E['edges']),'equation_count':len(EQ['equations']),'theorem_count':len(T['theorems']),'candidate_count':len(CR['candidates']),'qmo_address_count':len(meta)})
+DOM['version']=RELEASE
+DOM['active_domain']['number_value_fiber_guard']='A valuation output labels a valuation-fiber class downstream; it must not overwrite complete source-object identity.'
+DOM['active_domain']['number_order_guard']='Order/comparison may exist before scalarization and is not itself sufficient numerical structure.'
+DOM['active_domain']['number_reparameterization_probe']='Numerical-role closure must explain which structure-preserving relabelings remain admissible after a unit anchor; do not import arithmetic operations to force the answer.'
+AL['api_identity']['release']=RELEASE; AL['api_identity']['live_model_revision']=LIVE_REV
+AL['inventory'].update({'qmo_addresses':len(meta),'typed_edges':len(E['edges']),'equations':len(EQ['equations']),'theorems':len(T['theorems'])})
+AL['runtime_state']=RT; AL['domain_registry']=DOM; AL['current_frontier']='@number_scale_reparameterization_frontier'
+AL['semantic_contract']['number_value_fiber_guard']='Valuation fibers are readout equivalence classes, not replacement identities for the upstream object.'
+AL['semantic_contract']['number_order_guard']='Unit normalization and order may constrain a readout without making it numerical.'
+AL['semantic_contract']['number_reparameterization_guard']='Do not promote numerical role until the remaining reparameterization freedom is characterized by internally licensed structure.'
+
+# Reports
+report={'pass':PASS,'status':'CLOSED_VALUE_FIBER_AND_ORDER_INSUFFICIENCY','closed_results':['@theorem_valuation_factorization','@theorem_fiber_structure_not_numerical','@theorem_order_precedes_scalarization','@theorem_unit_order_underdetermination'],'source_result':'Bandwidth Algebra supplies a structural capacity order before optional scalar valuation; Unit String supplies a non-counting normalization anchor.','new_frontier':'@number_scale_reparameterization_frontier','guard':'No division, counting, conventional numerical codomain, or predeclared addition imported.'}
+dump(REPORT/'SELF_BUILD_PASS_010_011.json',report)
+(REPORT/'NUMBER_VALUE_FIBER_SCALE_PROBE.md').write_text('''# Number Value-Fiber / Scale Probe — Self-Build Pass 010–011\n\n## Closed 1 — valuation fibers\nFor `v:X->V`, define `x ~_v y` iff `v(x)=v(y)`. Then `v` factors through `Q_v=X/~_v`. This construction is generic to any functional readout, including qualitative classifiers, so quotient/fiber structure does not by itself characterize number.\n\n## Closed 2 — order before scalarization\nBandwidth Algebra BA-D10 defines a structural capacity order before BA-D11 introduces an optional scalar valuation. Therefore order/comparison is upstream of numerical scalarization in a native branch and cannot by itself be the missing definition of number.\n\n## Closed 3 — unit/order reparameterization\nFor a weak value domain `(V,<=,u)`, any automorphism preserving the declared order/equality and fixing `u` leaves that weak contract unchanged. Whenever the stabilizer is nontrivial, the coordinate remains underdetermined.\n\n## New frontier\n`@number_scale_reparameterization_frontier`: identify additional relative transport/scale structure that constrains reparameterization without importing arithmetic by name.\n''',encoding='utf-8')
+note='''\n\n---\n\n## Self-Build Pass 010–011 — Value Fibers, Order, and Scale Reparameterization\n\nThe number branch now separates three additional layers. First, every valuation induces a fiber equivalence and quotient, but this is generic to all functional readouts and therefore not specifically numerical. Second, the mounted Bandwidth Algebra already carries a native capacity order before its optional scalar valuation, proving that order can be meaningful upstream of numerical scalarization. Third, adding a distinguished unit to an ordered value domain still leaves any order/unit-preserving reparameterization admissible; whenever this stabilizer is nontrivial, the weak contract underdetermines quantitative coordinates.\n\n**New frontier:** `@number_scale_reparameterization_frontier` — determine what additional relative transport/scale structure constrains this reparameterization freedom without importing conventional arithmetic.\n'''
+for p in [LIVE/'ASTRAEUS_API_LIVE_MODEL.md',ROOT/'canonical'/'VERA_RAINBOW_ROAD_LIVE_MODEL.md']:
+    with open(p,'a',encoding='utf-8') as f:f.write(note)
+with open(ROOT/'README.md','a',encoding='utf-8') as f:f.write('\n\n## Self-build pass 010–011 — value fibers and scale reparameterization\n\nValuation fibers and structural order are now proven insufficient to characterize numerical role. The active number frontier is `@number_scale_reparameterization_frontier`.\n')
+
+# Persist core registries before using runtime constructors
+for p,d in [(API/'OBJECT_REGISTRY.json',O),(API/'EDGE_REGISTRY.json',E),(API/'ALIAS_REGISTRY.json',A),(API/'THEOREM_REGISTRY.json',T),(API/'CLOSURE_CERTIFICATE_REGISTRY.json',C),(API/'FRONTIER_REGISTRY.json',F),(API/'DERIVATION_RULES.json',D),(API/'EQUATION_REGISTRY.json',EQ),(API/'LIVE_RUNTIME_STATE.json',RT),(API/'DOMAIN_REGISTRY.json',DOM),(API/'CANDIDATE_REGISTRY.json',CR),(LIB/'QMO_METADATA_LIBRARY.json',M),(API/'QMO_METADATA_REGISTRY.json',MR),(LIVE/'API_LIVE_MODEL.json',AL),(LIVE/'QMO_ADDRESS_INDEX.json',{'schema':'ASTRAEUS_QMO_ADDRESS_INDEX_V2','count':len(meta),'addresses':sorted(meta)})]: dump(p,d)
+for o in new: appendj(LIVE/'QMO_METADATA_HISTORY.jsonl',{'event_type':'SELF_BUILD_PASS_010_011_REGISTER','qmo_address':o['handle'],'api_release':RELEASE,'live_model_revision':LIVE_REV,'status':o['status'],'pass':PASS})
+appendj(LIVE/'ROAD_HISTORY.jsonl',{'event_type':'SELF_BUILD_PASS_010_011_CLOSURE','api_release':RELEASE,'live_model_revision':LIVE_REV,'from_frontier':'@number_unit_normalization_frontier','to_frontier':'@number_scale_reparameterization_frontier','theorems':['@theorem_valuation_factorization','@theorem_fiber_structure_not_numerical','@theorem_order_precedes_scalarization','@theorem_unit_order_underdetermination'],'pass':PASS})
+
+# Rebuild SQLite core tables from synchronized registries
+con=sqlite3.connect(DB); cur=con.cursor()
+for table in ['objects','aliases','edges','equations','theorems','frontier','qmo_metadata']:
+    cur.execute(f'DELETE FROM {table}')
+for o in O['objects']: cur.execute('INSERT INTO objects VALUES(?,?,?,?,?,?,?,?)',(o['handle'],o['canonical_name'],o['type'],o['status'],o['branch'],o['definition'],json.dumps(o.get('provenance',[]),ensure_ascii=False),json.dumps(o.get('metadata',{}),ensure_ascii=False)))
+for a in A['aliases']: cur.execute('INSERT INTO aliases VALUES(?,?)',(a['alias'],a['handle']))
+for e in E['edges']: cur.execute('INSERT INTO edges VALUES(?,?,?,?,?,?,?,?,?)',(e['edge_id'],e['source'],e['relation'],e['target'],e['graph_family'],e['status'],e['confidence'],e['audit_status'],json.dumps(e.get('provenance',[]),ensure_ascii=False)))
+for q in EQ['equations']: cur.execute('INSERT INTO equations VALUES(?,?,?,?,?,?,?)',(q['equation_handle'],q.get('expression_text',q.get('expression','')),q.get('meaning',''),q['branch'],q['status'],json.dumps(q.get('provenance',[]),ensure_ascii=False),json.dumps(q,ensure_ascii=False)))
+for t in T['theorems']: cur.execute('INSERT INTO theorems VALUES(?,?,?,?,?,?,?,?)',(t['handle'],t['title'],t['status'],t['branch'],t['statement'],json.dumps(t.get('assumptions',[]),ensure_ascii=False),t.get('conclusion',''),json.dumps(t.get('provenance',[]),ensure_ascii=False)))
+for f in F['frontiers']: cur.execute('INSERT INTO frontier VALUES(?,?,?,?,?)',(f['handle'],f['status'],f['priority'],f['question'],json.dumps(f,ensure_ascii=False)))
+for h,r in meta.items(): cur.execute('INSERT INTO qmo_metadata VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',(h,r['canonical_name'],r['type'],r['status'],r['branch'],r['meaning']['definition'],json.dumps(r['aliases'],ensure_ascii=False),json.dumps(r['relations'],ensure_ascii=False),json.dumps(r['closure'],ensure_ascii=False),json.dumps(r['provenance'],ensure_ascii=False),json.dumps(r['recovery'],ensure_ascii=False),json.dumps(r['revision'],ensure_ascii=False),json.dumps(r,ensure_ascii=False)))
+newhandles={o['handle'] for o in new}|{q['equation_handle'] for q in EQ['equations'][-5:]}
+for h in newhandles: cur.execute('DELETE FROM search_fts WHERE handle=?',(h,))
+for o in new: cur.execute('INSERT INTO search_fts(handle,text) VALUES(?,?)',(o['handle'],' '.join([o['handle'],o['canonical_name'],o['type'],o['definition'],o['status']])))
+for q in [x for x in EQ['equations'] if x['equation_handle'] in newhandles]: cur.execute('INSERT INTO search_fts(handle,text) VALUES(?,?)',(q['equation_handle'],q['equation_handle']+' '+q['kind']+' '+q['expression_text']+' '+q.get('meaning','')))
+con.commit(); con.close()
+
+# Update QMO type registry release marker only.
+qtr=load(API/'QMO_TYPE_REGISTRY.json'); qtr['api_release']=RELEASE; dump(API/'QMO_TYPE_REGISTRY.json',qtr)
+
+# Runtime-register focused landscape and bounded crawl from new frontier.
+def run(cmd):
+    cp=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True,check=True)
+    return json.loads(cp.stdout)
+land=run([sys.executable,str(ROOT/'runtime'/'dependency_landscape.py'),'register','@number_scale_reparameterization_frontier','@valuation_fiber_quotient','@bandwidth_capacity_order','@unit_value_role','@unit_order_reparameterization_stabilizer','@relative_value_transport','--depth','2','--direction','bidirectional','--handle','@dl_number_scale_reparameterization'])
+it=run([sys.executable,str(ROOT/'runtime'/'bounded_iteration.py'),'register','@number_scale_reparameterization_frontier','--iterations','4','--mode','landscape','--direction','bidirectional','--handle','@it_number_scale_reparameterization_4'])
+dump(REPORT/'NUMBER_SCALE_REPARAMETERIZATION_CRAWL.json',{'landscape':land,'iteration':it})
+(REPORT/'NUMBER_SCALE_REPARAMETERIZATION_CRAWL.md').write_text(f'''# Number Scale/Reparameterization Crawl\n\nFocused landscape: `{land.get('qmo_address')}` with {land.get('statistics',{}).get('qmo_count')} QMOs / {land.get('statistics',{}).get('edge_count')} edges.\n\nBounded crawl: `{it.get('qmo_address')}` requested 4 iterations, executed {it.get('actual_iterations_executed')}, terminal `{it.get('terminal',{}).get('state')}`.\n\nThe crawl is evidence about registered dependency reachability only. It does not by itself prove a new scale law.\n''',encoding='utf-8')
+
+# Reload after runtime registrations and update semantic states/counts.
+O=load(API/'OBJECT_REGISTRY.json'); E=load(API/'EDGE_REGISTRY.json'); T=load(API/'THEOREM_REGISTRY.json'); EQ=load(API/'EQUATION_REGISTRY.json'); F=load(API/'FRONTIER_REGISTRY.json'); RT=load(API/'LIVE_RUNTIME_STATE.json'); M=load(LIB/'QMO_METADATA_LIBRARY.json'); AL=load(LIVE/'API_LIVE_MODEL.json'); C=load(API/'CLOSURE_CERTIFICATE_REGISTRY.json')
+DL=load(API/'DEPENDENCY_LANDSCAPE_REGISTRY.json'); DG=load(API/'DEPENDENCY_GRAPH_REGISTRY.json'); DC=load(API/'DEPENDENCY_CHAIN_REGISTRY.json'); IR=load(API/'ITERATION_REGISTRY.json'); FN=load(API/'FUNCTION_REGISTRY.json'); CMD=load(API/'COMMAND_REGISTRY.json'); SR=load(API/'SOURCE_REGISTRY.json'); CR=load(API/'CANDIDATE_REGISTRY.json')
+RT.update({'api_release':RELEASE,'live_model_revision':LIVE_REV,'current_frontier':'@number_scale_reparameterization_frontier','self_build_pass':'010_011_VALUE_FIBER_SCALE_PROBE','object_count':len(O['objects']),'edge_count':len(E['edges']),'equation_count':len(EQ['equations']),'theorem_count':len(T['theorems']),'candidate_count':len(CR['candidates']),'qmo_address_count':M['address_count'],'dependency_landscape_count':DL['landscape_count'],'dependency_graph_count':DG['graph_count'],'dependency_chain_count':DC['chain_count'],'iteration_run_count':IR['run_count']})
+dump(API/'LIVE_RUNTIME_STATE.json',RT)
+AL['api_identity']['release']=RELEASE; AL['api_identity']['live_model_revision']=LIVE_REV; AL['runtime_state']=RT; AL['current_frontier']='@number_scale_reparameterization_frontier'; AL['inventory'].update({'qmo_addresses':M['address_count'],'typed_edges':len(E['edges']),'equations':len(EQ['equations']),'theorems':len(T['theorems']),'dependency_landscapes':DL['landscape_count'],'dependency_graphs':DG['graph_count'],'dependency_chains':DC['chain_count'],'iteration_runs':IR['run_count']}); dump(LIVE/'API_LIVE_MODEL.json',AL)
+
+# Update lineage and predecessor references.
+api_prev=Path('original-inputs/ASTRAEUS_RAINBOW_ROAD_OBJECT_MATH_API_v0.14.0_20260822.zip'); vera_prev=Path('original-inputs/VERA_API_LIVE_MODEL_v0.7.0_20260822.zip')
+def sha(p):
+    h=hashlib.sha256();
+    with open(p,'rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''): h.update(b)
+    return h.hexdigest()
+PR=load(PROV/'PREDECESSOR_REFERENCES.json'); PR['current_release']=RELEASE; PR['immediate_released_api_predecessor']={'filename':api_prev.name,'sha256':sha(api_prev),'bytes':api_prev.stat().st_size,'embedded':False}; PR['immediate_released_vera_predecessor']={'filename':vera_prev.name,'sha256':sha(vera_prev),'bytes':vera_prev.stat().st_size,'embedded':False}; PR['internal_transition_passes']=PR.get('internal_transition_passes',[])+['0.15.0 / Self-Build Pass 010–011']; dump(PROV/'PREDECESSOR_REFERENCES.json',PR)
+LIN=load(PROV/'LINEAGE.json'); LIN.update({'current_release':RELEASE,'immediate_predecessor':api_prev.name,'predecessor_sha256':sha(api_prev),'self_build_pass':'010_011_VALUE_FIBER_SCALE_PROBE','frontier_transition':'@number_unit_normalization_frontier -> @number_scale_reparameterization_frontier','live_model_revision':LIVE_REV}); dump(PROV/'LINEAGE.json',LIN)
+
+# Update top-level api_release fields on dynamic registries when present.
+for fn in ['DEPENDENCY_LANDSCAPE_REGISTRY.json','DEPENDENCY_GRAPH_REGISTRY.json','DEPENDENCY_CHAIN_REGISTRY.json','ITERATION_REGISTRY.json','FUNCTION_REGISTRY.json','QMO_TYPE_REGISTRY.json']:
+    p=API/fn
+    d=load(p)
+    if 'api_release' in d: d['api_release']=RELEASE
+    dump(p,d)
+
+# Final report snapshot.
+summary={'api_release':RELEASE,'live_model_revision':LIVE_REV,'frontier':'@number_scale_reparameterization_frontier','objects':len(O['objects']),'edges':len(E['edges']),'equations':len(EQ['equations']),'theorems':len(T['theorems']),'candidates':len(CR['candidates']),'certificates':len(C['certificates']),'metadata_addresses':M['address_count'],'dependency_landscapes':DL['landscape_count'],'dependency_graphs':DG['graph_count'],'dependency_chains':DC['chain_count'],'iteration_runs':IR['run_count'],'commands':len(CMD['commands']),'functions':len(FN['functions']),'sources':len(SR['sources']),'landscape_run':land,'iteration_run':it}
+dump(REPORT/'NUMBER_FOUNDATIONS_PASS_010_011_SUMMARY.json',summary)
+print(json.dumps(summary,indent=2,ensure_ascii=False))
