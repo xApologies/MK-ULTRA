@@ -1,5 +1,9 @@
 # MK-ULTRA
 
+**ER200 metric recovery** · [Derivation](framework/aera/research/er200-metric-recovery/README.md) · [Reverse audit PDF](framework/aera/research/er200-metric-recovery/aera_ER200_Reverse_Audit.pdf) · [QMO reference lookup](framework/aera/research/qmo-reference-access/v1/README.md)
+
+The density constraint fixes scale only when it applies to the same spatial metric as the cone. The rank obstruction assumes a jointly affine fixed scalar model. The physical Time Shell identification remains open. These records supplement frozen r19.
+
 Organized MK-ULTRA mathematical physics research, foundational papers, source collections, and the full GR/QMO API. This publication preserves the supplied mathematics and provenance. It does not establish independent validation or peer review.
 
 ## Start here
@@ -99,7 +103,7 @@ Identical content shared by source occurrences is stored once by Git object iden
 
 The original export held back 65 runtime files. [Historical texts](framework/aera/sources/runtime/history/README.md) account for 57 placements and the [earlier runtime map](framework/aera/sources/runtime/index.json) covers eight more. They remain inactive. The post-publication closure audit restored 2 supported collection runtime files with verified path relocation; its [public provenance and reproducibility record](provenance/publication/runtime_closure_20261123.json) gives their scope. The complete current GR/QMO is included.
 
-134 conversation screenshot occurrences are excluded from this publication. Ordinary mathematical diagrams remain included. Original research is preserved locally.
+The earlier export recorded 134 screenshot occurrences as excluded. Five image contents also occurred inside published containers. The [current access designation](provenance/publication/organize_access_r2.json) covers all 134 and every other original path. A plain Git checkout does not provide a complete directory restore.
 
 ## Research recovery through ER200
 

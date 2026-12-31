@@ -1,5 +1,9 @@
 # Publication provenance
 
+[Current recovery policy](publication/organize_access_r2.json) · [ER200 supplement](../framework/aera/research/er200-metric-recovery/README.md) · [Historical QMO lookups](../framework/aera/research/qmo-reference-access/v1/README.md)
+
+The historical receipts below describe earlier exports. The payload manifest covers this checkout. Research designated for recovery may require separate release assets. Access to those assets must be tested independently.
+
 `file_manifest.jsonl` records the SHA-256 and size of every payload file present when this catalog was generated, excluding this generated `provenance/` catalog to avoid circular hashes. Paths are repository-relative. Git LFS entries describe the actual research file bytes, not the Git pointer text.
 
 `source_occurrences.jsonl` retains independent source occurrences, original source hashes and source-name ancestry. A publication-copy hash may differ from its source hash when documentation paths or packaging were changed. The GR/QMO package's own `PUBLICATION_EDITION.json` records its exact edition changes and exclusions. Its internal manifest remains independently maintained by the GR/QMO publication toolchain.
