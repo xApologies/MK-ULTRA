@@ -1,8 +1,8 @@
 # aera · Research supporting the current theory
 
-**ER evolution and the circulating Helicon · 1 January 2027** · [Latest findings and all 178 decisions](er-continuation-20270101/README.md) · [Stages 00–18](er-history-20270101/README.md) · [Stages 19–28](er-continuation-20270101/HISTORY.md)
+**ER evolution and the circulating Helicon · 1 January 2027** · [Studies 00–32 and 219 decisions](er-activation-20270101/README.md) · [Stages 00–18](er-history-20270101/README.md) · [Stages 19–28](er-continuation-20270101/HISTORY.md) · [Stages 29–32](er-activation-20270101/HISTORY.md)
 
-The neighboring-contact test distinguishes a change in ranking from a change in physical bridge strength. The latter remains open. P1 is on hold and the ER200 reconstruction remains conditional.
+The projected History distinguishes arrivals from residents. A physical effect on bridge activation remains open. P1 is on hold and the ER200 reconstruction remains conditional.
 
 **ER200 metric recovery** · [Derivation](er200-metric-recovery/README.md) · [Reverse audit PDF](er200-metric-recovery/aera_ER200_Reverse_Audit.pdf) · [QMO reference lookup](qmo-reference-access/v1/README.md)
 
