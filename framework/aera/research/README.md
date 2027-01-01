@@ -1,5 +1,9 @@
 # aera · Research supporting the current theory
 
+**ER evolution and the circulating Helicon · 1 January 2027** · [Latest findings and all 178 decisions](er-continuation-20270101/README.md) · [Stages 00–18](er-history-20270101/README.md) · [Stages 19–28](er-continuation-20270101/HISTORY.md)
+
+The neighboring-contact test distinguishes a change in ranking from a change in physical bridge strength. The latter remains open. P1 is on hold and the ER200 reconstruction remains conditional.
+
 **ER200 metric recovery** · [Derivation](er200-metric-recovery/README.md) · [Reverse audit PDF](er200-metric-recovery/aera_ER200_Reverse_Audit.pdf) · [QMO reference lookup](qmo-reference-access/v1/README.md)
 
 The density constraint fixes scale only when it applies to the same spatial metric as the cone. The rank obstruction assumes a jointly affine fixed scalar model. The physical Time Shell identification remains open. These records supplement frozen r19.

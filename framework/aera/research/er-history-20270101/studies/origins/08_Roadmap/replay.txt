@@ -1,0 +1,98 @@
+Recorded output of the nine offline programs. Rerun verify.py --show for current manifest checks and fresh results.
+
+PASS forward/check_atlas.py
+Maurer-Cartan variation, scalar-gradient anisotropy and both moments verified.
+Passive screen generator sends plus to -2 cross and cross to 2 plus.
+degree 0: 5 TT dimensions, R curl eigenvalues/multiplicities {-3: 5}
+degree 1: 12 TT dimensions, R curl eigenvalues/multiplicities {-4: 12}
+degree 2: 26 TT dimensions, R curl eigenvalues/multiplicities {-5: 21, -3: 5}
+degree 3: 44 TT dimensions, R curl eigenvalues/multiplicities {-6: 32, -4: 12}
+degree 4: 76 TT dimensions, R curl eigenvalues/multiplicities {-7: 45, -5: 21, -3: 5, 3: 5}
+ER gain at zero frequency and its real part verified.
+
+PASS forward/check_persistence.py
+Direct constant tensor cofactor Hessian and normalized m=3 response verified.
+Equal-gain criterion, all-mode norm ratio, scalar instability and exact quartic threshold verified.
+
+PASS gravity/check_gravity.py
+fixed d=3: rank 9, determinant variation raises to 10, projector annihilator and W lift passed
+fixed d=2: rank 9, determinant variation raises to 10, projector annihilator and W lift passed
+3D divergence checked with nonconstant lapse and nonzero shift
+independent lapse equation for arbitrary F(R) and constant A passed
+static trace-free diagonal test forces A=2
+2D spherical patch has nonzero normal divergence
+phase equation, source conservation, full Einstein tensor, R=-1/R^2, angular tide=1/(2R^2) passed
+both radial null roots and two independent area-preserving tensor principal amplitudes passed
+nonzero conserved pressure residual at fixed spatial volume passed
+
+PASS gravity/check_mixed.py
+arbitrary H: source equations, conservation, Einstein tensor, blind U and detecting V variations passed
+mixed solution: arbitrary source profile, two exact curvature amplitudes, trace and inverse passed
+time self-weight: both determinants and graph Laplacian unchanged, residual projection E_uu/2 passed
+same chart: nonzero shift, lapse, patch determinant, spatial determinant and two lifts passed
+
+PASS join/check_filter.py
+224 entries, 192 occupied. All seven arrays pass at recorded precision.
+Max tensor, amplitude and inverse differences 4.768371586472142e-08 1.1424970136619805e-09 1.1270309546729251e-09
+Address sign test: orthogonal pure states, identical diagonal, uniform spatial marginal.
+Ideal multiplicities [(np.int64(950), 16), (np.int64(969), 16), (np.int64(1000), 64), (np.int64(1020), 64), (np.int64(1050), 16), (np.int64(1071), 16)]
+Maximal input dimension 8 x 12. Uniform input contained. Flag probabilities 1010/1071 61/1071
+
+PASS join/check_switching.py
+Master equation and exact quarter-switch embedding pass
+lambda**6 + 9*lambda**5/32 - 319*lambda**4/512 - 747*lambda**3/1024 - 319*lambda**2/1024 + 9*lambda/128 + 1/8  roots  [0.470421796022593, 1.06287592162500, -0.656091156259182 - 0.263712712394549*I, -0.656091156259182 + 0.263712712394549*I, -0.251182702564613 - 0.66098959895927*I, -0.251182702564613 + 0.66098959895927*I]
+All 510 short paths weighted and summed exactly across lengths 1 to 8
+0 expected squared norm 2.0
+4 expected squared norm 3.2532196044921875
+16 expected squared norm 6.78158136270245
+32 expected squared norm 17.996148141681495
+64 expected squared norm 126.65486379674363
+128 expected squared norm 6273.4474824004055
+Direct 128-site lattice confirms 2/2 visible and 3/7 hidden eigenvalues
+Axis, plane diagonal and body diagonal low-frequency terms pass
+Paired graph equal-action dimension 84, positive-frequency subspace 83.
+
+PASS join/check_cones.py
+First fixed-density inconsistency directly verified with a left null vector.
+0 (0, 1) and (12, 13) fixed D ranks 12/13, t=0 pair (2, 22) gcd t**3 minors 2
+1 (1, 2) and (13, 14) fixed D ranks 12/13, t=0 pair (2, 22) gcd t**3 minors 2
+2 (2, 3) and (14, 15) fixed D ranks 12/13, t=0 pair (2, 22) gcd t**3 minors 2
+3 (3, 4) and (15, 16) fixed D ranks 12/13, t=0 pair (2, 22) gcd t**3 minors 2
+4 (4, 5) and (16, 17) fixed D ranks 12/13, t=0 pair (0, 17) gcd t**3 minors 3
+5 (5, 6) and (17, 18) fixed D ranks 12/13, t=0 pair (0, 17) gcd t**3 minors 3
+6 (6, 7) and (18, 19) fixed D ranks 12/13, t=0 pair (0, 17) gcd t**3 minors 3
+7 (7, 8) and (19, 20) fixed D ranks 12/13, t=0 pair (0, 17) gcd t**3 minors 3
+8 (8, 0) and (20, 12) fixed D ranks 12/13, t=0 pair (0, 17) gcd t**3 minors 3
+9 (0, 9) and (12, 21) fixed D ranks 12/13, t=0 pair (0, 17) gcd t**2 minors 2
+10 (2, 10) and (14, 22) fixed D ranks 12/13, t=0 pair (2, 5) gcd t**2 minors 9
+11 (4, 11) and (16, 23) fixed D ranks 12/13, t=0 pair (0, 17) gcd t**2 minors 2
+12 (9, 10) and (21, 22) fixed D ranks 12/13, t=0 pair (2, 5) gcd t minors 2
+13 (10, 11) and (22, 23) fixed D ranks 12/13, t=0 pair (2, 5) gcd t minors 2
+14 (11, 9) and (23, 21) fixed D ranks 12/13, t=0 pair (0, 17) gcd t minors 3
+All 30 placements fail the common differential test for every isotropic trace response.
+
+PASS reverse/reverse_check.py
+All four polarized amplitudes from the four diagrams, exact PASS
+Three residual-gauge controls and mixed Einstein divergences, exact PASS
+Unpolarized differential cross section / G_N^2, exact PASS
+Signed soft sum and gauge shift, exact PASS
+Free symplectic map, dispersion and mode norm, exact PASS
+
+PASS reverse/five_point.py
+hard ++ 29.47289820969882   soft coefficient -1.0553654894043991
+emitted energy   t M5/M4        absolute error      |t M5 gauge/M4|
+       0.1       -1.1089486819      0.053583         1.2883e-14
+      0.01       -1.0611579669      0.0057925         6.2632e-14
+     0.001       -1.0559489321      0.00058344         3.2716e-13
+    0.0001       -1.0554238755      5.8386e-05         1.4308e-11
+     1e-05       -1.0553713285      5.8391e-06         4.633e-11
+Massless phase selected in the common action. Couplings stripped as above.
+hard ++ 15.999999999999993   soft coefficient -1.357645019878171
+emitted energy   t M5/M4        absolute error      |t M5 gauge/M4|
+       0.1       -1.3982490082      0.040604         4.6081e-15
+      0.01       -1.3621246472      0.0044796         5.6725e-17
+     0.001       -1.3580971103      0.00045209         5.3195e-13
+    0.0001       -1.3576902701      4.525e-05         2.8529e-16
+     1e-05       -1.3576495453      4.5255e-06         3.4684e-16
+
+Complete. The checks test stated branches. They do not certify physical realization.
