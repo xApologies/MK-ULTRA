@@ -1,0 +1,10 @@
+# Next investigation • The last source-sensitive operation before the gate
+
+Use the same admissible ER History, geometry, physical orientation, initial quantum state and independently calibrated clock. Keep r19 frozen, ER200 conditional and P1 paused. No arbitrary physical coefficients.
+
+1. Identify the contact with equal incoming stocks and its preceding quiet neighbor using the [earlier record](studies/35-silent/history.md). Bind both ordered addresses, their opposite copies, and each of the three share identities. An endpoint exchange needs a physical witness.
+2. Apply the [two signed stress preparations](studies/34-stress/source.md) about that same base and determine whether either changes an admitted argument **before** the gate. Trace R2 transfer, R3 coupling, R4 candidates and R5 occupancy in actual order. Record whether the input is available to the ongoing proposal or only a later one.
+3. Evaluate [the clipped product](studies/35-silent/activation.md) for all three rows in the actual units. Keep prior activation, opening and closure, numerical neighbor term and base weight separate. Check both singly odd terms in a mixed matter variation. A redirect by itself is not a numerical change. Do not feed the required residual back as a new law.
+4. Compute the full physical metric variation including any chromatic, phase and frame variations. Compare both columns with [the oriented response](studies/35-silent/route.md) and test the [unforced fluctuations](studies/34-stress/moving_test.md). Keep joint quantum closure, physical polarization occupation and indefinite nonlinear stability open until independently supported.
+
+A useful negative result would prove that every allowed pre-gate argument is identical under the signed controls, or identify the earliest point at which an otherwise valid route misses the gate. A useful positive result must include an actual evaluation, admissible occurrence history, sign, units and normalization. Preserve both outcomes in the decision history.

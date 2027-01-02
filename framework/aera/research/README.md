@@ -1,8 +1,8 @@
 # aera · Research supporting the current theory
 
-**Quantum gravity from the GR correspondence · 1 January 2027** · [Studies 00–33 and 235 decisions](qg-inverse-20270101/README.md) · [Stages 00–18](er-history-20270101/README.md) · [Stages 19–28](er-continuation-20270101/HISTORY.md) · [Stages 29–32](er-activation-20270101/HISTORY.md) · [Study 33](qg-inverse-20270101/HISTORY.md)
+**Stress, vacuum and the silent bridge · 2 January 2027** · [Studies 00–35 and 260 decisions](qg-response-20270102/README.md) · [Stages 00–18](er-history-20270101/README.md) · [Stages 19–28](er-continuation-20270101/HISTORY.md) · [Stages 29–32](er-activation-20270101/HISTORY.md) · [Study 33](qg-inverse-20270101/HISTORY.md) · [Studies 34–35](qg-response-20270102/HISTORY.md)
 
-Study 33 derives two conditional polarization targets and tests the moving six-site comparison. The native quantum response remains open. P1 stays on hold and the ER200 metric reconstruction remains conditional.
+The earlier impulse comparison contains the required direction. Physical conversion into bridge strength before re-resolution remains open. P1 remains paused and the ER200 metric reconstruction is conditional.
 
 **ER200 metric recovery** · [Derivation](er200-metric-recovery/README.md) · [Reverse audit PDF](er200-metric-recovery/aera_ER200_Reverse_Audit.pdf) · [QMO reference lookup](qmo-reference-access/v1/README.md)
 
